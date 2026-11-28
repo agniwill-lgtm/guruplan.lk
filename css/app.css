@@ -1,8 +1,10 @@
+/* Noto Sans Tamil (SIL OFL 1.1, fonts/OFL.txt) – bundled so every device and every PDF uses modern Tamil letter forms */
+@font-face { font-family: 'GP Tamil'; src: url('../fonts/NotoSansTamil-VF.ttf') format('truetype'); font-weight: 100 900; font-style: normal; font-display: block; }
 /* GuruPlan – screen + print styles. Colour mode default; body.bw = black & white (same content). */
 :root {
   --ink: #14213D; --blue: #2F6FDB; --red: #E2463A; --yel: #F5B50A; --grn: #2E9E57;
   --line: #9fb0cc; --soft: #EAF1FC; --soft2: #FFF7E0; --soft3: #E8F6EE; --mut: #5b6780;
-  --f: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Vijaya', FreeSans, sans-serif;
+  --f: 'GP Tamil', 'Noto Sans Tamil', 'Nirmala UI', 'Latha', 'Segoe UI', Roboto, Arial, sans-serif;
 }
 body.bw { --ink: #000; --blue: #000; --red: #000; --yel: #000; --grn: #000; --line: #555; --soft: #f0f0f0; --soft2: #f6f6f6; --soft3: #f6f6f6; --mut: #333; }
 * { box-sizing: border-box; }

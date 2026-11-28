@@ -75,7 +75,7 @@
     if (p) p.onclick = function () { doPrint(); };
     if (d) d.onclick = function () { toast('அச்சுப் பெட்டியில் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக'); setTimeout(doPrint, 700); };
   }
-  function doPrint() { typeset().then(function () { window.print(); }); }
+  function doPrint() { typeset().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () { window.print(); }); }
   var mjLoading = null;
   function typeset() {
     var doc = $('#doc'); if (!doc || doc.textContent.indexOf('$') < 0) return Promise.resolve();

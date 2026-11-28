@@ -1,7 +1,7 @@
 /* GuruPlan service worker – app shell cache-first, data network-first, fonts / MathJax cached when first used. */
-var V = 'gp-v1';
+var V = 'gp-v2';
 var SHELL = ['./', 'index.html', 'css/app.css', 'js/qr.js', 'js/figs.js', 'js/render.js', 'js/term.js', 'js/app.js',
-  'img/logo.svg', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest', 'data/library.json'];
+  'fonts/NotoSansTamil-VF.ttf', 'img/logo.svg', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest', 'data/library.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
