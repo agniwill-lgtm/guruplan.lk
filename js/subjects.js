@@ -7,8 +7,20 @@ var GPSubjects = (function () {
   var AES = ['சித்திரம்', 'சங்கீதம்', 'நடனம்', 'நாடகமும் அரங்கியலும்'];
   function g(h, items) { return { h: h, items: items }; }
 
-  function forGrade(grade) {
+  /* new curriculum (reform: module + credit based). Grade 6: 14 essential subjects (NIE 2026 modules, rolled out from 2027);
+     Grade 1: mother tongue, English, maths, basic science & environment, religion. Tamil names of further-learning modules: to confirm. */
+  function reform(n) {
+    if (n <= 5) return [g('அத்தியாவசியக் கற்றல் (புதிய கலைத்திட்டம்)', ['தாய்மொழி – தமிழ்', 'ஆங்கிலம்', 'கணிதம்', 'அடிப்படை விஞ்ஞானமும் சுற்றாடல் செயற்பாடுகளும்']), g('சமயம்', REL)];
+    return [
+      g('அத்தியாவசியக் கற்றல் – 14 பாடங்கள் (புதிய கலைத்திட்டம்)', ['தமிழ் மொழியும் இலக்கியமும்', 'ஆங்கிலம்', 'சிங்களம் (இரண்டாம் தேசிய மொழி)', 'கணிதம்', 'விஞ்ஞானம்',
+        'சுகாதாரமும் உடற்கல்வியும்', 'தகவல் தொடர்பாடல் தொழினுட்பம்', 'வாழ்க்கைக்கான தொழினுட்பம்', 'புவியியல்', 'வரலாறு', 'குடியியல் கல்வி', 'அழகியல் கல்வி', 'தொழில்முனைவும் நிதிசார் அறிவும்']),
+      g('சமயமும் விழுமியக் கல்வியும்', REL),
+      g('மேலதிகக் கற்றல் / குறுக்குத் திறன் தொகுதிகள் (பெயர்கள் உறுதிப்படுத்த)', ['நீர்வாழ் வளங்கள்', 'தெங்குக் கைத்தொழில்', 'இரத்தினக்கல்லும் ஆபரணங்களும்', 'மின்னியல், இலத்திரனியல் தொழினுட்பம்',
+        'சமூகப் பராமரிப்புச் சேவை', 'இலக்கிய இரசனை', 'டிஜிட்டல் குடியுரிமை', 'தொழில் தயார்நிலை அடித்தளம்', 'சேவைத் துறைக் கற்கைகள்'])];
+  }
+  function forGrade(grade, year) {
     var n = parseInt(grade, 10);
+    if (!isNaN(n) && n <= 11 && window.GPTerm && GPTerm.isReform(n, year || new Date().getFullYear())) return reform(n);
     if (isNaN(n)) return [g('முன்பள்ளி', ['முன்பள்ளிச் செயற்பாடுகள்'])];
     if (n <= 2) return [g('பிரதான பாடங்கள்', ['தமிழ்', 'கணிதம்', 'சுற்றாடல் சார்ந்த செயற்பாடுகள்', 'ஆங்கிலம்']), g('சமயம்', REL)];
     if (n <= 5) return [g('பிரதான பாடங்கள்', ['தமிழ்', 'கணிதம்', 'சுற்றாடல் சார்ந்த செயற்பாடுகள்', 'ஆங்கிலம்', 'சிங்களம் (இரண்டாம் மொழி)']), g('சமயம்', REL)];
@@ -31,7 +43,7 @@ var GPSubjects = (function () {
       g('பொதுப் பாடங்கள்', ['பொது ஆங்கிலம்', 'பொதுச் சாதாரண பரீட்சை']),
       g('13 ஆண்டு உத்தரவாதக் கல்வி (தொழிற்கல்வி)', ['தொழிற்கல்விப் பொதுப் பாடங்கள்', 'தொழில்சார் பாடம் (NVQ)'])];
   }
-  function flat(grade) { return forGrade(grade).reduce(function (a, x) { return a.concat(x.items); }, []); }
-  function all() { var seen = {}, out = []; ['00', '01', '03', '06', '10', '12'].forEach(function (gr) { flat(gr).forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } }); }); return out; }
+  function flat(grade, year) { return forGrade(grade, year).reduce(function (a, x) { return a.concat(x.items); }, []); }
+  function all() { var seen = {}, out = []; [['00', 2000], ['01', 2000], ['03', 2000], ['06', 2000], ['10', 2000], ['12', 2000], ['01', 2030], ['06', 2030]].forEach(function (x) { flat(x[0], x[1]).forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } }); }); return out; }
   return { forGrade: forGrade, flat: flat, all: all };
 })();

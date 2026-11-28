@@ -67,11 +67,11 @@ var GPStart = (function () {
         return chips(null, function (v) { cur.div = v; cur._divSet = true; next(); });
       }
       if (k === 'subject') {
-        var sl = GPSubjects.forGrade(cur.grade), fl = GPSubjects.flat(cur.grade);
+        var sl = GPSubjects.forGrade(cur.grade, d.year), fl = GPSubjects.flat(cur.grade, d.year);
         if (cur.subject && fl.indexOf(cur.subject) < 0 && !cur._own) cur.subject = '';
         frame('தரம் ' + esc(cur.grade) + (cur.div ? ' ' + esc(cur.div) : '') + ' – எந்தப் பாடம்?', groups(sl, cur.subject) +
           '<input class="ob-in" id="obV" value="' + (cur.subject && fl.indexOf(cur.subject) < 0 ? esc(cur.subject) : '') + '" placeholder="பட்டியலில் இல்லையெனின் இங்கே எழுதுக" style="margin-top:.8rem">',
-          { sub: TM.isReform(cur.grade, d.year) ? 'தரம் ' + esc(cur.grade) + ' – ' + d.year + ' இல் புதிய சீர்திருத்தக் கலைத்திட்டம் (50 நிமி). புதிய பாடப் பெயர்கள் NIE வெளியீட்டுக்கேற்ப இற்றைப்படுத்தப்படும்; இல்லையெனின் கீழே எழுதுக.' : '',
+          { sub: TM.isReform(cur.grade, d.year) ? 'தரம் ' + esc(cur.grade) + ' – ' + d.year + ' இல் புதிய கலைத்திட்டம்: module / credit அடிப்படை, 50 நிமிடப் பாடவேளை. பட்டியலில் இல்லையெனின் கீழே எழுதுக.' : '',
             check: function () { var v = val(); if (v) { cur.subject = v; cur._own = true; } return need(cur.subject, 'பாடத்தைத் தெரிக'); } });
         return chips(null, function (v) { cur.subject = v; next(); });
       }

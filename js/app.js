@@ -223,7 +223,7 @@
       return '<div class="cls" data-i="' + i + '"><div class="row">' +
         '<label>தரம்<select data-k="grade">' + GRADES.map(function (g) { return '<option' + (g === c.grade ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
         '<label>பிரிவு<input data-k="div" value="' + esc(c.div || '') + '" placeholder="A" size="3"></label>' +
-        '<label class="grow">பாடம்<input data-k="subject" list="subjL' + i + '" value="' + esc(c.subject || '') + '"><datalist id="subjL' + i + '">' + GPSubjects.flat(c.grade).map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist></label>' +
+        '<label class="grow">பாடம்<input data-k="subject" list="subjL' + i + '" value="' + esc(c.subject || '') + '"><datalist id="subjL' + i + '">' + GPSubjects.flat(c.grade, st.year).map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist></label>' +
         '<label>பாடவேளை<select data-k="pmin"><option value="auto"' + (!c.pmin || c.pmin === 'auto' ? ' selected' : '') + '>தானாக (' + auto + ')</option><option value="40"' + (c.pmin == 40 ? ' selected' : '') + '>40 நிமி</option><option value="50"' + (c.pmin == 50 ? ' selected' : '') + '>50 நிமி</option></select></label>' +
         '<label>பாடத்திட்டம்<select data-k="scheme"><option value="">தானாக</option>' + (lib.schemes || []).map(function (s) { return '<option value="' + s.id + '"' + (c.scheme === s.id ? ' selected' : '') + '>' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
         '<button class="del" data-del="' + i + '" title="நீக்கு">✕</button></div>' +
