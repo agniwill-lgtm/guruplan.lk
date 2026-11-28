@@ -31,10 +31,11 @@ var GPPlan = (function () {
   /* env = {app, st, lib, getJSON, SUBJECTS, bar, wireBar, toast} */
   function view(env) {
     var st = env.st, p = Object.assign({ grade: '08', subject: 'விஞ்ஞானம்', cls: -1, lvl: '', lvl_t: '', unit: '', total: 0, periods: [1], pmin: 'auto',
-      term: guessTerm(st), date: '', approach: 'student', meth: ['குழுச் செயற்பாடு', 'கலந்துரையாடல்', 'வினாக்கட்டல்'], tech: ['மூளைச்சலவை'], note: '' }, load());
+      term: guessTerm(st), date: '', approach: 'student', meth: ['குழுச் செயற்பாடு', 'கலந்துரையாடல்', 'வினாக்கட்டல்'], tech: ['மூளைச்சலவை'], note: '', mode: 'skill' }, load());
     // older picks kept «வினாக்கட்டல்» in techniques – it now lives in METHODS
     p.tech = (p.tech || []).filter(function (x) { return TECHS.indexOf(x) >= 0; });
-    var scheme = null;
+    var scheme = null, rules = '';
+    fetch('data/prompt/rules-full.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) { rules = t; refreshOut(); }).catch(function () { });
 
     function schemeEntry() { return (env.lib.schemes || []).filter(function (s) { return +s.grade === +p.grade && s.subject === p.subject; })[0]; }
     function myClass() { return p.cls >= 0 ? (st.classes || [])[p.cls] : null; }
@@ -52,7 +53,8 @@ var GPPlan = (function () {
     function prompt() {
       var l = level(), cp = compOf(l), pm = pmin(), tot = total(), per = p.periods.slice().sort(function (a, b) { return a - b; });
       var ap = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0], ds = dates();
-      var lines = [SKILL, '',
+      var full = p.mode === 'full';
+      var lines = [full ? 'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.' : SKILL, '',
         'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும்.', '',
         '• தரம்: ' + p.grade, '• பாடம்: ' + p.subject, '• மொழிமூலம்: தமிழ்',
         '• ஆண்டு / தவணை: ' + st.year + ' · ' + GPTerm.TERM_NAMES[+p.term]];
@@ -68,7 +70,8 @@ var GPPlan = (function () {
       if (p.meth.length) lines.push('• முறைகள்: ' + p.meth.join(', '));
       if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
       if (p.note.trim()) lines.push('• ஆசிரியர் குறிப்பு: ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
-      lines.push('', 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
+      lines.push('', (full ? 'கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும்' : 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை') + ' முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
+      if (full) lines.push('', rules || '(விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்த்து மீண்டும் திறக்க)');
       return lines.join('\n');
     }
 
@@ -106,10 +109,13 @@ var GPPlan = (function () {
       h += sec(5, 'அணுகுமுறை', '<div class="chips">' + APPROACHES.map(function (a) { return chip('ap', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.approach === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>');
       h += sec(6, 'கற்பித்தல் முறைகள்', '<div class="chips">' + METHODS.map(function (m) { return chip('meth', m, esc(m), p.meth.indexOf(m) >= 0); }).join('') + '</div>' +
         '<p class="small muted" style="margin:.6rem 0 .3rem">நுட்பங்கள்</p><div class="chips">' + TECHS.map(function (m) { return chip('tech', m, esc(m), p.tech.indexOf(m) >= 0); }).join('') + '</div>', 'பல தெரியலாம்');
-      h += sec(7, 'மேலதிகக் குறிப்பு', '<textarea id="pNote" rows="2" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை">' + esc(p.note) + '</textarea>', 'விருப்பம்');
+      h += sec(7, 'மேலதிகக் குறிப்பு', '<textarea id="pNote" rows="2" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை">' + esc(p.note) + '</textarea>' +
+        '<p class="privacy">🔒 மாணவர் பெயர், தொலைபேசி எண் போன்ற தனிப்பட்ட தகவல்களை இங்கே இட வேண்டாம் – இவை AI க்கு அனுப்பப்படும்.</p>', 'விருப்பம்');
+      h += sec(8, 'எந்த AI?', '<div class="chips">' + chip('mode', 'skill', '<b>என்னிடம் GuruPlan Skill உண்டு</b><small>சிறிய prompt · Gemini</small>', p.mode !== 'full', ' style="flex-direction:column;align-items:flex-start"') +
+        chip('mode', 'full', '<b>Skill இல்லை / வேறு AI</b><small>முழு விதிகளுடன் · எந்த Gmail, Gemini, ChatGPT, Claude</small>', p.mode === 'full', ' style="flex-direction:column;align-items:flex-start"') + '</div>');
       h += '<section class="pk out"><h3><span class="pkno">✓</span>Gemini prompt</h3><textarea id="pOut" rows="12" readonly>' + esc(prompt()) + '</textarea>' +
         '<div class="pk-btns"><button class="bigbtn copy" id="pCopy">📋 Copy</button><a class="bigbtn gem" href="' + GEMINI + '" target="_blank" rel="noopener">✨ Gemini திற</a></div>' +
-        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>Gemini இல் ஒட்டி அனுப்புக (Skill <code>' + SKILL + '</code> தானாக இயங்கும்).</li><li>பதில் JSON கோப்பை (gemini-code-….json) முகப்பில் <b>➕ Gemini JSON கோப்பைத் திற</b> மூலம் திறக்க.</li></ol></section>';
+        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + (p.mode === 'full' ? 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக (விதிகள் prompt உடனேயே உள்ளன; முடிந்தால் TG பக்கங்களையும் இணைக்க).' : 'Gemini இல் ஒட்டி அனுப்புக (Skill <code>' + SKILL + '</code> தானாக இயங்கும்).') + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, GuruPlan இல் <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக (அல்லது JSON கோப்பு கிடைத்தால் 📁 திற).</li></ol></section>';
       env.app.innerHTML = env.bar('புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு', '<button class="ib" id="pReset" title="மீளமை">↺</button>') + '<div class="pick">' + h + '</div>';
       env.wireBar();
       wire();
@@ -133,6 +139,7 @@ var GPPlan = (function () {
           else if (g === 'pmin') p.pmin = v;
           else if (g === 'term') p.term = +v;
           else if (g === 'ap') p.approach = v;
+          else if (g === 'mode') p.mode = v;
           else if (g === 'meth' || g === 'tech') { var arr = p[g], j = arr.indexOf(v); if (j >= 0) arr.splice(j, 1); else arr.push(v); }
           var y = window.scrollY; draw(); window.scrollTo(0, y);
         };

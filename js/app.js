@@ -13,21 +13,13 @@
   }
   function myFiles() { try { return JSON.parse(localStorage.getItem(FILES) || '{}'); } catch (e) { return {}; } }
   function saveFiles(f) { try { localStorage.setItem(FILES, JSON.stringify(f)); return true; } catch (e) { toast('சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக.'); return false; } }
-  function cleanJSON(txt) {
-    txt = String(txt).replace(/^﻿/, '').trim();
-    var m = /```(?:json)?\s*([\s\S]*?)```/.exec(txt); if (m) txt = m[1];
-    var a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a > 0 || b < txt.length - 1) txt = txt.slice(a, b + 1);
-    return JSON.parse(txt);
-  }
   function importFiles(list) {
     var f = myFiles(), n = 0, bad = [];
     var jobs = Array.prototype.map.call(list, function (file) {
       return file.text().then(function (t) {
-        try {
-          var j = cleanJSON(t);
-          if (!j.lessons || !j.lessons.length) throw new Error('lessons இல்லை');
-          f['u' + Date.now().toString(36) + (n++)] = { name: file.name, added: Date.now(), data: j };
-        } catch (e) { bad.push(file.name); }
+        var r = GPCheck.parse(t);
+        if (r.data) f['u' + Date.now().toString(36) + (n++)] = { name: file.name, added: Date.now(), data: r.data };
+        else bad.push(file.name);
       });
     });
     return Promise.all(jobs).then(function () {
@@ -36,6 +28,11 @@
       else toast(n + ' கோப்பு சேர்க்கப்பட்டது ✓');
       return n;
     });
+  }
+  function addData(j, name) {
+    var f = myFiles(), id = 'u' + Date.now().toString(36);
+    f[id] = { name: name, added: Date.now(), data: j };
+    return saveFiles(f) ? id : null;
   }
   function allLessons() { // [{key, meta, L, src, title, mine}]
     var out = [], f = myFiles();
@@ -116,17 +113,18 @@
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
       '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>தெரிவுகள் → Gemini prompt</small></a>' +
-      '</div><label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>➕ Gemini JSON கோப்பைத் திற<small>gemini-code-….json (GuruPlan_Gem கோப்புறை)</small></label>' +
+      '</div><div class="opens"><a class="open" href="#/paste">📋 Gemini பதிலை ஒட்டு<small>Copy செய்த JSON ஐ ஒட்டித் திறக்க (தொலைபேசிக்குச் சிறந்தது)</small></a>' +
+      '<label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 JSON கோப்பைத் திற<small>gemini-code-….json</small></label></div>' +
       (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358 / 078 864 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
   }
   function list(kind) {
     pageSize('A4');
-    app.innerHTML = bar(kind === 'ws' ? 'பயிற்சித் தாள் – தெரிக' : 'பாடக்குறிப்பு – தெரிக', '<label class="ib"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>➕ திற</label>') + '<div class="list" id="list"><p class="muted">ஏற்றுகிறது…</p></div>';
+    app.innerHTML = bar(kind === 'ws' ? 'பயிற்சித் தாள் – தெரிக' : 'பாடக்குறிப்பு – தெரிக', '<a class="ib" href="#/paste">📋 ஒட்டு</a><label class="ib"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 திற</label>') + '<div class="list" id="list"><p class="muted">ஏற்றுகிறது…</p></div>';
     wireBar(); $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function () { list(kind); }); };
     allLessons().then(function (items) {
-      if (!items.length) { $('#list').innerHTML = '<p class="muted">பாடக்குறிப்புகள் இல்லை. ➕ திற மூலம் Gemini JSON ஐச் சேர்க்க.</p>'; return; }
+      if (!items.length) { $('#list').innerHTML = '<p class="muted">பாடக்குறிப்புகள் இல்லை. 📋 ஒட்டு அல்லது 📁 திற மூலம் Gemini JSON ஐச் சேர்க்க.</p>'; return; }
       $('#list').innerHTML = items.map(function (x) {
         var L = x.L, m = x.meta;
         return '<div class="card"><a href="#/' + kind + '/' + encodeURIComponent(x.key) + '"><b>' + esc(L.topic_short || L.topic) + '</b><span>தரம் ' + esc(m.grade) + ' · ' + esc(m.subject) + ' · மட்டம் ' + esc(L.lvl) + ' · பா.வே. ' + pad(L.n) + '</span>' +
@@ -182,6 +180,37 @@
     app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), printBtns()) + '<main id="doc" class="doc a3doc"></main>';
     function draw() { return schemeFor(c).then(function (sc) { $('#doc').innerHTML = TM.plan(st, c, sc, +ti, !st.color); }); }
     draw(); wireBar(draw); wirePrint();
+  }
+
+  /* ---------- paste (phones where the JSON file does not download) ---------- */
+  function paste() {
+    pageSize('A4');
+    var canRead = !!(navigator.clipboard && navigator.clipboard.readText && window.isSecureContext);
+    app.innerHTML = bar('Gemini பதிலை ஒட்டு') + '<div class="pick"><section class="pk">' +
+      '<ol class="pk-how"><li>Gemini பதிலில் code பெட்டியின் மேலுள்ள <b>Copy</b> (⧉) ஐ அழுத்துக – அல்லது முழுப் பதிலையும் copy செய்க.</li><li>கீழே ஒட்டி <b>✓ திற</b> அழுத்துக.</li></ol>' +
+      (canRead ? '<button class="bigbtn gem" id="pcRead" style="width:100%;margin:.5rem 0">📋 Clipboard இலிருந்து எடு</button>' : '') +
+      '<textarea id="pcTxt" rows="10" placeholder="இங்கே நீண்டு அழுத்தி «Paste / ஒட்டு»"></textarea>' +
+      '<div class="pk-btns"><button class="bigbtn copy" id="pcGo">✓ திற</button><button class="bigbtn" style="background:#5b6780" id="pcClr">✕ அழி</button></div>' +
+      '<div id="pcRes"></div></section></div>';
+    wireBar();
+    var ta = $('#pcTxt'), res = $('#pcRes');
+    function go() {
+      var r = GPCheck.parse(ta.value);
+      if (r.error) { res.innerHTML = '<p class="pk-warn"><b>' + esc(r.error) + '</b>' + (r.hint ? '<br>' + esc(r.hint) : '') + '</p>'; return; }
+      var meta = r.data.meta || {}, name = 'ஒட்டியது · தரம் ' + (meta.grade || '?') + ' ' + (meta.subject || '') + ' · ' + new Date().toLocaleDateString('en-GB');
+      var id = addData(r.data, name); if (!id) return;
+      var chk = GPCheck.lessons(r.data);
+      res.innerHTML = '<p class="pk-dates">✓ ' + chk.length + ' பாடக்குறிப்பு சேமிக்கப்பட்டது</p>' + chk.map(function (c, i) {
+        var k = encodeURIComponent(id + '~' + i);
+        return '<div class="card"><div style="flex:1;padding:.7rem 1rem"><b>பா.வே. ' + pad(c.n) + ' · ' + esc(c.topic) + '</b>' +
+          (c.warn.length ? '<small style="display:block;color:#b8322a">⚠ ' + c.warn.map(esc).join(' · ') + '</small>' : '<small style="display:block;color:#2E9E57">சரிபார்ப்பு ✓</small>') +
+          '<div class="tbtns" style="margin-top:.5rem"><a class="tbtn" style="background:#2F6FDB" href="#/lp/' + k + '">📘 பாடக்குறிப்பு</a><a class="tbtn" style="background:#2E9E57" href="#/ws/' + k + '">📝 பயிற்சித் தாள்</a></div></div></div>';
+      }).join('');
+      ta.value = '';
+    }
+    $('#pcGo').onclick = go;
+    $('#pcClr').onclick = function () { ta.value = ''; res.innerHTML = ''; ta.focus(); };
+    if ($('#pcRead')) $('#pcRead').onclick = function () { navigator.clipboard.readText().then(function (t) { ta.value = t; go(); }, function () { toast('அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி ஒட்டுக'); ta.focus(); }); };
   }
 
   /* ---------- settings ---------- */
@@ -253,6 +282,7 @@
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
       case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
       case 'settings': return settings();
+      case 'paste': return paste();
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast });
       default: return home();
     }
