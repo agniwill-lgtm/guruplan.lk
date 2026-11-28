@@ -1,0 +1,265 @@
+/* GuruPlan – app shell: home → list → document (3 taps), settings, files, print/PDF. */
+(function () {
+  'use strict';
+  var R = GPRender, TM = GPTerm, esc = R.esc, pad = R.pad;
+  var $ = function (s) { return document.querySelector(s); };
+  var app = $('#app'), lib = { lessons: [], schemes: [] }, cache = {}, st = TM.load();
+  var FILES = 'gp.files';
+
+  /* ---------- data ---------- */
+  function getJSON(url) {
+    if (cache[url]) return Promise.resolve(cache[url]);
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { cache[url] = j; return j; });
+  }
+  function myFiles() { try { return JSON.parse(localStorage.getItem(FILES) || '{}'); } catch (e) { return {}; } }
+  function saveFiles(f) { try { localStorage.setItem(FILES, JSON.stringify(f)); return true; } catch (e) { toast('சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக.'); return false; } }
+  function cleanJSON(txt) {
+    txt = String(txt).replace(/^﻿/, '').trim();
+    var m = /```(?:json)?\s*([\s\S]*?)```/.exec(txt); if (m) txt = m[1];
+    var a = txt.indexOf('{'), b = txt.lastIndexOf('}'); if (a > 0 || b < txt.length - 1) txt = txt.slice(a, b + 1);
+    return JSON.parse(txt);
+  }
+  function importFiles(list) {
+    var f = myFiles(), n = 0, bad = [];
+    var jobs = Array.prototype.map.call(list, function (file) {
+      return file.text().then(function (t) {
+        try {
+          var j = cleanJSON(t);
+          if (!j.lessons || !j.lessons.length) throw new Error('lessons இல்லை');
+          f['u' + Date.now().toString(36) + (n++)] = { name: file.name, added: Date.now(), data: j };
+        } catch (e) { bad.push(file.name); }
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      saveFiles(f);
+      if (bad.length) toast('வாசிக்க முடியாத கோப்பு: ' + bad.join(', '));
+      else toast(n + ' கோப்பு சேர்க்கப்பட்டது ✓');
+      return n;
+    });
+  }
+  function allLessons() { // [{key, meta, L, src, title, mine}]
+    var out = [], f = myFiles();
+    Object.keys(f).sort(function (a, b) { return f[b].added - f[a].added; }).forEach(function (id) {
+      var d = f[id].data; (d.lessons || []).forEach(function (L, i) { out.push({ key: id + '~' + i, meta: d.meta || {}, L: L, mine: true, file: f[id].name, fid: id }); });
+    });
+    return Promise.all((lib.lessons || []).map(function (e) { return getJSON(e.file).then(function (d) { return { e: e, d: d }; }).catch(function () { return null; }); })).then(function (rs) {
+      rs.forEach(function (r) { if (!r) return; (r.d.lessons || []).forEach(function (L, i) { out.push({ key: 'lib:' + r.e.file + '~' + i, meta: r.d.meta || {}, L: L }); }); });
+      return out;
+    });
+  }
+  function findLesson(key) {
+    var k = decodeURIComponent(key), p = k.lastIndexOf('~'), id = k.slice(0, p), i = +k.slice(p + 1);
+    if (id.indexOf('lib:') === 0) return getJSON(id.slice(4)).then(function (d) { return { meta: d.meta || {}, L: d.lessons[i] }; });
+    var f = myFiles()[id]; return Promise.resolve(f ? { meta: f.data.meta || {}, L: f.data.lessons[i] } : null);
+  }
+  function schemeFor(c) {
+    var e = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
+    return e ? getJSON(e.file).catch(function () { return null; }) : Promise.resolve(null);
+  }
+  function classesFor(meta) { return (st.classes || []).filter(function (c) { return +c.grade === +meta.grade && String(c.subject).trim() === String(meta.subject).trim(); }); }
+
+  /* ---------- UI helpers ---------- */
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('on'); }, 3200); }
+  function setColor(on) { st.color = on; TM.save(st); document.body.classList.toggle('bw', !on); }
+  function pageSize(sz) { $('#pagesize').textContent = '@page{size:' + sz + ';margin:' + (sz.indexOf('A3') === 0 ? '10mm' : '9mm 10mm 10mm 10mm') + '}'; }
+  function bar(title, extra) {
+    return '<header class="bar no-print"><button class="ib" onclick="history.length>1?history.back():location.hash=\'#/\'" aria-label="பின்">←</button><h2>' + title + '</h2><div class="bar-r">' + (extra || '') +
+      '<button class="ib tg" id="bwBtn" title="வண்ணம் / கறுப்பு-வெள்ளை">' + (st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W') + '</button></div></header>';
+  }
+  function wireBar(rerender) {
+    var b = $('#bwBtn'); if (b) b.onclick = function () { setColor(!st.color); b.innerHTML = st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W'; if (rerender) rerender(); };
+  }
+  function printBtns() { return '<button class="ib pr" id="prBtn">🖨 அச்சிடு</button><button class="ib pr" id="pdfBtn">📄 PDF</button>'; }
+  function wirePrint() {
+    var p = $('#prBtn'), d = $('#pdfBtn');
+    if (p) p.onclick = function () { doPrint(); };
+    if (d) d.onclick = function () { toast('அச்சுப் பெட்டியில் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக'); setTimeout(doPrint, 700); };
+  }
+  function doPrint() { typeset().then(function () { window.print(); }); }
+  var mjLoading = null;
+  function typeset() {
+    var doc = $('#doc'); if (!doc || doc.textContent.indexOf('$') < 0) return Promise.resolve();
+    if (!mjLoading) mjLoading = new Promise(function (res) {
+      window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' }, startup: { ready: function () { MathJax.startup.defaultReady(); res(); } } };
+      var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js'; s.async = true; s.onerror = function () { res(); }; document.head.appendChild(s);
+    });
+    var timeout = new Promise(function (res) { setTimeout(res, 6000); });
+    return Promise.race([mjLoading, timeout]).then(function () {
+      if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([doc]).catch(function () { plainMath(doc); });
+      plainMath(doc); // offline: readable plain-text maths
+    });
+  }
+  var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '+': '⁺', 'n': 'ⁿ' };
+  var SUB = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉' };
+  var SYM = { times: '×', div: '÷', cdot: '·', pm: '±', le: '≤', leq: '≤', ge: '≥', geq: '≥', neq: '≠', ne: '≠', approx: '≈', pi: 'π', theta: 'θ', alpha: 'α', beta: 'β',
+    Omega: 'Ω', omega: 'ω', mu: 'μ', Delta: 'Δ', lambda: 'λ', degree: '°', circ: '°', rightarrow: '→', to: '→', infty: '∞', angle: '∠', triangle: '△', perp: '⊥', parallel: '∥' };
+  function tex2plain(t) {
+    for (var i = 0; i < 3; i++) t = t.replace(/\\(?:text|mathrm|textbf|mathbf|operatorname)\{([^{}]*)\}/g, '$1').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, function (m, a, b) { var p = function (x) { return /^[\w.]+$/.test(x) ? x : '(' + x + ')'; }; return p(a) + '/' + p(b); }).replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+    t = t.replace(/\^\{?\\circ\}?/g, '°').replace(/\\([A-Za-z]+)/g, function (m, w) { return SYM[w] != null ? SYM[w] : (/^(left|right|,|;|quad)$/.test(w) ? ' ' : w); });
+    t = t.replace(/\^\{([^{}]*)\}|\^(.)/g, function (m, a, b) { return (a || b).split('').map(function (c) { return SUP[c] || c; }).join(''); });
+    t = t.replace(/_\{([^{}]*)\}|_(.)/g, function (m, a, b) { return (a || b).split('').map(function (c) { return SUB[c] || c; }).join(''); });
+    return t.replace(/\\[,; ]/g, ' ').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function plainMath(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) if (n.nodeValue.indexOf('$') >= 0) list.push(n);
+    list.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/\$([^$]+)\$/g, function (m, t) { return tex2plain(t); }); });
+  }
+
+  /* ---------- views ---------- */
+  function home() {
+    pageSize('A4');
+    app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1>GuruPlan</h1><p>ஆசிரியர் திட்டமிடல் உதவி</p></div>' +
+      '<a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div>' +
+      '<div class="tiles">' +
+      '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +
+      '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
+      '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
+      '</div><label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>➕ Gemini JSON கோப்பைத் திற<small>gemini-code-….json (GuruPlan_Gem கோப்புறை)</small></label>' +
+      (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
+      '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358 / 078 864 7358</footer></div>';
+    $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
+  }
+  function list(kind) {
+    pageSize('A4');
+    app.innerHTML = bar(kind === 'ws' ? 'பயிற்சித் தாள் – தெரிக' : 'பாடக்குறிப்பு – தெரிக', '<label class="ib"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>➕ திற</label>') + '<div class="list" id="list"><p class="muted">ஏற்றுகிறது…</p></div>';
+    wireBar(); $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function () { list(kind); }); };
+    allLessons().then(function (items) {
+      if (!items.length) { $('#list').innerHTML = '<p class="muted">பாடக்குறிப்புகள் இல்லை. ➕ திற மூலம் Gemini JSON ஐச் சேர்க்க.</p>'; return; }
+      $('#list').innerHTML = items.map(function (x) {
+        var L = x.L, m = x.meta;
+        return '<div class="card"><a href="#/' + kind + '/' + encodeURIComponent(x.key) + '"><b>' + esc(L.topic_short || L.topic) + '</b><span>தரம் ' + esc(m.grade) + ' · ' + esc(m.subject) + ' · மட்டம் ' + esc(L.lvl) + ' · பா.வே. ' + pad(L.n) + '</span>' +
+          '<small>' + esc(L.unit_name || '') + (x.mine ? ' · 📁 ' + esc(x.file) : ' · நூலகம்') + '</small></a>' + (x.mine ? '<button class="del" data-f="' + x.fid + '" title="நீக்கு">✕</button>' : '') + '</div>';
+      }).join('');
+      Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
+        b.onclick = function () { if (!confirm('இந்தக் கோப்பை நீக்கவா?')) return; var f = myFiles(); delete f[b.dataset.f]; saveFiles(f); list(kind); };
+      });
+    });
+  }
+  function lessonView(kind, key) {
+    pageSize('A4');
+    var withKey = false, clsIdx = 0;
+    findLesson(key).then(function (x) {
+      if (!x || !x.L) { app.innerHTML = bar('கிடைக்கவில்லை') + '<p class="muted pad">பாடக்குறிப்பு கிடைக்கவில்லை.</p>'; wireBar(); return; }
+      var meta = x.meta, L = x.L, cls = classesFor(meta);
+      var sel = cls.length > 1 ? '<select class="ib" id="clsSel">' + cls.map(function (c, i) { return '<option value="' + i + '">' + esc(TM.className(c)) + '</option>'; }).join('') + '</select>' : '';
+      var keyBtn = kind === 'ws' ? '<button class="ib tg" id="keyBtn">🔑 விடை: இல்லை</button>' : '';
+      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + keyBtn + printBtns()) + '<main id="doc" class="doc"></main>';
+      function draw() {
+        var c = cls[clsIdx], ctx = { bw: !st.color, teacher: st.name, school: st.school };
+        var pmin = +meta.period_min || (c ? TM.classPmin(c, meta.year || st.year) : TM.autoMin(meta.grade, meta.year || st.year));
+        ctx.pmin = pmin;
+        var p = c ? schemeFor(c) : Promise.resolve(null);
+        return p.then(function (sc) {
+          if (c) {
+            ctx.cls = (c.grade || '') + (c.div ? ' ' + c.div : '');
+            var ti = TM.termIndex(meta.term), sl = ti >= 0 && sc ? TM.lessonSlot(st, c, sc, ti, L.lvl, L.n) : null;
+            if (sl) { Object.assign(ctx, sl); }
+          }
+          $('#doc').innerHTML = kind === 'ws' ? R.worksheets(meta, L, ctx, withKey) : R.lesson(meta, L, ctx);
+          return typeset();
+        });
+      }
+      draw(); wireBar(draw); wirePrint();
+      if ($('#clsSel')) $('#clsSel').onchange = function (e) { clsIdx = +e.target.value; draw(); };
+      if ($('#keyBtn')) $('#keyBtn').onclick = function (e) { withKey = !withKey; e.target.textContent = '🔑 விடை: ' + (withKey ? 'உண்டு' : 'இல்லை'); draw(); };
+    });
+  }
+  function termList() {
+    pageSize('A4');
+    var cl = st.classes || [];
+    app.innerHTML = bar('தவணைத் திட்டம் – வகுப்பைத் தெரிக') + '<div class="list">' + (cl.length ? cl.map(function (c, i) {
+      return '<div class="card term"><div><b>' + esc(TM.className(c)) + '</b><span>வாரம் ' + TM.perWeek(c) + ' பாடவேளைகள் · ' + TM.classPmin(c, st.year) + ' நிமிடம்</span></div><div class="tbtns">' +
+        [0, 1, 2].map(function (t) { return '<a class="tbtn" href="#/term/' + i + '/' + t + '">' + (t + 1) + 'ம் தவணை</a>'; }).join('') + '</div></div>';
+    }).join('') : '<p class="muted">வகுப்புகள் இல்லை. <a href="#/settings">அமைப்புகளில் சேர்க்க →</a></p>') + '</div>';
+    wireBar();
+  }
+  function termView(ci, ti) {
+    pageSize('A3 landscape');
+    var c = (st.classes || [])[ci];
+    if (!c) { location.hash = '#/term'; return; }
+    app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), printBtns()) + '<main id="doc" class="doc a3doc"></main>';
+    function draw() { return schemeFor(c).then(function (sc) { $('#doc').innerHTML = TM.plan(st, c, sc, +ti, !st.color); }); }
+    draw(); wireBar(draw); wirePrint();
+  }
+
+  /* ---------- settings ---------- */
+  var GRADES = ['முன்பள்ளி', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
+  var SUBJECTS = ['விஞ்ஞானம்', 'கணிதம்', 'தமிழ்', 'ஆங்கிலம்', 'சிங்களம்', 'வரலாறு', 'புவியியல்', 'குடியியல் கல்வி', 'சுகாதாரமும் உடற்கல்வியும்', 'தகவல் தொடர்பாடல் தொழினுட்பம்',
+    'செயன்முறைத் தொழினுட்பத் திறன்கள்', 'சித்திரம்', 'சங்கீதம்', 'நடனம்', 'இஸ்லாம்', 'சைவநெறி', 'கத்தோலிக்கம்', 'கிறிஸ்தவம்', 'வாழ்க்கைத் தேர்ச்சி', 'சுற்றாடல் சார்ந்த செயற்பாடுகள்'];
+  function settings() {
+    pageSize('A4');
+    function cls(c, i) {
+      var auto = TM.autoMin(c.grade, st.year);
+      return '<div class="cls" data-i="' + i + '"><div class="row">' +
+        '<label>தரம்<select data-k="grade">' + GRADES.map(function (g) { return '<option' + (g === c.grade ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
+        '<label>பிரிவு<input data-k="div" value="' + esc(c.div || '') + '" placeholder="A" size="3"></label>' +
+        '<label class="grow">பாடம்<input data-k="subject" list="subjL" value="' + esc(c.subject || '') + '"></label>' +
+        '<label>பாடவேளை<select data-k="pmin"><option value="auto"' + (!c.pmin || c.pmin === 'auto' ? ' selected' : '') + '>தானாக (' + auto + ')</option><option value="40"' + (c.pmin == 40 ? ' selected' : '') + '>40 நிமி</option><option value="50"' + (c.pmin == 50 ? ' selected' : '') + '>50 நிமி</option></select></label>' +
+        '<label>பாடத்திட்டம்<select data-k="scheme"><option value="">தானாக</option>' + (lib.schemes || []).map(function (s) { return '<option value="' + s.id + '"' + (c.scheme === s.id ? ' selected' : '') + '>' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
+        '<button class="del" data-del="' + i + '" title="நீக்கு">✕</button></div>' +
+        '<div class="row tt"><span>நேரசூசி (நாளுக்குப் பாடவேளைகள்):</span>' + [1, 2, 3, 4, 5].map(function (d) { return '<label>' + TM.DAYS[d] + '<input type="number" min="0" max="8" data-tt="' + d + '" value="' + (+((c.tt || {})[d]) || 0) + '"></label>'; }).join('') +
+        '<b class="pw">வாரம் ' + TM.perWeek(c) + '</b></div></div>';
+    }
+    app.innerHTML = bar('அமைப்புகள்') + '<div class="settings">' +
+      '<section><h3>ஆசிரியர்</h3><div class="row"><label class="grow">பெயர்<input id="sName" value="' + esc(st.name) + '"></label><label class="grow">பாடசாலை<input id="sSchool" value="' + esc(st.school) + '"></label><label>ஆண்டு<input id="sYear" type="number" value="' + esc(st.year) + '" style="width:6em"></label></div></section>' +
+      '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">சீர்திருத்த வகுப்புகள் 50 நிமிடம் (7 பாடவேளை), ஏனையவை 40 நிமிடம் (8 பாடவேளை) – தேவையெனின் மாற்றலாம்.</p><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
+      '<section><h3>தவணைத் திகதிகள் ' + esc(st.year) + '</h3>' + [0, 1, 2].map(function (t) { var x = st.terms[t]; return '<div class="row"><b class="tn">' + TM.TERM_NAMES[t] + '</b><label>ஆரம்பம்<input type="date" data-term="' + t + '" data-k="start" value="' + esc(x.start) + '"></label><label>முடிவு<input type="date" data-term="' + t + '" data-k="end" value="' + esc(x.end) + '"></label></div>'; }).join('') + '</section>' +
+      '<section><h3>விடுமுறை நாட்கள்</h3><p class="small">போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்.</p><div id="holList">' + (st.holidays || []).map(function (h, i) {
+        return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
+      }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
+      '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
+      '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
+      '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.</p></div>';
+    wireBar();
+    function commit(redraw) { TM.save(st); if (redraw) settings(); }
+    $('#sName').oninput = function (e) { st.name = e.target.value; commit(); };
+    $('#sSchool').oninput = function (e) { st.school = e.target.value; commit(); };
+    $('#sYear').onchange = function (e) { st.year = +e.target.value || st.year; commit(true); };
+    $('#sColor').onchange = function (e) { setColor(e.target.checked); };
+    $('#addCls').onclick = function () { st.classes.push({ grade: '06', div: '', subject: '', pmin: 'auto', tt: {} }); commit(true); };
+    $('#addHol').onclick = function () { st.holidays.push({ from: '', to: '', name: '' }); commit(true); };
+    app.querySelectorAll('.cls').forEach(function (box) {
+      var i = +box.dataset.i, c = st.classes[i];
+      box.querySelectorAll('[data-k]').forEach(function (el) { el.onchange = function () { c[el.dataset.k] = el.value; commit(el.dataset.k === 'grade'); }; });
+      box.querySelectorAll('[data-tt]').forEach(function (el) { el.onchange = function () { c.tt = c.tt || {}; c.tt[el.dataset.tt] = Math.max(0, +el.value || 0); commit(); box.querySelector('.pw').textContent = 'வாரம் ' + TM.perWeek(c); }; });
+    });
+    app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('இந்த வகுப்பை நீக்கவா?')) { st.classes.splice(+b.dataset.del, 1); commit(true); } }; });
+    app.querySelectorAll('[data-term]').forEach(function (el) { el.onchange = function () { st.terms[+el.dataset.term][el.dataset.k] = el.value; commit(); }; });
+    app.querySelectorAll('[data-h]').forEach(function (el) { el.onchange = function () { st.holidays[+el.dataset.h][el.dataset.k] = el.value; commit(); }; });
+    app.querySelectorAll('[data-hdel]').forEach(function (b) { b.onclick = function () { st.holidays.splice(+b.dataset.hdel, 1); commit(true); }; });
+  }
+  function resources(g, s, lvl) {
+    pageSize('A4');
+    app.innerHTML = bar('வளங்கள் · தரம் ' + esc(g) + ' · ' + esc(lvl)) + '<div class="list" id="list"><p class="muted">ஏற்றுகிறது…</p></div>';
+    wireBar();
+    getJSON('data/resources.json').catch(function () { return {}; }).then(function (r) {
+      var items = r[g + '/' + s + '/' + lvl] || r[g + '/' + s] || [];
+      $('#list').innerHTML = items.length ? items.map(function (x) { return '<a class="card" href="' + esc(x.url) + '" target="_blank" rel="noopener"><b>' + esc(x.t) + '</b><small>' + esc(x.kind || '') + '</small></a>'; }).join('') :
+        '<p class="muted">இந்தத் தேர்ச்சி மட்டத்துக்கான வளங்கள் விரைவில் சேர்க்கப்படும் (வள நூலகம்).</p>';
+    });
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var h = location.hash.replace(/^#\/?/, ''), p = h.split('/');
+    st = TM.load();
+    document.body.classList.toggle('bw', !st.color);
+    window.scrollTo(0, 0);
+    if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
+    switch (p[0]) {
+      case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');
+      case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
+      case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
+      case 'settings': return settings();
+      default: return home();
+    }
+  }
+  window.addEventListener('hashchange', route);
+  document.addEventListener('dragover', function (e) { e.preventDefault(); });
+  document.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files.length) importFiles(e.dataTransfer.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); });
+  Promise.all([getJSON('data/library.json').catch(function () { return {}; }), getJSON('data/images/index.json').catch(function () { return {}; })]).then(function (r) {
+    lib = r[0] || lib; if (window.GPFig) GPFig.setBank(r[1]); route();
+  });
+  if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
+})();

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- GuruPlan «G»: ring in three medium colours (Tamil · Sinhala · English), green inner circle + pen nib, white thread -->
+  <g fill="none" stroke-width="15" stroke-linecap="butt">
+    <!-- ring = circle r44 centred 60,60; G opening at the upper right -->
+    <path d="M95.2 33.6 A44 44 0 0 0 21.9 38" stroke="#2F6FDB"/>
+    <path d="M21.9 38 A44 44 0 0 0 60 104" stroke="#E2463A"/>
+    <path d="M60 104 A44 44 0 0 0 104 60" stroke="#F5B50A"/>
+  </g>
+  <!-- G crossbar -->
+  <rect x="62" y="53" width="42" height="14" fill="#F5B50A"/>
+  <!-- inner circle -->
+  <circle cx="60" cy="60" r="27" fill="#2E9E57"/>
+  <!-- pen nib (white body, green slit continues the thread) -->
+  <path d="M60 36 L73 58 L60 84 L47 58 Z" fill="#fff"/>
+  <path d="M60 36 L60 70" stroke="#2E9E57" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="60" cy="62" r="4" fill="#2E9E57"/>
+</svg>
