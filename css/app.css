@@ -253,3 +253,4 @@ table.tp { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
 .ob-term { background: #fff; border-radius: .8rem; padding: .6rem .8rem; margin-bottom: .6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .6rem; box-shadow: 0 1px 3px rgba(20,33,61,.1); }
 .ob-term b { grid-column: 1 / -1; } .ob-term label { display: flex; flex-direction: column; font-size: .8rem; color: var(--mut); } .ob-term input { font-size: 1rem; padding: .5rem; border: 1px solid #c3cde0; border-radius: .5rem; }
 table.ob-sum { width: 100%; border-collapse: collapse; background: #fff; border-radius: .8rem; overflow: hidden; } .ob-sum td { padding: .6rem .7rem; border-bottom: 1px solid #eef1f6; vertical-align: top; } .ob-sum td:first-child { color: var(--mut); width: 6.5rem; }
+.ob-gh { margin: .9rem 0 .35rem; font-size: .85rem; font-weight: 700; color: var(--mut); } .ob-gh:first-child { margin-top: 0; }

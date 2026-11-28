@@ -215,8 +215,7 @@
 
   /* ---------- settings ---------- */
   var GRADES = ['முன்பள்ளி', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
-  var SUBJECTS = ['விஞ்ஞானம்', 'கணிதம்', 'தமிழ்', 'ஆங்கிலம்', 'சிங்களம்', 'வரலாறு', 'புவியியல்', 'குடியியல் கல்வி', 'சுகாதாரமும் உடற்கல்வியும்', 'தகவல் தொடர்பாடல் தொழினுட்பம்',
-    'செயன்முறைத் தொழினுட்பத் திறன்கள்', 'சித்திரம்', 'சங்கீதம்', 'நடனம்', 'இஸ்லாம்', 'சைவநெறி', 'கத்தோலிக்கம்', 'கிறிஸ்தவம்', 'வாழ்க்கைத் தேர்ச்சி', 'சுற்றாடல் சார்ந்த செயற்பாடுகள்'];
+  var SUBJECTS = GPSubjects.all();
   function settings() {
     pageSize('A4');
     function cls(c, i) {
@@ -224,7 +223,7 @@
       return '<div class="cls" data-i="' + i + '"><div class="row">' +
         '<label>தரம்<select data-k="grade">' + GRADES.map(function (g) { return '<option' + (g === c.grade ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label>' +
         '<label>பிரிவு<input data-k="div" value="' + esc(c.div || '') + '" placeholder="A" size="3"></label>' +
-        '<label class="grow">பாடம்<input data-k="subject" list="subjL" value="' + esc(c.subject || '') + '"></label>' +
+        '<label class="grow">பாடம்<input data-k="subject" list="subjL' + i + '" value="' + esc(c.subject || '') + '"><datalist id="subjL' + i + '">' + GPSubjects.flat(c.grade).map(function (x) { return '<option value="' + x + '">'; }).join('') + '</datalist></label>' +
         '<label>பாடவேளை<select data-k="pmin"><option value="auto"' + (!c.pmin || c.pmin === 'auto' ? ' selected' : '') + '>தானாக (' + auto + ')</option><option value="40"' + (c.pmin == 40 ? ' selected' : '') + '>40 நிமி</option><option value="50"' + (c.pmin == 50 ? ' selected' : '') + '>50 நிமி</option></select></label>' +
         '<label>பாடத்திட்டம்<select data-k="scheme"><option value="">தானாக</option>' + (lib.schemes || []).map(function (s) { return '<option value="' + s.id + '"' + (c.scheme === s.id ? ' selected' : '') + '>' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
         '<button class="del" data-del="' + i + '" title="நீக்கு">✕</button></div>' +

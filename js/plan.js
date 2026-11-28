@@ -95,7 +95,7 @@ var GPPlan = (function () {
       // my classes (quick pick)
       if ((st.classes || []).length) h += sec('★', 'என் வகுப்புகள்', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', 'தெரிந்தால் நேரமும் திகதியும் தானாக');
       h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
-      h += sec(2, 'பாடம்', '<div class="chips">' + env.SUBJECTS.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>' +
+      h += sec(2, 'பாடம்', GPSubjects.forGrade(p.grade).map(function (x) { return '<p class="small muted" style="margin:.5rem 0 .3rem">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>'; }).join('') +
         (inSkill ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
       // competency level
       var lvBody;
@@ -144,7 +144,7 @@ var GPPlan = (function () {
         b.onclick = function () {
           var g = b.dataset.g, v = b.dataset.v;
           if (g === 'cls') { var k = st.classes[+v]; if (p.cls === +v) p.cls = -1; else { p.cls = +v; if (k.grade !== p.grade || k.subject !== p.subject) { p.grade = k.grade; p.subject = k.subject; return reloadScheme(true); } } }
-          else if (g === 'grade') { if (p.grade === v) return; p.grade = v; p.cls = -1; return reloadScheme(true); }
+          else if (g === 'grade') { if (p.grade === v) return; p.grade = v; p.cls = -1; var fl = GPSubjects.flat(v); if (fl.indexOf(p.subject) < 0) p.subject = fl[0]; return reloadScheme(true); }
           else if (g === 'subject') { if (p.subject === v) return; p.subject = v; p.cls = -1; return reloadScheme(true); }
           else if (g === 'lvl') { p.lvl = v; p.periods = [1]; }
           else if (g === 'per') { var x = +v, at = p.periods.indexOf(x); if (at >= 0) { if (p.periods.length > 1) p.periods.splice(at, 1); } else p.periods.push(x); p.periods.sort(function (a, b) { return a - b; }); }

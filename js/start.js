@@ -16,6 +16,7 @@ var GPStart = (function () {
     var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'ai', 'confirm'];
     var i = 0;
 
+    function groups(list, on) { return list.map(function (x) { return '<p class="ob-gh">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip(s, esc(s), on === s); }).join('') + '</div>'; }).join(''); }
     function chip(v, label, on, cls) { return '<button type="button" class="chip big' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-v="' + esc(v) + '">' + label + '</button>'; }
     function frame(q, body, opts) {
       opts = opts || {};
@@ -66,8 +67,12 @@ var GPStart = (function () {
         return chips(null, function (v) { cur.div = v; cur._divSet = true; next(); });
       }
       if (k === 'subject') {
-        frame('தரம் ' + esc(cur.grade) + (cur.div ? ' ' + esc(cur.div) : '') + ' – எந்தப் பாடம்?', '<div class="chips">' + env.SUBJECTS.map(function (s) { return chip(s, esc(s), cur.subject === s); }).join('') + '</div>' +
-          '<input class="ob-in" id="obV" value="' + (env.SUBJECTS.indexOf(cur.subject) < 0 ? esc(cur.subject) : '') + '" placeholder="பட்டியலில் இல்லையெனின் இங்கே எழுதுக" style="margin-top:.8rem">', { check: function () { var v = val(); if (v) cur.subject = v; return need(cur.subject, 'பாடத்தைத் தெரிக'); } });
+        var sl = GPSubjects.forGrade(cur.grade), fl = GPSubjects.flat(cur.grade);
+        if (cur.subject && fl.indexOf(cur.subject) < 0 && !cur._own) cur.subject = '';
+        frame('தரம் ' + esc(cur.grade) + (cur.div ? ' ' + esc(cur.div) : '') + ' – எந்தப் பாடம்?', groups(sl, cur.subject) +
+          '<input class="ob-in" id="obV" value="' + (cur.subject && fl.indexOf(cur.subject) < 0 ? esc(cur.subject) : '') + '" placeholder="பட்டியலில் இல்லையெனின் இங்கே எழுதுக" style="margin-top:.8rem">',
+          { sub: TM.isReform(cur.grade, d.year) ? 'தரம் ' + esc(cur.grade) + ' – ' + d.year + ' இல் புதிய சீர்திருத்தக் கலைத்திட்டம் (50 நிமி). புதிய பாடப் பெயர்கள் NIE வெளியீட்டுக்கேற்ப இற்றைப்படுத்தப்படும்; இல்லையெனின் கீழே எழுதுக.' : '',
+            check: function () { var v = val(); if (v) { cur.subject = v; cur._own = true; } return need(cur.subject, 'பாடத்தைத் தெரிக'); } });
         return chips(null, function (v) { cur.subject = v; next(); });
       }
       if (k === 'tt') {
@@ -82,7 +87,7 @@ var GPStart = (function () {
         return;
       }
       if (k === 'more') {
-        if (cur && cur.grade && cur.subject) { delete cur._divSet; d.classes.push(cur); cur = null; }
+        if (cur && cur.grade && cur.subject) { delete cur._divSet; delete cur._own; d.classes.push(cur); cur = null; }
         frame('வகுப்புகள் ✓', '<div class="ob-list">' + d.classes.map(function (c, n) { return '<div class="ob-li"><span>📘 ' + esc(TM.className(c)) + ' · வாரம் ' + TM.perWeek(c) + '</span><button class="del" data-del="' + n + '">✕</button></div>'; }).join('') + '</div>' +
           '<button class="bigbtn add" id="obAdd">➕ இன்னொரு வகுப்பு / பாடம்</button>', { sub: 'வேறு வகுப்புகளிலும் கற்பிக்கிறீர்களா?', disabled: !d.classes.length });
         document.getElementById('obAdd').onclick = function () { go('grade'); };
