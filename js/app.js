@@ -234,7 +234,10 @@
     app.innerHTML = bar('அமைப்புகள்') + '<div class="settings">' +
       '<section><h3>ஆசிரியர்</h3><div class="row"><label class="grow">பெயர்<input id="sName" value="' + esc(st.name) + '"></label><label class="grow">பாடசாலை<input id="sSchool" value="' + esc(st.school) + '"></label><label>ஆண்டு<input id="sYear" type="number" value="' + esc(st.year) + '" style="width:6em"></label></div></section>' +
       '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">சீர்திருத்த வகுப்புகள் 50 நிமிடம் (7 பாடவேளை), ஏனையவை 40 நிமிடம் (8 பாடவேளை) – தேவையெனின் மாற்றலாம்.</p><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
-      '<section><h3>தவணைத் திகதிகள் ' + esc(st.year) + '</h3>' + [0, 1, 2].map(function (t) { var x = st.terms[t]; return '<div class="row"><b class="tn">' + TM.TERM_NAMES[t] + '</b><label>ஆரம்பம்<input type="date" data-term="' + t + '" data-k="start" value="' + esc(x.start) + '"></label><label>முடிவு<input type="date" data-term="' + t + '" data-k="end" value="' + esc(x.end) + '"></label></div>'; }).join('') + '</section>' +
+      '<section><h3>தவணைத் திகதிகள் ' + esc(st.year) + '</h3><div class="row"><label>பாடசாலை வகை<select id="sType">' + [['ta', 'தமிழ்ப் பாடசாலை'], ['mu', 'முஸ்லிம் பாடசாலை'], ['si', 'சிங்களப் பாடசாலை']].map(function (o) { return '<option value="' + o[0] + '"' + (st.schoolType === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<button class="btn" id="sCal">📅 அரசாங்கக் கலண்டரை ஏற்று (' + esc(st.year) + ')</button></div>' +
+        (st.calSource && +st.calYear === +st.year ? '<p class="small muted">✓ ' + esc(st.calSource) + ' · ' + (st.calHolidays || []).length + ' அரச விடுமுறைகள்</p>' : '') +
+        [0, 1, 2].map(function (t) { var x = st.terms[t]; return '<div class="row"><b class="tn">' + TM.TERM_NAMES[t] + '</b><label>ஆரம்பம்<input type="date" data-term="' + t + '" data-k="start" value="' + esc(x.start) + '"></label><label>முடிவு<input type="date" data-term="' + t + '" data-k="end" value="' + esc(x.end) + '"></label>' + (x.ranges && x.ranges.length > 1 ? '<span class="small">கட்டங்கள்: ' + esc(TM.termText(x)) + '</span>' : '') + '</div>'; }).join('') + '</section>' +
       '<section><h3>விடுமுறை நாட்கள்</h3><p class="small">போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்.</p><div id="holList">' + (st.holidays || []).map(function (h, i) {
         return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
@@ -256,7 +259,11 @@
       box.querySelectorAll('[data-tt]').forEach(function (el) { el.onchange = function () { c.tt = c.tt || {}; c.tt[el.dataset.tt] = Math.max(0, +el.value || 0); commit(); box.querySelector('.pw').textContent = 'வாரம் ' + TM.perWeek(c); }; });
     });
     app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('இந்த வகுப்பை நீக்கவா?')) { st.classes.splice(+b.dataset.del, 1); commit(true); } }; });
-    app.querySelectorAll('[data-term]').forEach(function (el) { el.onchange = function () { st.terms[+el.dataset.term][el.dataset.k] = el.value; commit(); }; });
+    app.querySelectorAll('[data-term]').forEach(function (el) { el.onchange = function () { var x = st.terms[+el.dataset.term]; x[el.dataset.k] = el.value; delete x.ranges; delete x.auto; commit(); }; });
+    $('#sType').onchange = function (e) { st.schoolType = e.target.value; commit(); };
+    $('#sCal').onclick = function () {
+      getJSON('data/calendar/' + st.year + '.json').then(function (c) { if (TM.applyCalendar(st, c, st.schoolType === 'mu' ? 'mu' : 'st')) { commit(true); toast('கலண்டர் ஏற்றப்பட்டது ✓'); } }, function () { toast(st.year + ' கலண்டர் இன்னும் app இல் இல்லை'); });
+    };
     app.querySelectorAll('[data-h]').forEach(function (el) { el.onchange = function () { st.holidays[+el.dataset.h][el.dataset.k] = el.value; commit(); }; });
     app.querySelectorAll('[data-hdel]').forEach(function (b) { b.onclick = function () { st.holidays.splice(+b.dataset.hdel, 1); commit(true); }; });
   }
@@ -280,7 +287,7 @@
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
     if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste')) {
       pageSize('A4');
-      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
+      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
     }
     switch (p[0]) {
       case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');

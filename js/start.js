@@ -9,10 +9,11 @@ var GPStart = (function () {
   /* env = {app, st, SUBJECTS, toast, done()} */
   function run(env) {
     var TM = GPTerm, st = env.st;
-    var d = { name: st.name || '', school: st.school || '', year: +st.year || new Date().getFullYear(), classes: JSON.parse(JSON.stringify(st.classes || [])),
+    var now = new Date(), y0 = !st.onboarded && now.getMonth() >= 9 ? now.getFullYear() + 1 : (+st.year || now.getFullYear()); // Oct–Dec: plan next year
+    var d = { name: st.name || '', school: st.school || '', stype: st.schoolType || '', year: y0, manual: false, cal: null, classes: JSON.parse(JSON.stringify(st.classes || [])),
       terms: JSON.parse(JSON.stringify(st.terms)), ai: (function () { try { return (JSON.parse(localStorage.getItem('gp.pick') || '{}').mode) === 'skill' ? 'skill' : 'full'; } catch (e) { return 'full'; } })() };
     var cur = null; // class being added
-    var steps = ['welcome', 'name', 'school', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'ai', 'confirm'];
+    var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'ai', 'confirm'];
     var i = 0;
 
     function chip(v, label, on, cls) { return '<button type="button" class="chip big' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-v="' + esc(v) + '">' + label + '</button>'; }
@@ -44,10 +45,15 @@ var GPStart = (function () {
       if (k === 'welcome') return frame('வணக்கம்! 🙏', '<p class="ob-p">GuruPlan உங்கள் பாடக்குறிப்பு, பயிற்சித் தாள், தவணைத் திட்டம் ஆகியவற்றைத் தானாகத் தயாரிக்கும்.</p><p class="ob-p">அதற்கு முன் <b>சில கேள்விகள்</b> மட்டும் – ஒரு நிமிடம் போதும். பதில்கள் இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும்; பின்னர் ⚙ அமைப்புகளில் மாற்றலாம்.</p>', { next: 'தொடங்குவோம் →' });
       if (k === 'name') return frame('உங்கள் பெயர் என்ன?', '<input class="ob-in" id="obV" value="' + esc(d.name) + '" placeholder="எ.கா. எஸ். ஹுஸ்னி பாரிஜ்" autocomplete="name">', { sub: 'பாடக்குறிப்பிலும் தவணைத் திட்டத்திலும் அச்சிடப்படும்.', check: function () { d.name = val(); return need(d.name); } });
       if (k === 'school') return frame('உங்கள் பாடசாலை?', '<input class="ob-in" id="obV" value="' + esc(d.school) + '" placeholder="எ.கா. கமு/அல்-ஹிலால் வித்தியாலயம்">', { check: function () { d.school = val(); return need(d.school); } });
+      if (k === 'stype') {
+        frame('உங்கள் பாடசாலை வகை?', chip('ta', '<b>தமிழ்ப் பாடசாலை</b>', d.stype === 'ta', 'col') + chip('mu', '<b>முஸ்லிம் பாடசாலை</b><small>தவணைகள் பல கட்டங்களாக</small>', d.stype === 'mu', 'col') + chip('si', '<b>சிங்களப் பாடசாலை</b>', d.stype === 'si', 'col'),
+          { noNext: true, sub: 'கல்வி அமைச்சின் தவணைக் கலண்டர் இதன்படி தானாக அமையும்.' });
+        return chips(null, function (v) { d.stype = v; d.cal = null; next(); });
+      }
       if (k === 'year') {
         var y = new Date().getFullYear(), ys = [y, y + 1];
         frame('எந்தக் கல்வியாண்டுக்கான திட்டம்?', '<div class="chips">' + ys.map(function (x) { return chip(x, x, d.year === x); }).join('') + '</div>', { sub: 'சீர்திருத்த வகுப்புகளின் பாடவேளை நேரம் (40 / 50 நிமி) இதன்படி தானாக அமையும்.' });
-        return chips(null, function (v) { d.year = +v; show(); });
+        return chips(null, function (v) { if (d.year !== +v) d.cal = null; d.year = +v; show(); });
       }
       if (k === 'grade') {
         cur = cur || { grade: '', div: '', subject: '', pmin: 'auto', tt: {} };
@@ -84,10 +90,25 @@ var GPStart = (function () {
         return;
       }
       if (k === 'terms') {
+        var ctype = d.stype === 'mu' ? 'mu' : 'st';
+        if (d.cal === null && !d.manual) {
+          frame(d.year + ' தவணைகள்', '<p class="ob-p">அரசாங்கக் கலண்டரைத் தேடுகிறது…</p>', { noNext: true });
+          env.getJSON('data/calendar/' + d.year + '.json').then(function (c) { d.cal = c; show(); }, function () { d.cal = false; show(); });
+          return;
+        }
+        if (d.cal && d.cal.types && d.cal.types[ctype] && !d.manual) {
+          var tmp = { terms: [] }; TM.applyCalendar(tmp, d.cal, ctype);
+          frame(d.year + ' தவணைகள் – தானாக ✓', '<div class="ob-list">' + tmp.terms.map(function (t, n) { return '<div class="ob-li"><span><b>' + TM.TERM_NAMES[n] + '</b><br><small>' + TM.termText(t) + '</small></span></div>'; }).join('') + '</div>' +
+            '<p class="ob-p small">+ ' + d.cal.holidays.length + ' அரச / போயா விடுமுறைகள் தானாகக் கழிக்கப்படும்.<br><small class="muted">' + esc(d.cal.source) + '</small></p>' +
+            '<button class="bigbtn skip" id="obMan" style="width:100%">✎ எங்கள் பாடசாலைத் திகதிகள் வேறு – கையால் இடுக</button>',
+            { sub: esc(d.cal.types[ctype].name) + ' – கல்வி அமைச்சின் சுற்றறிக்கைப்படி.', next: '✓ சரி, அடுத்து →' });
+          document.getElementById('obMan').onclick = function () { d.manual = true; d.terms = tmp.terms.map(function (t) { return { start: t.start, end: t.end }; }); show(); };
+          return;
+        }
         frame(d.year + ' தவணைத் திகதிகள்', [0, 1, 2].map(function (t) {
-          var x = d.terms[t] || {};
+          var x = d.terms[t] || (d.terms[t] = {});
           return '<div class="ob-term"><b>' + TM.TERM_NAMES[t] + '</b><label>ஆரம்பம்<input type="date" data-t="' + t + '" data-k="start" value="' + esc(x.start || '') + '"></label><label>முடிவு<input type="date" data-t="' + t + '" data-k="end" value="' + esc(x.end || '') + '"></label></div>';
-        }).join(''), { sub: 'கல்வி அமைச்சின் சுற்றறிக்கைப்படி. தெரியாவிட்டால் «பின்னர் இடுகிறேன்» – ⚙ அமைப்புகளில் இடலாம்.', next: 'அடுத்து →' });
+        }).join(''), { sub: (d.cal === false ? d.year + ' அரசாங்கக் கலண்டர் இன்னும் app இல் இல்லை. ' : '') + 'தெரியாவிட்டால் «பின்னர் இடுகிறேன்» – ⚙ அமைப்புகளில் இடலாம்.', next: 'அடுத்து →' });
         Array.prototype.forEach.call(env.app.querySelectorAll('[data-t]'), function (el) { el.onchange = function () { d.terms[+el.dataset.t][el.dataset.k] = el.value; }; });
         var nav = env.app.querySelector('.ob-nav'), sk = document.createElement('button'); sk.className = 'bigbtn skip'; sk.textContent = 'பின்னர் இடுகிறேன்'; sk.onclick = next; nav.insertBefore(sk, nav.lastChild);
         return;
@@ -99,18 +120,25 @@ var GPStart = (function () {
       }
       if (k === 'confirm') {
         frame('சரிபார்த்து உறுதிப்படுத்துக', '<table class="ob-sum">' +
-          '<tr><td>பெயர்</td><td>' + esc(d.name) + '</td></tr><tr><td>பாடசாலை</td><td>' + esc(d.school) + '</td></tr><tr><td>ஆண்டு</td><td>' + d.year + '</td></tr>' +
+          '<tr><td>பெயர்</td><td>' + esc(d.name) + '</td></tr><tr><td>பாடசாலை</td><td>' + esc(d.school) + ' <small>(' + ({ ta: 'தமிழ்', mu: 'முஸ்லிம்', si: 'சிங்களம்' }[d.stype] || '') + ')</small></td></tr><tr><td>ஆண்டு</td><td>' + d.year + '</td></tr>' +
           '<tr><td>வகுப்புகள்</td><td>' + d.classes.map(function (c) { return esc(TM.className(c)) + ' <small>(' + [1, 2, 3, 4, 5].filter(function (x) { return +c.tt[x]; }).map(function (x) { return TM.DAYS[x] + (c.tt[x] > 1 ? ' ×' + c.tt[x] : ''); }).join(', ') + ' · ' + TM.classPmin(c, d.year) + ' நிமி)</small>'; }).join('<br>') + '</td></tr>' +
-          '<tr><td>தவணைகள்</td><td>' + [0, 1, 2].map(function (t) { var x = d.terms[t]; return x.start && x.end ? (t + 1) + ': ' + TM.lk(TM.parse(x.start)) + ' – ' + TM.lk(TM.parse(x.end)) : (t + 1) + ': <i>பின்னர்</i>'; }).join('<br>') + '</td></tr>' +
+          '<tr><td>தவணைகள்</td><td>' + (function () { var tm = finalTerms(); return [0, 1, 2].map(function (t) { var x = tm.terms[t] || {}; return (t + 1) + ': ' + (x.start ? TM.termText(x) : '<i>பின்னர்</i>'); }).join('<br>') + (tm.calHolidays ? '<br><small>+ ' + tm.calHolidays.length + ' அரச விடுமுறைகள்</small>' : ''); })() + '</td></tr>' +
           '<tr><td>AI</td><td>' + (d.ai === 'skill' ? 'GuruPlan Skill உண்டு' : 'முழு prompt (Skill தேவையில்லை)') + '</td></tr></table>', { next: '✓ சேமித்து உள்ளே செல்', sub: 'மாற்ற வேண்டுமெனின் «← பின்».' });
         document.getElementById('obNext').onclick = save;
         return;
       }
     }
+    function finalTerms() {
+      var o = { terms: JSON.parse(JSON.stringify(d.terms)) };
+      if (d.cal && !d.manual) TM.applyCalendar(o, d.cal, d.stype === 'mu' ? 'mu' : 'st');
+      return o;
+    }
     function val() { var e = document.getElementById('obV'); return e ? e.value.trim() : ''; }
     function need(v, msg) { if (v) return true; env.toast(msg || 'தயவுசெய்து நிரப்புக'); return false; }
     function save() {
-      st.name = d.name; st.school = d.school; st.year = d.year; st.classes = d.classes; st.terms = d.terms; st.onboarded = true;
+      var tm = finalTerms();
+      st.name = d.name; st.school = d.school; st.schoolType = d.stype; st.year = d.year; st.classes = d.classes; st.terms = tm.terms; st.onboarded = true;
+      if (tm.calHolidays) { st.calHolidays = tm.calHolidays; st.calYear = tm.calYear; st.calSource = tm.calSource; } else { delete st.calHolidays; }
       TM.save(st);
       try { var p = JSON.parse(localStorage.getItem('gp.pick') || '{}'); p.mode = d.ai; var c = d.classes[0]; if (c) { p.grade = c.grade; p.subject = c.subject; p.cls = 0; p.lvl = ''; } localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (e) { }
       env.toast('சேமிக்கப்பட்டது ✓ – GuruPlan க்கு வரவேற்கிறோம்!');

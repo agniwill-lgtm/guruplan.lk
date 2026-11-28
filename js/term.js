@@ -43,23 +43,40 @@ var GPTerm = (function () {
   function lk(d) { return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); }
   function holidaySet(st) {
     var set = {};
-    (st.holidays || []).forEach(function (h) {
+    (st.holidays || []).concat(st.calHolidays || []).forEach(function (h) {
       var a = parse(h.from), b = parse(h.to || h.from); if (!a) return; if (!b || b < a) b = a;
       for (var d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) set[iso(d)] = h.name || 'விடுமுறை';
     });
     return set;
   }
+  /* a term = one or more study phases (Muslim schools: several) → [[Date, Date], …] */
+  function ranges(t) {
+    var rs = (t && t.ranges && t.ranges.length ? t.ranges : [[t && t.start, t && t.end]]).map(function (r) { return [parse(r[0]), parse(r[1])]; });
+    return rs.filter(function (r) { return r[0] && r[1] && r[1] >= r[0]; });
+  }
+  function termText(t) { return ranges(t).map(function (r) { return lk(r[0]) + ' – ' + lk(r[1]); }).join(', ') || '—'; }
+  /* official calendar (data/calendar/<year>.json) → settings */
+  var SCHOOL_TYPES = { st: 'தமிழ் / சிங்களப் பாடசாலை', mu: 'முஸ்லிம் பாடசாலை' };
+  function applyCalendar(st, cal, type) {
+    var ty = cal && cal.types && cal.types[type]; if (!ty) return false;
+    st.terms = ty.terms.map(function (r) { return { start: r[0][0], end: r[r.length - 1][1], ranges: r, auto: true }; });
+    st.calHolidays = (cal.holidays || []).map(function (h) { return { from: h.d, name: h.n }; });
+    st.calYear = cal.year; st.calSource = cal.source;
+    return true;
+  }
   /* teaching slots for a class in a term: [{date, day, week, k}] */
   function slots(st, c, ti) {
-    var t = st.terms[ti] || {}, a = parse(t.start), b = parse(t.end), out = [];
-    if (!a || !b || b < a) return out;
-    var hol = holidaySet(st), tt = c.tt || {}, monday0 = new Date(a); monday0.setDate(a.getDate() - ((a.getDay() + 6) % 7));
-    for (var d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
-      var wd = d.getDay(), n = +tt[wd] || 0;
-      if (!n || hol[iso(d)]) continue;
-      var week = Math.floor((d - monday0) / (7 * 864e5)) + 1;
-      for (var k = 0; k < n; k++) out.push({ date: new Date(d), day: DAYS[wd], week: week, k: k });
-    }
+    var t = st.terms[ti] || {}, out = [], rs = ranges(t);
+    if (!rs.length) return out;
+    var hol = holidaySet(st), tt = c.tt || {}, a0 = rs[0][0], monday0 = new Date(a0); monday0.setDate(a0.getDate() - ((a0.getDay() + 6) % 7));
+    rs.forEach(function (r) {
+      for (var d = new Date(r[0]); d <= r[1]; d.setDate(d.getDate() + 1)) {
+        var wd = d.getDay(), n = +tt[wd] || 0;
+        if (!n || hol[iso(d)]) continue;
+        var week = Math.floor((d - monday0) / (7 * 864e5)) + 1;
+        for (var k = 0; k < n; k++) out.push({ date: new Date(d), day: DAYS[wd], week: week, k: k });
+      }
+    });
     return out;
   }
   /* allocate scheme levels (for term ti) to slots */
@@ -92,7 +109,7 @@ var GPTerm = (function () {
     var h = '<div class="tp-title"><img class="lp-logo" src="img/logo.svg" alt=""><div><h1>தவணைத் திட்டம் <small>(Term Plan)</small></h1>' +
       '<div class="lp-sub">' + esc(c.subject) + ' · தரம் ' + esc(c.grade) + (c.div ? ' ' + esc(c.div) : '') + ' · ' + esc(TERM_NAMES[ti]) + ' ' + esc(st.year) + '</div></div>' +
       '<table class="kv tp-kv"><tr><td class="k">ஆசிரியர்</td><td>' + esc(st.name || '……………………') + '</td><td class="k">பாடசாலை</td><td>' + esc(st.school || '……………………') + '</td></tr>' +
-      '<tr><td class="k">தவணைக் காலம்</td><td>' + (parse(t.start) ? lk(parse(t.start)) + ' – ' + lk(parse(t.end)) : '—') + '</td><td class="k">பாடவேளை</td><td>' + pm + ' நிமிடம் · வாரம் ' + pw + ' பாடவேளைகள் (' + [1, 2, 3, 4, 5].filter(function (d) { return +(c.tt || {})[d]; }).map(function (d) { return DAYS[d] + (c.tt[d] > 1 ? ' ×' + c.tt[d] : ''); }).join(', ') + ')</td></tr>' +
+      '<tr><td class="k">தவணைக் காலம்</td><td>' + termText(t) + '</td><td class="k">பாடவேளை</td><td>' + pm + ' நிமிடம் · வாரம் ' + pw + ' பாடவேளைகள் (' + [1, 2, 3, 4, 5].filter(function (d) { return +(c.tt || {})[d]; }).map(function (d) { return DAYS[d] + (c.tt[d] > 1 ? ' ×' + c.tt[d] : ''); }).join(', ') + ')</td></tr>' +
       '<tr><td class="k">கிடைக்கும் பாடவேளைகள்</td><td>' + al.have + '</td><td class="k">தேவையான பாடவேளைகள்</td><td>' + al.need + (al.need > al.have ? ' <b class="bad">(' + (al.need - al.have) + ' குறைவு)</b>' : al.have > al.need ? ' (' + (al.have - al.need) + ' மேலதிகம் – மீட்டல் / கணிப்பீடு)' : '') + '</td></tr></table></div>';
     if (!scheme) h += '<div class="warnbox">இந்த வகுப்புக்குப் பாடத்திட்டப் பொதி (scheme) இணைக்கப்படவில்லை. அமைப்புகளில் தெரிவு செய்க.</div>';
     else if (!al.have) h += '<div class="warnbox">தவணை ஆரம்ப / முடிவுத் திகதிகளையும் நேரசூசி நாட்களையும் அமைப்புகளில் இடுக.</div>';
@@ -117,11 +134,12 @@ var GPTerm = (function () {
         return '<div class="wk"><b>வாரம் ' + pad(w) + '</b><span>' + lk(a).slice(0, 5) + '–' + lk(b).slice(0, 5) + '</span><span>' + ids.length + ' பா.வே.</span><em>' + lv.map(esc).join(', ') + '</em></div>';
       }).join('') + '</div>';
     }
-    var hol = (st.holidays || []).filter(function (x) { var d = parse(x.from); return d && parse(t.start) && d >= parse(t.start) && d <= parse(t.end); });
+    var rsT = ranges(t), hol = (st.holidays || []).concat(st.calHolidays || []).filter(function (x) { var d = parse(x.from); return d && d.getDay() % 6 && rsT.some(function (r) { return d >= r[0] && d <= r[1]; }); })
+      .sort(function (a, b) { return parse(a.from) - parse(b.from); });
     if (hol.length) h += '<p class="small"><b>விடுமுறைகள்:</b> ' + hol.map(function (x) { return esc(x.name || '') + ' (' + lk(parse(x.from)) + (x.to && x.to !== x.from ? ' – ' + lk(parse(x.to)) : '') + ')'; }).join('; ') + '</p>';
     h += '<div class="sign tp-sign"><span>ஆசிரியர் ஒப்பம் : ………………………</span><span>பகுதித் தலைவர் : ………………………</span><span>அதிபர் : ………………………</span><span>திகதி : ……………</span></div>';
     return '<table class="sheet a3"><thead><tr><td><div class="run">' + head + '</div></td></tr></thead><tbody><tr><td>' + h + '</td></tr></tbody></table>';
   }
   return { isReform: isReform, autoMin: autoMin, load: load, save: save, classPmin: classPmin, perWeek: perWeek, className: className,
-    slots: slots, allocate: allocate, lessonSlot: lessonSlot, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
+    slots: slots, allocate: allocate, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
 })();
