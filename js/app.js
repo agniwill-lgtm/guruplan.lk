@@ -109,7 +109,7 @@
   /* ---------- views ---------- */
   function home() {
     pageSize('A4');
-    app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1>GuruPlan</h1><p>ஆசிரியர் திட்டமிடல் உதவி</p></div>' +
+    app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
       '<a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div>' +
       '<div class="tiles">' +
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +

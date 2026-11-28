@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
-  <!-- GuruPlan «G»: ring in three medium colours (Tamil · Sinhala · English), green inner circle + pen nib, white thread -->
-  <g fill="none" stroke-width="15" stroke-linecap="butt">
-    <!-- ring = circle r44 centred 60,60; G opening at the upper right -->
-    <path d="M95.2 33.6 A44 44 0 0 0 21.9 38" stroke="#2F6FDB"/>
-    <path d="M21.9 38 A44 44 0 0 0 60 104" stroke="#E2463A"/>
-    <path d="M60 104 A44 44 0 0 0 104 60" stroke="#F5B50A"/>
-  </g>
-  <!-- G crossbar -->
-  <rect x="62" y="53" width="42" height="14" fill="#F5B50A"/>
-  <!-- inner circle -->
-  <circle cx="60" cy="60" r="27" fill="#2E9E57"/>
-  <!-- pen nib (white body, green slit continues the thread) -->
-  <path d="M60 36 L73 58 L60 84 L47 58 Z" fill="#fff"/>
-  <path d="M60 36 L60 70" stroke="#2E9E57" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="60" cy="62" r="4" fill="#2E9E57"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120"><!-- GuruPlan original mark (from prototype) --><path d="M81 60 L104.5 60" stroke="#F5B50A" stroke-width="12"/><path d="M98.00 60.00 A38 38 0 0 1 49.53 96.53" fill="none" stroke="#F5B50A" stroke-width="13"/><path d="M47.00 95.71 A38 38 0 0 1 28.87 38.20" fill="none" stroke="#E2463A" stroke-width="13"/><path d="M30.47 36.09 A38 38 0 0 1 89.94 36.60" fill="none" stroke="#2F6FDB" stroke-width="13"/><circle cx="60" cy="60" r="23" fill="#2E9E57"/><path d="M58.8 50.5 Q52.5 45.8 46.1 50.25 A17 17 0 0 0 47.0 70.9 Q53.2 67.6 58.8 72 Z" fill="#fff"/><path d="M61.2 50.5 Q67.5 45.8 73.9 50.25 A17 17 0 0 1 73.0 70.9 Q66.8 67.6 61.2 72 Z" fill="#fff"/><g transform="translate(89.94 36.60) rotate(52.0)"><path d="M0 -6.5 L9 -6.5 Q15.5 -3 19 0 Q15.5 3 9 6.5 L0 6.5 Z" fill="#2E9E57"/><path d="M7.5 0 L19 0" stroke="#fff" stroke-width="1.6"/><circle cx="7.5" r="2" fill="#fff"/></g></svg>

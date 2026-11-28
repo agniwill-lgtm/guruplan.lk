@@ -29,6 +29,7 @@ select.ib { background: #24345a; }
 .brandbar { display: flex; align-items: center; gap: .8rem; margin: .4rem 0 1.2rem; }
 .brandbar img { width: 64px; height: 64px; }
 .brandbar h1 { margin: 0; font-size: 1.7rem; letter-spacing: .5px; }
+.wm { font-weight: 700; letter-spacing: -.01em; } .wm span { font-weight: 500; color: #2F6FDB; }
 .brandbar p { margin: 0; color: var(--mut); }
 .brandbar .gear { margin-left: auto; background: #14213D; font-size: 1.3rem; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .9rem; }

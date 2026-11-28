@@ -110,7 +110,7 @@ var GPRender = (function () {
     h += sec('16', 'பிரதிபலிப்புக் குறிப்புகள்', lines(4), 'sec-lines');
     h += sec('17', 'மேற்பார்வையாளர் குறிப்புகள்', lines(3), 'sec-lines');
     h += '<div class="resqr">' + (window.GPQR ? GPQR.svg(ctx.resUrl, 78) : '') + '<div><b>வளங்கள் – QR ஐ ஸ்கேன் செய்க</b><div>' + esc(L.src || '') + '</div><div class="url">' + esc(ctx.resUrl) + '</div></div>' +
-      '<div class="brand"><img src="img/logo.svg" alt=""><span>GuruPlan</span></div></div>';
+      '<div class="brand"><img src="img/logo.svg" alt=""><span class="wm">Guru<span>Plan</span></span></div></div>';
     var out = sheet(runHead(meta, L, date + (day ? ' · ' + day : '')), h, 'lp');
     atts.forEach(function (a, i) { out += attachment(meta, L, a, i, ctx, false); });
     return out;
