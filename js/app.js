@@ -115,6 +115,7 @@
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
+      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>தெரிவுகள் → Gemini prompt</small></a>' +
       '</div><label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>➕ Gemini JSON கோப்பைத் திற<small>gemini-code-….json (GuruPlan_Gem கோப்புறை)</small></label>' +
       (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358 / 078 864 7358</footer></div>';
@@ -252,6 +253,7 @@
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
       case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
       case 'settings': return settings();
+      case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast });
       default: return home();
     }
   }
