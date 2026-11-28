@@ -78,7 +78,7 @@ var GPTerm = (function () {
   }
   /* date for period n of competency level lvl */
   function lessonSlot(st, c, scheme, ti, lvl, n) {
-    var al = allocate(st, c, scheme, ti), r = al.rows.filter(function (x) { return String(x.l.lvl) === String(lvl); })[0];
+    var al = allocate(st, c, scheme, ti), r = al.rows.filter(function (x) { return String(x.l.lvl).split(/\s*\/\s*/).indexOf(String(lvl)) >= 0 || String(x.l.lvl) === String(lvl); })[0];
     if (!r) return null;
     var idx = r.start + (+n || 1) - 1, s = al.slots[idx];
     if (!s) return { lvlPeriods: r.periods };

@@ -1,10 +1,22 @@
 {
  "version": 1,
  "lessons": [
-  {"file": "data/lessons/g08-sci-3.5-p1.json", "title": "மின்கலத் தொடுப்புகள் (3.5 · பா.வே. 1)"},
-  {"file": "data/lessons/g08-sci-3.1-p2.json", "title": "மீடிறனும் கேள்தகு எல்லையும் (3.1 · பா.வே. 2)"}
+  {
+   "file": "data/lessons/g08-sci-3.5-p1.json",
+   "title": "மின்கலத் தொடுப்புகள் (3.5 · பா.வே. 1)"
+  },
+  {
+   "file": "data/lessons/g08-sci-3.1-p2.json",
+   "title": "மீடிறனும் கேள்தகு எல்லையும் (3.1 · பா.வே. 2)"
+  }
  ],
  "schemes": [
-  {"id": "g08-sci", "file": "data/schemes/g08-sci.json", "grade": "08", "subject": "விஞ்ஞானம்", "title": "தரம் 08 விஞ்ஞானம் (மாதிரி)"}
+  {
+   "id": "g08-sci",
+   "file": "data/schemes/g08-sci.json",
+   "grade": "08",
+   "subject": "விஞ்ஞானம்",
+   "title": "தரம் 08 விஞ்ஞானம் (ஆ.வ. 2017 · 148 பா.வே.)"
+  }
  ]
 }

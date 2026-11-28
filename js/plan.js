@@ -71,6 +71,18 @@ var GPPlan = (function () {
       if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
       if (p.note.trim()) lines.push('• ஆசிரியர் குறிப்பு: ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
       lines.push('', (full ? 'கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும்' : 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை') + ' முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
+      var tg = l && l.tg;
+      if (tg) {
+        lines.push('', '--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.pages + ') – இதையே மூலமாகக் கொள்க ---');
+        if (full) {
+          if ((tg.lo || []).length) lines.push('கற்றல் பேறுகள் (முழு மட்டத்துக்கு; இப் பாடவேளை(களு)க்குப் பொருத்தமானவற்றைத் தெரிக):', tg.lo.map(function (x) { return '- ' + x; }).join('\n'));
+          if ((tg.guide || []).length) lines.push('பாடத்திட்டமிடலுக்கான அறிவுறுத்தல்கள்:', tg.guide.map(function (x) { return '- ' + x; }).join('\n'));
+          if (tg.concepts) lines.push('முக்கிய எண்ணக்கருக்கள்: ' + tg.concepts);
+          if (tg.inputs) lines.push('தரவிருத்தி உள்ளீடுகள்: ' + tg.inputs);
+          if ((tg.assess || []).length) lines.push('கணிப்பீடும் மதிப்பீடும்:', tg.assess.map(function (x) { return '- ' + x; }).join('\n'));
+          lines.push('மொத்தம் ' + tot + ' பாடவேளைகளுக்குரிய இவ்வுள்ளடக்கத்தை வரிசையாகப் பகிர்ந்து, கேட்கப்பட்ட பாடவேளை(களு)க்குரிய பகுதியை மட்டும் எழுதுக.');
+        } else lines.push('(Skill இலுள்ள TG இல் இப் பக்கங்களைப் பார்க்க.)');
+      }
       if (full) lines.push('', rules || '(விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்த்து மீண்டும் திறக்க)');
       return lines.join('\n');
     }
