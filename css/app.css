@@ -31,7 +31,7 @@ button, select, input { font-family: inherit; font-size: 1rem; }
 select.ib { background: #24345a; }
 .ib.pr { background: #2E9E57; } .ib.pr:last-child { background: #2F6FDB; }
 .ib:active { transform: scale(.97); }
-#toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translate(-50%, 2rem); opacity: 0; background: #14213D; color: #fff; padding: .7rem 1rem; border-radius: .7rem; transition: .25s; z-index: 50; max-width: 92vw; text-align: center; }
+#toast { pointer-events: none; position: fixed; left: 50%; bottom: 5.5rem; transform: translate(-50%, 2rem); opacity: 0; background: #14213D; color: #fff; padding: .7rem 1rem; border-radius: .7rem; transition: .25s; z-index: 50; max-width: 92vw; text-align: center; }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 .home { max-width: 760px; margin: 0 auto; padding: 1rem; }
@@ -233,3 +233,23 @@ table.tp { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
 @media (max-width: 520px) { .opens { grid-template-columns: 1fr; } }
 #pcTxt { font-family: monospace; font-size: .8rem; }
 .privacy { font-size: .8rem; color: #7a4a00; margin: .3rem 0 0; }
+/* ---------- first-run setup (js/start.js) ---------- */
+.ob { max-width: 620px; margin: 0 auto; padding: 1rem 1rem 2rem; min-height: 100vh; display: flex; flex-direction: column; }
+.ob-top { display: flex; align-items: center; gap: .5rem; } .ob-top img { width: 34px; height: 34px; } .ob-top .wm { font-size: 1.2rem; } .ob-n { margin-left: auto; color: var(--mut); font-size: .9rem; }
+.ob-bar { height: 6px; background: #dde4f0; border-radius: 3px; margin: .7rem 0 1.4rem; overflow: hidden; } .ob-bar i { display: block; height: 100%; background: #2E9E57; transition: width .3s; }
+.ob-q { font-size: 1.45rem; margin: 0 0 .4rem; line-height: 1.35; } .ob-sub { color: var(--mut); margin: 0 0 1rem; }
+.ob-body { flex: 1; } .ob-p { font-size: 1.05rem; line-height: 1.6; }
+.ob-in { width: 100%; font-size: 1.15rem; padding: .9rem 1rem; border: 2px solid #c3cde0; border-radius: .8rem; font-family: inherit; color: var(--ink); }
+.ob-in:focus { outline: none; border-color: #2F6FDB; }
+.chip.big { font-size: 1.05rem; padding: .7rem 1rem; min-height: 3rem; }
+.chips.grid4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.2rem, 1fr)); } .chips.grid4 .chip { justify-content: center; }
+.chip.col { display: flex; flex-direction: column; align-items: flex-start; width: 100%; margin-bottom: .6rem; border-radius: 1rem; }
+.ob-nav { display: flex; gap: .6rem; margin-top: 1.4rem; position: sticky; bottom: .6rem; flex-wrap: wrap; }
+.bigbtn.back { background: #5b6780; flex: 0 1 8rem; } .bigbtn.skip { background: #F5B50A; color: #14213D; } .bigbtn.add { background: #2F6FDB; width: 100%; margin-top: .8rem; }
+.bigbtn[disabled] { opacity: .45; }
+.ttg { display: grid; gap: .5rem; } .ttr { display: grid; grid-template-columns: 1fr 3rem 2.5rem 3rem; align-items: center; gap: .5rem; background: #fff; border-radius: .8rem; padding: .5rem .8rem; box-shadow: 0 1px 3px rgba(20,33,61,.1); }
+.ttr b { font-size: 1.05rem; } .stp { height: 3rem; border: 0; border-radius: .7rem; background: #EAF1FC; color: #14213D; font-size: 1.5rem; cursor: pointer; } .ttn { text-align: center; font-size: 1.3rem; font-weight: 700; }
+.ob-list { display: grid; gap: .5rem; } .ob-li { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: .8rem; padding: .3rem .3rem .3rem .9rem; box-shadow: 0 1px 3px rgba(20,33,61,.1); }
+.ob-term { background: #fff; border-radius: .8rem; padding: .6rem .8rem; margin-bottom: .6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .6rem; box-shadow: 0 1px 3px rgba(20,33,61,.1); }
+.ob-term b { grid-column: 1 / -1; } .ob-term label { display: flex; flex-direction: column; font-size: .8rem; color: var(--mut); } .ob-term input { font-size: 1rem; padding: .5rem; border: 1px solid #c3cde0; border-radius: .5rem; }
+table.ob-sum { width: 100%; border-collapse: collapse; background: #fff; border-radius: .8rem; overflow: hidden; } .ob-sum td { padding: .6rem .7rem; border-bottom: 1px solid #eef1f6; vertical-align: top; } .ob-sum td:first-child { color: var(--mut); width: 6.5rem; }

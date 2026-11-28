@@ -238,6 +238,7 @@
       '<section><h3>விடுமுறை நாட்கள்</h3><p class="small">போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்.</p><div id="holList">' + (st.holidays || []).map(function (h, i) {
         return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
+      '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
       '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
       '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.</p></div>';
@@ -277,6 +278,10 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
+    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste')) {
+      pageSize('A4');
+      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
+    }
     switch (p[0]) {
       case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));

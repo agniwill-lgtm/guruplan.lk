@@ -1,0 +1,122 @@
+/* GuruPlan – first-run setup («ஆரம்ப அமைப்பு»): one question per screen, big buttons, saved only after the teacher confirms.
+   Shown after the splash until st.onboarded is true. Settings (⚙) still edits everything later. */
+var GPStart = (function () {
+  'use strict';
+  var esc = function (s) { return GPRender.esc(s); };
+  var GRADES = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
+  var DIVS = ['', 'A', 'B', 'C', 'D', 'E', 'F'];
+
+  /* env = {app, st, SUBJECTS, toast, done()} */
+  function run(env) {
+    var TM = GPTerm, st = env.st;
+    var d = { name: st.name || '', school: st.school || '', year: +st.year || new Date().getFullYear(), classes: JSON.parse(JSON.stringify(st.classes || [])),
+      terms: JSON.parse(JSON.stringify(st.terms)), ai: (function () { try { return (JSON.parse(localStorage.getItem('gp.pick') || '{}').mode) === 'skill' ? 'skill' : 'full'; } catch (e) { return 'full'; } })() };
+    var cur = null; // class being added
+    var steps = ['welcome', 'name', 'school', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'ai', 'confirm'];
+    var i = 0;
+
+    function chip(v, label, on, cls) { return '<button type="button" class="chip big' + (on ? ' on' : '') + (cls ? ' ' + cls : '') + '" data-v="' + esc(v) + '">' + label + '</button>'; }
+    function frame(q, body, opts) {
+      opts = opts || {};
+      var n = steps.indexOf(steps[i]), pct = Math.round(n / (steps.length - 1) * 100);
+      env.app.innerHTML = '<div class="ob"><div class="ob-top"><img src="img/logo.svg" alt=""><b class="wm">Guru<span>Plan</span></b><span class="ob-n">' + (n + 1) + ' / ' + steps.length + '</span></div>' +
+        '<div class="ob-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<h2 class="ob-q">' + q + '</h2>' + (opts.sub ? '<p class="ob-sub">' + opts.sub + '</p>' : '') + '<div class="ob-body">' + body + '</div>' +
+        '<div class="ob-nav">' + (i > 0 ? '<button class="bigbtn back" id="obBack">← பின்</button>' : '') +
+        (opts.noNext ? '' : '<button class="bigbtn copy" id="obNext"' + (opts.disabled ? ' disabled' : '') + '>' + (opts.next || 'அடுத்து →') + '</button>') + '</div></div>';
+      var b = document.getElementById('obBack'); if (b) b.onclick = back;
+      var nx = document.getElementById('obNext'); if (nx) nx.onclick = function () { if (!opts.check || opts.check()) next(); };
+      var inp = env.app.querySelector('.ob-body input'); if (inp) { inp.focus(); inp.onkeydown = function (e) { if (e.key === 'Enter' && nx) nx.click(); }; }
+    }
+    function go(k) { i = steps.indexOf(k); show(); }
+    function next() { i = Math.min(i + 1, steps.length - 1); show(); }
+    function back() {
+      var k = steps[i];
+      if (k === 'more') return go('year');
+      if (k === 'grade' && d.classes.length) { cur = null; return go('more'); }
+      i = Math.max(0, i - 1); show();
+    }
+    function chips(sel, fn) { Array.prototype.forEach.call(env.app.querySelectorAll(sel || '.ob-body .chip'), function (c) { c.onclick = function () { fn(c.dataset.v, c); }; }); }
+
+    function show() {
+      var k = steps[i];
+      window.scrollTo(0, 0);
+      if (k === 'welcome') return frame('வணக்கம்! 🙏', '<p class="ob-p">GuruPlan உங்கள் பாடக்குறிப்பு, பயிற்சித் தாள், தவணைத் திட்டம் ஆகியவற்றைத் தானாகத் தயாரிக்கும்.</p><p class="ob-p">அதற்கு முன் <b>சில கேள்விகள்</b> மட்டும் – ஒரு நிமிடம் போதும். பதில்கள் இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும்; பின்னர் ⚙ அமைப்புகளில் மாற்றலாம்.</p>', { next: 'தொடங்குவோம் →' });
+      if (k === 'name') return frame('உங்கள் பெயர் என்ன?', '<input class="ob-in" id="obV" value="' + esc(d.name) + '" placeholder="எ.கா. எஸ். ஹுஸ்னி பாரிஜ்" autocomplete="name">', { sub: 'பாடக்குறிப்பிலும் தவணைத் திட்டத்திலும் அச்சிடப்படும்.', check: function () { d.name = val(); return need(d.name); } });
+      if (k === 'school') return frame('உங்கள் பாடசாலை?', '<input class="ob-in" id="obV" value="' + esc(d.school) + '" placeholder="எ.கா. கமு/அல்-ஹிலால் வித்தியாலயம்">', { check: function () { d.school = val(); return need(d.school); } });
+      if (k === 'year') {
+        var y = new Date().getFullYear(), ys = [y, y + 1];
+        frame('எந்தக் கல்வியாண்டுக்கான திட்டம்?', '<div class="chips">' + ys.map(function (x) { return chip(x, x, d.year === x); }).join('') + '</div>', { sub: 'சீர்திருத்த வகுப்புகளின் பாடவேளை நேரம் (40 / 50 நிமி) இதன்படி தானாக அமையும்.' });
+        return chips(null, function (v) { d.year = +v; show(); });
+      }
+      if (k === 'grade') {
+        cur = cur || { grade: '', div: '', subject: '', pmin: 'auto', tt: {} };
+        frame(d.classes.length ? 'அடுத்த வகுப்பு – எந்தத் தரம்?' : 'நீங்கள் கற்பிக்கும் வகுப்பு – எந்தத் தரம்?', '<div class="chips grid4">' + GRADES.map(function (g) { return chip(g, 'தரம் ' + g, cur.grade === g); }).join('') + '</div>', { noNext: true, sub: 'ஒவ்வொரு வகுப்பையும் தனித்தனியாகச் சேர்ப்போம்.' });
+        return chips(null, function (v) { cur.grade = v; next(); });
+      }
+      if (k === 'div') {
+        frame('தரம் ' + esc(cur.grade) + ' – எந்தப் பிரிவு?', '<div class="chips grid4">' + DIVS.map(function (x) { return chip(x, x || 'பிரிவு இல்லை', cur.div === x && (x || cur._divSet)); }).join('') + '</div>' +
+          '<input class="ob-in" id="obV" value="' + (DIVS.indexOf(cur.div) < 0 ? esc(cur.div) : '') + '" placeholder="வேறு (எ.கா. அறிவியல் / 8-1)" style="margin-top:.8rem">', { check: function () { var v = val(); if (v) cur.div = v; return true; } });
+        return chips(null, function (v) { cur.div = v; cur._divSet = true; next(); });
+      }
+      if (k === 'subject') {
+        frame('தரம் ' + esc(cur.grade) + (cur.div ? ' ' + esc(cur.div) : '') + ' – எந்தப் பாடம்?', '<div class="chips">' + env.SUBJECTS.map(function (s) { return chip(s, esc(s), cur.subject === s); }).join('') + '</div>' +
+          '<input class="ob-in" id="obV" value="' + (env.SUBJECTS.indexOf(cur.subject) < 0 ? esc(cur.subject) : '') + '" placeholder="பட்டியலில் இல்லையெனின் இங்கே எழுதுக" style="margin-top:.8rem">', { check: function () { var v = val(); if (v) cur.subject = v; return need(cur.subject, 'பாடத்தைத் தெரிக'); } });
+        return chips(null, function (v) { cur.subject = v; next(); });
+      }
+      if (k === 'tt') {
+        var pm = TM.classPmin(cur, d.year), body = '<div class="ttg">' + [1, 2, 3, 4, 5].map(function (dd) {
+          var n = +cur.tt[dd] || 0;
+          return '<div class="ttr"><b>' + TM.DAYS[dd] + '</b><button class="stp" data-d="' + dd + '" data-x="-1">−</button><span class="ttn">' + n + '</span><button class="stp" data-d="' + dd + '" data-x="1">+</button></div>';
+        }).join('') + '</div><p class="ob-p" id="obPw">வாரம் <b>' + TM.perWeek(cur) + '</b> பாடவேளைகள் · ஒவ்வொன்றும் ' + pm + ' நிமிடம்</p>';
+        frame(esc(TM.className(cur)) + ' – நேரசூசியில் எந்த நாட்களில் எத்தனை பாடவேளை?', body, { sub: 'இதைக் கொண்டே பாடக்குறிப்பு, தவணைத் திட்டத் திகதிகள் தானாகக் கணிக்கப்படும்.', check: function () { return need(TM.perWeek(cur) > 0 ? 'ok' : '', 'குறைந்தது ஒரு நாளில் பாடவேளையை இடுக'); } });
+        Array.prototype.forEach.call(env.app.querySelectorAll('.stp'), function (b) {
+          b.onclick = function () { var dd = b.dataset.d; cur.tt[dd] = Math.max(0, Math.min(8, (+cur.tt[dd] || 0) + (+b.dataset.x))); b.parentNode.querySelector('.ttn').textContent = cur.tt[dd]; document.getElementById('obPw').innerHTML = 'வாரம் <b>' + TM.perWeek(cur) + '</b> பாடவேளைகள் · ஒவ்வொன்றும் ' + pm + ' நிமிடம்'; };
+        });
+        return;
+      }
+      if (k === 'more') {
+        if (cur && cur.grade && cur.subject) { delete cur._divSet; d.classes.push(cur); cur = null; }
+        frame('வகுப்புகள் ✓', '<div class="ob-list">' + d.classes.map(function (c, n) { return '<div class="ob-li"><span>📘 ' + esc(TM.className(c)) + ' · வாரம் ' + TM.perWeek(c) + '</span><button class="del" data-del="' + n + '">✕</button></div>'; }).join('') + '</div>' +
+          '<button class="bigbtn add" id="obAdd">➕ இன்னொரு வகுப்பு / பாடம்</button>', { sub: 'வேறு வகுப்புகளிலும் கற்பிக்கிறீர்களா?', disabled: !d.classes.length });
+        document.getElementById('obAdd').onclick = function () { go('grade'); };
+        Array.prototype.forEach.call(env.app.querySelectorAll('[data-del]'), function (b) { b.onclick = function () { d.classes.splice(+b.dataset.del, 1); if (!d.classes.length) go('grade'); else show(); }; });
+        return;
+      }
+      if (k === 'terms') {
+        frame(d.year + ' தவணைத் திகதிகள்', [0, 1, 2].map(function (t) {
+          var x = d.terms[t] || {};
+          return '<div class="ob-term"><b>' + TM.TERM_NAMES[t] + '</b><label>ஆரம்பம்<input type="date" data-t="' + t + '" data-k="start" value="' + esc(x.start || '') + '"></label><label>முடிவு<input type="date" data-t="' + t + '" data-k="end" value="' + esc(x.end || '') + '"></label></div>';
+        }).join(''), { sub: 'கல்வி அமைச்சின் சுற்றறிக்கைப்படி. தெரியாவிட்டால் «பின்னர் இடுகிறேன்» – ⚙ அமைப்புகளில் இடலாம்.', next: 'அடுத்து →' });
+        Array.prototype.forEach.call(env.app.querySelectorAll('[data-t]'), function (el) { el.onchange = function () { d.terms[+el.dataset.t][el.dataset.k] = el.value; }; });
+        var nav = env.app.querySelector('.ob-nav'), sk = document.createElement('button'); sk.className = 'bigbtn skip'; sk.textContent = 'பின்னர் இடுகிறேன்'; sk.onclick = next; nav.insertBefore(sk, nav.lastChild);
+        return;
+      }
+      if (k === 'ai') {
+        frame('Gemini இல் GuruPlan Skill உங்களிடம் உள்ளதா?', chip('full', '<b>இல்லை / தெரியாது</b><small>பரிந்துரை · எந்த Gmail, Gemini, ChatGPT இலும் வேலை செய்யும்</small>', d.ai !== 'skill', 'col') +
+          chip('skill', '<b>ஆம், உண்டு</b><small>சிறிய prompt</small>', d.ai === 'skill', 'col'), { noNext: true, sub: 'புதிய பாடக்குறிப்பு தயாரிக்க AI க்கு அனுப்பும் முறை. பின்னர் மாற்றலாம்.' });
+        return chips(null, function (v) { d.ai = v; next(); });
+      }
+      if (k === 'confirm') {
+        frame('சரிபார்த்து உறுதிப்படுத்துக', '<table class="ob-sum">' +
+          '<tr><td>பெயர்</td><td>' + esc(d.name) + '</td></tr><tr><td>பாடசாலை</td><td>' + esc(d.school) + '</td></tr><tr><td>ஆண்டு</td><td>' + d.year + '</td></tr>' +
+          '<tr><td>வகுப்புகள்</td><td>' + d.classes.map(function (c) { return esc(TM.className(c)) + ' <small>(' + [1, 2, 3, 4, 5].filter(function (x) { return +c.tt[x]; }).map(function (x) { return TM.DAYS[x] + (c.tt[x] > 1 ? ' ×' + c.tt[x] : ''); }).join(', ') + ' · ' + TM.classPmin(c, d.year) + ' நிமி)</small>'; }).join('<br>') + '</td></tr>' +
+          '<tr><td>தவணைகள்</td><td>' + [0, 1, 2].map(function (t) { var x = d.terms[t]; return x.start && x.end ? (t + 1) + ': ' + TM.lk(TM.parse(x.start)) + ' – ' + TM.lk(TM.parse(x.end)) : (t + 1) + ': <i>பின்னர்</i>'; }).join('<br>') + '</td></tr>' +
+          '<tr><td>AI</td><td>' + (d.ai === 'skill' ? 'GuruPlan Skill உண்டு' : 'முழு prompt (Skill தேவையில்லை)') + '</td></tr></table>', { next: '✓ சேமித்து உள்ளே செல்', sub: 'மாற்ற வேண்டுமெனின் «← பின்».' });
+        document.getElementById('obNext').onclick = save;
+        return;
+      }
+    }
+    function val() { var e = document.getElementById('obV'); return e ? e.value.trim() : ''; }
+    function need(v, msg) { if (v) return true; env.toast(msg || 'தயவுசெய்து நிரப்புக'); return false; }
+    function save() {
+      st.name = d.name; st.school = d.school; st.year = d.year; st.classes = d.classes; st.terms = d.terms; st.onboarded = true;
+      TM.save(st);
+      try { var p = JSON.parse(localStorage.getItem('gp.pick') || '{}'); p.mode = d.ai; var c = d.classes[0]; if (c) { p.grade = c.grade; p.subject = c.subject; p.cls = 0; p.lvl = ''; } localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (e) { }
+      env.toast('சேமிக்கப்பட்டது ✓ – GuruPlan க்கு வரவேற்கிறோம்!');
+      env.done();
+    }
+    show();
+  }
+  return { run: run };
+})();
