@@ -30,6 +30,8 @@ var GPTerm = (function () {
     var s; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
     s = Object.assign(defaults(), s || {});
     while (s.terms.length < 3) s.terms.push({ start: '', end: '' });
+    var fix = false; (s.classes || []).forEach(function (c) { if (!c.id) { c.id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); fix = true; } });
+    if (fix) save(s);
     return s;
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
@@ -64,20 +66,47 @@ var GPTerm = (function () {
     st.calYear = cal.year; st.calSource = cal.source;
     return true;
   }
-  /* teaching slots for a class in a term: [{date, day, week, k}] */
-  function slots(st, c, ti) {
+  /* timetable grid: st.grid = {1..5: [classId|null per period]} – when used it decides which periods a class has */
+  function gridOn(st) { var g = st.grid || {}; return [1, 2, 3, 4, 5].some(function (d) { return (g[d] || []).some(Boolean); }); }
+  function inGrid(st, c) { var g = st.grid || {}; return !!(c && c.id) && [1, 2, 3, 4, 5].some(function (d) { return (g[d] || []).indexOf(c.id) >= 0; }); }
+  function dayPeriods(st, c, wd) { // [{p, k}] – p = period number (1..) when the grid is used
+    if (inGrid(st, c)) { var out = []; ((st.grid || {})[wd] || []).forEach(function (id, i) { if (id === c.id) out.push({ p: i + 1, k: 'p' + (i + 1) }); }); return out; }
+    var n = +((c.tt || {})[wd]) || 0, o = []; for (var k = 0; k < n; k++) o.push({ p: null, k: 'k' + k }); return o;
+  }
+  /* teaching slots for a class in a term: [{date, day, week, k, p, key, mark}]; postponed (⏭) slots are left out unless all = true,
+     so the remaining lessons move forward on their own */
+  function slots(st, c, ti, all) {
     var t = st.terms[ti] || {}, out = [], rs = ranges(t);
     if (!rs.length) return out;
-    var hol = holidaySet(st), tt = c.tt || {}, a0 = rs[0][0], monday0 = new Date(a0); monday0.setDate(a0.getDate() - ((a0.getDay() + 6) % 7));
+    var hol = holidaySet(st), mk = (st.mark || {})[c.id] || {}, a0 = rs[0][0], monday0 = new Date(a0); monday0.setDate(a0.getDate() - ((a0.getDay() + 6) % 7));
+    var per = {}; [1, 2, 3, 4, 5].forEach(function (wd) { per[wd] = dayPeriods(st, c, wd); });
     rs.forEach(function (r) {
       for (var d = new Date(r[0]); d <= r[1]; d.setDate(d.getDate() + 1)) {
-        var wd = d.getDay(), n = +tt[wd] || 0;
-        if (!n || hol[iso(d)]) continue;
+        var wd = d.getDay(), ps = per[wd] || [];
+        if (!ps.length || hol[iso(d)]) continue;
         var week = Math.floor((d - monday0) / (7 * 864e5)) + 1;
-        for (var k = 0; k < n; k++) out.push({ date: new Date(d), day: DAYS[wd], week: week, k: k });
+        ps.forEach(function (x, k) {
+          var key = iso(d) + '#' + x.k, m = mk[key];
+          if (m === 's' && !all) return;
+          out.push({ date: new Date(d), day: DAYS[wd], week: week, k: k, p: x.p, key: key, mark: m || '' });
+        });
       }
     });
     return out;
+  }
+  /* reform «module» schemes → the same level rows the planner already uses
+     {meta:{format:'module'}, modules:[{code, title, credits, term, periods, cam, sam, assess, units:[{code, t, periods, term}]}]} */
+  function normalize(sc) {
+    if (!sc || sc.levels || !sc.modules) return sc;
+    sc.levels = [];
+    sc.modules.forEach(function (m) {
+      var us = m.units && m.units.length ? m.units : [{ code: m.code, t: m.title, periods: m.periods }];
+      us.forEach(function (u) {
+        sc.levels.push({ comp: m.code, comp_t: (m.title || '') + (m.credits ? ' · ' + m.credits + ' credit' : ''), lvl: u.code, lvl_t: u.t || '', unit: u.unit || '', periods: +u.periods || 0,
+          term: u.term || m.term, assess: m.assess || ('CAM ' + (m.cam || 50) + '% · SAM ' + (m.sam || 50) + '%'), module: m.code, credits: m.credits });
+      });
+    });
+    return sc;
   }
   /* allocate scheme levels (for term ti) to slots */
   function levelsFor(scheme, ti) {
@@ -106,6 +135,7 @@ var GPTerm = (function () {
   function plan(st, c, scheme, ti, bw) {
     var al = allocate(st, c, scheme, ti), t = st.terms[ti] || {}, pm = classPmin(c, st.year), pw = perWeek(c);
     var head = '<span>தவணைத் திட்டம் · ' + esc(TERM_NAMES[ti]) + ' ' + esc(st.year) + '</span><span>' + esc(className(c)) + '</span><span>' + esc(st.school || '') + '</span>';
+    var mod = !!(scheme && scheme.meta && scheme.meta.format === 'module');
     var h = '<div class="tp-title"><img class="lp-logo" src="img/logo.svg" alt=""><div><h1>தவணைத் திட்டம் <small>(Term Plan)</small></h1>' +
       '<div class="lp-sub">' + esc(c.subject) + ' · தரம் ' + esc(c.grade) + (c.div ? ' ' + esc(c.div) : '') + ' · ' + esc(TERM_NAMES[ti]) + ' ' + esc(st.year) + '</div></div>' +
       '<table class="kv tp-kv"><tr><td class="k">ஆசிரியர்</td><td>' + esc(st.name || '……………………') + '</td><td class="k">பாடசாலை</td><td>' + esc(st.school || '……………………') + '</td></tr>' +
@@ -113,7 +143,7 @@ var GPTerm = (function () {
       '<tr><td class="k">கிடைக்கும் பாடவேளைகள்</td><td>' + al.have + '</td><td class="k">தேவையான பாடவேளைகள்</td><td>' + al.need + (al.need > al.have ? ' <b class="bad">(' + (al.need - al.have) + ' குறைவு)</b>' : al.have > al.need ? ' (' + (al.have - al.need) + ' மேலதிகம் – மீட்டல் / கணிப்பீடு)' : '') + '</td></tr></table></div>';
     if (!scheme) h += '<div class="warnbox">இந்த வகுப்புக்குப் பாடத்திட்டப் பொதி (scheme) இணைக்கப்படவில்லை. அமைப்புகளில் தெரிவு செய்க.</div>';
     else if (!al.have) h += '<div class="warnbox">தவணை ஆரம்ப / முடிவுத் திகதிகளையும் நேரசூசி நாட்களையும் அமைப்புகளில் இடுக.</div>';
-    h += '<table class="tp"><thead><tr><th>இல.</th><th style="width:20%">தேர்ச்சி</th><th style="width:22%">தேர்ச்சி மட்டம்</th><th style="width:16%">அலகு / பாடப்பரப்பு</th><th>பாடவேளைகள்</th><th>ஆரம்பம்</th><th>முடிவு</th><th>வாரம்</th><th style="width:13%">கணிப்பீடு</th><th style="width:9%">குறிப்பு</th></tr></thead><tbody>';
+    h += '<table class="tp"><thead><tr><th>இல.</th><th style="width:20%">' + (mod ? 'மொடியூல் (Module)' : 'தேர்ச்சி') + '</th><th style="width:22%">' + (mod ? 'கற்றல் அலகு' : 'தேர்ச்சி மட்டம்') + '</th><th style="width:16%">அலகு / பாடப்பரப்பு</th><th>பாடவேளைகள்</th><th>ஆரம்பம்</th><th>முடிவு</th><th>வாரம்</th><th style="width:13%">' + (mod ? 'கணிப்பீடு (CAM / SAM)' : 'கணிப்பீடு') + '</th><th style="width:9%">குறிப்பு</th></tr></thead><tbody>';
     var lastComp = null;
     al.rows.forEach(function (r, i) {
       var l = r.l, compCell = l.comp !== lastComp ? '<b>' + esc(l.comp) + '</b> ' + esc(l.comp_t || '') : '<span class="ditto">〃 ' + esc(l.comp) + '</span>';
@@ -141,5 +171,5 @@ var GPTerm = (function () {
     return '<table class="sheet a3"><thead><tr><td><div class="run">' + head + '</div></td></tr></thead><tbody><tr><td>' + h + '</td></tr></tbody></table>';
   }
   return { isReform: isReform, autoMin: autoMin, load: load, save: save, classPmin: classPmin, perWeek: perWeek, className: className,
-    slots: slots, allocate: allocate, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
+    slots: slots, allocate: allocate, gridOn: gridOn, inGrid: inGrid, normalize: normalize, holidaySet: holidaySet, iso: iso, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
 })();

@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "format": "module",
+  "subject": "<பாடம்>",
+  "grade": "06",
+  "year": 2027,
+  "medium": "தமிழ்",
+  "source": "NIE 2026 தரம் 6 modules (தமிழ்) – மூல PDF பெயர்/பக்கம்",
+  "status": "மாதிரி வடிவம் மட்டும் – NIE தமிழ் modules கிடைத்ததும் நிரப்பி library.json இல் சேர்க்கவும். இது app இல் காட்டப்படுவதில்லை.",
+  "periods_by_term": [0, 0, 0],
+  "periods_total": 0,
+  "assessment": "CAM 50% (தொடர் கணிப்பீடு) + SAM 50% (தவணை இறுதி)"
+ },
+ "modules": [
+  {
+   "code": "M1",
+   "title": "<மொடியூல் தலைப்பு>",
+   "credits": 1,
+   "term": 1,
+   "cam": 50,
+   "sam": 50,
+   "assess": "",
+   "outcomes": ["<கற்றல் பேறு 1>"],
+   "units": [
+    { "code": "M1.1", "t": "<கற்றல் அலகு / செயற்பாடு>", "periods": 3, "unit": "", "tg": { "pages": "", "lo": [], "guide": [] } }
+   ]
+  }
+ ]
+}

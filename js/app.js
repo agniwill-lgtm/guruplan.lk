@@ -9,7 +9,7 @@
   /* ---------- data ---------- */
   function getJSON(url) {
     if (cache[url]) return Promise.resolve(cache[url]);
-    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { cache[url] = j; return j; });
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { if (/\/schemes\//.test(url)) TM.normalize(j); cache[url] = j; return j; });
   }
   function myFiles() { try { return JSON.parse(localStorage.getItem(FILES) || '{}'); } catch (e) { return {}; } }
   function saveFiles(f) { try { localStorage.setItem(FILES, JSON.stringify(f)); return true; } catch (e) { toast('சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக.'); return false; } }
@@ -109,6 +109,8 @@
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
       '<a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div>' +
       '<div class="tiles">' +
+      (st.classes && st.classes.length ? '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>இன்றைய பாடவேளைகள் · ✓ முடிந்தது / ⏭ தள்ளிவை</small></a>' +
+        '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம் · நேரசூசி</small></a>' : '') +
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
@@ -227,12 +229,13 @@
         '<label>பாடவேளை<select data-k="pmin"><option value="auto"' + (!c.pmin || c.pmin === 'auto' ? ' selected' : '') + '>தானாக (' + auto + ')</option><option value="40"' + (c.pmin == 40 ? ' selected' : '') + '>40 நிமி</option><option value="50"' + (c.pmin == 50 ? ' selected' : '') + '>50 நிமி</option></select></label>' +
         '<label>பாடத்திட்டம்<select data-k="scheme"><option value="">தானாக</option>' + (lib.schemes || []).map(function (s) { return '<option value="' + s.id + '"' + (c.scheme === s.id ? ' selected' : '') + '>' + esc(s.title) + '</option>'; }).join('') + '</select></label>' +
         '<button class="del" data-del="' + i + '" title="நீக்கு">✕</button></div>' +
-        '<div class="row tt"><span>நேரசூசி (நாளுக்குப் பாடவேளைகள்):</span>' + [1, 2, 3, 4, 5].map(function (d) { return '<label>' + TM.DAYS[d] + '<input type="number" min="0" max="8" data-tt="' + d + '" value="' + (+((c.tt || {})[d]) || 0) + '"></label>'; }).join('') +
+        (TM.inGrid(st, c) ? '<div class="row tt"><span>நேரசூசி: ' + esc(GPTT.summary(st, c)) + ' · <a href="#/tt">அட்டவணையில் மாற்று →</a></span>' :
+        '<div class="row tt"><span>நேரசூசி (நாளுக்குப் பாடவேளைகள்):</span>' + [1, 2, 3, 4, 5].map(function (d) { return '<label>' + TM.DAYS[d] + '<input type="number" min="0" max="8" data-tt="' + d + '" value="' + (+((c.tt || {})[d]) || 0) + '"></label>'; }).join('')) +
         '<b class="pw">வாரம் ' + TM.perWeek(c) + '</b></div></div>';
     }
     app.innerHTML = bar('அமைப்புகள்') + '<div class="settings">' +
       '<section><h3>ஆசிரியர்</h3><div class="row"><label class="grow">பெயர்<input id="sName" value="' + esc(st.name) + '"></label><label class="grow">பாடசாலை<input id="sSchool" value="' + esc(st.school) + '"></label><label>ஆண்டு<input id="sYear" type="number" value="' + esc(st.year) + '" style="width:6em"></label></div></section>' +
-      '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">சீர்திருத்த வகுப்புகள் 50 நிமிடம் (7 பாடவேளை), ஏனையவை 40 நிமிடம் (8 பாடவேளை) – தேவையெனின் மாற்றலாம்.</p><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
+      '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">சீர்திருத்த வகுப்புகள் 50 நிமிடம் (7 பாடவேளை), ஏனையவை 40 நிமிடம் (8 பாடவேளை) – தேவையெனின் மாற்றலாம்.</p><a class="btn" href="#/tt" style="text-decoration:none;display:inline-block;margin-bottom:.5rem">🗓 நேரசூசி அட்டவணை (கிழமை × பாடவேளை)</a><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
       '<section><h3>தவணைத் திகதிகள் ' + esc(st.year) + '</h3><div class="row"><label>பாடசாலை வகை<select id="sType">' + [['ta', 'தமிழ்ப் பாடசாலை'], ['mu', 'முஸ்லிம் பாடசாலை'], ['si', 'சிங்களப் பாடசாலை']].map(function (o) { return '<option value="' + o[0] + '"' + (st.schoolType === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
         '<button class="btn" id="sCal">📅 அரசாங்கக் கலண்டரை ஏற்று (' + esc(st.year) + ')</button></div>' +
         (st.calSource && +st.calYear === +st.year ? '<p class="small muted">✓ ' + esc(st.calSource) + ' · ' + (st.calHolidays || []).length + ' அரச விடுமுறைகள்</p>' : '') +
@@ -277,6 +280,8 @@
     });
   }
 
+  function ttEnv() { return { app: app, st: st, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize }; }
+
   /* ---------- router ---------- */
   function route() {
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/');
@@ -293,6 +298,10 @@
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
       case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
       case 'settings': return settings();
+      case 'tt': pageSize('A4'); return GPTT.editor(ttEnv());
+      case 'today': pageSize('A4'); return GPTT.day(ttEnv());
+      case 'day': pageSize('A4'); return GPTT.day(ttEnv(), p[1]);
+      case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'paste': return paste();
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast });
       default: return home();

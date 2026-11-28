@@ -1,0 +1,233 @@
+/* GuruPlan – நேரசூசி: timetable grid (#/tt), «இன்று» (#/today, #/day/<yyyy-mm-dd>), «இந்த வாரம்» (#/week/<offset>).
+   ✓ முடிந்தது / ⏭ தள்ளிவை are kept in st.mark[classId][date#period]; a postponed period is dropped from the term's
+   slots, so every later lesson moves forward by itself (GPTerm.slots / allocate). Extra periods at term end = மீட்டல் / கணிப்பீடு. */
+var GPTT = (function () {
+  'use strict';
+  var TM = GPTerm, esc = function (s) { return GPRender.esc(s); }, pad = function (n) { return GPRender.pad(n); };
+  var COLORS = ['#2F6FDB', '#2E9E57', '#E2463A', '#C98A00', '#7B4FD0', '#0F8FA0', '#D2611C', '#5b6780'];
+  var $ = function (s) { return document.querySelector(s); };
+
+  function ppd(st) {
+    if (+st.ppd) return +st.ppd;
+    var cl = st.classes || [];
+    return cl.length && cl.every(function (c) { return TM.classPmin(c, st.year) === 50; }) ? 7 : 8;
+  }
+  function col(st, c) { var i = (st.classes || []).indexOf(c); return COLORS[(i < 0 ? 0 : i) % COLORS.length]; }
+  function byId(st, id) { return (st.classes || []).filter(function (c) { return c.id === id; })[0]; }
+  function short(c) { return (parseInt(c.grade, 10) || c.grade || '') + (c.div || ''); }
+  function subj(c) { var s = String(c.subject || ''); return s.length > 9 ? s.slice(0, 8) + '…' : s; }
+  function syncTT(st) {
+    if (!TM.gridOn(st)) return;
+    (st.classes || []).forEach(function (c) {
+      var tt = {};
+      [1, 2, 3, 4, 5].forEach(function (d) { tt[d] = ((st.grid || {})[d] || []).filter(function (x) { return x === c.id; }).length; });
+      c.tt = tt;
+    });
+  }
+  function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+  function termOf(st, d) {
+    for (var i = 0; i < 3; i++) if (TM.ranges(st.terms[i] || {}).some(function (r) { return d >= r[0] && d <= r[1]; })) return i;
+    return -1;
+  }
+  function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function monday(d) { return addDays(d, -((d.getDay() + 6) % 7)); }
+
+  /* allocation of one class in one term, cached for a render */
+  function alloc(st, schemes, ci, ti, cache) {
+    var k = ci + '_' + ti; if (cache[k]) return cache[k];
+    var c = st.classes[ci], al = TM.allocate(st, c, schemes[ci], ti), pos = {};
+    al.slots.forEach(function (s, i) { pos[s.key] = i; });
+    return (cache[k] = { al: al, pos: pos, all: TM.slots(st, c, ti, true) });
+  }
+  function at(al, idx) {
+    var r = al.rows.filter(function (x) { return idx >= x.start && idx < x.start + x.periods; })[0];
+    return r ? { l: r.l, n: idx - r.start + 1, of: r.periods } : null;
+  }
+  /* everything taught on day d: {ti, off, list:[{c, ci, s, mark, idx, total, at}]} */
+  function dayEntries(st, schemes, d, cache) {
+    var key = TM.iso(d), ti = termOf(st, d), out = [];
+    if (d.getDay() % 6 === 0) return { ti: ti, off: 'வார இறுதி', list: out };
+    var hol = TM.holidaySet(st)[key];
+    if (hol) return { ti: ti, off: hol, list: out };
+    if (ti < 0) return { ti: ti, off: 'தவணைக் காலம் அல்ல', list: out };
+    (st.classes || []).forEach(function (c, ci) {
+      var A = alloc(st, schemes, ci, ti, cache);
+      A.all.forEach(function (s) {
+        if (TM.iso(s.date) !== key) return;
+        var e = { c: c, ci: ci, ti: ti, s: s, mark: s.mark };
+        if (s.mark !== 's') { e.idx = A.pos[s.key]; e.total = A.al.slots.length; e.need = A.al.need; e.at = at(A.al, e.idx); e.hasScheme = !!schemes[ci]; }
+        out.push(e);
+      });
+    });
+    out.sort(function (a, b) { return (a.s.p || 99) - (b.s.p || 99) || a.ci - b.ci; });
+    return { ti: ti, list: out };
+  }
+  function setMark(st, c, key, v) {
+    st.mark = st.mark || {}; var m = st.mark[c.id] = st.mark[c.id] || {};
+    if (v) m[key] = v; else delete m[key];
+    TM.save(st);
+  }
+  function lessonText(e) {
+    if (!e.hasScheme) return '<span class="muted">பாடத்திட்டம் (scheme) இணைக்கப்படவில்லை</span>';
+    if (!e.at) return '<b>மீட்டல் / கணிப்பீடு</b> <span class="muted">(தவணைப் பாடங்கள் முடிந்தன)</span>';
+    var l = e.at.l;
+    return '<b>' + esc(l.lvl) + '</b> · பா.வே. ' + e.at.n + '/' + e.at.of + ' <span class="dy-t">' + esc(l.lvl_t || '') + '</span>';
+  }
+  function loadSchemes(env) { return Promise.all((env.st.classes || []).map(function (c) { return env.schemeFor(c); })); }
+  function findLesson(items, c, l, n) {
+    return items.filter(function (x) {
+      return +x.meta.grade === +c.grade && String(x.meta.subject || '').trim() === String(c.subject || '').trim() && String(x.L.lvl) === String(l.lvl) && +x.L.n === +n;
+    })[0];
+  }
+  function toPlan(st, e) { // prefill «ஆசிரியர் தெரிவு» and open it
+    var p; try { p = JSON.parse(localStorage.getItem('gp.pick') || '{}') || {}; } catch (x) { p = {}; }
+    var l = e.at.l;
+    Object.assign(p, { grade: e.c.grade, subject: e.c.subject, cls: e.ci, lvl: l.lvl, lvl_t: l.lvl_t || '', unit: l.unit || '', total: e.at.of, periods: [e.at.n], term: e.ti, date: TM.iso(e.s.date) });
+    try { localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (x) { }
+    location.hash = '#/plan';
+  }
+  function noClasses(env, title) {
+    env.app.innerHTML = env.bar(title) + '<div class="list"><p class="muted">வகுப்புகள் இல்லை. <a href="#/start">🧭 ஆரம்ப அமைப்பு →</a></p></div>'; env.wireBar();
+  }
+  function dayLabel(d) { return TM.DAYS[d.getDay()] + ' · ' + TM.lk(d); }
+
+  /* ---------- «இன்று» / ஒரு நாள் ---------- */
+  function day(env, dstr) {
+    var st = env.st, d = (dstr && TM.parse(dstr)) || today(), t0 = today();
+    if (!(st.classes || []).length) return noClasses(env, 'இன்று');
+    var isToday = +d === +t0;
+    var nav = '<a class="ib" href="#/day/' + TM.iso(addDays(d, -1)) + '" aria-label="முந்திய நாள்">◀</a>' + (isToday ? '' : '<a class="ib" href="#/today">இன்று</a>') +
+      '<a class="ib" href="#/day/' + TM.iso(addDays(d, 1)) + '" aria-label="அடுத்த நாள்">▶</a><a class="ib" href="#/week/' + Math.round((monday(d) - monday(t0)) / (7 * 864e5)) + '">🗓 வாரம்</a>';
+    env.app.innerHTML = env.bar((isToday ? 'இன்று · ' : '') + dayLabel(d), nav) + '<div class="list" id="dl"><p class="muted">ஏற்றுகிறது…</p></div>';
+    env.wireBar();
+    Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
+      var schemes = r[0], items = r[1];
+      function draw() {
+        var cache = {}, de = dayEntries(st, schemes, d, cache), h = '';
+        if (!TM.gridOn(st)) h += '<a class="hint" href="#/tt">🗓 நேரசூசி அட்டவணையை (பாடவேளை இலக்கங்களுடன்) அமைத்தால் வரிசை சரியாகத் தெரியும் →</a>';
+        // periods left unmarked before this day (current term)
+        if (de.ti >= 0 && d <= t0) {
+          var due = [];
+          (st.classes || []).forEach(function (c, ci) { alloc(st, schemes, ci, de.ti, cache).all.forEach(function (s) { if (s.date < d && !s.mark) due.push({ c: c, s: s }); }); });
+          if (due.length) h += '<div class="due"><span>⚠ முந்திய நாட்களில் <b>' + due.length + '</b> பாடவேளைகள் குறிக்கப்படவில்லை.</span><button class="bigbtn copy" id="dueAll">✓ எல்லாம் முடிந்தது</button></div>';
+          if (due.length) setTimeout(function () { var b = $('#dueAll'); if (b) b.onclick = function () { due.forEach(function (x) { setMark(st, x.c, x.s.key, 'd'); }); env.toast(due.length + ' பாடவேளைகள் ✓'); draw(); }; });
+        }
+        if (de.off) h += '<div class="card off"><b>🌴 ' + esc(de.off) + '</b><small>இன்று பாடவேளைகள் இல்லை</small></div>';
+        else if (!de.list.length) h += '<div class="card off"><b>இந்த நாளில் உங்களுக்குப் பாடவேளைகள் இல்லை</b><small><a href="#/tt">நேரசூசியை மாற்ற →</a></small></div>';
+        de.list.forEach(function (e, i) {
+          var c = e.c, cc = col(st, c), btns = '', open = '';
+          if (e.mark === 's') {
+            btns = '<button class="sb undo" data-i="' + i + '" data-v="">↩ மீள்</button>';
+          } else {
+            btns = e.mark === 'd' ? '<button class="sb undo" data-i="' + i + '" data-v="">↩ மீள்</button>' :
+              '<button class="sb ok" data-i="' + i + '" data-v="d">✓ முடிந்தது</button><button class="sb skip" data-i="' + i + '" data-v="s">⏭ தள்ளிவை</button>';
+            if (e.at) {
+              var L = findLesson(items, c, e.at.l, e.at.n);
+              open = L ? '<a class="sb open" href="#/lp/' + encodeURIComponent(L.key) + '">📘 பாடக்குறிப்பு</a><a class="sb open ws" href="#/ws/' + encodeURIComponent(L.key) + '">📝</a>' :
+                '<button class="sb make" data-mk="' + i + '">✨ உருவாக்கு</button>';
+            }
+          }
+          h += '<div class="dy' + (e.mark ? ' m-' + e.mark : '') + '" style="--cc:' + cc + '"><div class="dy-p">' + (e.s.p || '•') + '</div><div class="dy-b">' +
+            '<div class="dy-h"><b>' + esc(TM.className(c)) + '</b>' + (e.mark === 'd' ? '<span class="tag ok">✓ முடிந்தது</span>' : e.mark === 's' ? '<span class="tag sk">⏭ தள்ளிவைக்கப்பட்டது</span>' : '') + '</div>' +
+            (e.mark === 's' ? '<div class="muted small">இந்தப் பாடவேளையின் பாடம் அடுத்த பாடவேளைக்கு நகர்ந்தது.</div>' :
+              '<div class="dy-l">' + lessonText(e) + '</div>' + (e.total ? '<div class="small muted">' + TM.TERM_NAMES[e.ti] + ' · பாடவேளை ' + (e.idx + 1) + '/' + e.total + (e.need > e.total ? ' · <b class="bad">' + (e.need - e.total) + ' குறைவு</b>' : '') + '</div>' : '')) +
+            '<div class="dy-btns">' + btns + open + '</div></div></div>';
+        });
+        $('#dl').innerHTML = h;
+        Array.prototype.forEach.call(document.querySelectorAll('#dl [data-v]'), function (b) {
+          b.onclick = function () {
+            var e = de.list[+b.dataset.i]; setMark(st, e.c, e.s.key, b.dataset.v);
+            env.toast(b.dataset.v === 'd' ? '✓ குறிக்கப்பட்டது' : b.dataset.v === 's' ? '⏭ தள்ளிவைக்கப்பட்டது – மீதிப் பாடங்கள் நகர்ந்தன' : '↩ மீளமைக்கப்பட்டது');
+            draw();
+          };
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('#dl [data-mk]'), function (b) { b.onclick = function () { toPlan(st, de.list[+b.dataset.mk]); }; });
+      }
+      draw();
+    });
+  }
+
+  /* ---------- «இந்த வாரம்» ---------- */
+  function week(env, off) {
+    var st = env.st; off = +off || 0;
+    if (!(st.classes || []).length) return noClasses(env, 'இந்த வாரம்');
+    var m0 = addDays(monday(today()), off * 7), days = [0, 1, 2, 3, 4].map(function (i) { return addDays(m0, i); });
+    var nav = '<a class="ib" href="#/week/' + (off - 1) + '">◀</a>' + (off ? '<a class="ib" href="#/week/0">இவ்வாரம்</a>' : '') + '<a class="ib" href="#/week/' + (off + 1) + '">▶</a>' +
+      '<button class="ib pr" id="prBtn">🖨 அச்சிடு</button>';
+    env.app.innerHTML = env.bar((off ? 'வாரம் ' : 'இந்த வாரம் ') + TM.lk(days[0]).slice(0, 5) + ' – ' + TM.lk(days[4]), nav) + '<main id="doc" class="doc wkdoc"><p class="muted">ஏற்றுகிறது…</p></main>';
+    env.wireBar(); env.pageSize('A4 landscape');
+    $('#prBtn').onclick = function () { window.print(); };
+    loadSchemes(env).then(function (schemes) {
+      var cache = {}, P = ppd(st), des = days.map(function (d) { return dayEntries(st, schemes, d, cache); });
+      function cell(e) {
+        var txt = e.mark === 's' ? '⏭ தள்ளிவைப்பு' : !e.hasScheme ? '—' : e.at ? esc(e.at.l.lvl) + ' · ' + e.at.n + '/' + e.at.of : 'மீட்டல்';
+        return '<a class="wc' + (e.mark ? ' m-' + e.mark : '') + '" style="--cc:' + col(st, e.c) + '" href="#/day/' + TM.iso(e.s.date) + '"><b>' + esc(short(e.c)) + ' ' + esc(subj(e.c)) + (e.mark === 'd' ? ' ✓' : '') + '</b><span>' + txt + '</span></a>';
+      }
+      var h = '<div class="wk-head"><h1>வாராந்தத் திட்டம் <small>(Weekly Plan)</small></h1><span>' + esc(st.name || '') + (st.school ? ' · ' + esc(st.school) : '') + '</span></div>' +
+        '<table class="wkt"><thead><tr><th>பா.வே.</th>' + days.map(function (d, i) { return '<th>' + TM.DAYS[d.getDay()] + '<small>' + TM.lk(d).slice(0, 5) + '</small>' + (des[i].off ? '<em>' + esc(des[i].off) + '</em>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
+      for (var p = 1; p <= P; p++) {
+        h += '<tr><th>' + p + '</th>' + des.map(function (de) { return '<td>' + de.list.filter(function (e) { return e.s.p === p; }).map(cell).join('') + '</td>'; }).join('') + '</tr>';
+      }
+      var loose = des.some(function (de) { return de.list.some(function (e) { return !e.s.p; }); });
+      if (loose) h += '<tr><th>?</th>' + des.map(function (de) { return '<td>' + de.list.filter(function (e) { return !e.s.p; }).map(cell).join('') + '</td>'; }).join('') + '</tr>';
+      h += '</tbody></table>';
+      if (des.every(function (de) { return de.off && de.ti < 0; })) h += '<div class="warnbox no-print">இந்த வாரம் தவணைக் காலம் அல்ல. ◀ ▶ மூலம் தவணை வாரங்களுக்குச் செல்க (தவணைத் திகதிகள்: ⚙ அமைப்புகள்).</div>';
+      // lessons this week, per class
+      h += '<h3 class="tp-h3">இவ்வாரப் பாடப்பரப்பு</h3><table class="tp"><thead><tr><th>வகுப்பு</th><th>பாடவேளைகள்</th><th>தேர்ச்சி மட்டம் / அலகு</th></tr></thead><tbody>';
+      (st.classes || []).forEach(function (c, ci) {
+        var es = []; des.forEach(function (de) { de.list.forEach(function (e) { if (e.ci === ci && e.mark !== 's') es.push(e); }); });
+        if (!es.length) return;
+        var seen = [], txt = es.map(function (e) { var k = e.at ? e.at.l.lvl : 'மீட்டல்'; if (seen.indexOf(k) >= 0) return ''; seen.push(k); return e.at ? '<b>' + esc(e.at.l.lvl) + '</b> ' + esc(e.at.l.lvl_t || '') : 'மீட்டல் / கணிப்பீடு'; }).filter(Boolean).join('<br>');
+        h += '<tr><td>' + esc(TM.className(c)) + '</td><td class="c">' + es.length + '</td><td>' + txt + '</td></tr>';
+      });
+      h += '</tbody></table><div class="sign tp-sign"><span>ஆசிரியர் ஒப்பம் : ………………………</span><span>பகுதித் தலைவர் : ………………………</span><span>அதிபர் : ………………………</span></div>';
+      $('#doc').innerHTML = h;
+    });
+  }
+
+  /* ---------- நேரசூசி அட்டவணை (grid editor) ---------- */
+  function editor(env) {
+    var st = env.st, brush = ((st.classes || [])[0] || {}).id || null;
+    if (!(st.classes || []).length) return noClasses(env, 'நேரசூசி');
+    st.grid = st.grid || {};
+    function draw() {
+      var P = ppd(st);
+      var chips = (st.classes || []).map(function (c) {
+        var n = [1, 2, 3, 4, 5].reduce(function (a, d) { return a + ((st.grid[d] || []).filter(function (x) { return x === c.id; }).length); }, 0);
+        return '<button class="bchip' + (brush === c.id ? ' on' : '') + '" data-b="' + c.id + '" style="--cc:' + col(st, c) + '">' + esc(TM.className(c)) + ' <i>' + n + '</i></button>';
+      }).join('') + '<button class="bchip er' + (brush === null ? ' on' : '') + '" data-b="">⌫ அழிப்பான்</button>';
+      var h = '<div class="settings"><section><h3>1. வகுப்பைத் தெரிக → 2. அதன் பாடவேளைக் கட்டங்களைத் தொடுக</h3><div class="bchips">' + chips + '</div>' +
+        '<p class="small muted">அதே வகுப்புள்ள கட்டத்தை மீண்டும் தொட்டால் அழியும். மாற்றங்கள் தானாகச் சேமிக்கப்படும்.</p></section>' +
+        '<section class="ttwrap"><table class="ttgrid"><thead><tr><th></th>' + [1, 2, 3, 4, 5].map(function (d) { return '<th>' + TM.DAYS[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
+      for (var p = 1; p <= P; p++) {
+        h += '<tr><th>' + p + '</th>' + [1, 2, 3, 4, 5].map(function (d) {
+          var c = byId(st, (st.grid[d] || [])[p - 1]);
+          return '<td data-d="' + d + '" data-p="' + p + '"' + (c ? ' class="f" style="--cc:' + col(st, c) + '"' : '') + '>' + (c ? '<b>' + esc(short(c)) + '</b><span>' + esc(subj(c)) + '</span>' : '') + '</td>';
+        }).join('') + '</tr>';
+      }
+      h += '</tbody></table></section><section><div class="row"><label>நாளுக்குப் பாடவேளைகள்<select id="ppd">' + [['', 'தானாக (' + ppd(Object.assign({}, st, { ppd: 0 })) + ')'], ['7', '7 (சீர்திருத்தம் · 50 நிமி)'], ['8', '8 (40 நிமி)']].map(function (o) { return '<option value="' + o[0] + '"' + (String(st.ppd || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        '<a class="btn" href="#/today" style="text-decoration:none">📆 இன்றைய திரை →</a><button class="btn" id="clr">🧹 முழுவதும் அழி</button></div></section></div>';
+      env.app.querySelector('#ttb').innerHTML = h;
+      Array.prototype.forEach.call(env.app.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { brush = b.dataset.b || null; draw(); }; });
+      Array.prototype.forEach.call(env.app.querySelectorAll('td[data-d]'), function (td) {
+        td.onclick = function () {
+          var d = td.dataset.d, i = +td.dataset.p - 1, row = st.grid[d] = st.grid[d] || [];
+          while (row.length <= i) row.push(null);
+          row[i] = row[i] === brush ? null : brush;
+          syncTT(st); TM.save(st); draw();
+        };
+      });
+      $('#ppd').onchange = function (e) { st.ppd = +e.target.value || 0; TM.save(st); draw(); };
+      $('#clr').onclick = function () { if (confirm('முழு நேரசூசியையும் அழிக்கவா?')) { st.grid = {}; TM.save(st); draw(); } };
+    }
+    env.app.innerHTML = env.bar('நேரசூசி அட்டவணை', '<a class="ib" href="#/week/0">🗓 வாரம்</a>') + '<div id="ttb"></div>';
+    env.wireBar(); draw();
+  }
+  function summary(st, c) {
+    return [1, 2, 3, 4, 5].map(function (d) {
+      var ps = []; ((st.grid || {})[d] || []).forEach(function (x, i) { if (x === c.id) ps.push(i + 1); });
+      return ps.length ? TM.DAYS[d] + ' (' + ps.join(', ') + ')' : '';
+    }).filter(Boolean).join(' · ');
+  }
+  return { editor: editor, day: day, week: week, ppd: ppd, summary: summary, syncTT: syncTT };
+})();
