@@ -20,6 +20,17 @@ TERMS = [('முதல', 1), ('இரண்ட', 2), ('மூன்ற', 3)]
 ROMAN = {'ஐஐஐ': 'III', 'ஐஐ': 'II', 'ஐ': 'I'}   # «I» arrives as «ஐ» (Bamini)
 
 
+SYM = {'\uf02d': '−', '\uf02b': '+', '\uf0b8': '÷', '\uf0b4': '×', '\uf03d': '=', '\uf03e': '>', '\uf03c': '<', '\uf0a3': '≤', '\uf0b3': '≥',
+       '\uf0b0': '°', '\uf070': 'π', '\uf0d6': '√', '\uf0b1': '±', '\uf028': '(', '\uf029': ')', '\uf0ce': '∈', '\uf0c7': '∩', '\uf0c8': '∪'}
+_clean = clean
+
+
+def clean(s):   # Symbol-font private-use characters → real maths signs
+    s = _clean(s)
+    for k, v in SYM.items(): s = s.replace(k, v)
+    return re.sub(r'[\uf000-\uf0ff]', '', s)
+
+
 def pages(txt):
     P = PAGE.split(txt)
     return {int(P[i]): P[i + 1] for i in range(1, len(P), 2)}
@@ -103,7 +114,7 @@ def parse_chapter(body):
         los += items(m.group(1))
     guide = section(body, r'பாடத்தைத்? திட்டமிடுவதற்கான அறிவுறுத்தல்கள்\s*:', [r'கணிப்பீடும் மதிப்பீடும்'])
     inputs = section(guide, r'தர\s*உள்ளீடுகள்\s*:', [r'ஆசிரியருக்கான அறிவுறுத்தல்கள்', r'அறிவுறுத்தல்கள்\s*:'])
-    assess = section(body, r'கணிப்பீட்டு நியதிகள்\s*:', [r'கவனத்திற்கு', r'மேலதிக வளங்கள்', r'பாட அபிவிருத்தி'])
+    assess = section(body, r'கணிப்பீட்டு\s*நியதிகள்\s*:?', [r'கவனத்திற்கு', r'மேலதிக வளங்கள்', r'பாட அபிவிருத்தி'])
     dev = section(body, r'பாட அபிவிருத்தி', [r'கணிப்பீடும் மதிப்பீடும்', r'மேலதிக வளங்கள்'])
     g = clean(guide)
     return {
@@ -127,6 +138,8 @@ def main():
     if not order: sys.exit('கற்பித்தல் ஒழுங்கு அட்டவணை கிடைக்கவில்லை (பக். %d)' % a.order_page)
     blocks = chapter_blocks(pg, a.order_page + 1, max(pg))
     levels, miss = [], []
+    m = re.search(r'\d+', pg[a.order_page].strip()); off = a.order_page - int(m.group()) if m else 0   # PDF page − printed page
+    y = re.search(r'(19|20)\d\d', a.source); yr = ' (%s)' % y.group() if y else ''
     for term, no, title, lvls, per in order:
         b = blocks.get(no)
         c = parse_chapter(b[0]) if b else {'comp': '', 'comp_t': '', 'levels': [], 'intro': '', 'lo': [], 'guide': [], 'inputs': '', 'assess': []}
@@ -135,13 +148,13 @@ def main():
         got = [lt.get(x.lstrip('0'), '') for x in lvls]
         lvl_t = (' '.join(t for t in got if t) if len(lvls) == 1 else ' '.join(x + ': ' + t for x, t in zip(lvls, got) if t)).strip() or title
         comp = c['comp'] or (lvls[0].split('.')[0] + '.0' if lvls else '')
-        pp = 'ஆ.வ. (2017) பக். %d–%d' % (b[1] - 13, b[2] - 13) if b else 'ஆ.வ. – பக்கம் சரிபார்க்க'
+        pp = 'ஆ.வ.%s பக். %d–%d' % (yr, b[1] - off, b[2] - off) if b else 'ஆ.வ. – பக்கம் சரிபார்க்க'
         levels.append({'comp': comp, 'comp_t': c['comp_t'], 'lvl': ' / '.join(lvls), 'lvl_t': lvl_t,
                        'unit': 'பாடம் %02d – %s' % (no, title), 'periods': per, 'term': term, 'assess': '; '.join(c['assess'][:2]),
                        'tg': {'pages': pp, 'lo': c['lo'], 'guide': c['guide'], 'concepts': c['intro'], 'inputs': c['inputs'], 'assess': c['assess']}})
     pbt = [sum(l['periods'] for l in levels if l['term'] == t) for t in (1, 2, 3)]
-    meta = {'subject': a.subject, 'grade': a.grade, 'medium': 'தமிழ்', 'source': a.source + ' – கற்பித்தல் தொடரொழுங்கு (பக். %d)' % (a.order_page - 13),
-            'status': 'TG 2017 இலிருந்து முழு ஆண்டு; பாடம் = அலகு' + ('; TG பகுதி கிடைக்காதவை: ' + ', '.join(map(str, miss)) if miss else ''),
+    meta = {'subject': a.subject, 'grade': a.grade, 'medium': 'தமிழ்', 'source': a.source + ' – கற்பித்தல் தொடரொழுங்கு (பக். %d)' % (a.order_page - off),
+            'status': 'TG' + yr + ' இலிருந்து முழு ஆண்டு; பாடம் = அலகு' + ('; TG பகுதி கிடைக்காதவை: ' + ', '.join(map(str, miss)) if miss else ''),
             'periods_by_term': pbt, 'periods_total': sum(pbt)}
     json.dump({'meta': meta, 'levels': levels}, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('%d பாடங்கள் · %s = %d பாடவேளைகள் · TG பகுதி இல்லாதவை: %s' % (len(levels), pbt, sum(pbt), miss or '—'))
