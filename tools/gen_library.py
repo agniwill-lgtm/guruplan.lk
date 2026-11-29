@@ -8,7 +8,7 @@ Runs on the teacher-admin's own computer (Python 3.8+, no extra packages), overn
      and re-asked up to 2 times with the problems listed. Accepted lessons are saved at once, so a stopped run
      (daily quota, power cut) simply continues next time.
 
-usage (Windows):  py gen_library.py g08-sci            (all 148 periods)
+usage (Windows):  py gen_library.py g08-sci            (all 148 periods; 4 levels at a time, --workers N)
                   py gen_library.py g08-sci --only 3.5 --limit 3     (a small trial)
                   py gen_library.py g08-sci --check  (validate saved files only, no AI)
                   py gen_library.py --models          (list models this key can use)
@@ -17,7 +17,8 @@ data: scheme + rules are read from --repo (a local clone) or downloaded from the
 out:  --out DIR (default: <repo>/data/lessons/<scheme> with --repo, else ./GuruPlan_library/<scheme>):
       <lvl>.json (GuruPlan JSON, one file per competency level), _outline/<lvl>.json, _log.jsonl, _review.md
 """
-import argparse, json, os, random, re, sys, time, urllib.error, urllib.request
+import argparse, json, os, random, re, sys, threading, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 LIVE = 'https://agniwill-lgtm.github.io/guruplan.lk/'
 API = 'https://generativelanguage.googleapis.com/v1beta/'
@@ -31,6 +32,10 @@ for s in (sys.stdout, sys.stderr):
 
 
 class QuotaDay(Exception): pass
+
+
+STOP = threading.Event()   # set on daily quota / --limit: every worker stops after its current call
+LOGLOCK = threading.Lock()
 
 
 # ---------- data ----------
@@ -146,22 +151,26 @@ def pick_models(key):
         m = re.search(r'gemini-(\d+)(?:\.(\d+))?', n); return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
     try: names = [m['name'].split('/')[-1] for m in list_models(key)]
     except urllib.error.HTTPError as e: raise RuntimeError('model பட்டியல் HTTP %d: %s' % (e.code, e.read().decode('utf-8', 'replace')[:400]))
-    ok = [n for n in names if 'flash' in n and not re.search(r'image|audio|tts|live|exp|embedding|thinking', n)]
+    ok = [n for n in names if 'flash' in n and not re.search(r'lite|image|audio|tts|live|exp|embedding|thinking', n)]  # lite: weaker Tamil
     if not ok: sys.exit('பொருத்தமான Gemini flash model கிடைக்கவில்லை – --models ஓட்டி, --model இல் ஒன்றைத் தருக.')
-    ok.sort(key=lambda n: ('lite' not in n, 'preview' not in n, ver(n), '-latest' not in n, -len(n)), reverse=True)
+    ok.sort(key=lambda n: ('preview' not in n, ver(n), '-latest' not in n, -len(n)), reverse=True)
     return ok
 
 
 class Gemini:
+    """thread-safe: requests start at most rpm per minute; on «model unavailable» or «daily quota» the shared model moves on."""
     def __init__(self, key, models, rpm):
         self.key, self.models, self.gap, self.last, self.calls = key, list(models), 60.0 / max(rpm, 1), 0.0, 0
-        self.model = self.models[0]
+        self.model, self.lock = self.models[0], threading.Lock()
 
-    def next_model(self, why):
-        print('   … model %s பயன்படாது (%s)' % (self.model, why[:120]))
-        self.models.pop(0)
-        if not self.models: raise RuntimeError('எந்த model உம் வேலை செய்யவில்லை: ' + why[:300])
-        self.model = self.models[0]; print('   … மாற்று model:', self.model)
+    def next_model(self, failed, why):
+        with self.lock:
+            if self.model is None: raise QuotaDay('எல்லா model களும் முடிந்தன')
+            if self.model != failed: return            # another worker already switched
+            print('\n   … model %s: %s' % (failed, why[:120]))
+            self.models.pop(0)
+            if not self.models: self.model = None; raise QuotaDay('எல்லா model களும் முடிந்தன: ' + why[:300])
+            self.model = self.models[0]; print('   … இனி model:', self.model)
 
     def ask(self, prompt, json_out=True):
         body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
@@ -170,29 +179,33 @@ class Gemini:
         attempt = 0
         while attempt < 6:
             attempt += 1
-            wait = self.last + self.gap - time.time()
+            if STOP.is_set(): raise QuotaDay('நிறுத்தப்பட்டது')
+            with self.lock:
+                wait = self.last + self.gap - time.time()
+                self.last = max(time.time(), self.last + self.gap); self.calls += 1
+                model = self.model
+            if model is None: raise QuotaDay('எல்லா model களும் முடிந்தன')
             if wait > 0: time.sleep(wait)
-            self.last = time.time(); self.calls += 1
             try:
-                d = http(API + 'models/' + self.model + ':generateContent', self.key, body)
+                d = http(API + 'models/' + model + ':generateContent', self.key, body)
                 c = (d.get('candidates') or [{}])[0]
                 txt = ''.join(p.get('text', '') for p in (c.get('content') or {}).get('parts', []) if not p.get('thought'))
                 if not txt: raise RuntimeError('வெற்றுப் பதில் (' + str(c.get('finishReason') or d.get('promptFeedback')) + ')')
-                return txt, c.get('finishReason', '')
+                return txt, c.get('finishReason', ''), model
             except urllib.error.HTTPError as e:
                 msg = e.read().decode('utf-8', 'replace')
                 if e.code in (400, 403, 404) and re.search(r'not found|not supported|is not available|no longer|deprecated|permission', msg, re.I) and 'API key' not in msg:
-                    self.next_model('HTTP %d' % e.code); attempt = 0; continue
+                    self.next_model(model, 'கிடைக்கவில்லை (HTTP %d)' % e.code); attempt = 0; continue
                 if e.code == 429:
-                    if re.search(r'limit:\s*0\b', msg): self.next_model('Free tier இல் இல்லை'); attempt = 0; continue
-                    if re.search(r'PerDay|per day|RequestsPerDay|daily', msg, re.I): raise QuotaDay(msg[:300])
-                    m = re.search(r'"retryDelay":\s*"(\d+)', msg); s = int(m.group(1)) + 2 if m else 60
-                    print('   … வேக வரம்பு – %d வினாடி காத்திருப்பு' % s); time.sleep(s); continue
+                    if re.search(r'limit:\s*0\b', msg): self.next_model(model, 'Free tier இல் இல்லை'); attempt = 0; continue
+                    if re.search(r'PerDay|per day|RequestsPerDay|daily', msg, re.I): self.next_model(model, 'இன்றைய வரம்பு முடிந்தது'); attempt = 0; continue
+                    m = re.search(r'"retryDelay":\s*"(\d+)', msg); sec = int(m.group(1)) + 2 if m else 60
+                    print('\n   … வேக வரம்பு – %d வினாடி காத்திருப்பு' % sec); time.sleep(sec); continue
                 if e.code in (500, 502, 503, 504):
                     time.sleep(20 * attempt); continue
                 raise RuntimeError('HTTP %d: %s' % (e.code, msg[:400]))
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                print('   … இணைப்புப் பிழை (%s) – மீள முயல்கிறது' % e); time.sleep(30 * attempt)
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+                print('\n   … இணைப்புப் பிழை (%s) – மீள முயல்கிறது' % e); time.sleep(30 * attempt)
         raise RuntimeError('பல முயற்சிகளின் பின்னும் பதில் இல்லை')
 
 
@@ -255,7 +268,7 @@ def load_json(path, default):
 
 def log(out, **kw):
     kw['t'] = time.strftime('%Y-%m-%d %H:%M:%S')
-    with open(os.path.join(out, '_log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(kw, ensure_ascii=False) + '\n')
+    with LOGLOCK, open(os.path.join(out, '_log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(kw, ensure_ascii=False) + '\n')
 
 
 def review(out, scheme_id, levels, pmin, share):
@@ -283,6 +296,7 @@ def main():
     ap.add_argument('--limit', type=int, default=0, help='stop after this many new lessons')
     ap.add_argument('--model', help='Gemini model (default: newest flash this key can use)')
     ap.add_argument('--rpm', type=float, default=8, help='max requests per minute (free tier: keep ≤ 8)')
+    ap.add_argument('--workers', type=int, default=4, help='competency levels generated at the same time')
     ap.add_argument('--year', type=int, default=2027)
     ap.add_argument('--review', type=float, default=0.10, help='share of lessons sampled for teacher review')
     ap.add_argument('--key-file')
@@ -315,76 +329,93 @@ def main():
         n, r = review(out, a.scheme, levels, pmin, a.review)
         print('சரிபார்ப்பு: %d பாடக்குறிப்புகள், மீளாய்வுக்கு %d → _review.md' % (n, r)); return
 
-    ai = None
-    made = failed = 0
-    try:
-        if not a.dry:
-            ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
-            print('Model:', ai.model, '(மாற்று: %s)' % ', '.join(ai.models[1:4]) if len(ai.models) > 1 else '')
-        for l in todo:
-            comp, comp_t = comp_of(levels, l)
-            term = int(l.get('term') or 1) - 1
-            meta = {'subject': m0['subject'], 'grade': m0['grade'], 'year': str(a.year), 'term': TERM_NAMES[term], 'medium': 'தமிழ்', 'period_min': pmin,
-                    'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
-            fpath, opath = os.path.join(out, slug(l['lvl']) + '.json'), os.path.join(out, '_outline', slug(l['lvl']) + '.json')
-            doc = load_json(fpath, {'meta': meta, 'lessons': []})
-            have = {int(L['n']) for L in doc['lessons']}
-            N = int(l['periods'])
-            if len(have) >= N: continue
-            outline = load_json(opath, None)
-            if a.dry:
-                print(outline_prompt(m0, l, comp, comp_t)[:1500], '\n…\n'); print(lesson_prompt(meta, l, comp, comp_t, 1, outline or [], pmin, '[rules-full.txt]')[:3000]); return
+    if a.dry:
+        l = todo[0]; comp, comp_t = comp_of(levels, l)
+        meta = {'grade': m0['grade'], 'subject': m0['subject'], 'year': str(a.year), 'term': TERM_NAMES[int(l.get('term') or 1) - 1]}
+        print(outline_prompt(m0, l, comp, comp_t)[:1500], '\n…\n'); print(lesson_prompt(meta, l, comp, comp_t, 1, [], pmin, '[rules-full.txt]')[:3000]); return
+    ai, st = None, {'made': 0, 'failed': 0, 'stop': ''}
+    cnt = threading.Lock()
+
+    def say(*x):
+        with LOGLOCK: print(*x, flush=True)
+
+    def level(l):
+        comp, comp_t = comp_of(levels, l)
+        term = int(l.get('term') or 1) - 1
+        meta = {'subject': m0['subject'], 'grade': m0['grade'], 'year': str(a.year), 'term': TERM_NAMES[term], 'medium': 'தமிழ்', 'period_min': pmin,
+                'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
+        fpath, opath = os.path.join(out, slug(l['lvl']) + '.json'), os.path.join(out, '_outline', slug(l['lvl']) + '.json')
+        doc = load_json(fpath, {'meta': meta, 'lessons': []})
+        have = {int(L['n']) for L in doc['lessons']}
+        N = int(l['periods'])
+        if len(have) >= N or STOP.is_set(): return
+        outline = load_json(opath, None)
+        if not outline:
+            say('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
+            for _ in range(3):
+                try:
+                    txt, _fr, mdl = ai.ask(outline_prompt(m0, l, comp, comp_t))
+                    o = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])['periods']
+                    if len(o) == N: outline = o; log(out, lvl=l['lvl'], outline_model=mdl); break
+                    say('   … %s: %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (l['lvl'], len(o), N))
+                except (ValueError, KeyError) as e: say('   … %s outline பிழை: %s' % (l['lvl'], e))
             if not outline:
-                print('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
-                for _ in range(3):
-                    try:
-                        txt, _fr = ai.ask(outline_prompt(m0, l, comp, comp_t))
-                        log(out, lvl=l['lvl'], outline_model=ai.model)
-                        o = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])['periods']
-                        if len(o) == N: outline = o; break
-                        print('   … %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (len(o), N))
-                    except (ValueError, KeyError) as e: print('   … outline பிழை:', e)
-                if not outline: log(out, lvl=l['lvl'], err='outline'); failed += 1; continue
-                save_json(opath, outline)
-            for n in range(1, N + 1):
-                if n in have: continue
-                if a.limit and made >= a.limit: raise StopIteration
-                print('  • %s பா.வே. %d/%d … ' % (l['lvl'], n, N), end='', flush=True)
-                problems, best = None, None
-                for tryno in range(3):
-                    try:
-                        txt, fr = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems))
-                        j = parse(txt)
-                        L = fix(j['lessons'][0], meta, l, comp, comp_t, n)
-                        w = check(L, pmin)
-                        if fr == 'MAX_TOKENS': w.append('பதில் வெட்டப்பட்டது (MAX_TOKENS)')
-                    except (ValueError, KeyError, IndexError, TypeError) as e:
-                        L, w = None, ['JSON பிழை: %s' % e]
-                    hard = [x for x in w if HARD.search(x)]
-                    if L and (best is None or len(hard) < len(best[1])): best = (L, hard, w)
-                    if L and not hard: break
-                    problems = w
-                if not best:
-                    print('✗'); log(out, lvl=l['lvl'], n=n, err=problems); failed += 1; continue
-                L, hard, w = best
-                if w: L['_warn'] = w
-                else: L.pop('_warn', None)
-                doc['meta'] = meta
-                doc['lessons'] = sorted([x for x in doc['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n']))
-                save_json(fpath, doc); made += 1
-                log(out, lvl=l['lvl'], n=n, ok=True, warn=w, calls=ai.calls)
-                print('✓' if not w else '✓ (%d குறிப்பு)' % len(w))
-    except StopIteration:
-        print('--limit அடைந்தது.')
-    except QuotaDay as e:
-        print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை இதே கட்டளையை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'); log(out, quota=str(e)[:200])
+                log(out, lvl=l['lvl'], err='outline')
+                with cnt: st['failed'] += 1
+                return
+            save_json(opath, outline)
+        for n in range(1, N + 1):
+            if n in have: continue
+            with cnt:
+                if STOP.is_set(): return
+                if a.limit and st['made'] >= a.limit: st['stop'] = '--limit அடைந்தது.'; STOP.set(); return
+            problems, best, mdl = None, None, ''
+            for tryno in range(3):
+                try:
+                    txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems))
+                    L = fix(parse(txt)['lessons'][0], meta, l, comp, comp_t, n)
+                    w = check(L, pmin)
+                    if fr == 'MAX_TOKENS': w.append('பதில் வெட்டப்பட்டது (MAX_TOKENS)')
+                except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
+                    L, w = None, ['JSON பிழை: %s' % e]
+                hard = [x for x in w if HARD.search(x)]
+                if L and (best is None or len(hard) < len(best[1])): best = (L, hard, w)
+                if L and not hard: break
+                problems = w
+            if not best:
+                say('  ✗ %s பா.வே. %d/%d' % (l['lvl'], n, N)); log(out, lvl=l['lvl'], n=n, err=problems)
+                with cnt: st['failed'] += 1
+                continue
+            L, hard, w = best
+            if w: L['_warn'] = w
+            else: L.pop('_warn', None)
+            doc['meta'] = meta
+            doc['lessons'] = sorted([x for x in doc['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n']))
+            save_json(fpath, doc)
+            with cnt: st['made'] += 1; k = st['made']
+            log(out, lvl=l['lvl'], n=n, ok=True, warn=w, model=mdl)
+            say('  ✓ %s பா.வே. %d/%d%s  [இம்முறை %d]' % (l['lvl'], n, N, ' (%d குறிப்பு)' % len(w) if w else '', k))
+
+    try:
+        ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
+        print('Model:', ai.model, ('(அடுத்து: %s)' % ', '.join(ai.models[1:4])) if len(ai.models) > 1 else '', '· ஒரே நேரத்தில்', a.workers)
+        with ThreadPoolExecutor(max_workers=max(1, a.workers)) as ex:
+            futs = [ex.submit(level, l) for l in todo]
+            for f in futs:
+                try: f.result()
+                except QuotaDay as e:
+                    if not st['stop']: st['stop'] = '\nஇன்றைய Gemini வரம்பு (எல்லா model களிலும்) முடிந்தது – நாளை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'; log(out, quota=str(e)[:200])
+                    STOP.set()
+        if st['stop']: print(st['stop'])
     except KeyboardInterrupt:
-        print('\nநிறுத்தப்பட்டது – மீண்டும் ஓட்டினால் தொடரும்.')
+        STOP.set(); print('\nநிறுத்தப்பட்டது – மீண்டும் ஓட்டினால் தொடரும்.')
     except Exception as e:
+        STOP.set()
         import traceback
         with open(os.path.join(out, '_error.txt'), 'w', encoding='utf-8') as f:
             f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' · model ' + (ai.model if ai else '-') + '\n' + traceback.format_exc())
         print('\nபிழை: %s\n(விபரம்: %s – Claude இடம் «done» என்க)' % (e, os.path.join(out, '_error.txt')))
+    made, failed = st['made'], st['failed']
     n, r = review(out, a.scheme, levels, pmin, a.review)
     print('\nஇம்முறை: %d புதியவை, %d தோல்வி · மொத்தம் %d / %d · மீளாய்வுக்கு %d → %s' % (made, failed, n, sum(int(l['periods']) for l in levels), r, os.path.join(out, '_review.md')))
 
