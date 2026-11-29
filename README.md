@@ -14,7 +14,7 @@ Live: https://agniwill-lgtm.github.io/guruplan.lk/
 | `js/term.js` | settings, reform-grade period length (40/50), timetable, holidays, period allocation, A3 term plan |
 | `js/qr.js` | QR encoder (Kazuhiko Arase, MIT) |
 | `data/library.json` | index of lesson JSON files and syllabus schemes shipped with the app |
-| `data/lessons/*.json` | lesson plans – GuruPlan JSON v1.2 (Gemini skill output) |
+| `data/lessons/<scheme>/<lvl>.json` | library lesson plans – GuruPlan JSON v1.2, one file per competency level (made by `tools/gen_library.py`) |
 | `data/schemes/*.json` | syllabus packs: competency levels + periods per grade/subject |
 | `data/images/index.json` | picture bank `{ "sci-drum": {"src": "data/images/sci-drum.svg", "labels": {"A": [x%, y%]}} }` |
 | `data/resources.json` | resource links for the QR page `{ "08/sci/3.5": [{"t": "...", "url": "..."}] }` |

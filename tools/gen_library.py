@@ -351,6 +351,7 @@ def main():
         if len(have) >= N or STOP.is_set(): return
         outline = load_json(opath, None)
         if not outline:
+            if STOP.is_set(): return
             say('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
             for _ in range(3):
                 try:
@@ -359,6 +360,7 @@ def main():
                     if len(o) == N: outline = o; log(out, lvl=l['lvl'], outline_model=mdl); break
                     say('   … %s: %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (l['lvl'], len(o), N))
                 except (ValueError, KeyError) as e: say('   … %s outline பிழை: %s' % (l['lvl'], e))
+            if not outline and STOP.is_set(): return
             if not outline:
                 log(out, lvl=l['lvl'], err='outline')
                 with cnt: st['failed'] += 1
