@@ -62,7 +62,8 @@ def comp_of(levels, l):
 
 def tg_block(l):
     tg = l.get('tg') or {}
-    out = ['--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.get('pages', 'ஆ.வ.') + ') – இதையே மூலமாகக் கொள்க ---']
+    out = ['--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.get('pages', 'ஆ.வ.') + ') – இதையே மூலமாகக் கொள்க ---',
+           '(PDF இலிருந்து எடுத்த உரை: ஆங்கில எழுத்துகள், கணிதக் குறியீடுகள், பின்னங்கள் சிதைந்திருக்கலாம் – எ.கா. «ய» = a, «ஐ» = I; பொருளுக்கேற்பச் சரியாக $…$ LaTeX இல் எழுதுக.)']
     if tg.get('lo'): out += ['கற்றல் பேறுகள் (முழு மட்டத்துக்கு):'] + ['- ' + x for x in tg['lo']]
     if tg.get('guide'): out += ['பாடத்திட்டமிடலுக்கான அறிவுறுத்தல்கள்:'] + ['- ' + x for x in tg['guide']]
     if tg.get('concepts'): out.append('முக்கிய எண்ணக்கருக்கள்: ' + tg['concepts'].strip())
@@ -479,9 +480,11 @@ def main():
             f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' · model ' + (ai.model if ai else '-') + '\n' + traceback.format_exc())
         print('\nபிழை: %s\n(விபரம்: %s – Claude இடம் «done» என்க)' % (e, os.path.join(out, '_error.txt')))
     made, failed = st['made'], st['failed']
+    quota = 'வரம்பு' in (st.get('stop') or '')
     n, r = review(out, a.scheme, levels, pmin, a.review)
     print('\nஇம்முறை: %d புதியவை, %d தோல்வி · மொத்தம் %d / %d · மீளாய்வுக்கு %d → %s' % (made, failed, n, sum(int(l['periods']) for l in levels), r, os.path.join(out, '_review.md')))
+    if quota: return 3   # .bat: stop the queue, try again tomorrow
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main() or 0)
