@@ -294,3 +294,5 @@ table.ob-sum { width: 100%; border-collapse: collapse; background: #fff; border-
 .wc b { display: block; } .wc span { color: var(--mut); } .wc.m-s { opacity: .55; } .wc.m-d b { color: #1f7a42; }
 body.bw .wc, body.bw .dy { border-left-color: #000; }
 @media print { .wkdoc { margin: 0; padding: 0; max-width: none; } .wc { background: none; } }
+
+.samples { margin-top: .6rem; } .samples summary { cursor: pointer; color: var(--mut); padding: .6rem .2rem; } .samples .card { margin-top: .5rem; opacity: .85; }

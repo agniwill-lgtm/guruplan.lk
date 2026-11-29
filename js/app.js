@@ -127,11 +127,19 @@
     wireBar(); $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function () { list(kind); }); };
     allLessons().then(function (items) {
       if (!items.length) { $('#list').innerHTML = '<p class="muted">பாடக்குறிப்புகள் இல்லை. 📋 ஒட்டு அல்லது 📁 திற மூலம் Gemini JSON ஐச் சேர்க்க.</p>'; return; }
-      $('#list').innerHTML = items.map(function (x) {
+      function card(x) {
         var L = x.L, m = x.meta;
         return '<div class="card"><a href="#/' + kind + '/' + encodeURIComponent(x.key) + '"><b>' + esc(L.topic_short || L.topic) + '</b><span>தரம் ' + esc(m.grade) + ' · ' + esc(m.subject) + ' · மட்டம் ' + esc(L.lvl) + ' · பா.வே. ' + pad(L.n) + '</span>' +
           '<small>' + esc(L.unit_name || '') + (x.mine ? ' · 📁 ' + esc(x.file) : ' · நூலகம்') + '</small></a>' + (x.mine ? '<button class="del" data-f="' + x.fid + '" title="நீக்கு">✕</button>' : '') + '</div>';
-      }).join('');
+      }
+      // only the teacher's own grades/subjects up front; the built-in samples (Grade 8 Science) go in a folded section
+      var has = (st.classes || []).length, mineCls = function (x) { return classesFor(x.meta).length > 0; };
+      var top = items.filter(function (x) { return x.mine || !has || mineCls(x); }), rest = items.filter(function (x) { return top.indexOf(x) < 0; });
+      var h = top.map(card).join('');
+      if (!top.length) h = '<div class="card off"><b>உங்கள் வகுப்புகளுக்கு (' + esc((st.classes || []).map(TM.className).join(', ')) + ') இன்னும் பாடக்குறிப்புகள் இல்லை.</b>' +
+        '<small>«✨ புதிய பாடக்குறிப்பு» மூலம் உருவாக்கி, Gemini பதிலை 📋 ஒட்டுக. நூலகம் படிப்படியாகச் சேர்க்கப்படும்.</small></div><a class="bigbtn" href="#/plan" style="text-decoration:none;text-align:center">✨ புதிய பாடக்குறிப்பு உருவாக்கு</a>';
+      if (rest.length) h += '<details class="samples"><summary>மாதிரிப் பாடக்குறிப்புகள் (' + rest.length + ') – app எப்படி இருக்கும் எனப் பார்க்க மட்டும்</summary>' + rest.map(card).join('') + '</details>';
+      $('#list').innerHTML = h;
       Array.prototype.forEach.call(document.querySelectorAll('.del'), function (b) {
         b.onclick = function () { if (!confirm('இந்தக் கோப்பை நீக்கவா?')) return; var f = myFiles(); delete f[b.dataset.f]; saveFiles(f); list(kind); };
       });
