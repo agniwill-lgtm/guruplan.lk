@@ -8,7 +8,7 @@ Runs on the teacher-admin's own computer (Python 3.8+, no extra packages), overn
      and re-asked up to 2 times with the problems listed. Accepted lessons are saved at once, so a stopped run
      (daily quota, power cut) simply continues next time.
 
-usage (Windows):  py gen_library.py g08-sci            (all 148 periods; 4 levels at a time, --workers N)
+usage (Windows):  py gen_library.py g08-sci            (all 148 periods; 4 levels at a time --workers, 4 lessons per request --per-call)
                   py gen_library.py g08-sci --only 3.5 --limit 3     (a small trial)
                   py gen_library.py g08-sci --check  (validate saved files only, no AI)
                   py gen_library.py --models          (list models this key can use)
@@ -87,10 +87,12 @@ def outline_prompt(meta, l, comp, comp_t):
     ])
 
 
-def lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems=None):
+def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None):
+    """ns = one period number or a list of consecutive periods (several lessons in one call: the free tier counts calls, not lessons)."""
+    ns = [ns] if isinstance(ns, int) else list(ns)
     total = int(l['periods'])
     o = {int(p.get('n', i + 1)): p for i, p in enumerate(outline)}
-    cur = o.get(n, {})
+    many = len(ns) > 1
     lines = [
         'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.', '',
         'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும். இது GuruPlan நூலகத்தின் அடிப்படைப் பாடக்குறிப்பு – எந்த ஆசிரியரும் பயன்படுத்தக்கூடியதாக, திகதி இல்லாமல்.', '',
@@ -100,22 +102,26 @@ def lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems=None)
         '• தேர்ச்சி மட்டம்: ' + l['lvl'] + ' – ' + l.get('lvl_t', ''),
     ]
     if l.get('unit'): lines.append('• அலகு / பாடப்பரப்பு: ' + l['unit'])
+    nl = ', '.join(str(n) for n in ns)
     lines += [
-        '• பாடவேளை: ' + str(n) + ' (மொத்தம் ' + str(total) + ' பாடவேளைகளில்) → "lessons" இல் 1 பொருள், "n" = ' + str(n),
-        '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
+        ('• பாடவேளைகள்: ' + nl + ' (மொத்தம் ' + str(total) + ' பாடவேளைகளில்) → "lessons" இல் சரியாக ' + str(len(ns)) + ' பொருள்கள், வரிசையாக "n" = ' + nl + '; ஒவ்வொன்றும் முழுமையான தனிப் பாடக்குறிப்பு (எல்லாப் புலங்களும், சொந்தப் பயிற்சித் தாளும் விடைக் குறிப்பும்)')
+        if many else ('• பாடவேளை: ' + nl + ' (மொத்தம் ' + str(total) + ' பாடவேளைகளில்) → "lessons" இல் 1 பொருள், "n" = ' + nl),
+        '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (ஒவ்வொரு பாடக்குறிப்பிலும் படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
         '• "date_s", "day" வெறுமையாக ("") விடுக.',
-        '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; முறைகளையும் நுட்பங்களையும் TG அறிவுறுத்தல்களுக்கும் இப் பாடப்பரப்புக்கும் ஏற்பத் தெரிக.',
+        '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; முறைகளையும் நுட்பங்களையும் TG அறிவுறுத்தல்களுக்கும் இப் பாடப்பரப்புக்கும் ஏற்பத் தெரிக' + ('; பாடவேளைகளுக்கிடையே முறைகளை வேறுபடுத்துக.' if many else '.'),
         '', '--- பாடவேளைத் திட்டம் (இம் மட்டம் முழுவதும்) ---',
     ]
     for k in sorted(o):
         p = o[k]
-        lines.append(('► ' if k == n else '  ') + 'பா.வே. ' + str(k) + ': ' + p.get('topic', '') + (' — ' + p.get('focus', '') if k == n else ''))
-    lines += ['இப் பாடவேளை (► ' + str(n) + '): ' + cur.get('topic', '') + '. எண்ணக்கருக்கள்: ' + cur.get('focus', '') + '. பிரதான செயற்பாடு: ' + cur.get('activity', '') + '.',
-              'முந்திய பாடவேளைகளின் உள்ளடக்கத்தை மீண்டும் கற்பிக்க வேண்டாம் (பாடப் பிரவேசத்தில் சுருக்கமான தொடர்பு மட்டும்); அடுத்த பாடவேளைகளுக்குரியதை எழுத வேண்டாம்.',
+        lines.append(('► ' if k in ns else '  ') + 'பா.வே. ' + str(k) + ': ' + p.get('topic', '') + (' — ' + p.get('focus', '') if k in ns else ''))
+    for n in ns:
+        cur = o.get(n, {})
+        lines.append('பா.வே. ' + str(n) + ' (►): ' + cur.get('topic', '') + '. எண்ணக்கருக்கள்: ' + cur.get('focus', '') + '. பிரதான செயற்பாடு: ' + cur.get('activity', '') + '.')
+    lines += ['ஒவ்வொரு பாடவேளையும் தனக்குரிய பாடப்பரப்பை மட்டும் கற்பிக்கும்; முந்திய பாடவேளைகளின் உள்ளடக்கத்தை மீண்டும் கற்பிக்க வேண்டாம் (பாடப் பிரவேசத்தில் சுருக்கமான தொடர்பு மட்டும்); அடுத்த பாடவேளைகளுக்குரியதை எழுத வேண்டாம்.',
               '', tg_block(l), '']
     if problems:
         lines += ['!!! முந்திய பதிலில் இப் பிழைகள் இருந்தன – திருத்தி முழு JSON ஐயும் மீண்டும் தருக:'] + ['- ' + p for p in problems] + ['']
-    lines += ['ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[{...}]}) – வேறு உரை வேண்டாம்.', '', rules]
+    lines += ['ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[{...}' + (', …' if many else '') + ']}) – வேறு உரை வேண்டாம்.', '', rules]
     return '\n'.join(x for x in lines if x is not None)
 
 
@@ -174,7 +180,7 @@ class Gemini:
 
     def ask(self, prompt, json_out=True):
         body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
-                'generationConfig': {'temperature': 0.5, 'maxOutputTokens': 32768}}
+                'generationConfig': {'temperature': 0.5, 'maxOutputTokens': 65536}}
         if json_out: body['generationConfig']['responseMimeType'] = 'application/json'
         attempt = 0
         while attempt < 6:
@@ -221,6 +227,20 @@ def parse(txt):
     if 'lessons' not in j and 'steps' in j: j = {'meta': j.get('meta', {}), 'lessons': [j]}
     if not j.get('lessons'): raise ValueError('"lessons" இல்லை')
     return j
+
+
+def salvage(txt):
+    """complete lesson objects from a cut-off reply: {"meta":…,"lessons":[{…},{…},{… (cut)"""
+    i = txt.find('"lessons"'); i = txt.find('[', i) if i >= 0 else -1
+    out, dec = [], json.JSONDecoder()
+    while i >= 0:
+        j = txt.find('{', i + 1)
+        if j < 0: break
+        try: obj, end = dec.raw_decode(txt, j)
+        except ValueError: break
+        if isinstance(obj, dict): out.append(obj)
+        i = end
+    return out
 
 
 def check(L, pmin):
@@ -297,6 +317,7 @@ def main():
     ap.add_argument('--model', help='Gemini model (default: newest flash this key can use)')
     ap.add_argument('--rpm', type=float, default=8, help='max requests per minute (free tier: keep ≤ 8)')
     ap.add_argument('--workers', type=int, default=4, help='competency levels generated at the same time')
+    ap.add_argument('--per-call', type=int, default=4, help='lessons asked in one request (free tier counts requests); failures are re-asked one by one')
     ap.add_argument('--year', type=int, default=2027)
     ap.add_argument('--review', type=float, default=0.10, help='share of lessons sampled for teacher review')
     ap.add_argument('--key-file')
@@ -332,7 +353,7 @@ def main():
     if a.dry:
         l = todo[0]; comp, comp_t = comp_of(levels, l)
         meta = {'grade': m0['grade'], 'subject': m0['subject'], 'year': str(a.year), 'term': TERM_NAMES[int(l.get('term') or 1) - 1]}
-        print(outline_prompt(m0, l, comp, comp_t)[:1500], '\n…\n'); print(lesson_prompt(meta, l, comp, comp_t, 1, [], pmin, '[rules-full.txt]')[:3000]); return
+        print(outline_prompt(m0, l, comp, comp_t)[:1500], '\n…\n'); print(lesson_prompt(meta, l, comp, comp_t, list(range(1, min(a.per_call, int(l['periods'])) + 1)), [], pmin, '[rules-full.txt]')[:3000]); return
     ai, st = None, {'made': 0, 'failed': 0, 'stop': ''}
     cnt = threading.Lock()
 
@@ -346,6 +367,7 @@ def main():
                 'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
         fpath, opath = os.path.join(out, slug(l['lvl']) + '.json'), os.path.join(out, '_outline', slug(l['lvl']) + '.json')
         doc = load_json(fpath, {'meta': meta, 'lessons': []})
+        dlock = threading.Lock()
         have = {int(L['n']) for L in doc['lessons']}
         N = int(l['periods'])
         if len(have) >= N or STOP.is_set(): return
@@ -366,11 +388,58 @@ def main():
                 with cnt: st['failed'] += 1
                 return
             save_json(opath, outline)
-        for n in range(1, N + 1):
-            if n in have: continue
+        def save(n, L, w, mdl):
+            if w: L['_warn'] = w
+            else: L.pop('_warn', None)
+            with dlock:
+                doc['meta'] = meta
+                doc['lessons'] = sorted([x for x in doc['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n']))
+                save_json(fpath, doc)
+            with cnt: st['made'] += 1; k = st['made']
+            log(out, lvl=l['lvl'], n=n, ok=True, warn=w, model=mdl)
+            say('  ✓ %s பா.வே. %d/%d%s  [இம்முறை %d]' % (l['lvl'], n, N, ' (%d குறிப்பு)' % len(w) if w else '', k))
+
+        def budget(k):  # how many more lessons --limit allows (None = no limit); False = stop
             with cnt:
-                if STOP.is_set(): return
-                if a.limit and st['made'] >= a.limit: st['stop'] = '--limit அடைந்தது.'; STOP.set(); return
+                if STOP.is_set(): return False
+                if a.limit and st['made'] >= a.limit: st['stop'] = '--limit அடைந்தது.'; STOP.set(); return False
+                return min(k, a.limit - st['made']) if a.limit else k
+
+        todo_n = [n for n in range(1, N + 1) if n not in have]
+        retry = []
+        K = max(1, a.per_call)
+        i = 0
+        while i < len(todo_n):
+            k = budget(K)
+            if k is False: return
+            chunk = todo_n[i:i + k]; i += len(chunk)
+            if len(chunk) == 1: retry += chunk; continue
+            got = {}
+            try:
+                txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, chunk, outline, pmin, rules))
+                try: ls = parse(txt)['lessons']
+                except ValueError:
+                    ls = salvage(txt)
+                    if not ls: raise
+                    say('   … %s: வெட்டப்பட்ட பதிலிலிருந்து %d காப்பாற்றப்பட்டன' % (l['lvl'], len(ls)))
+                for j, L in enumerate(ls):
+                    try: n = int(L.get('n') or 0)
+                    except (TypeError, ValueError): n = 0
+                    if n not in chunk and j < len(chunk): n = chunk[j]
+                    if n in chunk and n not in got: got[n] = L
+            except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
+                say('   … %s பா.வே. %s: கூட்டுப் பதில் பிழை (%s) – தனித்தனியாக' % (l['lvl'], ', '.join(map(str, chunk)), str(e)[:60]))
+            for n in chunk:
+                L = got.get(n)
+                if L is None: retry.append(n); continue
+                try:
+                    L = fix(L, meta, l, comp, comp_t, n); w = check(L, pmin)
+                except (KeyError, TypeError, AttributeError, ValueError):
+                    retry.append(n); continue
+                if [x for x in w if HARD.search(x)]: retry.append(n); continue
+                save(n, L, w, mdl)
+        for n in retry:
+            if budget(1) is False: return
             problems, best, mdl = None, None, ''
             for tryno in range(3):
                 try:
@@ -388,15 +457,7 @@ def main():
                 say('  ✗ %s பா.வே. %d/%d' % (l['lvl'], n, N)); log(out, lvl=l['lvl'], n=n, err=problems)
                 with cnt: st['failed'] += 1
                 continue
-            L, hard, w = best
-            if w: L['_warn'] = w
-            else: L.pop('_warn', None)
-            doc['meta'] = meta
-            doc['lessons'] = sorted([x for x in doc['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n']))
-            save_json(fpath, doc)
-            with cnt: st['made'] += 1; k = st['made']
-            log(out, lvl=l['lvl'], n=n, ok=True, warn=w, model=mdl)
-            say('  ✓ %s பா.வே. %d/%d%s  [இம்முறை %d]' % (l['lvl'], n, N, ' (%d குறிப்பு)' % len(w) if w else '', k))
+            save(n, best[0], best[2], mdl)
 
     try:
         ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
