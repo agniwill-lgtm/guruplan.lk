@@ -109,6 +109,7 @@ def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None
         if many else ('• பாடவேளை: ' + nl + ' (மொத்தம் ' + str(total) + ' பாடவேளைகளில்) → "lessons" இல் 1 பொருள், "n" = ' + nl),
         '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (ஒவ்வொரு பாடக்குறிப்பிலும் படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
         '• "date_s", "day" வெறுமையாக ("") விடுக.',
+        '• பயிற்சித் தாள்: 4–6 வினாக்கள் (பகுதி A – அறிவு / விளக்கம், பகுதி B – பிரயோகம் / சிந்தனை); "total" = வினாப் புள்ளிகளின் கூட்டுத்தொகை; ஒவ்வொரு வினாவுக்கும் "key" இல் விடை.',
         '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; முறைகளையும் நுட்பங்களையும் TG அறிவுறுத்தல்களுக்கும் இப் பாடப்பரப்புக்கும் ஏற்பத் தெரிக' + ('; பாடவேளைகளுக்கிடையே முறைகளை வேறுபடுத்துக.' if many else '.'),
         '', '--- பாடவேளைத் திட்டம் (இம் மட்டம் முழுவதும்) ---',
     ]
@@ -257,6 +258,11 @@ def check(L, pmin):
     ws = [a for a in (L.get('att') or []) if isinstance(a, dict) and a.get('type') == 'ws']
     if not ws: w.append('பயிற்சித் தாள் இல்லை')
     elif not ws[0].get('key'): w.append('விடைக் குறிப்பு இல்லை')
+    if ws:  # soft notes (review list, no re-ask)
+        qs = [q for part in (ws[0].get('parts') or []) for q in (part.get('qs') or [])]
+        mk = sum(int(q.get('mk') or 0) for q in qs if isinstance(q, dict))
+        if len(qs) < 3: w.append('பயிற்சித் தாள் சிறியது (%d வினாக்கள்)' % len(qs))
+        if ws[0].get('total') and mk and int(ws[0]['total']) != mk: w.append('புள்ளிகள்: வினாக்கள் %d ≠ மொத்தம் %s' % (mk, ws[0]['total']))
     figs = len(re.findall(r'"fig":\s*\{', json.dumps(L, ensure_ascii=False)))
     if figs > 3: w.append('படங்கள் %d (அதிகபட்சம் 3)' % figs)
     if re.search(r'<svg|<img|https?://', json.dumps(L, ensure_ascii=False), re.I): w.append('SVG / HTML / இணைப்பு உள்ளது (fig மட்டும் அனுமதி)')
@@ -270,7 +276,17 @@ def fix(L, meta, l, comp, comp_t, n):
     L.update({'n': n, 'comp': comp, 'comp_t': comp_t, 'lvl': l['lvl'], 'lvl_t': l.get('lvl_t', ''), 'date_s': '', 'day': ''})
     if l.get('unit'): L['unit_name'] = l['unit']
     if not L.get('src'): L['src'] = (l.get('tg') or {}).get('pages', 'ஆ.வ. – பக்கம் சரிபார்க்க')
+    fix_total(L)
     return L
+
+
+def fix_total(L):
+    """worksheet «total» = sum of its question marks (the AI often writes a round number)."""
+    for a in L.get('att') or []:
+        if isinstance(a, dict) and a.get('type') == 'ws':
+            try: mk = sum(int(q.get('mk') or 0) for part in (a.get('parts') or []) for q in (part.get('qs') or []))
+            except (TypeError, ValueError, AttributeError): continue
+            if mk: a['total'] = mk
 
 
 # ---------- run ----------
