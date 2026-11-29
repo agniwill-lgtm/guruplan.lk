@@ -39,7 +39,9 @@
     Object.keys(f).sort(function (a, b) { return f[b].added - f[a].added; }).forEach(function (id) {
       var d = f[id].data; (d.lessons || []).forEach(function (L, i) { out.push({ key: id + '~' + i, meta: d.meta || {}, L: L, mine: true, file: f[id].name, fid: id }); });
     });
-    return Promise.all((lib.lessons || []).map(function (e) { return getJSON(e.file).then(function (d) { return { e: e, d: d }; }).catch(function () { return null; }); })).then(function (rs) {
+    // generated library files carry grade/subject: load only the teacher's own (built-in samples have none → always loaded)
+    var mine = (st.classes || []).length ? function (e) { return !e.grade || classesFor(e).length > 0; } : function () { return true; };
+    return Promise.all((lib.lessons || []).filter(mine).map(function (e) { return getJSON(e.file).then(function (d) { return { e: e, d: d }; }).catch(function () { return null; }); })).then(function (rs) {
       rs.forEach(function (r) { if (!r) return; (r.d.lessons || []).forEach(function (L, i) { out.push({ key: 'lib:' + r.e.file + '~' + i, meta: r.d.meta || {}, L: L }); }); });
       return out;
     });
@@ -153,7 +155,8 @@
       var meta = x.meta, L = x.L, cls = classesFor(meta);
       var sel = cls.length > 1 ? '<select class="ib" id="clsSel">' + cls.map(function (c, i) { return '<option value="' + i + '">' + esc(TM.className(c)) + '</option>'; }).join('') + '</select>' : '';
       var keyBtn = kind === 'ws' ? '<button class="ib tg" id="keyBtn">🔑 விடை: இல்லை</button>' : '';
-      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + keyBtn + printBtns()) + '<main id="doc" class="doc"></main>';
+      var altBtn = kind === 'lp' ? '<button class="ib" id="altBtn" title="இதே பாடப்பரப்பை வேறு கற்பித்தல் முறையில் உருவாக்க">🔄 முறையை மாற்று</button>' : '';
+      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + altBtn + keyBtn + printBtns()) + '<main id="doc" class="doc"></main>';
       function draw() {
         var c = cls[clsIdx], ctx = { bw: !st.color, teacher: st.name, school: st.school };
         var pmin = +meta.period_min || (c ? TM.classPmin(c, meta.year || st.year) : TM.autoMin(meta.grade, meta.year || st.year));
@@ -171,8 +174,19 @@
       }
       draw(); wireBar(draw); wirePrint();
       if ($('#clsSel')) $('#clsSel').onchange = function (e) { clsIdx = +e.target.value; draw(); };
+      if ($('#altBtn')) $('#altBtn').onclick = function () { altPlan(meta, L, cls[clsIdx]); };
       if ($('#keyBtn')) $('#keyBtn').onclick = function (e) { withKey = !withKey; e.target.textContent = '🔑 விடை: ' + (withKey ? 'உண்டு' : 'இல்லை'); draw(); };
     });
+  }
+  /* 🔄 முறையை மாற்று: fill «ஆசிரியர் தெரிவு» from this lesson; the teacher only changes approach / method chips */
+  function altPlan(meta, L, c) {
+    var p; try { p = JSON.parse(localStorage.getItem('gp.pick') || '{}') || {}; } catch (e) { p = {}; }
+    var ti = TM.termIndex(meta.term), meth = Array.isArray(L.meth) ? L.meth.join(', ') : String(L.meth || '').replace(/<[^>]+>/g, '').replace(/^\s*முறைகள்\s*:\s*/, '');
+    Object.assign(p, { grade: meta.grade, subject: meta.subject, cls: c ? (st.classes || []).indexOf(c) : -1, lvl: L.lvl, lvl_t: L.lvl_t || '', unit: L.unit_name || '', total: 0,
+      periods: [+L.n || 1], alt: { topic: L.topic_short || L.topic || '', meth: meth } });
+    if (ti >= 0) p.term = ti;
+    try { localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (e) { }
+    location.hash = '#/plan';
   }
   function termList() {
     pageSize('A4');
@@ -187,7 +201,7 @@
     pageSize('A3 landscape');
     var c = (st.classes || [])[ci];
     if (!c) { location.hash = '#/term'; return; }
-    app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), printBtns()) + '<main id="doc" class="doc a3doc"></main>';
+    app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), '<a class="ib" href="#/bundle/term/' + ci + '/' + ti + '" title="இத் தவணையின் எல்லாப் பாடக்குறிப்புகளும் ஒரே PDF">📦 பாடக்குறிப்புகள்</a>' + printBtns()) + '<main id="doc" class="doc a3doc"></main>';
     function draw() { return schemeFor(c).then(function (sc) { $('#doc').innerHTML = TM.plan(st, c, sc, +ti, !st.color); }); }
     draw(); wireBar(draw); wirePrint();
   }
@@ -288,7 +302,7 @@
     });
   }
 
-  function ttEnv() { return { app: app, st: st, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize }; }
+  function ttEnv() { return { app: app, st: st, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize, typeset: typeset, wirePrint: wirePrint }; }
 
   /* ---------- router ---------- */
   function route() {
@@ -310,6 +324,7 @@
       case 'today': pageSize('A4'); return GPTT.day(ttEnv());
       case 'day': pageSize('A4'); return GPTT.day(ttEnv(), p[1]);
       case 'week': return GPTT.week(ttEnv(), p[1]);
+      case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
       case 'paste': return paste();
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast });
       default: return home();

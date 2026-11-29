@@ -66,6 +66,7 @@ var GPPlan = (function () {
       lines.push('• பாடவேளை நேரம்: ' + pm + ' நிமிடம் → meta.period_min = ' + pm + ' (படிகள் ' + (pm === 50 ? 42 : 35) + ' + மதிப்பீடு ' + (pm === 50 ? 8 : 5) + ')');
       if (ds.length) lines.push('• திகதி: ' + ds.map(function (d) { return 'பா.வே. ' + d.n + ' – ' + d.date + ' (' + d.day + ')'; }).join('; '));
       else if (p.date) { var d = GPTerm.parse(p.date); if (d) lines.push('• திகதி: ' + GPTerm.lk(d) + ' (' + GPTerm.DAYS[d.getDay()] + ')' + (per.length > 1 ? ' – அடுத்த பாடவேளைகளுக்கு அடுத்தடுத்த பாடசாலை நாட்கள்' : '')); }
+      if (p.alt) lines.push('• மாற்றுப் பதிப்பு: தற்போதைய பாடக்குறிப்பு «' + p.alt.topic + '»' + (p.alt.meth ? ' (' + p.alt.meth + ')' : '') + ' – இதே பாடப்பரப்பையும் தேர்ச்சி மட்டத்தையும் வைத்து, கீழே தெரிந்த அணுகுமுறை / முறைகளில் புதிதாக எழுதுக; முந்திய பதிப்பின் செயற்பாடுகளையும் வினாக்களையும் மீண்டும் பயன்படுத்த வேண்டாம்.');
       lines.push('• அணுகுமுறை: ' + ap.t + ' – ' + ap.d);
       if (p.meth.length) lines.push('• முறைகள்: ' + p.meth.join(', '));
       if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
@@ -92,6 +93,10 @@ var GPPlan = (function () {
       var se = schemeEntry(), c = myClass(), pm = pmin(), auto = c ? GPTerm.classPmin(c, st.year) : GPTerm.autoMin(p.grade, st.year), tot = total();
       var inSkill = SKILL_SRC.some(function (s) { return +s.grade === +p.grade && s.subject === p.subject; });
       var h = '';
+      if (p.alt) h += '<section class="pk altban"><h3><span class="pkno">🔄</span>முறையை மாற்று <small>«' + esc(p.alt.topic) + '»</small></h3>' +
+        (p.alt.meth ? '<p class="small">தற்போதைய முறைகள்: ' + esc(p.alt.meth) + '</p>' : '') +
+        '<p class="small"><b>5 அணுகுமுறை</b>, <b>6 கற்பித்தல் முறைகள்</b> இல் புதியவற்றைத் தெரிந்து, கீழே <b>📋 Copy</b> அழுத்துக. மற்ற விபரங்கள் ஏற்கனவே நிரப்பப்பட்டுள்ளன.</p>' +
+        '<button type="button" class="chip" data-g="alt" data-v="">✕ சாதாரண முறைக்கு</button></section>';
       // my classes (quick pick)
       if ((st.classes || []).length) h += sec('★', 'என் வகுப்புகள்', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', 'தெரிந்தால் நேரமும் திகதியும் தானாக');
       h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
@@ -143,6 +148,7 @@ var GPPlan = (function () {
       Array.prototype.forEach.call(env.app.querySelectorAll('[data-g]'), function (b) {
         b.onclick = function () {
           var g = b.dataset.g, v = b.dataset.v;
+          if (g === 'alt' || g === 'grade' || g === 'subject' || g === 'lvl' || g === 'cls') { if (g === 'alt' || p.alt) { p.alt = null; if (g === 'alt') { var y0 = window.scrollY; draw(); window.scrollTo(0, y0); return; } } }
           if (g === 'cls') { var k = st.classes[+v]; if (p.cls === +v) p.cls = -1; else { p.cls = +v; if (k.grade !== p.grade || k.subject !== p.subject) { p.grade = k.grade; p.subject = k.subject; return reloadScheme(true); } } }
           else if (g === 'grade') { if (p.grade === v) return; p.grade = v; p.cls = -1; var fl = GPSubjects.flat(v, st.year); if (fl.indexOf(p.subject) < 0) p.subject = fl[0]; return reloadScheme(true); }
           else if (g === 'subject') { if (p.subject === v) return; p.subject = v; p.cls = -1; return reloadScheme(true); }

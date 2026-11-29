@@ -296,3 +296,11 @@ body.bw .wc, body.bw .dy { border-left-color: #000; }
 @media print { .wkdoc { margin: 0; padding: 0; max-width: none; } .wc { background: none; } }
 
 .samples { margin-top: .6rem; } .samples summary { cursor: pointer; color: var(--mut); padding: .6rem .2rem; } .samples .card { margin-top: .5rem; opacity: .85; }
+
+/* 📦 bundle cover + 🔄 alt banner */
+.bxcover { padding-top: 6mm; }
+.bxcover h1 { font-size: 16pt; margin: 0 0 2mm; color: var(--ink); }
+.bxcover .tp { width: 100%; margin: 3mm 0; }
+.bxcover .bad { color: #b8322a; font-weight: 600; }
+body.bw .bxcover .bad { color: inherit; }
+.pk.altban { border: 2px solid #F5B50A; background: #fffbea; }

@@ -153,7 +153,7 @@ var GPTT = (function () {
     if (!(st.classes || []).length) return noClasses(env, 'இந்த வாரம்');
     var m0 = addDays(monday(today()), off * 7), days = [0, 1, 2, 3, 4].map(function (i) { return addDays(m0, i); });
     var nav = '<a class="ib" href="#/week/' + (off - 1) + '">◀</a>' + (off ? '<a class="ib" href="#/week/0">இவ்வாரம்</a>' : '') + '<a class="ib" href="#/week/' + (off + 1) + '">▶</a>' +
-      '<button class="ib pr" id="prBtn">🖨 அச்சிடு</button>';
+      '<a class="ib" href="#/bundle/week/' + off + '" title="இவ்வாரப் பாடக்குறிப்புகள் எல்லாம் ஒரே PDF">📦 பாடக்குறிப்புகள்</a><button class="ib pr" id="prBtn">🖨 அச்சிடு</button>';
     env.app.innerHTML = env.bar((off ? 'வாரம் ' : 'இந்த வாரம் ') + TM.lk(days[0]).slice(0, 5) + ' – ' + TM.lk(days[4]), nav) + '<main id="doc" class="doc wkdoc"><p class="muted">ஏற்றுகிறது…</p></main>';
     env.wireBar(); env.pageSize('A4 landscape');
     $('#prBtn').onclick = function () { window.print(); };
@@ -182,6 +182,66 @@ var GPTT = (function () {
       });
       h += '</tbody></table><div class="sign tp-sign"><span>ஆசிரியர் ஒப்பம் : ………………………</span><span>பகுதித் தலைவர் : ………………………</span><span>அதிபர் : ………………………</span></div>';
       $('#doc').innerHTML = h;
+    });
+  }
+
+  /* ---------- 📦 ஒரே PDF: இந்த வாரம் (#/bundle/week/<off>) / ஒரு வகுப்பின் தவணை (#/bundle/term/<ci>/<ti>) ---------- */
+  function bundle(env, mode, a, b) {
+    var st = env.st, R = GPRender, what = 'lp', withKey = false, title, days, ci, ti;
+    if (!(st.classes || []).length) return noClasses(env, '📦 ஒரே PDF');
+    if (mode === 'term') {
+      ci = +a || 0; ti = +b || 0;
+      if (!st.classes[ci]) { location.hash = '#/term'; return; }
+      title = TM.className(st.classes[ci]) + ' · ' + TM.TERM_NAMES[ti];
+    } else {
+      var m0 = addDays(monday(today()), (+a || 0) * 7);
+      days = [0, 1, 2, 3, 4].map(function (i) { return addDays(m0, i); });
+      title = 'வாரம் ' + TM.lk(days[0]).slice(0, 5) + ' – ' + TM.lk(days[4]);
+    }
+    var opts = '<select class="ib" id="bxWhat"><option value="lp">📘 பாடக்குறிப்புகள்</option><option value="ws">📝 பயிற்சித் தாள்கள்</option><option value="both">📘 + 📝 இரண்டும்</option></select>' +
+      '<button class="ib tg" id="bxKey" style="display:none">🔑 விடை: இல்லை</button><button class="ib pr" id="prBtn">🖨 அச்சிடு</button><button class="ib pr" id="pdfBtn">📄 PDF</button>';
+    env.app.innerHTML = env.bar('📦 ' + esc(title), opts) + '<main id="doc" class="doc"><p class="muted pad">ஏற்றுகிறது…</p></main>';
+    env.pageSize('A4');
+    Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
+      var schemes = r[0], items = r[1], cache = {}, list = [], seen = {}, rev = 0;
+      function add(c, i, s, x) {
+        if (!x) { rev++; return; }
+        var k = i + '|' + x.l.lvl + '|' + x.n; if (seen[k]) return; seen[k] = 1;
+        list.push({ c: c, ci: i, s: s, at: x, it: findLesson(items, c, x.l, x.n) });
+      }
+      if (mode === 'term') {
+        if (schemes[ci]) { var A = alloc(st, schemes, ci, ti, cache); A.al.slots.forEach(function (s, i) { add(st.classes[ci], ci, s, at(A.al, i)); }); }
+      } else days.forEach(function (d) { dayEntries(st, schemes, d, cache).list.forEach(function (e) { if (e.mark !== 's') add(e.c, e.ci, e.s, e.at); }); });
+      var have = list.filter(function (x) { return x.it; }).length;
+      function draw() {
+        var prev = '';
+        var rows = list.map(function (x, i) {
+          var lv = x.ci + '|' + x.at.l.lvl, first = lv !== prev; prev = lv;
+          return '<tr><td class="c">' + (i + 1) + '</td><td>' + TM.lk(x.s.date) + '</td><td>' + esc(TM.className(x.c)) + '</td><td><b>' + esc(x.at.l.lvl) + '</b> ' + (first ? esc(x.at.l.lvl_t || '') : '') + '</td><td class="c">' + x.at.n + '/' + x.at.of + '</td><td class="c">' +
+            (x.it ? '✓' : '<span class="bad">இல்லை</span>') + '</td></tr>';
+        }).join('');
+        var h = '<table class="sheet"><tbody><tr><td><div class="bxcover"><h1>' + (mode === 'term' ? 'தவணைப் பாடக்குறிப்புகள்' : 'வாரப் பாடக்குறிப்புகள்') + '</h1><p><b>' + esc(title) + '</b>' +
+          (st.name ? ' · ' + esc(st.name) : '') + (st.school ? ' · ' + esc(st.school) : '') + '</p>' +
+          (list.length ? '<table class="tp"><thead><tr><th>#</th><th>திகதி</th><th>வகுப்பு</th><th>தேர்ச்சி மட்டம்</th><th>பா.வே.</th><th>பாடக்குறிப்பு</th></tr></thead><tbody>' + rows + '</tbody></table>' :
+            (rev ? '<p class="muted">இக் காலத்தில் மீட்டல் / கணிப்பீட்டுப் பாடவேளைகள் மட்டும் (' + rev + ') – தவணைப் பாடங்கள் முடிந்தன.</p>' :
+              '<p class="muted">இந்தக் காலத்தில் பாடவேளைகள் இல்லை (தவணைத் திகதிகள், நேரசூசி, பாடத்திட்டம் – ⚙ அமைப்புகள்).</p>')) +
+          '<p class="small">பாடவேளைகள் ' + list.length + (rev && list.length ? ' + மீட்டல் / கணிப்பீடு ' + rev : '') + ' · பாடக்குறிப்பு உள்ளவை ' + have + '</p>' +
+          (list.length > have ? '<p class="warnbox no-print">' + (list.length - have) + ' பாடவேளைகளுக்குப் பாடக்குறிப்பு இன்னும் இல்லை – «📆 இன்று» திரையில் «✨ உருவாக்கு» மூலம் சேர்க்கலாம்.</p>' : '') +
+          '</div></td></tr></tbody></table>';
+        list.forEach(function (x) {
+          if (!x.it) return;
+          var meta = x.it.meta, L = x.it.L, c = x.c;
+          var ctx = { bw: !st.color, teacher: st.name, school: st.school, cls: (c.grade || '') + (c.div ? ' ' + c.div : ''),
+            pmin: +meta.period_min || TM.classPmin(c, meta.year || st.year), date: TM.lk(x.s.date), day: x.s.day || TM.DAYS[x.s.date.getDay()], week: x.s.week };
+          if (what !== 'ws') h += R.lesson(meta, L, ctx);
+          if (what !== 'lp') h += R.worksheets(meta, L, ctx, withKey);
+        });
+        $('#doc').innerHTML = h;
+        return env.typeset ? env.typeset() : null;
+      }
+      draw(); env.wireBar(draw); if (env.wirePrint) env.wirePrint();
+      $('#bxWhat').onchange = function (e) { what = e.target.value; $('#bxKey').style.display = what === 'lp' ? 'none' : ''; draw(); };
+      $('#bxKey').onclick = function (e) { withKey = !withKey; e.target.textContent = '🔑 விடை: ' + (withKey ? 'உண்டு' : 'இல்லை'); draw(); };
     });
   }
 
@@ -229,5 +289,5 @@ var GPTT = (function () {
       return ps.length ? TM.DAYS[d] + ' (' + ps.join(', ') + ')' : '';
     }).filter(Boolean).join(' · ');
   }
-  return { editor: editor, day: day, week: week, ppd: ppd, summary: summary, syncTT: syncTT };
+  return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT };
 })();
