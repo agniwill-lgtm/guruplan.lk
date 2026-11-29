@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""GuruPlan – library generator (நூலகம்): one base lesson plan (NIE 01–17 + worksheet) for every period of a scheme.
+
+Runs on the teacher-admin's own computer (Python 3.8+, no extra packages), overnight, with a Gemini API key:
+  1) per competency level: one «outline» call that splits the TG content over its N periods (no repetition);
+  2) per period: one lesson call (rules-full.txt + TG excerpt + outline) → JSON v1.2;
+  3) every reply is fixed (numbers / names copied from the scheme), validated with the same rules as js/check.js,
+     and re-asked up to 2 times with the problems listed. Accepted lessons are saved at once, so a stopped run
+     (daily quota, power cut) simply continues next time.
+
+usage (Windows):  py gen_library.py g08-sci            (all 148 periods)
+                  py gen_library.py g08-sci --only 3.5 --limit 3     (a small trial)
+                  py gen_library.py g08-sci --check  (validate saved files only, no AI)
+                  py gen_library.py --models          (list models this key can use)
+key:  environment variable GEMINI_API_KEY, or a text file «gemini_key.txt» next to this script (never in the repo).
+data: scheme + rules are read from --repo (a local clone) or downloaded from the live app.
+out:  --out DIR (default: <repo>/data/lessons/<scheme> with --repo, else ./GuruPlan_library/<scheme>):
+      <lvl>.json (GuruPlan JSON, one file per competency level), _outline/<lvl>.json, _log.jsonl, _review.md
+"""
+import argparse, json, os, random, re, sys, time, urllib.error, urllib.request
+
+LIVE = 'https://agniwill-lgtm.github.io/guruplan.lk/'
+API = 'https://generativelanguage.googleapis.com/v1beta/'
+NEED = ['n', 'topic', 'comp', 'lvl', 'lo', 'act', 'meth', 'res', 'steps', 'eval', 'att']
+REFORM = {2026: [1], 2027: [1, 2, 6], 2028: [1, 2, 3, 6, 7], 2029: [1, 2, 3, 4, 6, 7, 8, 10]}
+TERM_NAMES = ['முதலாம் தவணை', 'இரண்டாம் தவணை', 'மூன்றாம் தவணை']
+
+for s in (sys.stdout, sys.stderr):
+    try: s.reconfigure(encoding='utf-8')
+    except Exception: pass
+
+
+class QuotaDay(Exception): pass
+
+
+# ---------- data ----------
+def read_text(args, rel):
+    if args.repo:
+        with open(os.path.join(args.repo, rel), encoding='utf-8') as f: return f.read()
+    with urllib.request.urlopen(LIVE + rel, timeout=60) as r: return r.read().decode('utf-8')
+
+
+def slug(lvl): return re.sub(r'[^0-9A-Za-z.]+', '-', str(lvl)).strip('-')
+
+
+def is_reform(grade, year):
+    g = int(grade)
+    return g in REFORM[year] if year in REFORM else (year >= 2030 and g <= 11)
+
+
+def comp_of(levels, l):
+    if l.get('comp_t'): return l['comp'], l['comp_t']
+    for x in levels:
+        if x.get('comp') == l.get('comp') and x.get('comp_t'): return x['comp'], x['comp_t']
+    return l.get('comp', ''), ''
+
+
+def tg_block(l):
+    tg = l.get('tg') or {}
+    out = ['--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.get('pages', 'ஆ.வ.') + ') – இதையே மூலமாகக் கொள்க ---']
+    if tg.get('lo'): out += ['கற்றல் பேறுகள் (முழு மட்டத்துக்கு):'] + ['- ' + x for x in tg['lo']]
+    if tg.get('guide'): out += ['பாடத்திட்டமிடலுக்கான அறிவுறுத்தல்கள்:'] + ['- ' + x for x in tg['guide']]
+    if tg.get('concepts'): out.append('முக்கிய எண்ணக்கருக்கள்: ' + tg['concepts'].strip())
+    if tg.get('inputs'): out.append('தரவிருத்தி உள்ளீடுகள்: ' + tg['inputs'].strip())
+    if tg.get('assess'): out += ['கணிப்பீடும் மதிப்பீடும்:'] + ['- ' + x for x in tg['assess']]
+    return '\n'.join(out)
+
+
+# ---------- prompts ----------
+def outline_prompt(meta, l, comp, comp_t):
+    n = int(l['periods'])
+    return '\n'.join([
+        'நீங்கள் இலங்கை NIE பாடத்திட்ட நிபுணர். பின்வரும் தேர்ச்சி மட்டத்தின் உள்ளடக்கத்தை ' + str(n) + ' பாடவேளைகளுக்கு வரிசையாகப் பகிர்க.',
+        '• தரம்: ' + meta['grade'] + ' • பாடம்: ' + meta['subject'] + ' • மொழிமூலம்: தமிழ்',
+        '• தேர்ச்சி: ' + comp + ' – ' + comp_t,
+        '• தேர்ச்சி மட்டம்: ' + l['lvl'] + ' – ' + l.get('lvl_t', ''),
+        ('• அலகு: ' + l['unit']) if l.get('unit') else '',
+        '', tg_block(l), '',
+        'விதிகள்: ஒவ்வொரு பாடவேளைக்கும் தனித்த, மீளாத பாடப்பரப்பு; எளியதிலிருந்து சிக்கலானதற்கு; TG அறிவுறுத்தல்களிலுள்ள செயற்பாடுகள் / பரிசோதனைகள் / செயற்றிட்டங்கள் பொருத்தமான பாடவேளையில்; '
+        'கடைசிப் பாடவேளை(கள்) = முன்வைப்பு / கணிப்பீடு / மீட்டல் (TG கணிப்பீட்டுக்கேற்ப). இலங்கைக் கல்வித் தமிழ் மட்டும்.',
+        'பதில்: JSON மட்டும் – {"periods":[{"n":1,"topic":"பாடப்பரப்பு (ஒரு வரி)","focus":"இப் பாடவேளையில் கற்பிக்கப்படும் எண்ணக்கருக்கள்","activity":"பிரதான மாணவர் செயற்பாடு"}]} – சரியாக ' + str(n) + ' பொருள்கள், n = 1…' + str(n) + '.'
+    ])
+
+
+def lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems=None):
+    total = int(l['periods'])
+    o = {int(p.get('n', i + 1)): p for i, p in enumerate(outline)}
+    cur = o.get(n, {})
+    lines = [
+        'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.', '',
+        'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும். இது GuruPlan நூலகத்தின் அடிப்படைப் பாடக்குறிப்பு – எந்த ஆசிரியரும் பயன்படுத்தக்கூடியதாக, திகதி இல்லாமல்.', '',
+        '• தரம்: ' + meta['grade'], '• பாடம்: ' + meta['subject'], '• மொழிமூலம்: தமிழ்',
+        '• ஆண்டு / தவணை: ' + meta['year'] + ' · ' + meta['term'],
+        '• தேர்ச்சி: ' + comp + ' – ' + comp_t,
+        '• தேர்ச்சி மட்டம்: ' + l['lvl'] + ' – ' + l.get('lvl_t', ''),
+    ]
+    if l.get('unit'): lines.append('• அலகு / பாடப்பரப்பு: ' + l['unit'])
+    lines += [
+        '• பாடவேளை: ' + str(n) + ' (மொத்தம் ' + str(total) + ' பாடவேளைகளில்) → "lessons" இல் 1 பொருள், "n" = ' + str(n),
+        '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
+        '• "date_s", "day" வெறுமையாக ("") விடுக.',
+        '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; முறைகளையும் நுட்பங்களையும் TG அறிவுறுத்தல்களுக்கும் இப் பாடப்பரப்புக்கும் ஏற்பத் தெரிக.',
+        '', '--- பாடவேளைத் திட்டம் (இம் மட்டம் முழுவதும்) ---',
+    ]
+    for k in sorted(o):
+        p = o[k]
+        lines.append(('► ' if k == n else '  ') + 'பா.வே. ' + str(k) + ': ' + p.get('topic', '') + (' — ' + p.get('focus', '') if k == n else ''))
+    lines += ['இப் பாடவேளை (► ' + str(n) + '): ' + cur.get('topic', '') + '. எண்ணக்கருக்கள்: ' + cur.get('focus', '') + '. பிரதான செயற்பாடு: ' + cur.get('activity', '') + '.',
+              'முந்திய பாடவேளைகளின் உள்ளடக்கத்தை மீண்டும் கற்பிக்க வேண்டாம் (பாடப் பிரவேசத்தில் சுருக்கமான தொடர்பு மட்டும்); அடுத்த பாடவேளைகளுக்குரியதை எழுத வேண்டாம்.',
+              '', tg_block(l), '']
+    if problems:
+        lines += ['!!! முந்திய பதிலில் இப் பிழைகள் இருந்தன – திருத்தி முழு JSON ஐயும் மீண்டும் தருக:'] + ['- ' + p for p in problems] + ['']
+    lines += ['ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[{...}]}) – வேறு உரை வேண்டாம்.', '', rules]
+    return '\n'.join(x for x in lines if x is not None)
+
+
+# ---------- Gemini ----------
+def key_of(args):
+    k = os.environ.get('GEMINI_API_KEY', '').strip()
+    if not k:
+        p = args.key_file or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gemini_key.txt')
+        if os.path.exists(p):
+            with open(p, encoding='utf-8') as f: k = f.read().strip()
+    if not k: sys.exit('Gemini API key இல்லை: GEMINI_API_KEY ஐ அமைக்க, அல்லது script அருகில் gemini_key.txt இல் key ஐ மட்டும் இடுக.')
+    return k
+
+
+def http(url, key, body=None, timeout=600):
+    req = urllib.request.Request(url, data=json.dumps(body).encode('utf-8') if body is not None else None,
+                                 headers={'Content-Type': 'application/json', 'x-goog-api-key': key}, method='POST' if body is not None else 'GET')
+    with urllib.request.urlopen(req, timeout=timeout) as r: return json.loads(r.read().decode('utf-8'))
+
+
+def list_models(key):
+    out, tok = [], ''
+    while True:
+        d = http(API + 'models?pageSize=200' + ('&pageToken=' + tok if tok else ''), key)
+        out += [m for m in d.get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
+        tok = d.get('nextPageToken')
+        if not tok: return out
+
+
+def pick_model(key):
+    """newest plain «flash» text model (not lite / image / audio / tts / preview-of-preview)."""
+    def ver(n):
+        m = re.search(r'gemini-(\d+)(?:\.(\d+))?', n); return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
+    names = [m['name'].split('/')[-1] for m in list_models(key)]
+    ok = [n for n in names if 'flash' in n and not re.search(r'lite|image|audio|tts|live|exp|embedding|thinking', n)]
+    if not ok: sys.exit('பொருத்தமான Gemini flash model கிடைக்கவில்லை – --models ஓட்டி, --model இல் ஒன்றைத் தருக.')
+    ok.sort(key=lambda n: (ver(n), 'preview' not in n, '-latest' not in n, -len(n)), reverse=True)
+    return ok[0]
+
+
+class Gemini:
+    def __init__(self, key, model, rpm):
+        self.key, self.model, self.gap, self.last, self.calls = key, model, 60.0 / max(rpm, 1), 0.0, 0
+
+    def ask(self, prompt, json_out=True):
+        body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                'generationConfig': {'temperature': 0.5, 'maxOutputTokens': 32768}}
+        if json_out: body['generationConfig']['responseMimeType'] = 'application/json'
+        for attempt in range(6):
+            wait = self.last + self.gap - time.time()
+            if wait > 0: time.sleep(wait)
+            self.last = time.time(); self.calls += 1
+            try:
+                d = http(API + 'models/' + self.model + ':generateContent', self.key, body)
+                c = (d.get('candidates') or [{}])[0]
+                txt = ''.join(p.get('text', '') for p in (c.get('content') or {}).get('parts', []) if not p.get('thought'))
+                if not txt: raise RuntimeError('வெற்றுப் பதில் (' + str(c.get('finishReason') or d.get('promptFeedback')) + ')')
+                return txt, c.get('finishReason', '')
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode('utf-8', 'replace')
+                if e.code == 429:
+                    if re.search(r'PerDay|per day|RequestsPerDay|daily', msg, re.I): raise QuotaDay(msg[:300])
+                    m = re.search(r'"retryDelay":\s*"(\d+)', msg); s = int(m.group(1)) + 2 if m else 60
+                    print('   … வேக வரம்பு – %d வினாடி காத்திருப்பு' % s); time.sleep(s); continue
+                if e.code in (500, 502, 503, 504):
+                    time.sleep(20 * (attempt + 1)); continue
+                raise RuntimeError('HTTP %d: %s' % (e.code, msg[:400]))
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                print('   … இணைப்புப் பிழை (%s) – மீள முயல்கிறது' % e); time.sleep(30 * (attempt + 1))
+        raise RuntimeError('பல முயற்சிகளின் பின்னும் பதில் இல்லை')
+
+
+# ---------- parse / fix / check (same rules as js/check.js) ----------
+def parse(txt):
+    txt = (txt or '').replace('﻿', '').strip()
+    m = re.search(r'```(?:json)?\s*([\s\S]*?)```', txt)
+    if m: txt = m.group(1)
+    a, b = txt.find('{'), txt.rfind('}')
+    if a < 0: raise ValueError('JSON கண்டுபிடிக்க முடியவில்லை')
+    j = json.loads(txt[a:b + 1])
+    if isinstance(j, list): j = {'meta': {}, 'lessons': j}
+    if 'lessons' not in j and 'steps' in j: j = {'meta': j.get('meta', {}), 'lessons': [j]}
+    if not j.get('lessons'): raise ValueError('"lessons" இல்லை')
+    return j
+
+
+def check(L, pmin):
+    w = [('«%s» இல்லை' % k) for k in NEED if L.get(k) in (None, '', [])]
+    steps = L.get('steps') or []
+    tot = sum(int(s.get('min') or 0) for s in steps if isinstance(s, dict))
+    ev = int((L.get('eval') or {}).get('min') or 0) if isinstance(L.get('eval'), dict) else 0
+    if tot + ev != pmin: w.append('நேரம்: படிகள் %d + மதிப்பீடு %d = %d (தேவை %d)' % (tot, ev, tot + ev, pmin))
+    if steps and not 3 <= len(steps) <= 5: w.append('படிகள் %d (3–5 தேவை)' % len(steps))
+    for i, s in enumerate(steps):
+        if not isinstance(s, dict) or not s.get('t') or not s.get('s'): w.append('படி %d: ஆசிரியர் / மாணவர் செயற்பாடு இல்லை' % (i + 1))
+    if L.get('lo') and len(L['lo']) != 3: w.append('கற்றல் பேறுகள் %d (3 தேவை)' % len(L['lo']))
+    ws = [a for a in (L.get('att') or []) if isinstance(a, dict) and a.get('type') == 'ws']
+    if not ws: w.append('பயிற்சித் தாள் இல்லை')
+    elif not ws[0].get('key'): w.append('விடைக் குறிப்பு இல்லை')
+    figs = len(re.findall(r'"fig":\s*\{', json.dumps(L, ensure_ascii=False)))
+    if figs > 3: w.append('படங்கள் %d (அதிகபட்சம் 3)' % figs)
+    if re.search(r'<svg|<img|https?://', json.dumps(L, ensure_ascii=False), re.I): w.append('SVG / HTML / இணைப்பு உள்ளது (fig மட்டும் அனுமதி)')
+    return w
+
+
+HARD = re.compile(r'இல்லை|நேரம்|படிகள்|SVG')  # problems worth a re-ask; the rest are review notes
+
+
+def fix(L, meta, l, comp, comp_t, n):
+    L.update({'n': n, 'comp': comp, 'comp_t': comp_t, 'lvl': l['lvl'], 'lvl_t': l.get('lvl_t', ''), 'date_s': '', 'day': ''})
+    if l.get('unit'): L['unit_name'] = l['unit']
+    if not L.get('src'): L['src'] = (l.get('tg') or {}).get('pages', 'ஆ.வ. – பக்கம் சரிபார்க்க')
+    return L
+
+
+# ---------- run ----------
+def save_json(path, d):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f: return json.load(f)
+    except (OSError, ValueError): return default
+
+
+def log(out, **kw):
+    kw['t'] = time.strftime('%Y-%m-%d %H:%M:%S')
+    with open(os.path.join(out, '_log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(kw, ensure_ascii=False) + '\n')
+
+
+def review(out, scheme_id, levels, pmin, share):
+    rows, allp = [], []
+    for l in levels:
+        d = load_json(os.path.join(out, slug(l['lvl']) + '.json'), {})
+        for L in d.get('lessons', []):
+            allp.append((l['lvl'], L['n'], L.get('topic_short') or L.get('topic', ''), check(L, pmin) + L.get('_warn', [])))
+    rnd = random.Random(scheme_id)
+    pick = set(rnd.sample(range(len(allp)), max(1, round(len(allp) * share)))) if allp else set()
+    for i, (lvl, n, t, w) in enumerate(allp):
+        if w or i in pick: rows.append('| %s | %s | %s | %s |' % (lvl, n, t, '; '.join(w) if w else 'மாதிரி (10%)'))
+    with open(os.path.join(out, '_review.md'), 'w', encoding='utf-8') as f:
+        f.write('# %s – ஆசிரியர் மீளாய்வுப் பட்டியல்\n\nஉருவாக்கப்பட்டவை: %d · மீளாய்வுக்கு: %d\n\n| மட்டம் | பா.வே. | தலைப்பு | காரணம் |\n|---|---|---|---|\n'
+                % (scheme_id, len(allp), len(rows)) + '\n'.join(rows) + '\n')
+    return len(allp), len(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='GuruPlan library generator')
+    ap.add_argument('scheme', nargs='?', help='scheme id, e.g. g08-sci')
+    ap.add_argument('--repo', help='local clone of guruplan.lk (else data is downloaded from the live app)')
+    ap.add_argument('--out', help='output folder')
+    ap.add_argument('--only', help='competency levels, comma separated (e.g. 3.5,1.1)')
+    ap.add_argument('--limit', type=int, default=0, help='stop after this many new lessons')
+    ap.add_argument('--model', help='Gemini model (default: newest flash this key can use)')
+    ap.add_argument('--rpm', type=float, default=8, help='max requests per minute (free tier: keep ≤ 8)')
+    ap.add_argument('--year', type=int, default=2027)
+    ap.add_argument('--review', type=float, default=0.10, help='share of lessons sampled for teacher review')
+    ap.add_argument('--key-file')
+    ap.add_argument('--models', action='store_true', help='list models and exit')
+    ap.add_argument('--check', action='store_true', help='validate saved lessons only (no AI)')
+    ap.add_argument('--dry', action='store_true', help='print the first prompts, no AI')
+    a = ap.parse_args()
+
+    if a.models:
+        for m in list_models(key_of(a)): print(m['name'].split('/')[-1], '·', m.get('displayName', ''))
+        return
+    if not a.scheme: ap.error('scheme id தேவை (எ.கா. g08-sci)')
+
+    lib = json.loads(read_text(a, 'data/library.json'))
+    ent = [s for s in lib.get('schemes', []) if s['id'] == a.scheme]
+    if not ent: sys.exit('library.json இல் «%s» scheme இல்லை' % a.scheme)
+    sch = json.loads(read_text(a, ent[0]['file']))
+    if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
+    rules = read_text(a, 'data/prompt/rules-full.txt')
+    m0, levels = sch['meta'], sch['levels']
+    pmin = 50 if is_reform(m0['grade'], a.year) else 40
+    out = a.out or (os.path.join(a.repo, 'data', 'lessons', a.scheme) if a.repo else os.path.join('GuruPlan_library', a.scheme))
+    os.makedirs(os.path.join(out, '_outline'), exist_ok=True)
+    only = [x.strip() for x in a.only.split(',')] if a.only else None
+    todo = [l for l in levels if not only or any(o == l['lvl'] or o in re.split(r'\s*/\s*', l['lvl']) for o in only)]
+    want = sum(int(l['periods']) for l in todo)
+    print('GuruPlan நூலகம் · %s · %d மட்டங்கள் · %d பாடவேளைகள் · %d நிமி → %s' % (a.scheme, len(todo), want, pmin, os.path.abspath(out)))
+
+    if a.check:
+        n, r = review(out, a.scheme, levels, pmin, a.review)
+        print('சரிபார்ப்பு: %d பாடக்குறிப்புகள், மீளாய்வுக்கு %d → _review.md' % (n, r)); return
+
+    ai = None if a.dry else Gemini(key_of(a), a.model or pick_model(key_of(a)), a.rpm)
+    if ai: print('Model:', ai.model)
+    made = failed = 0
+    try:
+        for l in todo:
+            comp, comp_t = comp_of(levels, l)
+            term = int(l.get('term') or 1) - 1
+            meta = {'subject': m0['subject'], 'grade': m0['grade'], 'year': str(a.year), 'term': TERM_NAMES[term], 'medium': 'தமிழ்', 'period_min': pmin,
+                    'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
+            fpath, opath = os.path.join(out, slug(l['lvl']) + '.json'), os.path.join(out, '_outline', slug(l['lvl']) + '.json')
+            doc = load_json(fpath, {'meta': meta, 'lessons': []})
+            have = {int(L['n']) for L in doc['lessons']}
+            N = int(l['periods'])
+            if len(have) >= N: continue
+            outline = load_json(opath, None)
+            if a.dry:
+                print(outline_prompt(m0, l, comp, comp_t)[:1500], '\n…\n'); print(lesson_prompt(meta, l, comp, comp_t, 1, outline or [], pmin, '[rules-full.txt]')[:3000]); return
+            if not outline:
+                print('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
+                for _ in range(3):
+                    try:
+                        txt, _fr = ai.ask(outline_prompt(m0, l, comp, comp_t))
+                        o = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])['periods']
+                        if len(o) == N: outline = o; break
+                        print('   … %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (len(o), N))
+                    except (ValueError, KeyError) as e: print('   … outline பிழை:', e)
+                if not outline: log(out, lvl=l['lvl'], err='outline'); failed += 1; continue
+                save_json(opath, outline)
+            for n in range(1, N + 1):
+                if n in have: continue
+                if a.limit and made >= a.limit: raise StopIteration
+                print('  • %s பா.வே. %d/%d … ' % (l['lvl'], n, N), end='', flush=True)
+                problems, best = None, None
+                for tryno in range(3):
+                    try:
+                        txt, fr = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems))
+                        j = parse(txt)
+                        L = fix(j['lessons'][0], meta, l, comp, comp_t, n)
+                        w = check(L, pmin)
+                        if fr == 'MAX_TOKENS': w.append('பதில் வெட்டப்பட்டது (MAX_TOKENS)')
+                    except (ValueError, KeyError, IndexError, TypeError) as e:
+                        L, w = None, ['JSON பிழை: %s' % e]
+                    hard = [x for x in w if HARD.search(x)]
+                    if L and (best is None or len(hard) < len(best[1])): best = (L, hard, w)
+                    if L and not hard: break
+                    problems = w
+                if not best:
+                    print('✗'); log(out, lvl=l['lvl'], n=n, err=problems); failed += 1; continue
+                L, hard, w = best
+                if w: L['_warn'] = w
+                else: L.pop('_warn', None)
+                doc['meta'] = meta
+                doc['lessons'] = sorted([x for x in doc['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n']))
+                save_json(fpath, doc); made += 1
+                log(out, lvl=l['lvl'], n=n, ok=True, warn=w, calls=ai.calls)
+                print('✓' if not w else '✓ (%d குறிப்பு)' % len(w))
+    except StopIteration:
+        print('--limit அடைந்தது.')
+    except QuotaDay as e:
+        print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை இதே கட்டளையை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'); log(out, quota=str(e)[:200])
+    except KeyboardInterrupt:
+        print('\nநிறுத்தப்பட்டது – மீண்டும் ஓட்டினால் தொடரும்.')
+    n, r = review(out, a.scheme, levels, pmin, a.review)
+    print('\nஇம்முறை: %d புதியவை, %d தோல்வி · மொத்தம் %d / %d · மீளாய்வுக்கு %d → %s' % (made, failed, n, sum(int(l['periods']) for l in levels), r, os.path.join(out, '_review.md')))
+
+
+if __name__ == '__main__':
+    main()
