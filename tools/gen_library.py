@@ -140,26 +140,36 @@ def list_models(key):
         if not tok: return out
 
 
-def pick_model(key):
-    """newest plain «flash» text model (not lite / image / audio / tts / preview-of-preview)."""
+def pick_models(key):
+    """flash text models, newest first (not image / audio / tts / live); lite models last as fallback."""
     def ver(n):
         m = re.search(r'gemini-(\d+)(?:\.(\d+))?', n); return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
-    names = [m['name'].split('/')[-1] for m in list_models(key)]
-    ok = [n for n in names if 'flash' in n and not re.search(r'lite|image|audio|tts|live|exp|embedding|thinking', n)]
+    try: names = [m['name'].split('/')[-1] for m in list_models(key)]
+    except urllib.error.HTTPError as e: raise RuntimeError('model பட்டியல் HTTP %d: %s' % (e.code, e.read().decode('utf-8', 'replace')[:400]))
+    ok = [n for n in names if 'flash' in n and not re.search(r'image|audio|tts|live|exp|embedding|thinking', n)]
     if not ok: sys.exit('பொருத்தமான Gemini flash model கிடைக்கவில்லை – --models ஓட்டி, --model இல் ஒன்றைத் தருக.')
-    ok.sort(key=lambda n: (ver(n), 'preview' not in n, '-latest' not in n, -len(n)), reverse=True)
-    return ok[0]
+    ok.sort(key=lambda n: ('lite' not in n, 'preview' not in n, ver(n), '-latest' not in n, -len(n)), reverse=True)
+    return ok
 
 
 class Gemini:
-    def __init__(self, key, model, rpm):
-        self.key, self.model, self.gap, self.last, self.calls = key, model, 60.0 / max(rpm, 1), 0.0, 0
+    def __init__(self, key, models, rpm):
+        self.key, self.models, self.gap, self.last, self.calls = key, list(models), 60.0 / max(rpm, 1), 0.0, 0
+        self.model = self.models[0]
+
+    def next_model(self, why):
+        print('   … model %s பயன்படாது (%s)' % (self.model, why[:120]))
+        self.models.pop(0)
+        if not self.models: raise RuntimeError('எந்த model உம் வேலை செய்யவில்லை: ' + why[:300])
+        self.model = self.models[0]; print('   … மாற்று model:', self.model)
 
     def ask(self, prompt, json_out=True):
         body = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                 'generationConfig': {'temperature': 0.5, 'maxOutputTokens': 32768}}
         if json_out: body['generationConfig']['responseMimeType'] = 'application/json'
-        for attempt in range(6):
+        attempt = 0
+        while attempt < 6:
+            attempt += 1
             wait = self.last + self.gap - time.time()
             if wait > 0: time.sleep(wait)
             self.last = time.time(); self.calls += 1
@@ -171,15 +181,18 @@ class Gemini:
                 return txt, c.get('finishReason', '')
             except urllib.error.HTTPError as e:
                 msg = e.read().decode('utf-8', 'replace')
+                if e.code in (400, 403, 404) and re.search(r'not found|not supported|is not available|no longer|deprecated|permission', msg, re.I) and 'API key' not in msg:
+                    self.next_model('HTTP %d' % e.code); attempt = 0; continue
                 if e.code == 429:
+                    if re.search(r'limit:\s*0\b', msg): self.next_model('Free tier இல் இல்லை'); attempt = 0; continue
                     if re.search(r'PerDay|per day|RequestsPerDay|daily', msg, re.I): raise QuotaDay(msg[:300])
                     m = re.search(r'"retryDelay":\s*"(\d+)', msg); s = int(m.group(1)) + 2 if m else 60
                     print('   … வேக வரம்பு – %d வினாடி காத்திருப்பு' % s); time.sleep(s); continue
                 if e.code in (500, 502, 503, 504):
-                    time.sleep(20 * (attempt + 1)); continue
+                    time.sleep(20 * attempt); continue
                 raise RuntimeError('HTTP %d: %s' % (e.code, msg[:400]))
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                print('   … இணைப்புப் பிழை (%s) – மீள முயல்கிறது' % e); time.sleep(30 * (attempt + 1))
+                print('   … இணைப்புப் பிழை (%s) – மீள முயல்கிறது' % e); time.sleep(30 * attempt)
         raise RuntimeError('பல முயற்சிகளின் பின்னும் பதில் இல்லை')
 
 
@@ -302,10 +315,12 @@ def main():
         n, r = review(out, a.scheme, levels, pmin, a.review)
         print('சரிபார்ப்பு: %d பாடக்குறிப்புகள், மீளாய்வுக்கு %d → _review.md' % (n, r)); return
 
-    ai = None if a.dry else Gemini(key_of(a), a.model or pick_model(key_of(a)), a.rpm)
-    if ai: print('Model:', ai.model)
+    ai = None
     made = failed = 0
     try:
+        if not a.dry:
+            ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
+            print('Model:', ai.model, '(மாற்று: %s)' % ', '.join(ai.models[1:4]) if len(ai.models) > 1 else '')
         for l in todo:
             comp, comp_t = comp_of(levels, l)
             term = int(l.get('term') or 1) - 1
@@ -324,6 +339,7 @@ def main():
                 for _ in range(3):
                     try:
                         txt, _fr = ai.ask(outline_prompt(m0, l, comp, comp_t))
+                        log(out, lvl=l['lvl'], outline_model=ai.model)
                         o = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])['periods']
                         if len(o) == N: outline = o; break
                         print('   … %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (len(o), N))
@@ -364,6 +380,11 @@ def main():
         print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை இதே கட்டளையை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'); log(out, quota=str(e)[:200])
     except KeyboardInterrupt:
         print('\nநிறுத்தப்பட்டது – மீண்டும் ஓட்டினால் தொடரும்.')
+    except Exception as e:
+        import traceback
+        with open(os.path.join(out, '_error.txt'), 'w', encoding='utf-8') as f:
+            f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' · model ' + (ai.model if ai else '-') + '\n' + traceback.format_exc())
+        print('\nபிழை: %s\n(விபரம்: %s – Claude இடம் «done» என்க)' % (e, os.path.join(out, '_error.txt')))
     n, r = review(out, a.scheme, levels, pmin, a.review)
     print('\nஇம்முறை: %d புதியவை, %d தோல்வி · மொத்தம் %d / %d · மீளாய்வுக்கு %d → %s' % (made, failed, n, sum(int(l['periods']) for l in levels), r, os.path.join(out, '_review.md')))
 
