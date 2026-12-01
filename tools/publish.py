@@ -118,21 +118,22 @@ def main():
     a = ap.parse_args()
     if a.push:
         r = git(a.repo, 'pull', '--rebase', '--autostash')
-        if r.returncode: print('git pull பிழை:\n' + r.stderr[-800:])
+        if r.returncode: print('git pull error / பிழை:\n' + r.stderr[-800:])
     made, skipped = copy_lessons(a.repo, a.lib) if a.lib else (0, [])
     npk = copy_packs(a.repo, a.packs) if a.packs and os.path.isdir(a.packs) else 0
     ne, nl, np_ = rebuild(a.repo)
     v = bump_sw(a.repo)
+    print('Lessons copied: %d · packs: %d · library: %d files / %d lessons / %d packs · %s' % (made, npk, ne, nl, np_, v))
     print('பாடக்குறிப்புகள் நகலெடுக்கப்பட்டன: %d · பொதிகள்: %d · library.json: %d கோப்புகள் / %d பாடக்குறிப்புகள் / %d பொதிகள் · %s' % (made, npk, ne, nl, np_, v))
     if skipped:
         print('\nவிலக்கப்பட்டவை (பிழை – generator ஐ மீண்டும் ஓட்டினால் மீள உருவாகும்):'); [print('  - ' + s) for s in skipped]
     if a.push:
         git(a.repo, 'add', '-A', 'data', 'sw.js')
         r = git(a.repo, 'commit', '-m', 'Library update: %d lessons, %d packs (publish.py)' % (nl, np_))
-        if r.returncode and 'nothing to commit' in (r.stdout + r.stderr): print('மாற்றம் இல்லை.'); return 0
+        if r.returncode and 'nothing to commit' in (r.stdout + r.stderr): print('No changes - nothing to publish (மாற்றம் இல்லை).'); return 0
         r = git(a.repo, 'push')
-        if r.returncode: print('git push பிழை:\n' + r.stderr[-1200:]); return 1
-        print('✓ வெளியிடப்பட்டது – சில நிமிடங்களில் https://agniwill-lgtm.github.io/guruplan.lk/ இல் தெரியும்.')
+        if r.returncode: print('git push error / பிழை:\n' + r.stderr[-1200:]); return 1
+        print('OK - PUBLISHED. ✓ வெளியிடப்பட்டது – சில நிமிடங்களில் https://agniwill-lgtm.github.io/guruplan.lk/ இல் தெரியும்.')
     return 0
 
 

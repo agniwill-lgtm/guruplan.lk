@@ -12,8 +12,15 @@ if errorlevel 1 (
 set REPO=%~dp0..\guruplan.lk
 if not exist "%REPO%\.git" (
   echo Mudhal murai: repo clone seygiradhu...
-  git clone https://github.com/agniwill-lgtm/guruplan.lk "%REPO%"
+  git clone --branch main https://github.com/agniwill-lgtm/guruplan.lk "%REPO%"
   if errorlevel 1 ( echo Clone thoalvi - internet paarkkavum. & pause & exit /b 1 )
+)
+for /f %%B in ('git -C "%REPO%" rev-parse --abbrev-ref HEAD 2^>nul') do set BR=%%B
+if not "%BR%"=="main" (
+  echo Repo sari seygiradhu ^(repair^)...
+  git -C "%REPO%" fetch origin main
+  git -C "%REPO%" checkout -f -B main origin/main
+  git -C "%REPO%" branch -u origin/main main
 )
 git -C "%REPO%" config user.name >nul 2>nul || git -C "%REPO%" config user.name "GuruPlan Admin"
 git -C "%REPO%" config user.email >nul 2>nul || git -C "%REPO%" config user.email "guruplan-admin@users.noreply.github.com"
