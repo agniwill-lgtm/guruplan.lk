@@ -35,6 +35,50 @@ var GPPlan = (function () {
   }
   function todayISO() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 
+  function buildPrompt(p, st, l, cp, pm, tot, ds, rules, api, ex) {
+    var per = p.periods.slice().sort(function (a, b) { return a - b; });
+    var ap = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0];
+    var full = api || p.mode === 'full';
+    var lines = [full ? 'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.' : SKILL, '',
+      'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும்.', '',
+      '• தரம்: ' + p.grade, '• பாடம்: ' + p.subject, '• மொழிமூலம்: தமிழ்',
+      '• ஆண்டு / தவணை: ' + st.year + ' · ' + GPTerm.TERM_NAMES[+p.term]];
+    if (cp) lines.push('• தேர்ச்சி: ' + cp.comp + ' – ' + cp.comp_t);
+    lines.push('• தேர்ச்சி மட்டம்: ' + (p.lvl || '(ஆசிரியர் வழிகாட்டியிலிருந்து பொருத்தமானதைத் தெரிக)') + ((l && l.lvl_t) || p.lvl_t ? ' – ' + ((l && l.lvl_t) || p.lvl_t) : ''));
+    if ((l && l.unit) || p.unit) lines.push('• அலகு / பாடப்பரப்பு: ' + ((l && l.unit) || p.unit));
+    lines.push('• பாடவேளை(கள்): ' + per.join(', ') + (tot ? ' (மொத்தம் ' + tot + ' பாடவேளைகளில்)' : '') +
+      ' → "lessons" இல் ' + per.length + ' பொருள்' + (per.length > 1 ? 'கள், "n" = ' + per.join(', ') + '; உள்ளடக்கம் பாடவேளைக்குப் பாடவேளை தொடர வேண்டும் (மீளாமல்)' : ', "n" = ' + per[0]));
+    lines.push('• பாடவேளை நேரம்: ' + pm + ' நிமிடம் → meta.period_min = ' + pm + ' (படிகள் ' + (pm === 50 ? 42 : 35) + ' + மதிப்பீடு ' + (pm === 50 ? 8 : 5) + ')');
+    if (ds.length) lines.push('• திகதி: ' + ds.map(function (d) { return 'பா.வே. ' + d.n + ' – ' + d.date + ' (' + d.day + ')'; }).join('; '));
+    else if (p.date) { var d = GPTerm.parse(p.date); if (d) lines.push('• திகதி: ' + GPTerm.lk(d) + ' (' + GPTerm.DAYS[d.getDay()] + ')' + (per.length > 1 ? ' – அடுத்த பாடவேளைகளுக்கு அடுத்தடுத்த பாடசாலை நாட்கள்' : '')); }
+    if (p.alt) lines.push('• மாற்றுப் பதிப்பு: தற்போதைய பாடக்குறிப்பு «' + p.alt.topic + '»' + (p.alt.meth ? ' (' + p.alt.meth + ')' : '') + ' – இதே பாடப்பரப்பையும் தேர்ச்சி மட்டத்தையும் வைத்து, கீழே தெரிந்த அணுகுமுறை / முறைகளில் புதிதாக எழுதுக; முந்திய பதிப்பின் செயற்பாடுகளையும் வினாக்களையும் மீண்டும் பயன்படுத்த வேண்டாம்.');
+    lines.push('• அணுகுமுறை: ' + ap.t + ' – ' + ap.d);
+    if (p.meth.length) lines.push('• முறைகள்: ' + p.meth.join(', '));
+    if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
+    lines.push('• கற்றல் பேறுகள்: 3 உம் கட்டாயமாக SMART – இப் பாடவேளைக்கு மட்டுமான குறிப்பான உள்ளடக்கம், அவதானிக்க / சோதிக்கக்கூடிய மாணவர் செயல் வினை (-வர்: எழுதுவர், கணிப்பர், விளக்குவர், இனங்காண்பர் …; «விளங்கிக்கொள்வர், அறிவர், உணர்வர்» வேண்டாம்), இயலுமான இடத்தில் நிபந்தனை / அளவுகோல்; ஒவ்வொன்றும் மதிப்பீட்டில் அல்லது பயிற்சித் தாளில் சோதிக்கப்பட வேண்டும்.');
+    var ab = ABILITY.filter(function (a) { return a.k === p.ability; })[0];
+    if (ab) lines.push('• வகுப்பின் திறன்: ' + ab.t + ' – ' + ab.d + ' (படிகள், "eval.diff", பயிற்சித் தாளில் பிரதிபலிக்க)');
+    if (p.note.trim()) lines.push('• ஆசிரியரின் சொந்த வேண்டுகோள் (கட்டாயம் பின்பற்றுக): ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
+    if (api && p.ver > 1) lines.push('• பதிப்பு ' + p.ver + ': இதே பாடப்பரப்புக்கு முன்னர் உருவாக்கியவற்றிலிருந்து வேறுபட்டதாக – புதிய ஆரம்பச் செயற்பாடு (' + ANGLES[(p.ver * 3) % ANGLES.length] + '), புதிய உதாரணங்கள், புதிய பயிற்சி வினாக்கள்.');
+    lines.push('', (full ? 'கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும்' : 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை') + ' முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
+    var tg = l && l.tg;
+    if (tg) {
+      lines.push('', '--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.pages + ') – இதையே மூலமாகக் கொள்க ---');
+      if (full) {
+        if ((tg.lo || []).length) lines.push('கற்றல் பேறுகள் (முழு மட்டத்துக்கு; இப் பாடவேளை(களு)க்குப் பொருத்தமானவற்றைத் தெரிக):', tg.lo.map(function (x) { return '- ' + x; }).join('\n'));
+        if ((tg.guide || []).length) lines.push('பாடத்திட்டமிடலுக்கான அறிவுறுத்தல்கள்:', tg.guide.map(function (x) { return '- ' + x; }).join('\n'));
+        if (tg.concepts) lines.push('முக்கிய எண்ணக்கருக்கள்: ' + tg.concepts);
+        if (tg.inputs) lines.push('தரவிருத்தி உள்ளீடுகள்: ' + tg.inputs);
+        if ((tg.assess || []).length) lines.push('கணிப்பீடும் மதிப்பீடும்:', tg.assess.map(function (x) { return '- ' + x; }).join('\n'));
+        lines.push('மொத்தம் ' + tot + ' பாடவேளைகளுக்குரிய இவ்வுள்ளடக்கத்தை வரிசையாகப் பகிர்ந்து, கேட்கப்பட்ட பாடவேளை(களு)க்குரிய பகுதியை மட்டும் எழுதுக.');
+      } else lines.push('(Skill இலுள்ள TG இல் இப் பக்கங்களைப் பார்க்க.)');
+    }
+    if (ex) lines.push('', 'கீழுள்ள பகுதிகள் GuruPlan இலுள்ள NIE ஆசிரியர் வழிகாட்டி / பாடநூலிலிருந்து (தமிழ்) தானாகத் தெரியப்பட்டவை. பாடப்பரப்பு, சொற்கள், உதாரணங்கள், செயற்பாடுகள் இவற்றுக்கு இசைவாக இருக்க வேண்டும்; பொருந்தாத பகுதிகளைப் புறக்கணிக்க. "src" இல் பக்கங்களைக் குறிப்பிடுக.', ex);
+    if (api) lines.push('', 'பதில்: ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[' + per.length + ' பொருள்' + (per.length > 1 ? 'கள்' : '') + ']}) – வேறு உரை வேண்டாம். "date_s", "day" புலங்களை app நிரப்பும்.');
+    if (full) lines.push('', rules || '(விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்த்து மீண்டும் திறக்க)');
+    return lines.join('\n');
+  }
+
   /* env = {app, st, lib, getJSON, SUBJECTS, bar, wireBar, toast} */
   function view(env) {
     var st = env.st, p = Object.assign({ grade: '08', subject: 'விஞ்ஞானம்', cls: -1, lvl: '', lvl_t: '', unit: '', total: 0, periods: [1], pmin: 'auto',
@@ -57,49 +101,7 @@ var GPPlan = (function () {
     function chip(group, val, label, on, extra) { return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-g="' + group + '" data-v="' + esc(val) + '"' + (extra || '') + '>' + label + '</button>'; }
     function sec(no, title, body, sub) { return '<section class="pk"><h3><span class="pkno">' + no + '</span>' + title + (sub ? ' <small>' + sub + '</small>' : '') + '</h3>' + body + '</section>'; }
 
-    function prompt(api, ex) {
-      var l = level(), cp = compOf(l), pm = pmin(), tot = total(), per = p.periods.slice().sort(function (a, b) { return a - b; });
-      var ap = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0], ds = dates();
-      var full = api || p.mode === 'full';
-      var lines = [full ? 'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.' : SKILL, '',
-        'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும்.', '',
-        '• தரம்: ' + p.grade, '• பாடம்: ' + p.subject, '• மொழிமூலம்: தமிழ்',
-        '• ஆண்டு / தவணை: ' + st.year + ' · ' + GPTerm.TERM_NAMES[+p.term]];
-      if (cp) lines.push('• தேர்ச்சி: ' + cp.comp + ' – ' + cp.comp_t);
-      lines.push('• தேர்ச்சி மட்டம்: ' + (p.lvl || '(ஆசிரியர் வழிகாட்டியிலிருந்து பொருத்தமானதைத் தெரிக)') + ((l && l.lvl_t) || p.lvl_t ? ' – ' + ((l && l.lvl_t) || p.lvl_t) : ''));
-      if ((l && l.unit) || p.unit) lines.push('• அலகு / பாடப்பரப்பு: ' + ((l && l.unit) || p.unit));
-      lines.push('• பாடவேளை(கள்): ' + per.join(', ') + (tot ? ' (மொத்தம் ' + tot + ' பாடவேளைகளில்)' : '') +
-        ' → "lessons" இல் ' + per.length + ' பொருள்' + (per.length > 1 ? 'கள், "n" = ' + per.join(', ') + '; உள்ளடக்கம் பாடவேளைக்குப் பாடவேளை தொடர வேண்டும் (மீளாமல்)' : ', "n" = ' + per[0]));
-      lines.push('• பாடவேளை நேரம்: ' + pm + ' நிமிடம் → meta.period_min = ' + pm + ' (படிகள் ' + (pm === 50 ? 42 : 35) + ' + மதிப்பீடு ' + (pm === 50 ? 8 : 5) + ')');
-      if (ds.length) lines.push('• திகதி: ' + ds.map(function (d) { return 'பா.வே. ' + d.n + ' – ' + d.date + ' (' + d.day + ')'; }).join('; '));
-      else if (p.date) { var d = GPTerm.parse(p.date); if (d) lines.push('• திகதி: ' + GPTerm.lk(d) + ' (' + GPTerm.DAYS[d.getDay()] + ')' + (per.length > 1 ? ' – அடுத்த பாடவேளைகளுக்கு அடுத்தடுத்த பாடசாலை நாட்கள்' : '')); }
-      if (p.alt) lines.push('• மாற்றுப் பதிப்பு: தற்போதைய பாடக்குறிப்பு «' + p.alt.topic + '»' + (p.alt.meth ? ' (' + p.alt.meth + ')' : '') + ' – இதே பாடப்பரப்பையும் தேர்ச்சி மட்டத்தையும் வைத்து, கீழே தெரிந்த அணுகுமுறை / முறைகளில் புதிதாக எழுதுக; முந்திய பதிப்பின் செயற்பாடுகளையும் வினாக்களையும் மீண்டும் பயன்படுத்த வேண்டாம்.');
-      lines.push('• அணுகுமுறை: ' + ap.t + ' – ' + ap.d);
-      if (p.meth.length) lines.push('• முறைகள்: ' + p.meth.join(', '));
-      if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
-      lines.push('• கற்றல் பேறுகள்: 3 உம் கட்டாயமாக SMART – இப் பாடவேளைக்கு மட்டுமான குறிப்பான உள்ளடக்கம், அவதானிக்க / சோதிக்கக்கூடிய மாணவர் செயல் வினை (-வர்: எழுதுவர், கணிப்பர், விளக்குவர், இனங்காண்பர் …; «விளங்கிக்கொள்வர், அறிவர், உணர்வர்» வேண்டாம்), இயலுமான இடத்தில் நிபந்தனை / அளவுகோல்; ஒவ்வொன்றும் மதிப்பீட்டில் அல்லது பயிற்சித் தாளில் சோதிக்கப்பட வேண்டும்.');
-      var ab = ABILITY.filter(function (a) { return a.k === p.ability; })[0];
-      if (ab) lines.push('• வகுப்பின் திறன்: ' + ab.t + ' – ' + ab.d + ' (படிகள், "eval.diff", பயிற்சித் தாளில் பிரதிபலிக்க)');
-      if (p.note.trim()) lines.push('• ஆசிரியரின் சொந்த வேண்டுகோள் (கட்டாயம் பின்பற்றுக): ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
-      if (api && p.ver > 1) lines.push('• பதிப்பு ' + p.ver + ': இதே பாடப்பரப்புக்கு முன்னர் உருவாக்கியவற்றிலிருந்து வேறுபட்டதாக – புதிய ஆரம்பச் செயற்பாடு (' + ANGLES[(p.ver * 3) % ANGLES.length] + '), புதிய உதாரணங்கள், புதிய பயிற்சி வினாக்கள்.');
-      lines.push('', (full ? 'கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும்' : 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை') + ' முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
-      var tg = l && l.tg;
-      if (tg) {
-        lines.push('', '--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.pages + ') – இதையே மூலமாகக் கொள்க ---');
-        if (full) {
-          if ((tg.lo || []).length) lines.push('கற்றல் பேறுகள் (முழு மட்டத்துக்கு; இப் பாடவேளை(களு)க்குப் பொருத்தமானவற்றைத் தெரிக):', tg.lo.map(function (x) { return '- ' + x; }).join('\n'));
-          if ((tg.guide || []).length) lines.push('பாடத்திட்டமிடலுக்கான அறிவுறுத்தல்கள்:', tg.guide.map(function (x) { return '- ' + x; }).join('\n'));
-          if (tg.concepts) lines.push('முக்கிய எண்ணக்கருக்கள்: ' + tg.concepts);
-          if (tg.inputs) lines.push('தரவிருத்தி உள்ளீடுகள்: ' + tg.inputs);
-          if ((tg.assess || []).length) lines.push('கணிப்பீடும் மதிப்பீடும்:', tg.assess.map(function (x) { return '- ' + x; }).join('\n'));
-          lines.push('மொத்தம் ' + tot + ' பாடவேளைகளுக்குரிய இவ்வுள்ளடக்கத்தை வரிசையாகப் பகிர்ந்து, கேட்கப்பட்ட பாடவேளை(களு)க்குரிய பகுதியை மட்டும் எழுதுக.');
-        } else lines.push('(Skill இலுள்ள TG இல் இப் பக்கங்களைப் பார்க்க.)');
-      }
-      if (ex) lines.push('', 'கீழுள்ள பகுதிகள் GuruPlan இலுள்ள NIE ஆசிரியர் வழிகாட்டி / பாடநூலிலிருந்து (தமிழ்) தானாகத் தெரியப்பட்டவை. பாடப்பரப்பு, சொற்கள், உதாரணங்கள், செயற்பாடுகள் இவற்றுக்கு இசைவாக இருக்க வேண்டும்; பொருந்தாத பகுதிகளைப் புறக்கணிக்க. "src" இல் பக்கங்களைக் குறிப்பிடுக.', ex);
-      if (api) lines.push('', 'பதில்: ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[' + per.length + ' பொருள்' + (per.length > 1 ? 'கள்' : '') + ']}) – வேறு உரை வேண்டாம். "date_s", "day" புலங்களை app நிரப்பும்.');
-      if (full) lines.push('', rules || '(விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்த்து மீண்டும் திறக்க)');
-      return lines.join('\n');
-    }
+    function prompt(api, ex) { var l = level(); return buildPrompt(p, st, l, compOf(l), pmin(), total(), dates(), rules, api, ex); }
 
     function draw() {
       save(p);
@@ -237,5 +239,31 @@ var GPPlan = (function () {
     }
     reloadScheme(false);
   }
-  return { view: view, METHODS: METHODS, TECHS: TECHS, APPROACHES: APPROACHES };
+  /* ✨ one-tap: generate lessons for a class / level / periods straight from «இன்று» / «வாரம்» (teacher's last choices from gp.pick).
+     spec = {c, ci, ti, l, cp:{comp, comp_t}, total, ns:[n…], dates:[{n, date, day}]};  env = {st, lib, addData}  → Promise(data) */
+  var rulesP = null;
+  function quick(env, spec, onStatus) {
+    var st = env.st, last = load(), c = spec.c;
+    var p = { grade: c.grade, subject: c.subject, lvl: spec.l.lvl, lvl_t: spec.l.lvl_t || '', unit: spec.l.unit || '', periods: spec.ns.slice(), term: spec.ti, date: '',
+      approach: last.approach || 'mixed', meth: (last.meth && last.meth.length ? last.meth : ['குழுச் செயற்பாடு', 'கலந்துரையாடல்', 'வினாக்கட்டல்']),
+      tech: (last.tech || []).filter(function (x) { return TECHS.indexOf(x) >= 0; }), ability: last.ability || 'mixed', note: last.note || '', ver: 1, mode: 'full' };
+    var pm = c.pmin && c.pmin !== 'auto' ? +c.pmin : GPTerm.classPmin(c, st.year);
+    var say = onStatus || function () { };
+    if (!rulesP) rulesP = fetch('data/prompt/rules-full.txt').then(function (r) { if (!r.ok) throw new Error('rules'); return r.text(); }).catch(function (e) { rulesP = null; throw new Error('விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்க்க'); });
+    var dmap = {}; (spec.dates || []).forEach(function (d) { dmap[d.n] = d; });
+    return Promise.all([rulesP, GPAI.pack(env.lib, c.grade, c.subject)]).then(function (r) {
+      var rules = r[0], pk = r[1], l = spec.l;
+      var words = [l.lvl_t || '', l.unit || '', l.tg ? (l.tg.concepts || '') + ' ' + (l.tg.lo || []).join(' ') : '', p.note].join(' ');
+      var ex = pk ? GPAI.excerpt(pk, { lvl: l.lvl, words: words }, l.tg ? { tg: 9000, tb: 16000 } : { tg: 22000, tb: 16000, sy: 4000 }) : '';
+      return GPAI.generate(buildPrompt(p, st, l, spec.cp, pm, spec.total, spec.dates || [], rules, true, ex), {
+        ns: p.periods, level: l, comp: spec.cp ? spec.cp.comp : '', comp_t: spec.cp ? spec.cp.comp_t : '', dates: dmap, onStatus: say,
+        meta: { subject: c.subject, grade: c.grade, year: String(st.year), term: GPTerm.TERM_NAMES[+spec.ti], medium: 'தமிழ்', period_min: pm, source: 'GuruPlan ✨ ' + (pk ? 'ஆ.வ. + பாடநூல் பொதி' : 'AI') }
+      });
+    }).then(function (d) {
+      var id = env.addData(d, '✨ ' + GPTerm.className(c) + ' · ' + spec.l.lvl + ' · பா.வே. ' + p.periods.join(','));
+      if (!id) throw new Error('சாதனத்தில் சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக');
+      return d;
+    });
+  }
+  return { view: view, quick: quick, METHODS: METHODS, TECHS: TECHS, APPROACHES: APPROACHES };
 })();

@@ -79,6 +79,7 @@ var GPTT = (function () {
       return +x.meta.grade === +c.grade && String(x.meta.subject || '').trim() === String(c.subject || '').trim() && String(x.L.lvl) === String(l.lvl) && +x.L.n === +n;
     })[0];
   }
+  function cpOf(sc, l) { if (!l) return null; if (l.comp_t) return { comp: l.comp, comp_t: l.comp_t }; var x = ((sc || {}).levels || []).filter(function (y) { return y.comp === l.comp && y.comp_t; })[0]; return { comp: l.comp || '', comp_t: x ? x.comp_t : '' }; }
   function toPlan(st, e) { // prefill «ஆசிரியர் தெரிவு» and open it
     var p; try { p = JSON.parse(localStorage.getItem('gp.pick') || '{}') || {}; } catch (x) { p = {}; }
     var l = e.at.l;
@@ -141,7 +142,16 @@ var GPTT = (function () {
             draw();
           };
         });
-        Array.prototype.forEach.call(document.querySelectorAll('#dl [data-mk]'), function (b) { b.onclick = function () { toPlan(st, de.list[+b.dataset.mk]); }; });
+        Array.prototype.forEach.call(document.querySelectorAll('#dl [data-mk]'), function (b) {
+          b.onclick = function () {
+            var e = de.list[+b.dataset.mk];
+            if (!window.GPAI || !GPAI.hasKey()) return toPlan(st, e);   // first time: choices + key on «ஆசிரியர் தெரிவு»
+            b.disabled = true; b.textContent = '⏳ உருவாக்குகிறது…';
+            GPPlan.quick(env, { c: e.c, ci: e.ci, ti: e.ti, l: e.at.l, cp: cpOf(schemes[e.ci], e.at.l), total: e.at.of, ns: [e.at.n], dates: [{ n: e.at.n, date: TM.lk(e.s.date), day: TM.DAYS[e.s.date.getDay()] }] },
+              function (t) { b.textContent = '⏳ ' + (t.length > 40 ? t.slice(0, 40) + '…' : t); })
+              .then(function () { env.toast('✓ பாடக்குறிப்பு தயார்'); day(env, dstr); }, function (er) { b.disabled = false; b.textContent = '✨ மீண்டும்'; env.toast('✗ ' + GPAI.errText(er)); });
+          };
+        });
       }
       draw();
     });
@@ -213,6 +223,26 @@ var GPTT = (function () {
         if (schemes[ci]) { var A = alloc(st, schemes, ci, ti, cache); A.al.slots.forEach(function (s, i) { add(st.classes[ci], ci, s, at(A.al, i)); }); }
       } else days.forEach(function (d) { dayEntries(st, schemes, d, cache).list.forEach(function (e) { if (e.mark !== 's') add(e.c, e.ci, e.s, e.at); }); });
       var have = list.filter(function (x) { return x.it; }).length;
+      function makeAll() {
+        var miss = list.filter(function (x) { return !x.it; }), jobs = [], cur = null;
+        miss.forEach(function (x) {   // same class + level, consecutive periods → one request (≤ 3 lessons)
+          if (cur && cur.ci === x.ci && cur.l === x.at.l && cur.ns.length < 3 && x.at.n === cur.ns[cur.ns.length - 1] + 1) { cur.ns.push(x.at.n); cur.dates.push({ n: x.at.n, date: TM.lk(x.s.date), day: TM.DAYS[x.s.date.getDay()] }); }
+          else jobs.push(cur = { c: x.c, ci: x.ci, ti: x.s.ti != null ? x.s.ti : (mode === 'term' ? ti : termOf(st, x.s.date)), l: x.at.l, cp: cpOf(schemes[x.ci], x.at.l), total: x.at.of, ns: [x.at.n], dates: [{ n: x.at.n, date: TM.lk(x.s.date), day: TM.DAYS[x.s.date.getDay()] }] });
+        });
+        if (jobs.length > 6 && !confirm(miss.length + ' பாடக்குறிப்புகள் (' + jobs.length + ' Gemini அழைப்புகள்) – சில நிமிடங்கள் ஆகும். தொடரவா?')) return;
+        var btn = $('#bxMake'), msg = $('#bxMsg'), done = 0, fail = 0;
+        btn.disabled = true;
+        (function next(i) {
+          if (i >= jobs.length) { env.toast('✓ ' + done + ' உருவாக்கப்பட்டன' + (fail ? ' · ' + fail + ' தோல்வி' : '')); return bundle(env, mode, a, b); }
+          var j = jobs[i];
+          msg.textContent = '⏳ ' + (i + 1) + '/' + jobs.length + ' · ' + TM.className(j.c) + ' · ' + j.l.lvl + ' பா.வே. ' + j.ns.join(', ');
+          GPPlan.quick(env, j, function (t) { msg.textContent = '⏳ ' + (i + 1) + '/' + jobs.length + ' · ' + t; }).then(function (d) { done += d.lessons.length; next(i + 1); }, function (er) {
+            var m = GPAI.errText(er);
+            if (/வரம்பு|key|இணைய/.test(m)) { msg.textContent = '✗ ' + m + ' (' + done + ' உருவாக்கப்பட்டன)'; btn.disabled = false; btn.textContent = '✨ தொடர்க'; return; }
+            fail += j.ns.length; next(i + 1);
+          });
+        })(0);
+      }
       function draw() {
         var prev = '';
         var rows = list.map(function (x, i) {
@@ -226,7 +256,9 @@ var GPTT = (function () {
             (rev ? '<p class="muted">இக் காலத்தில் மீட்டல் / கணிப்பீட்டுப் பாடவேளைகள் மட்டும் (' + rev + ') – தவணைப் பாடங்கள் முடிந்தன.</p>' :
               '<p class="muted">இந்தக் காலத்தில் பாடவேளைகள் இல்லை (தவணைத் திகதிகள், நேரசூசி, பாடத்திட்டம் – ⚙ அமைப்புகள்).</p>')) +
           '<p class="small">பாடவேளைகள் ' + list.length + (rev && list.length ? ' + மீட்டல் / கணிப்பீடு ' + rev : '') + ' · பாடக்குறிப்பு உள்ளவை ' + have + '</p>' +
-          (list.length > have ? '<p class="warnbox no-print">' + (list.length - have) + ' பாடவேளைகளுக்குப் பாடக்குறிப்பு இன்னும் இல்லை – «📆 இன்று» திரையில் «✨ உருவாக்கு» மூலம் சேர்க்கலாம்.</p>' : '') +
+          (list.length > have ? '<div class="warnbox no-print"><p>' + (list.length - have) + ' பாடவேளைகளுக்குப் பாடக்குறிப்பு இன்னும் இல்லை.</p>' +
+            (window.GPAI && GPAI.hasKey() ? '<button class="bigbtn big1" id="bxMake">✨ இல்லாத ' + (list.length - have) + ' பாடக்குறிப்புகளையும் உருவாக்கு</button><p class="small" id="bxMsg">ஒவ்வொரு தொகுதிக்கும் 1–3 நிமிடம் · திரையை மூடாதீர்கள்.</p>' :
+              '<p class="small">«✨ புதிய பாடக்குறிப்பு» திரையில் Gemini key ஐ ஒருமுறை இட்டால், இங்கே ஒரே அழுத்தலில் எல்லாம் உருவாகும்.</p>') + '</div>' : '') +
           '</div></td></tr></tbody></table>';
         list.forEach(function (x) {
           if (!x.it) return;
@@ -237,6 +269,7 @@ var GPTT = (function () {
           if (what !== 'lp') h += R.worksheets(meta, L, ctx, withKey);
         });
         $('#doc').innerHTML = h;
+        var mk = $('#bxMake'); if (mk) mk.onclick = makeAll;
         return env.typeset ? env.typeset() : null;
       }
       draw(); env.wireBar(draw); if (env.wirePrint) env.wirePrint();

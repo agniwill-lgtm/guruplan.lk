@@ -367,7 +367,7 @@
     });
   }
 
-  function ttEnv() { return { app: app, st: st, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize, typeset: typeset, wirePrint: wirePrint }; }
+  function ttEnv() { return { app: app, st: st, lib: lib, addData: addData, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize, typeset: typeset, wirePrint: wirePrint }; }
 
   /* ---------- router ---------- */
   function route() {
