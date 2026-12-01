@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""GuruPlan – TG + textbook packs (பொதிகள்): one JSON per grade + subject with the Tamil Teachers' Guide, textbook and syllabus text,
+cut into page chunks. The app picks the chunks that match the chosen competency level / lesson and sends them to Gemini with the
+prompt, so generated lessons follow the NIE syllabus.
+
+  py build_packs.py "E:\\ALL EDUCATION RESOURESes\\GuruPlan_text" OUT_DIR [--grades 7,8,9,10,11]
+
+input layout (guruplan_downloader_v4 + extraction): <text>/Grade N/<Subject folder>/{Teachers Guide,Textbook,Syllabus}/Tamil/*.txt
+(«===== பக்கம் / Page N =====» page markers). _Older editions, Other Resources, Sinhala / English folders are skipped.
+out: OUT_DIR/g08-geo.json  {meta:{grade, subject, kinds, sources, chars}, chunks:[{k:'tg'|'tb'|'sy', p:page, t:text}]}
+Python 3.8+, standard library only.
+"""
+import argparse, glob, json, os, re, sys
+
+for s in (sys.stdout, sys.stderr):
+    try: s.reconfigure(encoding='utf-8')
+    except Exception: pass
+
+# folder → (id, Tamil subject name as in js/subjects.js)
+SUBJ = {
+    'Mathematics': ('mat', 'கணிதம்'), 'Science': ('sci', 'விஞ்ஞானம்'), 'Geography': ('geo', 'புவியியல்'), 'History': ('his', 'வரலாறு'),
+    'Civic Education': ('civ', 'குடியியல் கல்வி'), 'Health and Physical Education': ('hpe', 'சுகாதாரமும் உடற்கல்வியும்'),
+    'ICT': ('ict', 'தகவல் தொடர்பாடல் தொழினுட்பம்'), 'PTS': ('pts', 'செயன்முறைத் தொழினுட்பத் திறன்கள்'), 'Tamil': ('tam', 'தமிழ்'),
+    'Second National Language': ('sin', 'சிங்களம் (இரண்டாம் மொழி)'), 'English': ('eng', 'ஆங்கிலம்'),
+    'Religion - Saivism': ('sai', 'சைவநெறி'), 'Religion - Islam': ('isl', 'இஸ்லாம்'), 'Religion - Catholicism': ('cat', 'கத்தோலிக்கம்'),
+    'Religion - Christianity': ('chr', 'கிறிஸ்தவம்'), 'Aesthetic - Art': ('art', 'சித்திரம்'), 'Aesthetic - Music': ('mus', 'சங்கீதம்'),
+    'Aesthetic - Dancing': ('dan', 'நடனம்'), 'Aesthetic - Bharatha Natyam': ('bha', 'நடனம் – பரதநாட்டியம்'), 'Aesthetic - Drama': ('dra', 'நாடகமும் அரங்கியலும்'),
+    'Business and Accounting': ('bac', 'வணிகமும் கணக்கீட்டுக் கல்வியும்'), 'Entrepreneurship': ('ent', 'தொழில்முனைவுக் கல்வி'),
+    'Economics': ('hec', 'மனைப் பொருளியல்'), 'Agriculture': ('agr', 'விவசாயமும் உணவுத் தொழினுட்பமும்'),
+    'Communication and Media': ('med', 'தொடர்பாடலும் ஊடகக் கற்கையும்'), 'Literature': ('lit', 'தமிழ் இலக்கிய நயம்'),
+}
+KIND = {'Teachers Guide': 'tg', 'Textbook': 'tb', 'Syllabus': 'sy'}
+# files that sit in the wrong subject folder, or are another subject's book (matched on the file name)
+SKIP_NAME = re.compile(r'Design|Electronic|Construction|Aquatic|Arabic|Caranatic|Oriental|Western|syllabus only|Workbook', re.I)
+PAGE = re.compile(r'^===== பக்கம் / Page (\d+) =====\s*$', re.M)
+TA = re.compile(r'[\u0B80-\u0BFF]')
+CHUNK = 3500   # characters per chunk (≈ 1–2 printed pages)
+
+
+def good_line(l):
+    l = l.strip()
+    if len(l) < 3 or re.search(r'(சூ){3,}|/ப\d|(.)\2{6,}', l): return ''   # font-map noise
+    l = re.sub(r'(.{3,40}?)\1{2,}', r'\1', l)        # bold text extracted 3–5 times
+    l = re.sub(r'(\d)\s?மூ', r'\1%', l)               # Bamini «மூ» = %
+    ta = len(TA.findall(l)); al = sum(c.isalnum() for c in l)
+    if ta < 2 and not re.search(r'[A-Za-z]{3}|\d', l): return ''
+    if al < len(l) * 0.45: return ''          # Bamini / symbol noise
+    return re.sub(r'\s+', ' ', l)
+
+
+def pages(path):
+    with open(path, encoding='utf-8', errors='replace') as f: t = f.read()
+    parts = PAGE.split(t)
+    out = []
+    for i in range(1, len(parts) - 1, 2):
+        p, body = int(parts[i]), parts[i + 1]
+        lines = [x for x in (good_line(l) for l in body.splitlines()) if x]
+        txt = '\n'.join(lines)
+        if len(TA.findall(txt)) >= 60: out.append((p, txt))
+    if not out and t.strip():  # no page markers
+        lines = [x for x in (good_line(l) for l in t.splitlines()) if x]
+        out = [(0, '\n'.join(lines))]
+    return out
+
+
+def chunks(kind, pgs):
+    out, cur, p0 = [], [], None
+    for p, t in pgs:
+        if p0 is None: p0 = p
+        cur.append(t)
+        if sum(len(x) for x in cur) >= CHUNK:
+            out.append({'k': kind, 'p': p0, 't': '\n'.join(cur)}); cur, p0 = [], None
+    if cur: out.append({'k': kind, 'p': p0, 't': '\n'.join(cur)})
+    return out
+
+
+def year_of(name):
+    m = re.search(r'(20\d\d)', name); return int(m.group(1)) if m else 0
+
+
+def build(text_root, out_dir, grades):
+    os.makedirs(out_dir, exist_ok=True)
+    made = []
+    for g in grades:
+        for sdir in sorted(glob.glob(os.path.join(text_root, 'Grade %d' % g, '*'))):
+            folder = os.path.basename(sdir)
+            if folder not in SUBJ: continue
+            sid, sname = SUBJ[folder]
+            pack = {'meta': {'grade': '%02d' % g, 'subject': sname, 'kinds': [], 'sources': [], 'chars': 0}, 'chunks': []}
+            for kdir, kind in KIND.items():
+                files = [f for f in glob.glob(os.path.join(sdir, kdir, 'Tamil', '*.txt')) if not SKIP_NAME.search(os.path.basename(f))]
+                if folder == 'Tamil' and kind == 'tb': files = [f for f in files if 'Tamil' in os.path.basename(f)]
+                if folder == 'Literature': files = [f for f in files if 'Tamil' in os.path.basename(f) or kind != 'tb']
+                if kind in ('tg', 'sy') and files: files = [max(files, key=lambda f: (year_of(os.path.basename(f)), os.path.getsize(f)))]  # newest TG only
+                for f in files:
+                    ch = chunks(kind, pages(f))
+                    if not ch: continue
+                    pack['chunks'] += ch
+                    pack['meta']['kinds'].append(kind)
+                    pack['meta']['sources'].append({'k': kind, 'name': re.sub(r'\s*\[[^\]]*\]\.txt$|\.txt$', '', os.path.basename(f)), 'pages': len(ch)})
+            if not pack['chunks'] or 'tg' not in pack['meta']['kinds'] and 'tb' not in pack['meta']['kinds']: continue
+            pack['meta']['kinds'] = sorted(set(pack['meta']['kinds']))
+            pack['meta']['chars'] = sum(len(c['t']) for c in pack['chunks'])
+            name = 'g%02d-%s.json' % (g, sid)
+            with open(os.path.join(out_dir, name), 'w', encoding='utf-8', newline='\n') as f: json.dump(pack, f, ensure_ascii=False, separators=(',', ':'))
+            made.append((name, pack['meta']['kinds'], pack['meta']['chars']))
+            print('  ✓ %s  %s  %s  %d எழுத்து' % (name, sname, '+'.join(pack['meta']['kinds']), pack['meta']['chars']))
+    return made
+
+
+def main():
+    ap = argparse.ArgumentParser(description='GuruPlan TG + textbook packs')
+    ap.add_argument('text', help='GuruPlan_text folder')
+    ap.add_argument('out', help='output folder (e.g. GuruPlan_packs, or <repo>/data/packs)')
+    ap.add_argument('--grades', default='7,8,9,10,11')
+    a = ap.parse_args()
+    m = build(a.text, a.out, [int(x) for x in a.grades.split(',') if x.strip()])
+    print('\n%d பொதிகள் → %s' % (len(m), os.path.abspath(a.out)))
+
+
+if __name__ == '__main__':
+    main()
