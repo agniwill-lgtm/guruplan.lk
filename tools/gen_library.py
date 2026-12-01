@@ -508,7 +508,11 @@ def main():
         meta = {'subject': m0['subject'], 'grade': m0['grade'], 'year': str(a.year), 'term': TERM_NAMES[term], 'medium': 'தமிழ்', 'period_min': pmin,
                 'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
         fpath, opath = os.path.join(out, slug(l['lvl']) + '.json'), os.path.join(out, '_outline', slug(l['lvl']) + '.json')
-        doc = load_json(fpath, {'meta': meta, 'lessons': []})
+        doc = load_json(fpath, None)
+        if doc is None and a.repo:  # already published (e.g. written by Claude): start from the repo copy, never redo it
+            doc = load_json(os.path.join(a.repo, 'data', 'lessons', a.scheme, slug(l['lvl']) + '.json'), None)
+            if doc: save_json(fpath, doc)
+        doc = doc or {'meta': meta, 'lessons': []}
         dlock = threading.Lock()
         have = {int(L['n']) for L in doc['lessons']}
         N = int(l['periods'])
