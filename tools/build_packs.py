@@ -78,19 +78,41 @@ def year_of(name):
     m = re.search(r'(20\d\d)', name); return int(m.group(1)) if m else 0
 
 
+TECH = [(r'Information Communication', 'ICT'), (r'Agro|Agriculture', 'Agriculture'), (r'Aquatic', '_aqu'), (r'Construction', '_dcn'), (r'Mechanical', '_dme'), (r'Electric|Electronic', '_dee')]
+SUBJ.update({'_aqu': ('aqu', 'நீர்வாழ் உயிரியல் வளத் தொழினுட்பம்'), '_dcn': ('dcn', 'வடிவமைப்பும் நிர்மாணத் தொழினுட்பமும்'),
+             '_dme': ('dme', 'வடிவமைப்பும் பொறிமுறைத் தொழினுட்பமும்'), '_dee': ('dee', 'வடிவமைப்பும் மின், இலத்திரனியல் தொழினுட்பமும்')})
+
+
+def tech_of(name):
+    for rx, folder in TECH:
+        if re.search(rx, name, re.I): return folder
+    return None
+
+
 def build(text_root, out_dir, grades):
     os.makedirs(out_dir, exist_ok=True)
     made = []
     for g in grades:
-        for sdir in sorted(glob.glob(os.path.join(text_root, 'Grade %d' % g, '*'))):
+        root = os.path.join(text_root, 'Grade %d' % g)
+        got = {}   # folder → {kind: [files]}
+        for sdir in sorted(glob.glob(os.path.join(root, '*'))):
             folder = os.path.basename(sdir)
-            if folder not in SUBJ: continue
+            for kdir, kind in KIND.items():
+                for f in glob.glob(os.path.join(sdir, kdir, 'Tamil', '*.txt')):
+                    base = os.path.basename(f)
+                    if folder == '_Unsorted' or SKIP_NAME.search(base) and re.search(r'Design|Electronic|Construction|Aquatic', base):
+                        t = tech_of(base)          # technology-stream TGs / textbooks filed elsewhere
+                        if t: got.setdefault(t, {}).setdefault(kind, []).append(f)
+                        continue
+                    if folder not in SUBJ or SKIP_NAME.search(base): continue
+                    if folder == 'Tamil' and kind == 'tb' and 'Tamil' not in base: continue
+                    if folder == 'Literature' and kind == 'tb' and 'Tamil' not in base: continue
+                    got.setdefault(folder, {}).setdefault(kind, []).append(f)
+        for folder in sorted(got):
             sid, sname = SUBJ[folder]
             pack = {'meta': {'grade': '%02d' % g, 'subject': sname, 'kinds': [], 'sources': [], 'chars': 0}, 'chunks': []}
-            for kdir, kind in KIND.items():
-                files = [f for f in glob.glob(os.path.join(sdir, kdir, 'Tamil', '*.txt')) if not SKIP_NAME.search(os.path.basename(f))]
-                if folder == 'Tamil' and kind == 'tb': files = [f for f in files if 'Tamil' in os.path.basename(f)]
-                if folder == 'Literature': files = [f for f in files if 'Tamil' in os.path.basename(f) or kind != 'tb']
+            for kind in ('tg', 'tb', 'sy'):
+                files = got[folder].get(kind, [])
                 if kind in ('tg', 'sy') and files: files = [max(files, key=lambda f: (year_of(os.path.basename(f)), os.path.getsize(f)))]  # newest TG only
                 for f in files:
                     ch = chunks(kind, pages(f))

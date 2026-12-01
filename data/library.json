@@ -1065,9 +1065,19 @@
    "grade": "10",
    "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
    "kinds": [
-    "tb"
+    "tb",
+    "tg"
    ],
-   "chars": 286550
+   "chars": 440745
+  },
+  {
+   "file": "data/packs/g10-aqu.json",
+   "grade": "10",
+   "subject": "நீர்வாழ் உயிரியல் வளத் தொழினுட்பம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 132020
   },
   {
    "file": "data/packs/g10-art.json",
@@ -1128,6 +1138,34 @@
     "tg"
    ],
    "chars": 258674
+  },
+  {
+   "file": "data/packs/g10-dcn.json",
+   "grade": "10",
+   "subject": "வடிவமைப்பும் நிர்மாணத் தொழினுட்பமும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 16723
+  },
+  {
+   "file": "data/packs/g10-dee.json",
+   "grade": "10",
+   "subject": "வடிவமைப்பும் மின், இலத்திரனியல் தொழினுட்பமும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 153966
+  },
+  {
+   "file": "data/packs/g10-dme.json",
+   "grade": "10",
+   "subject": "வடிவமைப்பும் பொறிமுறைத் தொழினுட்பமும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 18603
   },
   {
    "file": "data/packs/g10-dra.json",
@@ -1194,9 +1232,10 @@
    "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
    "kinds": [
     "sy",
-    "tb"
+    "tb",
+    "tg"
    ],
-   "chars": 492319
+   "chars": 597843
   },
   {
    "file": "data/packs/g10-isl.json",
@@ -1291,9 +1330,20 @@
    "grade": "11",
    "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
    "kinds": [
-    "tb"
+    "tb",
+    "tg"
    ],
-   "chars": 275709
+   "chars": 458170
+  },
+  {
+   "file": "data/packs/g11-aqu.json",
+   "grade": "11",
+   "subject": "நீர்வாழ் உயிரியல் வளத் தொழினுட்பம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 240201
   },
   {
    "file": "data/packs/g11-art.json",
@@ -1354,6 +1404,35 @@
     "tb"
    ],
    "chars": 228098
+  },
+  {
+   "file": "data/packs/g11-dcn.json",
+   "grade": "11",
+   "subject": "வடிவமைப்பும் நிர்மாணத் தொழினுட்பமும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 298213
+  },
+  {
+   "file": "data/packs/g11-dee.json",
+   "grade": "11",
+   "subject": "வடிவமைப்பும் மின், இலத்திரனியல் தொழினுட்பமும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 198674
+  },
+  {
+   "file": "data/packs/g11-dme.json",
+   "grade": "11",
+   "subject": "வடிவமைப்பும் பொறிமுறைத் தொழினுட்பமும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 98741
   },
   {
    "file": "data/packs/g11-dra.json",
@@ -1419,9 +1498,10 @@
    "grade": "11",
    "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
    "kinds": [
-    "tb"
+    "tb",
+    "tg"
    ],
-   "chars": 268117
+   "chars": 289692
   },
   {
    "file": "data/packs/g11-isl.json",
