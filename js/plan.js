@@ -70,6 +70,7 @@ var GPPlan = (function () {
         if (tg.concepts) lines.push('முக்கிய எண்ணக்கருக்கள்: ' + tg.concepts);
         if (tg.inputs) lines.push('தரவிருத்தி உள்ளீடுகள்: ' + tg.inputs);
         if ((tg.assess || []).length) lines.push('கணிப்பீடும் மதிப்பீடும்:', tg.assess.map(function (x) { return '- ' + x; }).join('\n'));
+        if (tg.raw) lines.push('ஆசிரியர் வழிகாட்டி உரை (அட்டவணை / செயற்பாட்டுப் பக்கங்கள்; இம் மட்டத்துக்குரியதை மட்டும் கொள்க):', tg.raw);
         lines.push('மொத்தம் ' + tot + ' பாடவேளைகளுக்குரிய இவ்வுள்ளடக்கத்தை வரிசையாகப் பகிர்ந்து, கேட்கப்பட்ட பாடவேளை(களு)க்குரிய பகுதியை மட்டும் எழுதுக.');
       } else lines.push('(Skill இலுள்ள TG இல் இப் பக்கங்களைப் பார்க்க.)');
     }

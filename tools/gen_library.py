@@ -69,7 +69,96 @@ def tg_block(l):
     if tg.get('concepts'): out.append('முக்கிய எண்ணக்கருக்கள்: ' + tg['concepts'].strip())
     if tg.get('inputs'): out.append('தரவிருத்தி உள்ளீடுகள்: ' + tg['inputs'].strip())
     if tg.get('assess'): out += ['கணிப்பீடும் மதிப்பீடும்:'] + ['- ' + x for x in tg['assess']]
+    if tg.get('raw'): out += ['ஆசிரியர் வழிகாட்டி உரை (அட்டவணை / செயற்பாட்டுப் பக்கங்கள் – நிரல்கள் கலந்திருக்கலாம்; இம் மட்டத்துக்குரியதை மட்டும் கொள்க):', tg['raw']]
     return '\n'.join(out)
+
+
+# ---------- packs (TG + textbook text, data/packs/<id>.json) ----------
+TAW = re.compile(r'[\u0B80-\u0BFF]{3,}')
+
+
+def load_pack(args, sid):
+    try: return json.loads(read_text(args, 'data/packs/%s.json' % sid))
+    except Exception: return None
+
+
+def excerpt(pk, lvl, words, budget):
+    """same selection as js/ai.js: chunks that mention the level number / share word stems with the level text."""
+    if not pk: return ''
+    st = list(dict.fromkeys(w[:5] for w in TAW.findall(words or '')))
+    lv = [x for x in re.split(r'\s*/\s*', str(lvl or '')) if x]
+    lre = re.compile(r'(^|[^\d.])(' + '|'.join(map(re.escape, lv)) + r')(?![\d])') if lv else None
+    out = []
+    for k, name in (('tg', 'ஆசிரியர் வழிகாட்டி'), ('tb', 'பாடநூல்'), ('sy', 'பாடத்திட்டம்')):
+        b = budget.get(k, 0)
+        if not b: continue
+        sc = []
+        for i, c in enumerate(pk['chunks']):
+            if c['k'] != k: continue
+            s_ = sum(min(c['t'].count(x), 6) for x in st) + ((40 if k == 'tg' else 10) if lre and lre.search(c['t']) else 0)
+            if s_: sc.append((s_, i))
+        sc.sort(reverse=True)
+        got, used = set(), 0
+        for n, (_, i) in enumerate(sc):
+            if used >= b: break
+            got.add(i); used += len(pk['chunks'][i]['t'])
+            if n == 0 and i + 1 < len(pk['chunks']) and pk['chunks'][i + 1]['k'] == k: got.add(i + 1); used += len(pk['chunks'][i + 1]['t'])
+        if got:
+            out.append('--- ' + name + ' (பகுதிகள்; PDF உரை – சில எழுத்துகள் சிதைந்திருக்கலாம்) ---\n' + '\n…\n'.join('[பக். %s] %s' % (pk['chunks'][i]['p'], pk['chunks'][i]['t']) for i in sorted(got))[:b + 2000])
+    return '\n\n'.join(out)
+
+
+def scheme_prompt(grade, subject, year, pk):
+    tg = [c for c in pk['chunks'] if c['k'] == 'tg']; tb = [c for c in pk['chunks'] if c['k'] == 'tb']; sy = [c for c in pk['chunks'] if c['k'] == 'sy']
+    score = lambda c: c['t'].count('தேர்ச்சி மட்டம்') * 3 + c['t'].count('பாடவேளை') * 2 + c['t'].count('தேர்ச்சி')
+    def top(arr, budget):
+        s_ = sorted(range(len(arr)), key=lambda i: -score(arr[i])); got, used = [], 0
+        for i in s_:
+            if used >= budget or (not score(arr[i]) and got): break
+            got.append(i); used += len(arr[i]['t'])
+        return '\n…\n'.join('[பக். %s] %s' % (arr[i]['p'], arr[i]['t']) for i in sorted(got))
+    src = ''
+    if sy: src += '--- பாடத்திட்டம் ---\n' + top(sy, 40000) + '\n\n'
+    if tg: src += '--- ஆசிரியர் வழிகாட்டி ---\n' + '\n'.join(c['t'] for c in tg[:6])[:15000] + '\n…\n' + top(tg, 90000) + '\n\n'
+    if tb: src += '--- பாடநூல் (உள்ளடக்கம் / அத்தியாயங்கள்) ---\n' + '\n'.join(c['t'] for c in tb[:4])[:12000] + '\n…\n' + '\n'.join('[பக். %s] %s' % (c['p'], c['t'][:600]) for c in tb[::6])[:30000]
+    return '\n'.join([
+        'நீங்கள் இலங்கை NIE பாடத்திட்ட நிபுணர். கீழுள்ள ஆசிரியர் வழிகாட்டி / பாடத்திட்டம் / பாடநூல் பகுதிகளைக் கொண்டு, தரம் %s «%s» (தமிழ்மொழிமூலம், %s) முழு ஆண்டுக்கான தவணைத் திட்டப் பொதியை (scheme) JSON ஆகத் தருக.' % (grade, subject, year),
+        'விதிகள்:', '- வழிகாட்டியிலுள்ள தேர்ச்சிகளையும் தேர்ச்சி மட்டங்களையும் (இலக்கங்கள் அப்படியே) அதன் கற்பித்தல் ஒழுங்கு / அலகு வரிசைப்படி; ஒவ்வொரு மட்டத்துக்கும் வழிகாட்டி தரும் பாடவேளை எண்ணிக்கை.',
+        '- வழிகாட்டி இல்லையெனின் பாடநூல் அத்தியாயங்களை அலகுகளாக்கி, பொருத்தமான தேர்ச்சி மட்டங்களை எழுதுக (lvl = "1.1", "1.2" …).',
+        '- மூன்று தவணைகளுக்கும் பகிர்க ("term": 1, 2, 3). ஒவ்வொரு மட்டத்துக்கும் "tg" இல் வழிகாட்டியின் கற்றற் பேறுகள், பாடத்திட்டமிடல் அறிவுறுத்தல்கள், எண்ணக்கருக்கள் (சுருக்கமாக, சரியான தமிழில்).',
+        '- தமிழ் மட்டும் (இலங்கைக் கல்வித் தமிழ்); PDF சிதைவுகளைச் சரியான சொற்களாக எழுதுக.',
+        'JSON மட்டும்: {"meta":{"source":"நூல், பக்கம்","periods_by_term":[0,0,0]},"levels":[{"comp":"1.0","comp_t":"தேர்ச்சி வாசகம்","lvl":"1.1","lvl_t":"தேர்ச்சி மட்டம் வாசகம்","unit":"அலகு / பாடம்","periods":4,"term":1,"assess":"கணிப்பீட்டு நியதி","tg":{"pages":"ஆ.வ. பக். 12–14","lo":["…"],"guide":["…"],"concepts":"…"}}]}',
+        '', src])
+
+
+SUBJ_OF = {}  # filled from pack meta
+
+
+def make_scheme(args, ai, sid, year):
+    """no scheme for this id yet: Gemini builds it from the pack → <repo>/data/schemes/<id>.json + library.json entry."""
+    if not args.repo: sys.exit('«%s» க்கு scheme இல்லை – AI scheme க்கு --repo (repo clone) தேவை' % sid)
+    pk = load_pack(args, sid)
+    if not pk: sys.exit('«%s»: scheme உம் இல்லை, பொதியும் (data/packs/%s.json) இல்லை' % (sid, sid))
+    grade, subject = pk['meta']['grade'], pk['meta']['subject']
+    print('▶ %s – Gemini பாடத்திட்டம் (scheme) தயாரிக்கிறது…' % sid)
+    for _ in range(3):
+        txt, _fr, mdl = ai.ask(scheme_prompt(grade, subject, year, pk))
+        try:
+            j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); lv = j.get('levels') or []
+            if len(lv) < 3: raise ValueError('levels %d' % len(lv))
+            break
+        except (ValueError, KeyError) as e: print('   … scheme பிழை:', e)
+    else: sys.exit('scheme தயாரிக்க முடியவில்லை – நாளை மீண்டும்')
+    pbt = [0, 0, 0]
+    for l in lv:
+        l['lvl'] = str(l.get('lvl', '')); l['periods'] = max(1, int(l.get('periods') or 1)); l['term'] = min(3, max(1, int(l.get('term') or 1))); pbt[l['term'] - 1] += l['periods']
+    j['meta'] = dict(j.get('meta') or {}, subject=subject, grade=grade, medium='தமிழ்', periods_by_term=pbt, periods_total=sum(pbt),
+                     status='Gemini உருவாக்கியது (%s) – ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க' % mdl)
+    save_json(os.path.join(args.repo, 'data', 'schemes', sid + '.json'), j)
+    lp = os.path.join(args.repo, 'data', 'library.json'); lib = load_json(lp, {'schemes': []})
+    lib['schemes'] = [x for x in lib.get('schemes', []) if x['id'] != sid] + [{'id': sid, 'file': 'data/schemes/%s.json' % sid, 'grade': grade, 'subject': subject, 'title': 'தரம் %s %s (AI · %d பா.வே.)' % (grade, subject, sum(pbt))}]
+    save_json(lp, lib)
+    print('   ✓ %d மட்டங்கள் · %d + %d + %d பாடவேளைகள்' % (len(lv), pbt[0], pbt[1], pbt[2]))
 
 
 # ---------- prompts ----------
@@ -88,7 +177,7 @@ def outline_prompt(meta, l, comp, comp_t):
     ])
 
 
-def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None):
+def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None, ex=''):
     """ns = one period number or a list of consecutive periods (several lessons in one call: the free tier counts calls, not lessons)."""
     ns = [ns] if isinstance(ns, int) else list(ns)
     total = int(l['periods'])
@@ -122,6 +211,7 @@ def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None
         lines.append('பா.வே. ' + str(n) + ' (►): ' + cur.get('topic', '') + '. எண்ணக்கருக்கள்: ' + cur.get('focus', '') + '. பிரதான செயற்பாடு: ' + cur.get('activity', '') + '.')
     lines += ['ஒவ்வொரு பாடவேளையும் தனக்குரிய பாடப்பரப்பை மட்டும் கற்பிக்கும்; முந்திய பாடவேளைகளின் உள்ளடக்கத்தை மீண்டும் கற்பிக்க வேண்டாம் (பாடப் பிரவேசத்தில் சுருக்கமான தொடர்பு மட்டும்); அடுத்த பாடவேளைகளுக்குரியதை எழுத வேண்டாம்.',
               '', tg_block(l), '']
+    if ex: lines += ['கீழுள்ள பகுதிகள் NIE ஆசிரியர் வழிகாட்டி / பாடநூலிலிருந்து (தமிழ்) தானாகத் தெரியப்பட்டவை – பாடப்பரப்பு, சொற்கள், உதாரணங்கள், செயற்பாடுகள் இவற்றுக்கு இசைவாக; பொருந்தாதவற்றைப் புறக்கணிக்க; "src" இல் பக்கங்கள்.', ex, '']
     if problems:
         lines += ['!!! முந்திய பதிலில் இப் பிழைகள் இருந்தன – திருத்தி முழு JSON ஐயும் மீண்டும் தருக:'] + ['- ' + p for p in problems] + ['']
     lines += ['ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[{...}' + (', …' if many else '') + ']}) – வேறு உரை வேண்டாம்.', '', rules]
@@ -364,6 +454,7 @@ def main():
     ap.add_argument('--workers', type=int, default=4, help='competency levels generated at the same time')
     ap.add_argument('--per-call', type=int, default=4, help='lessons asked in one request (free tier counts requests); failures are re-asked one by one')
     ap.add_argument('--year', type=int, default=2027)
+    ap.add_argument('--term', type=int, default=0, help='only competency levels of this term (1, 2, 3)')
     ap.add_argument('--review', type=float, default=0.10, help='share of lessons sampled for teacher review')
     ap.add_argument('--key-file')
     ap.add_argument('--models', action='store_true', help='list models and exit')
@@ -378,6 +469,11 @@ def main():
 
     lib = json.loads(read_text(a, 'data/library.json'))
     ent = [s for s in lib.get('schemes', []) if s['id'] == a.scheme]
+    if not ent and not (a.check or a.dry):  # no scheme yet: Gemini makes it from the TG + textbook pack
+        try: make_scheme(a, Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm), a.scheme, a.year)
+        except QuotaDay: print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை மீண்டும் ஓட்டுக.'); return 3
+        lib = json.loads(read_text(a, 'data/library.json'))
+        ent = [s for s in lib.get('schemes', []) if s['id'] == a.scheme]
     if not ent: sys.exit('library.json இல் «%s» scheme இல்லை' % a.scheme)
     sch = json.loads(read_text(a, ent[0]['file']))
     if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
@@ -387,7 +483,8 @@ def main():
     out = a.out or (os.path.join(a.repo, 'data', 'lessons', a.scheme) if a.repo else os.path.join('GuruPlan_library', a.scheme))
     os.makedirs(os.path.join(out, '_outline'), exist_ok=True)
     only = [x.strip() for x in a.only.split(',')] if a.only else None
-    todo = [l for l in levels if not only or any(o == l['lvl'] or o in re.split(r'\s*/\s*', l['lvl']) for o in only)]
+    todo = [l for l in levels if (not only or any(o == l['lvl'] or o in re.split(r'\s*/\s*', l['lvl']) for o in only)) and (not a.term or int(l.get('term') or 1) == a.term)]
+    pk = load_pack(a, a.scheme)
     want = sum(int(l['periods']) for l in todo)
     print('GuruPlan நூலகம் · %s · %d மட்டங்கள் · %d பாடவேளைகள் · %d நிமி → %s' % (a.scheme, len(todo), want, pmin, os.path.abspath(out)))
 
@@ -433,6 +530,9 @@ def main():
                 with cnt: st['failed'] += 1
                 return
             save_json(opath, outline)
+        words = ' '.join([l.get('lvl_t', ''), l.get('unit', ''), ' '.join((l.get('tg') or {}).get('lo') or []), (l.get('tg') or {}).get('concepts', '') or ''])
+        ex = excerpt(pk, l['lvl'], words, {'tg': 8000, 'tb': 14000} if (l.get('tg') or {}).get('lo') or (l.get('tg') or {}).get('raw') else {'tg': 18000, 'tb': 14000, 'sy': 4000})
+
         def save(n, L, w, mdl):
             if w: L['_warn'] = w
             else: L.pop('_warn', None)
@@ -461,7 +561,7 @@ def main():
             if len(chunk) == 1: retry += chunk; continue
             got = {}
             try:
-                txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, chunk, outline, pmin, rules))
+                txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, chunk, outline, pmin, rules, ex=ex))
                 try: ls = parse(txt)['lessons']
                 except ValueError:
                     ls = salvage(txt)
@@ -488,7 +588,7 @@ def main():
             problems, best, mdl = None, None, ''
             for tryno in range(3):
                 try:
-                    txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems))
+                    txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems, ex=ex))
                     L = fix(parse(txt)['lessons'][0], meta, l, comp, comp_t, n)
                     w = check(L, pmin)
                     if fr == 'MAX_TOKENS': w.append('பதில் வெட்டப்பட்டது (MAX_TOKENS)')
