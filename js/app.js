@@ -3,11 +3,12 @@
   'use strict';
   var R = GPRender, TM = GPTerm, esc = R.esc, pad = R.pad;
   var $ = function (s) { return document.querySelector(s); };
-  var app = $('#app'), lib = { lessons: [], schemes: [] }, cache = {}, st = TM.load();
+  var app = $('#app'), lib = { lessons: [], schemes: [] }, builtin = [], cache = {}, st = TM.load();
   var FILES = 'gp.files';
 
   /* ---------- data ---------- */
   function getJSON(url) {
+    if (/^local:/.test(url)) { var ls = GPAI.localScheme(url.slice(6)); if (!ls) return Promise.reject(new Error('local')); TM.normalize(ls); return Promise.resolve(ls); }
     if (cache[url]) return Promise.resolve(cache[url]);
     return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { if (/\/schemes\//.test(url)) TM.normalize(j); cache[url] = j; return j; });
   }
@@ -105,6 +106,38 @@
     list.forEach(function (x) { x.nodeValue = x.nodeValue.replace(/\$([^$]+)\$/g, function (m, t) { return tex2plain(t); }); });
   }
 
+  /* ---------- 📝 Word (.doc = Word-flavoured HTML: opens in Word, WPS, LibreOffice, Google Docs; figures as embedded PNG) ---------- */
+  function svgPng(svg) {
+    return new Promise(function (res, rej) {
+      var r = svg.getBoundingClientRect(), w = Math.max(20, Math.round(r.width || +svg.getAttribute('width') || 300)), h = Math.max(20, Math.round(r.height || +svg.getAttribute('height') || 150));
+      var c = svg.cloneNode(true); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', w); c.setAttribute('height', h);
+      var img = new Image(), url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
+      img.onload = function () { try { var cv = document.createElement('canvas'), k = 2; cv.width = w * k; cv.height = h * k; var g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height); res({ b64: cv.toDataURL('image/png').split(',')[1], w: w, h: h }); } catch (e) { rej(e); } };
+      img.onerror = function () { rej(new Error('svg')); }; img.src = url;
+    });
+  }
+  function toWord(html, name) {
+    var box = document.createElement('div'); box.className = 'doc'; box.style.cssText = 'position:fixed;left:-99999px;top:0;width:190mm';
+    box.innerHTML = html; document.body.appendChild(box); plainMath(box);
+    Array.prototype.forEach.call(box.querySelectorAll('.no-print,button,script'), function (x) { x.remove(); });
+
+    var jobs = Array.prototype.map.call(box.querySelectorAll('svg'), function (svg, i) {
+      return svgPng(svg).then(function (p) { var img = document.createElement('img'), w = Math.min(p.w, 640); img.setAttribute('data-gpimg', 'data:image/png;base64,' + p.b64); img.width = w; img.height = Math.round(p.h * w / p.w); svg.parentNode.replaceChild(img, svg); }).catch(function () { });
+    });
+    return Promise.all(jobs).then(function () { return fetch('css/app.css').then(function (r) { return r.text(); }).catch(function () { return ''; }); }).then(function (css) {
+      css = css.replace(/@media[^{]*\{([^{}]*\{[^{}]*\})*[^{}]*\}/g, '').replace(/@font-face\s*\{[^}]*\}/g, '').replace(/@page[^{]*\{[^}]*\}/g, '');
+      var doc = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>' + esc(name) + '</title>' +
+        '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->' +
+        '<style>' + css + '\n@page WordSection1{size:21cm 29.7cm;margin:1.4cm 1.5cm 1.4cm 1.5cm}div.WordSection1{page:WordSection1}' +
+        'body,.doc{font-family:"Nirmala UI","Latha","Noto Sans Tamil",Arial,sans-serif;font-size:10.5pt;color:#000;background:#fff;width:auto;max-width:none;margin:0;padding:0;box-shadow:none}' +
+        'table{border-collapse:collapse;table-layout:fixed;width:100% !important;max-width:100%}td,th{border:1px solid #444 !important;padding:3pt 4pt;vertical-align:top}div,section,header,main,p{width:auto !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important}.page,.lp,.ws{box-shadow:none;margin:0;padding:0;width:auto;min-height:0}</style></head><body><div class="WordSection1 doc">' + box.innerHTML + '</div></body></html>';
+      document.body.removeChild(box);
+      var blob = new Blob(['\ufeff' + doc], { type: 'application/msword' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.doc'; document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+    }, function (e) { if (box.parentNode) document.body.removeChild(box); throw e; });
+  }
+
   /* ---------- views ---------- */
   function home() {
     pageSize('A4');
@@ -116,7 +149,7 @@
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
-      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>தெரிவுகள் → Gemini prompt</small></a>' +
+      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>' + (GPAI.hasKey() ? 'தெரிவுகள் → ✨ உருவாக்கு' : 'தெரிவுகள் → Gemini · ஒருமுறை key') + '</small></a>' +
       '</div><div class="opens"><a class="open" href="#/paste">📋 Gemini பதிலை ஒட்டு<small>Copy செய்த JSON ஐ ஒட்டித் திறக்க (தொலைபேசிக்குச் சிறந்தது)</small></a>' +
       '<label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 JSON கோப்பைத் திற<small>gemini-code-….json</small></label></div>' +
       (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
@@ -156,9 +189,16 @@
       var sel = cls.length > 1 ? '<select class="ib" id="clsSel">' + cls.map(function (c, i) { return '<option value="' + i + '">' + esc(TM.className(c)) + '</option>'; }).join('') + '</select>' : '';
       var keyBtn = kind === 'ws' ? '<button class="ib tg" id="keyBtn">🔑 விடை: இல்லை</button>' : '';
       var altBtn = kind === 'lp' ? '<button class="ib" id="altBtn" title="இதே பாடப்பரப்பை வேறு கற்பித்தல் முறையில் உருவாக்க">🔄 முறையை மாற்று</button>' : '';
-      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + altBtn + keyBtn + printBtns()) + '<main id="doc" class="doc"></main>';
+      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + altBtn + keyBtn + printBtns() + '<button class="ib pr" id="docBtn" title="Word கோப்பாகப் பதிவிறக்கு – திருத்தக்கூடியது">📝 Word</button>') + '<main id="doc" class="doc"></main>';
+      var lastCtx = null;
+      $('#docBtn').onclick = function () {
+        var b = $('#docBtn'); b.disabled = true; b.textContent = '⏳ Word…';
+        toWord(kind === 'ws' ? R.worksheets(meta, L, lastCtx, withKey) : R.lesson(meta, L, lastCtx), (kind === 'ws' ? 'பயிற்சித்தாள்' : 'பாடக்குறிப்பு') + ' தரம்' + (meta.grade || '') + ' ' + (L.lvl || '') + ' பாவே' + (L.n || ''))
+          .then(function () { toast('Word கோப்பு பதிவிறக்கப்பட்டது ✓ (Word / WPS / Google Docs இல் திறக்கலாம்)'); }, function (e) { toast('Word பிழை: ' + e.message); })
+          .then(function () { b.disabled = false; b.textContent = '📝 Word'; });
+      };
       function draw() {
-        var c = cls[clsIdx], ctx = { bw: !st.color, teacher: st.name, school: st.school };
+        var c = cls[clsIdx], ctx = { bw: !st.color, teacher: st.name, school: st.school }; lastCtx = ctx;
         var pmin = +meta.period_min || (c ? TM.classPmin(c, meta.year || st.year) : TM.autoMin(meta.grade, meta.year || st.year));
         ctx.pmin = pmin;
         var p = c ? schemeFor(c) : Promise.resolve(null);
@@ -202,7 +242,29 @@
     var c = (st.classes || [])[ci];
     if (!c) { location.hash = '#/term'; return; }
     app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), '<a class="ib" href="#/bundle/term/' + ci + '/' + ti + '" title="இத் தவணையின் எல்லாப் பாடக்குறிப்புகளும் ஒரே PDF">📦 பாடக்குறிப்புகள்</a>' + printBtns()) + '<main id="doc" class="doc a3doc"></main>';
-    function draw() { return schemeFor(c).then(function (sc) { $('#doc').innerHTML = TM.plan(st, c, sc, +ti, !st.color); }); }
+    function draw() {
+      return schemeFor(c).then(function (sc) {
+        var e = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
+        var box = '';
+        if (!sc) box = '<section class="pk aibox no-print"><h3><span class="pkno">✨</span>இப் பாடத்துக்குத் தவணைத் திட்டப் பொதி இன்னும் இல்லை</h3>' +
+          '<p class="small">GuruPlan இல் உள்ள ஆசிரியர் வழிகாட்டி + பாடநூல் பொதியைக் கொண்டு Gemini முழு ஆண்டுக்கான தேர்ச்சி மட்டங்களையும் பாடவேளைகளையும் தயாரிக்கும் (1–3 நிமிடம்). பின் எல்லாத் திகதிகளும் தானாக வரும்.</p>' +
+          (GPAI.hasKey() ? '<button class="bigbtn gem" id="aiSch">✨ தவணைத் திட்டத்தை உருவாக்கு</button>' : GPAI.keyCard('tk') + '<button class="bigbtn gem" id="aiSch" style="margin-top:.6rem">✨ தவணைத் திட்டத்தை உருவாக்கு</button>') +
+          '<p class="small" id="aiSchMsg"></p></section>';
+        else if (e && e.custom) box = '<p class="small muted no-print" style="margin:.3rem 0">✨ AI உருவாக்கிய பாடத்திட்டம் (' + esc((sc.meta || {}).made || '') + ') – ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க. <a href="#" id="aiSchDel">🔄 நீக்கி மீள உருவாக்கு</a></p>';
+        $('#doc').innerHTML = box + TM.plan(st, c, sc, +ti, !st.color);
+        GPAI.wireKeyCard('tk');
+        var b = $('#aiSch'), m = $('#aiSchMsg');
+        if (b) b.onclick = function () {
+          if (!GPAI.hasKey()) { m.textContent = 'முதலில் Gemini key ஐ இட்டு «சேமி» அழுத்துக.'; return; }
+          b.disabled = true;
+          GPAI.makeScheme(lib, c.grade, c.subject, TM.perWeek(c) || 3, st.year, function (t) { m.textContent = '⏳ ' + t; })
+            .then(function (r) { lib.schemes = builtin.concat(GPAI.schemeEntries()); toast('✓ ' + r.scheme.levels.length + ' தேர்ச்சி மட்டங்கள் · ' + r.scheme.meta.periods_total + ' பாடவேளைகள்'); draw(); },
+              function (er) { b.disabled = false; m.textContent = '✗ ' + GPAI.errText(er); });
+        };
+        var d = $('#aiSchDel');
+        if (d) d.onclick = function (ev) { ev.preventDefault(); if (!confirm('AI பாடத்திட்டத்தை நீக்கி மீண்டும் உருவாக்கவா?')) return; GPAI.deleteScheme(e.id); lib.schemes = builtin.concat(GPAI.schemeEntries()); draw(); };
+      });
+    }
     draw(); wireBar(draw); wirePrint();
   }
 
@@ -265,12 +327,15 @@
       '<section><h3>விடுமுறை நாட்கள்</h3><p class="small">போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்.</p><div id="holList">' + (st.holidays || []).map(function (h, i) {
         return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
+      '<section><h3>✨ Gemini (பாடக்குறிப்பு உருவாக்க)</h3>' + GPAI.keyCard('sk') + (GPAI.hasKey() ? '<button class="btn" id="skDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
       '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
       '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
       '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.</p></div>';
     wireBar();
     function commit(redraw) { TM.save(st); if (redraw) settings(); }
+    GPAI.wireKeyCard('sk', function () { settings(); });
+    if ($('#skDel')) $('#skDel').onclick = function () { if (confirm('Gemini key ஐ இந்தச் சாதனத்திலிருந்து நீக்கவா?')) { GPAI.setKey(''); settings(); } };
     $('#sName').oninput = function (e) { st.name = e.target.value; commit(); };
     $('#sSchool').oninput = function (e) { st.school = e.target.value; commit(); };
     $('#sYear').onchange = function (e) { st.year = +e.target.value || st.year; commit(true); };
@@ -308,6 +373,7 @@
   function route() {
     var h = location.hash.replace(/^#\/?/, ''), p = h.split('/');
     st = TM.load();
+    lib.schemes = builtin.concat(GPAI.schemeEntries());
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
@@ -326,7 +392,7 @@
       case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
       case 'paste': return paste();
-      case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast });
+      case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast, addData: addData });
       default: return home();
     }
   }
@@ -334,7 +400,7 @@
   document.addEventListener('dragover', function (e) { e.preventDefault(); });
   document.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files.length) importFiles(e.dataTransfer.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); });
   Promise.all([getJSON('data/library.json').catch(function () { return {}; }), getJSON('data/images/index.json').catch(function () { return {}; })]).then(function (r) {
-    lib = r[0] || lib; if (window.GPFig) GPFig.setBank(r[1]); route();
+    lib = r[0] || lib; builtin = (lib.schemes || []).slice(); if (window.GPFig) GPFig.setBank(r[1]); route();
   });
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
 })();

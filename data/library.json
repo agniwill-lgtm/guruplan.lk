@@ -589,5 +589,907 @@
    "title": "தரம் 09 கணிதம் (ஆ.வ. 2018 · 142 பா.வே.)"
   }
  ],
- "packs": []
+ "packs": [
+  {
+   "file": "data/packs/g07-art.json",
+   "grade": "07",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 124764
+  },
+  {
+   "file": "data/packs/g07-bha.json",
+   "grade": "07",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 75499
+  },
+  {
+   "file": "data/packs/g07-cat.json",
+   "grade": "07",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 202759
+  },
+  {
+   "file": "data/packs/g07-chr.json",
+   "grade": "07",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 154823
+  },
+  {
+   "file": "data/packs/g07-civ.json",
+   "grade": "07",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 134664
+  },
+  {
+   "file": "data/packs/g07-geo.json",
+   "grade": "07",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 67665
+  },
+  {
+   "file": "data/packs/g07-his.json",
+   "grade": "07",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 129676
+  },
+  {
+   "file": "data/packs/g07-hpe.json",
+   "grade": "07",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 408484
+  },
+  {
+   "file": "data/packs/g07-ict.json",
+   "grade": "07",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 265465
+  },
+  {
+   "file": "data/packs/g07-isl.json",
+   "grade": "07",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 262908
+  },
+  {
+   "file": "data/packs/g07-mat.json",
+   "grade": "07",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 440013
+  },
+  {
+   "file": "data/packs/g07-pts.json",
+   "grade": "07",
+   "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 181167
+  },
+  {
+   "file": "data/packs/g07-sai.json",
+   "grade": "07",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 260529
+  },
+  {
+   "file": "data/packs/g07-sci.json",
+   "grade": "07",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 462985
+  },
+  {
+   "file": "data/packs/g07-sin.json",
+   "grade": "07",
+   "subject": "சிங்களம் (இரண்டாம் மொழி)",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 30640
+  },
+  {
+   "file": "data/packs/g07-tam.json",
+   "grade": "07",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 267991
+  },
+  {
+   "file": "data/packs/g08-art.json",
+   "grade": "08",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 74
+  },
+  {
+   "file": "data/packs/g08-bha.json",
+   "grade": "08",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 76841
+  },
+  {
+   "file": "data/packs/g08-cat.json",
+   "grade": "08",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 39295
+  },
+  {
+   "file": "data/packs/g08-chr.json",
+   "grade": "08",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 155828
+  },
+  {
+   "file": "data/packs/g08-civ.json",
+   "grade": "08",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 310261
+  },
+  {
+   "file": "data/packs/g08-geo.json",
+   "grade": "08",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 77690
+  },
+  {
+   "file": "data/packs/g08-his.json",
+   "grade": "08",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 220649
+  },
+  {
+   "file": "data/packs/g08-hpe.json",
+   "grade": "08",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 415295
+  },
+  {
+   "file": "data/packs/g08-ict.json",
+   "grade": "08",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 218203
+  },
+  {
+   "file": "data/packs/g08-isl.json",
+   "grade": "08",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 389220
+  },
+  {
+   "file": "data/packs/g08-mat.json",
+   "grade": "08",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 592046
+  },
+  {
+   "file": "data/packs/g08-pts.json",
+   "grade": "08",
+   "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 372038
+  },
+  {
+   "file": "data/packs/g08-sai.json",
+   "grade": "08",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 299243
+  },
+  {
+   "file": "data/packs/g08-sci.json",
+   "grade": "08",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 502047
+  },
+  {
+   "file": "data/packs/g08-sin.json",
+   "grade": "08",
+   "subject": "சிங்களம் (இரண்டாம் மொழி)",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 39483
+  },
+  {
+   "file": "data/packs/g08-tam.json",
+   "grade": "08",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 169462
+  },
+  {
+   "file": "data/packs/g09-art.json",
+   "grade": "09",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 53203
+  },
+  {
+   "file": "data/packs/g09-bha.json",
+   "grade": "09",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 66326
+  },
+  {
+   "file": "data/packs/g09-chr.json",
+   "grade": "09",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 127369
+  },
+  {
+   "file": "data/packs/g09-civ.json",
+   "grade": "09",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 581903
+  },
+  {
+   "file": "data/packs/g09-dra.json",
+   "grade": "09",
+   "subject": "நாடகமும் அரங்கியலும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 166852
+  },
+  {
+   "file": "data/packs/g09-geo.json",
+   "grade": "09",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 83727
+  },
+  {
+   "file": "data/packs/g09-his.json",
+   "grade": "09",
+   "subject": "வரலாறு",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 328681
+  },
+  {
+   "file": "data/packs/g09-hpe.json",
+   "grade": "09",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 572400
+  },
+  {
+   "file": "data/packs/g09-ict.json",
+   "grade": "09",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 272349
+  },
+  {
+   "file": "data/packs/g09-isl.json",
+   "grade": "09",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 184502
+  },
+  {
+   "file": "data/packs/g09-mat.json",
+   "grade": "09",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 590894
+  },
+  {
+   "file": "data/packs/g09-pts.json",
+   "grade": "09",
+   "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 432853
+  },
+  {
+   "file": "data/packs/g09-sai.json",
+   "grade": "09",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 337056
+  },
+  {
+   "file": "data/packs/g09-sci.json",
+   "grade": "09",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 559928
+  },
+  {
+   "file": "data/packs/g09-sin.json",
+   "grade": "09",
+   "subject": "சிங்களம் (இரண்டாம் மொழி)",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 43480
+  },
+  {
+   "file": "data/packs/g09-tam.json",
+   "grade": "09",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 186853
+  },
+  {
+   "file": "data/packs/g10-agr.json",
+   "grade": "10",
+   "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 286550
+  },
+  {
+   "file": "data/packs/g10-art.json",
+   "grade": "10",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 423238
+  },
+  {
+   "file": "data/packs/g10-bac.json",
+   "grade": "10",
+   "subject": "வணிகமும் கணக்கீட்டுக் கல்வியும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 391529
+  },
+  {
+   "file": "data/packs/g10-bha.json",
+   "grade": "10",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 91876
+  },
+  {
+   "file": "data/packs/g10-cat.json",
+   "grade": "10",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 121194
+  },
+  {
+   "file": "data/packs/g10-chr.json",
+   "grade": "10",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 324953
+  },
+  {
+   "file": "data/packs/g10-civ.json",
+   "grade": "10",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 258674
+  },
+  {
+   "file": "data/packs/g10-dra.json",
+   "grade": "10",
+   "subject": "நாடகமும் அரங்கியலும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 8875
+  },
+  {
+   "file": "data/packs/g10-ent.json",
+   "grade": "10",
+   "subject": "தொழில்முனைவுக் கல்வி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 272927
+  },
+  {
+   "file": "data/packs/g10-geo.json",
+   "grade": "10",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 285312
+  },
+  {
+   "file": "data/packs/g10-hec.json",
+   "grade": "10",
+   "subject": "மனைப் பொருளியல்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 121789
+  },
+  {
+   "file": "data/packs/g10-his.json",
+   "grade": "10",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 453837
+  },
+  {
+   "file": "data/packs/g10-hpe.json",
+   "grade": "10",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 582262
+  },
+  {
+   "file": "data/packs/g10-ict.json",
+   "grade": "10",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tb"
+   ],
+   "chars": 492319
+  },
+  {
+   "file": "data/packs/g10-isl.json",
+   "grade": "10",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 402112
+  },
+  {
+   "file": "data/packs/g10-lit.json",
+   "grade": "10",
+   "subject": "தமிழ் இலக்கிய நயம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 68615
+  },
+  {
+   "file": "data/packs/g10-mat.json",
+   "grade": "10",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 564600
+  },
+  {
+   "file": "data/packs/g10-med.json",
+   "grade": "10",
+   "subject": "தொடர்பாடலும் ஊடகக் கற்கையும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 517572
+  },
+  {
+   "file": "data/packs/g10-mus.json",
+   "grade": "10",
+   "subject": "சங்கீதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 126348
+  },
+  {
+   "file": "data/packs/g10-sai.json",
+   "grade": "10",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 406645
+  },
+  {
+   "file": "data/packs/g10-sci.json",
+   "grade": "10",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 647778
+  },
+  {
+   "file": "data/packs/g10-sin.json",
+   "grade": "10",
+   "subject": "சிங்களம் (இரண்டாம் மொழி)",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 87395
+  },
+  {
+   "file": "data/packs/g10-tam.json",
+   "grade": "10",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 337725
+  },
+  {
+   "file": "data/packs/g11-agr.json",
+   "grade": "11",
+   "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 275709
+  },
+  {
+   "file": "data/packs/g11-art.json",
+   "grade": "11",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 532753
+  },
+  {
+   "file": "data/packs/g11-bac.json",
+   "grade": "11",
+   "subject": "வணிகமும் கணக்கீட்டுக் கல்வியும்",
+   "kinds": [
+    "sy",
+    "tb",
+    "tg"
+   ],
+   "chars": 340144
+  },
+  {
+   "file": "data/packs/g11-bha.json",
+   "grade": "11",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 70313
+  },
+  {
+   "file": "data/packs/g11-cat.json",
+   "grade": "11",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 239581
+  },
+  {
+   "file": "data/packs/g11-chr.json",
+   "grade": "11",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 250131
+  },
+  {
+   "file": "data/packs/g11-civ.json",
+   "grade": "11",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 228098
+  },
+  {
+   "file": "data/packs/g11-dra.json",
+   "grade": "11",
+   "subject": "நாடகமும் அரங்கியலும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 174086
+  },
+  {
+   "file": "data/packs/g11-ent.json",
+   "grade": "11",
+   "subject": "தொழில்முனைவுக் கல்வி",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 286879
+  },
+  {
+   "file": "data/packs/g11-geo.json",
+   "grade": "11",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 361041
+  },
+  {
+   "file": "data/packs/g11-hec.json",
+   "grade": "11",
+   "subject": "மனைப் பொருளியல்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 266477
+  },
+  {
+   "file": "data/packs/g11-his.json",
+   "grade": "11",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 391324
+  },
+  {
+   "file": "data/packs/g11-hpe.json",
+   "grade": "11",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 469530
+  },
+  {
+   "file": "data/packs/g11-ict.json",
+   "grade": "11",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 268117
+  },
+  {
+   "file": "data/packs/g11-isl.json",
+   "grade": "11",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 421538
+  },
+  {
+   "file": "data/packs/g11-mat.json",
+   "grade": "11",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 640095
+  },
+  {
+   "file": "data/packs/g11-med.json",
+   "grade": "11",
+   "subject": "தொடர்பாடலும் ஊடகக் கற்கையும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 348823
+  },
+  {
+   "file": "data/packs/g11-sai.json",
+   "grade": "11",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 172442
+  },
+  {
+   "file": "data/packs/g11-sci.json",
+   "grade": "11",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 780630
+  },
+  {
+   "file": "data/packs/g11-sin.json",
+   "grade": "11",
+   "subject": "சிங்களம் (இரண்டாம் மொழி)",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 61300
+  },
+  {
+   "file": "data/packs/g11-tam.json",
+   "grade": "11",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 357177
+  }
+ ]
 }

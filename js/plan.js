@@ -17,6 +17,13 @@ var GPPlan = (function () {
   var METHODS = ['குழுச் செயற்பாடு', 'செயற்பாட்டு முறை', 'செய்துகாட்டல்', 'கண்டறிதல் முறை', 'கலந்துரையாடல்', 'பரிசோதனை முறை', 'வினாக்கட்டல்',
     'நடிப்பு / பாத்திரமேற்றல்', 'கள ஆய்வு', 'செயற்றிட்ட முறை', 'பிரசினம் தீர்த்தல்', '5E மாதிரி', 'விரிவுரை கலந்த கலந்துரையாடல்', 'கதை கூறல்', 'விளையாட்டு முறை'];
   var TECHS = ['மூளைச்சலவை', 'இணைந்து கற்றல்', 'சிந்தி–இணை–பகிர்', 'நிலையச் சுழற்சி', 'எண்ணக்கரு வரைபடம்', 'சக மதிப்பீடு', 'வெளியேறும் அட்டை'];
+  var ABILITY = [
+    { k: 'mixed', t: 'கலப்புத் திறன்', d: 'வேறுபடுத்தப்பட்ட செயற்பாடுகள் – அடிப்படை / மேலதிகப் பணிகள்' },
+    { k: 'avg', t: 'சராசரி', d: 'பாடநூல் மட்டத்தில், படிப்படியாக' },
+    { k: 'high', t: 'உயர் அடைவு', d: 'சவாலான சிந்தனை வினாக்கள், ஆழமான பிரயோகம்' },
+    { k: 'low', t: 'அடைவு குறைந்தோர் அதிகம்', d: 'சிறு படிகள், அதிக உதாரணங்கள், மீட்டல், எளிய மொழி, ஊக்கப்படுத்தல்' }
+  ];
+  var ANGLES = ['அன்றாட வாழ்க்கை / உள்ளூர்ச் சூழல் உதாரணம்', 'சிறு கதை அல்லது நிகழ்வு', 'விளையாட்டு / போட்டி', 'புதிர் அல்லது சவால் வினா', 'படம் / வரைபடம் / பொருள் காட்சி', 'சிறு செயன்முறை அல்லது பரிசோதனை', 'குழு விவாதம் / பாத்திரமேற்றல்'];
   var GRADES = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
@@ -31,7 +38,7 @@ var GPPlan = (function () {
   /* env = {app, st, lib, getJSON, SUBJECTS, bar, wireBar, toast} */
   function view(env) {
     var st = env.st, p = Object.assign({ grade: '08', subject: 'விஞ்ஞானம்', cls: -1, lvl: '', lvl_t: '', unit: '', total: 0, periods: [1], pmin: 'auto',
-      term: guessTerm(st), date: '', approach: 'student', meth: ['குழுச் செயற்பாடு', 'கலந்துரையாடல்', 'வினாக்கட்டல்'], tech: ['மூளைச்சலவை'], note: '', mode: 'skill' }, load());
+      term: guessTerm(st), date: '', approach: 'student', meth: ['குழுச் செயற்பாடு', 'கலந்துரையாடல்', 'வினாக்கட்டல்'], tech: ['மூளைச்சலவை'], note: '', mode: 'skill', ability: 'mixed', ver: 0 }, load());
     // older picks kept «வினாக்கட்டல்» in techniques – it now lives in METHODS
     p.tech = (p.tech || []).filter(function (x) { return TECHS.indexOf(x) >= 0; });
     var scheme = null, rules = '';
@@ -50,10 +57,10 @@ var GPPlan = (function () {
     function chip(group, val, label, on, extra) { return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-g="' + group + '" data-v="' + esc(val) + '"' + (extra || '') + '>' + label + '</button>'; }
     function sec(no, title, body, sub) { return '<section class="pk"><h3><span class="pkno">' + no + '</span>' + title + (sub ? ' <small>' + sub + '</small>' : '') + '</h3>' + body + '</section>'; }
 
-    function prompt() {
+    function prompt(api, ex) {
       var l = level(), cp = compOf(l), pm = pmin(), tot = total(), per = p.periods.slice().sort(function (a, b) { return a - b; });
       var ap = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0], ds = dates();
-      var full = p.mode === 'full';
+      var full = api || p.mode === 'full';
       var lines = [full ? 'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.' : SKILL, '',
         'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும்.', '',
         '• தரம்: ' + p.grade, '• பாடம்: ' + p.subject, '• மொழிமூலம்: தமிழ்',
@@ -70,7 +77,10 @@ var GPPlan = (function () {
       lines.push('• அணுகுமுறை: ' + ap.t + ' – ' + ap.d);
       if (p.meth.length) lines.push('• முறைகள்: ' + p.meth.join(', '));
       if (p.tech.length) lines.push('• நுட்பங்கள்: ' + p.tech.join(', '));
-      if (p.note.trim()) lines.push('• ஆசிரியர் குறிப்பு: ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
+      var ab = ABILITY.filter(function (a) { return a.k === p.ability; })[0];
+      if (ab) lines.push('• வகுப்பின் திறன்: ' + ab.t + ' – ' + ab.d + ' (படிகள், "eval.diff", பயிற்சித் தாளில் பிரதிபலிக்க)');
+      if (p.note.trim()) lines.push('• ஆசிரியரின் சொந்த வேண்டுகோள் (கட்டாயம் பின்பற்றுக): ' + p.note.trim().replace(/\s*\n\s*/g, ' '));
+      if (api && p.ver > 1) lines.push('• பதிப்பு ' + p.ver + ': இதே பாடப்பரப்புக்கு முன்னர் உருவாக்கியவற்றிலிருந்து வேறுபட்டதாக – புதிய ஆரம்பச் செயற்பாடு (' + ANGLES[(p.ver * 3) % ANGLES.length] + '), புதிய உதாரணங்கள், புதிய பயிற்சி வினாக்கள்.');
       lines.push('', (full ? 'கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும்' : 'Skill இன் SKILL.md, GuruPlan_Lesson_Format.txt விதிகளை') + ' முழுமையாகப் பின்பற்றுக. தெரிந்த அணுகுமுறைக்கேற்ப படிகளின் நேரத்தைப் பகிர்ந்து, தெரிந்த முறைகளையும் நுட்பங்களையும் "meth" இலும் ஒவ்வொரு படியின் "meth" இலும் பயன்படுத்துக. ஒரு வரி தமிழ், பின் ஒரே ```json block மட்டும்.');
       var tg = l && l.tg;
       if (tg) {
@@ -84,6 +94,8 @@ var GPPlan = (function () {
           lines.push('மொத்தம் ' + tot + ' பாடவேளைகளுக்குரிய இவ்வுள்ளடக்கத்தை வரிசையாகப் பகிர்ந்து, கேட்கப்பட்ட பாடவேளை(களு)க்குரிய பகுதியை மட்டும் எழுதுக.');
         } else lines.push('(Skill இலுள்ள TG இல் இப் பக்கங்களைப் பார்க்க.)');
       }
+      if (ex) lines.push('', 'கீழுள்ள பகுதிகள் GuruPlan இலுள்ள NIE ஆசிரியர் வழிகாட்டி / பாடநூலிலிருந்து (தமிழ்) தானாகத் தெரியப்பட்டவை. பாடப்பரப்பு, சொற்கள், உதாரணங்கள், செயற்பாடுகள் இவற்றுக்கு இசைவாக இருக்க வேண்டும்; பொருந்தாத பகுதிகளைப் புறக்கணிக்க. "src" இல் பக்கங்களைக் குறிப்பிடுக.', ex);
+      if (api) lines.push('', 'பதில்: ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[' + per.length + ' பொருள்' + (per.length > 1 ? 'கள்' : '') + ']}) – வேறு உரை வேண்டாம். "date_s", "day" புலங்களை app நிரப்பும்.');
       if (full) lines.push('', rules || '(விதிகள் ஏற்றப்படவில்லை – இணைய இணைப்பைச் சரிபார்த்து மீண்டும் திறக்க)');
       return lines.join('\n');
     }
@@ -101,7 +113,7 @@ var GPPlan = (function () {
       if ((st.classes || []).length) h += sec('★', 'என் வகுப்புகள்', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', 'தெரிந்தால் நேரமும் திகதியும் தானாக');
       h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
       h += sec(2, 'பாடம்', GPSubjects.forGrade(p.grade, st.year).map(function (x) { return '<p class="small muted" style="margin:.5rem 0 .3rem">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>'; }).join('') +
-        (inSkill ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
+        (inSkill || GPAI.hasKey() ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
       // competency level
       var lvBody;
       if (scheme) {
@@ -126,13 +138,22 @@ var GPPlan = (function () {
       h += sec(5, 'அணுகுமுறை', '<div class="chips">' + APPROACHES.map(function (a) { return chip('ap', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.approach === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>');
       h += sec(6, 'கற்பித்தல் முறைகள்', '<div class="chips">' + METHODS.map(function (m) { return chip('meth', m, esc(m), p.meth.indexOf(m) >= 0); }).join('') + '</div>' +
         '<p class="small muted" style="margin:.6rem 0 .3rem">நுட்பங்கள்</p><div class="chips">' + TECHS.map(function (m) { return chip('tech', m, esc(m), p.tech.indexOf(m) >= 0); }).join('') + '</div>', 'பல தெரியலாம்');
-      h += sec(7, 'மேலதிகக் குறிப்பு', '<textarea id="pNote" rows="2" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை">' + esc(p.note) + '</textarea>' +
+      h += sec(7, 'வகுப்பின் திறன்', '<div class="chips">' + ABILITY.map(function (a) { return chip('ab', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.ability === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>');
+      h += sec(8, 'சொந்த வேண்டுகோள்', '<textarea id="pNote" rows="3" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை; பாடல் ஒன்றுடன் ஆரம்பிக்க; வெளிக்களச் செயற்பாடு வேண்டும்">' + esc(p.note) + '</textarea>' +
         '<p class="privacy">🔒 மாணவர் பெயர், தொலைபேசி எண் போன்ற தனிப்பட்ட தகவல்களை இங்கே இட வேண்டாம் – இவை AI க்கு அனுப்பப்படும்.</p>', 'விருப்பம்');
-      h += sec(8, 'எந்த AI?', '<div class="chips">' + chip('mode', 'skill', '<b>என்னிடம் GuruPlan Skill உண்டு</b><small>சிறிய prompt · Gemini</small>', p.mode !== 'full', ' style="flex-direction:column;align-items:flex-start"') +
-        chip('mode', 'full', '<b>Skill இல்லை / வேறு AI</b><small>முழு விதிகளுடன் · எந்த Gmail, Gemini, ChatGPT, Claude</small>', p.mode === 'full', ' style="flex-direction:column;align-items:flex-start"') + '</div>');
-      h += '<section class="pk out"><h3><span class="pkno">✓</span>Gemini prompt</h3><textarea id="pOut" rows="12" readonly>' + esc(prompt()) + '</textarea>' +
+      var hasPack = !!GPAI.packEntry(env.lib, p.grade, p.subject);
+      h += '<section class="pk out aigo"><h3><span class="pkno">✨</span>பாடக்குறிப்பை உருவாக்கு</h3>' +
+        (GPAI.hasKey() ? '' : GPAI.keyCard('pk')) +
+        '<p class="small muted">' + (hasPack ? '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதி சேர்க்கப்படும் – பாடத்திட்டத்துக்கு இசைவாக.' : (scheme && level() && level().tg ? '📚 ஆசிரியர் வழிகாட்டிப் பகுதி சேர்க்கப்படும்.' : 'இப் பாடத்துக்குப் பொதி இன்னும் இல்லை – Gemini தனது அறிவைப் பயன்படுத்தும்; ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க.')) +
+        ' ஒவ்வொரு முறையும் வேறுபட்ட பதிப்பு வரும்.</p>' +
+        '<button class="bigbtn gem big1" id="pGen"' + (GPAI.hasKey() ? '' : ' disabled') + '>✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') + '</button>' +
+        '<div id="pRes" class="pres"></div>' +
+        '<details class="pk-alt"><summary>அல்லது 📋 prompt ஐ copy செய்து Gemini app / வேறு AI இல் (key இல்லாமல்)</summary>' +
+        '<div class="chips" style="margin:.5rem 0">' + chip('mode', 'skill', '<b>என்னிடம் GuruPlan Skill உண்டு</b><small>சிறிய prompt · Gemini</small>', p.mode !== 'full', ' style="flex-direction:column;align-items:flex-start"') +
+        chip('mode', 'full', '<b>Skill இல்லை / வேறு AI</b><small>முழு விதிகளுடன் · Gemini, ChatGPT, Claude</small>', p.mode === 'full', ' style="flex-direction:column;align-items:flex-start"') + '</div>' +
+        '<textarea id="pOut" rows="10" readonly>' + esc(prompt()) + '</textarea>' +
         '<div class="pk-btns"><button class="bigbtn copy" id="pCopy">📋 Copy</button><a class="bigbtn gem" href="' + GEMINI + '" target="_blank" rel="noopener">✨ Gemini திற</a></div>' +
-        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + (p.mode === 'full' ? 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக (விதிகள் prompt உடனேயே உள்ளன; முடிந்தால் TG பக்கங்களையும் இணைக்க).' : 'Gemini இல் ஒட்டி அனுப்புக (Skill <code>' + SKILL + '</code> தானாக இயங்கும்).') + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, GuruPlan இல் <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக (அல்லது JSON கோப்பு கிடைத்தால் 📁 திற).</li></ol></section>';
+        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + (p.mode === 'full' ? 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.' : 'Gemini இல் ஒட்டி அனுப்புக (Skill <code>' + SKILL + '</code> தானாக இயங்கும்).') + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></section>';
       env.app.innerHTML = env.bar('புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு', '<button class="ib" id="pReset" title="மீளமை">↺</button>') + '<div class="pick">' + h + '</div>';
       env.wireBar();
       wire();
@@ -157,6 +178,7 @@ var GPPlan = (function () {
           else if (g === 'pmin') p.pmin = v;
           else if (g === 'term') p.term = +v;
           else if (g === 'ap') p.approach = v;
+          else if (g === 'ab') p.ability = v;
           else if (g === 'mode') p.mode = v;
           else if (g === 'meth' || g === 'tech') { var arr = p[g], j = arr.indexOf(v); if (j >= 0) arr.splice(j, 1); else arr.push(v); }
           var y = window.scrollY; draw(); window.scrollTo(0, y);
@@ -165,7 +187,42 @@ var GPPlan = (function () {
       var bind = function (id, k, num, redraw) { var el = document.getElementById(id); if (el) el[redraw ? 'onchange' : 'oninput'] = function () { p[k] = num ? (+el.value || 0) : el.value; if (redraw) { var y = window.scrollY; draw(); window.scrollTo(0, y); } else refreshOut(); }; };
       bind('pLvl', 'lvl'); bind('pLvlT', 'lvl_t'); bind('pTot', 'total', true, true); bind('pDate', 'date', false, true); bind('pNote', 'note');
       document.getElementById('pCopy').onclick = function () { copy(document.getElementById('pOut').value); };
+      GPAI.wireKeyCard('pk', function () { var y = window.scrollY; draw(); window.scrollTo(0, y); });
+      document.getElementById('pGen').onclick = generate;
       document.getElementById('pReset').onclick = function () { if (!confirm('தெரிவுகளை மீளமைக்கவா?')) return; try { localStorage.removeItem(KEY); } catch (e) { } view(env); };
+    }
+    function generate() {
+      var btn = document.getElementById('pGen'), res = document.getElementById('pRes');
+      if (!GPAI.hasKey()) { res.innerHTML = '<p class="pk-warn">முதலில் Gemini key ஐ இட்டு «சேமி» அழுத்துக.</p>'; return; }
+      if (!rules) { res.innerHTML = '<p class="pk-warn">விதிகள் இன்னும் ஏற்றப்படவில்லை – இணைய இணைப்புடன் சில வினாடிகளில் மீண்டும் அழுத்துக.</p>'; return; }
+      var l = level(), cp = compOf(l), per = p.periods.slice().sort(function (a, b) { return a - b; }), pm = pmin();
+      var lv = l || (p.lvl || p.lvl_t ? { lvl: p.lvl, lvl_t: p.lvl_t, unit: p.unit } : null);
+      p.ver = (+p.ver || 0) + 1; save(p);
+      btn.disabled = true;
+      var say = function (t) { res.innerHTML = '<p class="pk-dates">⏳ ' + esc(t) + '</p>'; };
+      say('பாடநூல் / ஆசிரியர் வழிகாட்டிப் பகுதிகளைத் தெரிகிறது…');
+      var dmap = {}; dates().forEach(function (d) { dmap[d.n] = d; });
+      GPAI.pack(env.lib, p.grade, p.subject).then(function (pk) {
+        var words = [(lv && lv.lvl_t) || '', (lv && lv.unit) || p.unit || '', l && l.tg ? (l.tg.concepts || '') + ' ' + (l.tg.lo || []).join(' ') : '', p.note].join(' ');
+        var ex = pk ? GPAI.excerpt(pk, { lvl: lv && lv.lvl, words: words }, l && l.tg ? { tg: 9000, tb: 16000 } : { tg: 22000, tb: 16000, sy: 4000 }) : '';
+        return GPAI.generate(prompt(true, ex), {
+          ns: per, level: lv, comp: cp ? cp.comp : '', comp_t: cp ? cp.comp_t : '', dates: dmap, onStatus: say,
+          meta: { subject: p.subject, grade: p.grade, year: String(st.year), term: GPTerm.TERM_NAMES[+p.term], medium: 'தமிழ்', period_min: pm, source: 'GuruPlan ✨ ' + (pk ? 'ஆ.வ. + பாடநூல் பொதி' : 'AI') + ' · பதிப்பு ' + p.ver }
+        });
+      }).then(function (d) {
+        var name = '✨ தரம் ' + p.grade + ' ' + p.subject + ' · ' + (lv && lv.lvl ? lv.lvl + ' · ' : '') + 'பா.வே. ' + per.join(',') + ' · பதிப்பு ' + p.ver;
+        var id = env.addData(d, name);
+        if (!id) throw new Error('சாதனத்தில் சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக');
+        var chk = GPCheck.lessons(d);
+        res.innerHTML = '<p class="pk-dates">✓ ' + chk.length + ' பாடக்குறிப்பு தயார் (' + esc(d.meta.ai || '') + ') – «📘 பாடக்குறிப்பு» பட்டியலிலும் சேமிக்கப்பட்டது.</p>' + chk.map(function (c, i) {
+          var k = encodeURIComponent(id + '~' + i);
+          return '<div class="card"><div style="flex:1;padding:.7rem 1rem"><b>பா.வே. ' + pad(c.n) + ' · ' + esc(c.topic) + '</b>' +
+            (c.warn.length ? '<small style="display:block;color:#b8322a">⚠ ' + c.warn.map(esc).join(' · ') + '</small>' : '<small style="display:block;color:#2E9E57">சரிபார்ப்பு ✓</small>') +
+            '<div class="tbtns" style="margin-top:.5rem"><a class="tbtn" style="background:#2F6FDB" href="#/lp/' + k + '">📘 பாடக்குறிப்பு</a><a class="tbtn" style="background:#2E9E57" href="#/ws/' + k + '">📝 பயிற்சித் தாள்</a></div></div></div>';
+        }).join('') + '<p class="small muted">பிடிக்கவில்லையா? தெரிவுகளை மாற்றி அல்லது அப்படியே மீண்டும் <b>✨ உருவாக்கு</b> – புதிய பதிப்பு வரும்.</p>';
+      }).catch(function (e) {
+        res.innerHTML = '<p class="pk-warn"><b>✗ ' + esc(GPAI.errText(e)) + '</b></p>';
+      }).then(function () { btn.disabled = false; btn.textContent = '✨ மீண்டும் உருவாக்கு (புதிய பதிப்பு)'; });
     }
     function copy(txt) {
       var done = function () { env.toast('Copy ஆனது ✓ – இனி Gemini இல் ஒட்டுக'); };

@@ -304,3 +304,14 @@ body.bw .wc, body.bw .dy { border-left-color: #000; }
 .bxcover .bad { color: #b8322a; font-weight: 600; }
 body.bw .bxcover .bad { color: inherit; }
 .pk.altban { border: 2px solid #F5B50A; background: #fffbea; }
+/* ✨ in-app Gemini */
+.aikey { background: #F3F7FE; border: 1px solid #C9DAF6; border-radius: .8rem; padding: .7rem .9rem; margin: .4rem 0 .7rem; }
+.aikey h4 { margin: 0 0 .3rem; font-size: 1rem; color: #14213D; }
+.aikey .row { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; flex-wrap: wrap; }
+.aikey input { flex: 1; min-width: 12rem; padding: .7rem; border: 1px solid #9fb6dc; border-radius: .6rem; font-size: 1rem; }
+.aikey .bigbtn { flex: 0 0 auto; min-width: 6rem; }
+.bigbtn.big1 { display: block; width: 100%; font-size: 1.25rem; padding: 1.05rem; margin: .4rem 0; background: linear-gradient(90deg, #2F6FDB, #2E9E57); }
+.pres .card { margin: .5rem 0; }
+.pk-alt { margin-top: .9rem; border-top: 1px dashed #c8cfdc; padding-top: .6rem; }
+.pk-alt summary { cursor: pointer; font-size: .9rem; color: var(--mut); }
+.aibox { margin: .6rem auto; max-width: 52rem; }
