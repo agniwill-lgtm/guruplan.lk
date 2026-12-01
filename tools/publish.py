@@ -43,6 +43,7 @@ def copy_lessons(repo, lib):
             pm = int((d.get('meta') or {}).get('period_min') or 40)
             keep = []
             for L in d['lessons']:
+                G.mend_lo(L)    # SMART: unobservable verbs → observable
                 G.fix_total(L)  # worksheet total = sum of question marks (older generator output)
                 hard = [w for w in G.check(L, pm) if G.HARD.search(w)]
                 if hard: skipped.append('%s %s/%s: %s' % (sid, L.get('lvl'), L.get('n'), '; '.join(hard)))

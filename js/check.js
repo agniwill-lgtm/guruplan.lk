@@ -2,6 +2,21 @@
    GPCheck.parse(text) → {data} | {error, hint};  GPCheck.lessons(data) → [{n, topic, warn:[...]}] */
 var GPCheck = (function () {
   'use strict';
+  /* SMART learning outcomes (same rules as tools/gen_library.py): observable -வர் verb, specific, one sentence */
+  var VAGUE = /(விளங்கிக்\s?கொள்வ|புரிந்து\s?கொள்வ|அறிந்து\s?கொள்வ|தெரிந்து\s?கொள்வ|கற்றுக்\s?கொள்வ|உணர்ந்து\s?கொள்வ|பரிச்சயமடைவ|(?:^|[^\u0B80-\u0BFF])அறிவ|(?:^|[^\u0B80-\u0BFF])உணர்வ)(ர்|ார்)/;
+  var MEND = [[/(விளங்கிக்|புரிந்து)\s?கொள்வ(ர்|ார்)/g, 'விளக்குவ$2'], [/(அறிந்து|தெரிந்து)\s?கொள்வ(ர்|ார்)/g, 'இனங்காண்ப$2'],
+    [/(^|[^\u0B80-\u0BFF])அறிவ(ர்|ார்)/g, '$1இனங்காண்ப$2'], [/(^|[^\u0B80-\u0BFF])உணர்வ(ர்|ார்)/g, '$1கலந்துரையாடலில் வெளிப்படுத்துவ$2']];
+  function mendLo(L) { if (Array.isArray(L.lo)) L.lo = L.lo.map(function (x) { x = String(x); MEND.forEach(function (m) { x = x.replace(m[0], m[1]); }); return x; }); return L; }
+  function smart(L) {
+    var w = [];
+    (L.lo || []).forEach(function (x, i) {
+      x = String(x).trim(); var m = VAGUE.exec(x);
+      if (m) w.push('கற்றல் பேறு ' + (i + 1) + ' SMART அல்ல: அளக்க முடியாத வினை «' + m[0].replace(/^[^\u0B80-\u0BFF]/, '') + '»');
+      else if (x.length < 25) w.push('கற்றல் பேறு ' + (i + 1) + ' SMART அல்ல: மிகச் சுருக்கம்');
+      else if (!/ர்[.।]?\s*$/.test(x.replace(/\s*\([^()]*\)\s*\.?\s*$/, ''))) w.push('கற்றல் பேறு ' + (i + 1) + ' SMART அல்ல: மாணவர் செயல் வினையுடன் (-வர்) முடிய வேண்டும்');
+    });
+    return w;
+  }
   var NEED = ['n', 'topic', 'comp', 'lvl', 'lo', 'act', 'meth', 'res', 'steps', 'eval', 'att'];
   function parse(txt) {
     txt = String(txt || '').replace(/^﻿/, '').trim();
@@ -24,7 +39,7 @@ var GPCheck = (function () {
   function lessons(d) {
     var meta = d.meta || {}, pm = +meta.period_min || 0;
     return d.lessons.map(function (L) {
-      var w = [];
+      var w = smart(L);
       NEED.forEach(function (k) { if (L[k] == null || L[k] === '') w.push('«' + k + '» இல்லை'); });
       var steps = L.steps || [], sum = steps.reduce(function (a, s) { return a + (+s.min || 0); }, 0), ev = +((L.eval || {}).min) || 0;
       var p = pm || (sum + ev === 50 ? 50 : 40);
@@ -39,5 +54,5 @@ var GPCheck = (function () {
       return { n: L.n, topic: L.topic_short || L.topic || '', warn: w };
     });
   }
-  return { parse: parse, lessons: lessons };
+  return { parse: parse, lessons: lessons, smart: smart, mendLo: mendLo };
 })();

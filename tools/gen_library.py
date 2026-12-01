@@ -110,6 +110,7 @@ def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None
         '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (ஒவ்வொரு பாடக்குறிப்பிலும் படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
         '• "date_s", "day" வெறுமையாக ("") விடுக.',
         '• பயிற்சித் தாள்: 4–6 வினாக்கள் (பகுதி A – அறிவு / விளக்கம், பகுதி B – பிரயோகம் / சிந்தனை); "total" = வினாப் புள்ளிகளின் கூட்டுத்தொகை; ஒவ்வொரு வினாவுக்கும் "key" இல் விடை.',
+        '• கற்றல் பேறுகள்: ஒவ்வொரு பாடக்குறிப்பிலும் 3 உம் கட்டாயமாக SMART (விதிகள் பகுதி 2) – அவதானிக்கக்கூடிய -வர் வினை, இப் பாடவேளைக்கு மட்டும், மதிப்பீட்டில் / பயிற்சித் தாளில் சோதிக்கப்படுபவை.',
         '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; முறைகளையும் நுட்பங்களையும் TG அறிவுறுத்தல்களுக்கும் இப் பாடப்பரப்புக்கும் ஏற்பத் தெரிக' + ('; பாடவேளைகளுக்கிடையே முறைகளை வேறுபடுத்துக.' if many else '.'),
         '', '--- பாடவேளைத் திட்டம் (இம் மட்டம் முழுவதும்) ---',
     ]
@@ -245,8 +246,34 @@ def salvage(txt):
     return out
 
 
+# SMART learning outcomes: unobservable verbs (M) are mended where the meaning is clear, otherwise re-asked
+VAGUE = re.compile(r'(விளங்கிக்\s?கொள்வ|புரிந்து\s?கொள்வ|அறிந்து\s?கொள்வ|தெரிந்து\s?கொள்வ|கற்றுக்\s?கொள்வ|உணர்ந்து\s?கொள்வ|பரிச்சயமடைவ|(?<![\u0B80-\u0BFF])அறிவ|(?<![\u0B80-\u0BFF])உணர்வ)(ர்|ார்)')
+MEND = [(re.compile(r'(விளங்கிக்|புரிந்து)\s?கொள்வ(ர்|ார்)'), r'விளக்குவ\2'), (re.compile(r'(அறிந்து|தெரிந்து)\s?கொள்வ(ர்|ார்)'), r'இனங்காண்ப\2'),
+        (re.compile(r'(?<![\u0B80-\u0BFF])அறிவ(ர்|ார்)'), r'இனங்காண்ப\1'), (re.compile(r'(?<![\u0B80-\u0BFF])உணர்வ(ர்|ார்)'), r'கலந்துரையாடலில் வெளிப்படுத்துவ\1')]
+
+
+def mend_lo(L):
+    if isinstance(L.get('lo'), list):
+        out = []
+        for x in L['lo']:
+            x = str(x)
+            for rx, rp in MEND: x = rx.sub(rp, x)
+            out.append(x)
+        L['lo'] = out
+
+
+def smart(L):
+    w = []
+    for i, x in enumerate(L.get('lo') or []):
+        x = str(x); m = VAGUE.search(x)
+        if m: w.append('கற்றல் பேறு %d SMART அல்ல: அளக்க முடியாத வினை «%s»' % (i + 1, m.group(0)))
+        elif len(x.strip()) < 25: w.append('கற்றல் பேறு %d SMART அல்ல: மிகச் சுருக்கம் (குறிப்பான உள்ளடக்கம் தேவை)' % (i + 1))
+        elif not re.search(r'ர்[.।]?\s*$', re.sub(r'\s*\([^()]*\)\s*\.?\s*$', '', x.strip())): w.append('கற்றல் பேறு %d SMART அல்ல: மாணவர் செயல் வினையுடன் (-வர்) முடிய வேண்டும்' % (i + 1))
+    return w
+
+
 def check(L, pmin):
-    w = [('«%s» இல்லை' % k) for k in NEED if L.get(k) in (None, '', [])]
+    w = smart(L) + [('«%s» இல்லை' % k) for k in NEED if L.get(k) in (None, '', [])]
     steps = L.get('steps') or []
     tot = sum(int(s.get('min') or 0) for s in steps if isinstance(s, dict))
     ev = int((L.get('eval') or {}).get('min') or 0) if isinstance(L.get('eval'), dict) else 0
@@ -269,12 +296,13 @@ def check(L, pmin):
     return w
 
 
-HARD = re.compile(r'இல்லை|நேரம்|படிகள்|SVG')  # problems worth a re-ask; the rest are review notes
+HARD = re.compile(r'இல்லை|நேரம்|படிகள்|SVG|SMART')  # problems worth a re-ask; the rest are review notes
 
 
 def fix(L, meta, l, comp, comp_t, n):
     L.update({'n': n, 'comp': comp, 'comp_t': comp_t, 'lvl': l['lvl'], 'lvl_t': l.get('lvl_t', ''), 'date_s': '', 'day': ''})
     if l.get('unit'): L['unit_name'] = l['unit']
+    mend_lo(L)
     if not L.get('src'): L['src'] = (l.get('tg') or {}).get('pages', 'ஆ.வ. – பக்கம் சரிபார்க்க')
     fix_total(L)
     return L

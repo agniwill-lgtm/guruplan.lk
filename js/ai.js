@@ -185,13 +185,14 @@ var GPAI = (function () {
   }
 
   /* ---------- lesson: fix + check (same rules as tools/gen_library.py) ---------- */
-  var HARD = /இல்லை|நேரம்|படிகள்/;
+  var HARD = /இல்லை|நேரம்|படிகள்|SMART/;
   function fixLesson(L, o) {
     // o = {n, level, comp, comp_t, date_s, day}
     L.n = o.n;
     if (o.level) { L.lvl = o.level.lvl; L.lvl_t = o.level.lvl_t || L.lvl_t || ''; if (o.level.unit) L.unit_name = o.level.unit; }
     if (o.comp) { L.comp = o.comp; if (o.comp_t) L.comp_t = o.comp_t; }
     L.date_s = o.date_s || ''; L.day = o.day || '';
+    GPCheck.mendLo(L);
     (L.att || []).forEach(function (a) {
       if (a && a.type === 'ws') { var mk = 0; (a.parts || []).forEach(function (p) { (p.qs || []).forEach(function (q) { mk += +q.mk || 0; }); }); if (mk) a.total = mk; }
     });
