@@ -398,3 +398,15 @@ body.bw .bxcover .bad { color: inherit; }
 .inst-pop { position: fixed; inset: 0; background: rgba(20,33,61,.45); display: grid; place-items: center; z-index: 1000; padding: 1rem; }
 .inst-pop-in { background: #fff; border-radius: 1rem; padding: 1rem 1.1rem; max-width: 360px; width: 100%; }
 @media print { .inst, .instpill, .inst-pop { display: none !important; } }
+/* home card: today / next school day */
+.tc-tabs { display: flex; gap: .3rem; margin-bottom: .45rem; background: #eef2f8; padding: .2rem; border-radius: 99px; }
+.tc-tabs button { flex: 1; font: inherit; font-size: .82rem; border: 0; background: transparent; padding: .35rem .5rem; border-radius: 99px; cursor: pointer; color: var(--mut); }
+.tc-tabs button.on { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 1px 4px rgba(20,33,61,.12); }
+.tc-tabs i { font-style: normal; background: #E2463A; color: #fff; border-radius: 99px; padding: 0 .4rem; font-size: .72rem; margin-left: .2rem; }
+.tc-line { display: block; margin-top: .45rem; font-size: .8rem; color: #2F6FDB; text-decoration: none; }
+.tc-rows { margin: .45rem 0; display: grid; gap: .25rem; }
+.tc-row { display: grid; grid-template-columns: 1.6rem 6.5rem 1fr auto; gap: .4rem; align-items: center; font-size: .8rem; }
+.tc-pp { width: 1.6rem; height: 1.6rem; border-radius: .45rem; background: var(--cc); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: .75rem; }
+.tc-rc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .tc-rl { color: var(--mut); }
+.tc-ok { color: #2E9E57; font-weight: 700; text-decoration: none; } .tc-miss { color: #b8322a; font-weight: 600; } .tc-tag { color: var(--mut); }
+.okc { color: #2E9E57; } .warnc { color: #b8322a; }

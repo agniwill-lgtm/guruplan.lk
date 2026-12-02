@@ -372,34 +372,57 @@ var GPTT = (function () {
       return ps.length ? TM.DAYS[d] + ' (' + ps.join(', ') + ')' : '';
     }).filter(Boolean).join(' · ');
   }
-  /* home screen card: today at a glance – the next lesson with its plan one tap away, and how far each class is in the term.
-     On a day without school: the next school day. Fills `el` (async). */
+  /* home screen card. Teachers prepare the evening before, so:
+     morning (before 13:30, today not finished) → TODAY: the next lesson, one tap to its plan; plus a line for tomorrow.
+     afternoon / evening, or today all ✓, or no school today → the NEXT SCHOOL DAY: every period with ✓ plan ready / ✨ missing.
+     A toggle switches between the two at any time. Below: term progress per class. */
+  var homeMode = null; // null = automatic, 'today' | 'next'
   function homeCard(env, el) {
     var st = env.st;
     if (!(st.classes || []).length) { el.innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>'; return; }
     Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
-      var schemes = r[0], items = r[1], cache = {}, t0 = today(), d = t0, de = dayEntries(st, schemes, d, cache), later = false;
-      for (var k = 1; k < 21 && (de.off || !de.list.length); k++) { d = addDays(t0, k); de = dayEntries(st, schemes, d, cache); later = true; }
-      var list = de.list || [], done = list.filter(function (e) { return e.mark === 'd'; }).length;
-      var next = list.filter(function (e) { return !e.mark; })[0];
-      var h = '<div class="tc-h"><b>' + (later ? 'அடுத்த பாடசாலை நாள் · ' : 'இன்று · ') + esc(dayLabel(d)) + '</b>' +
-        (list.length ? '<span>' + list.length + ' பாடவேளை' + (done ? ' · ✓ ' + done : '') + '</span>' : '') + '</div>';
-      if (!list.length) h += '<p class="small muted">பாடவேளைகள் இல்லை – <a href="#/tt">🗓 நேரசூசியை அமைக்க</a></p>';
-      else if (!next) h += '<p class="tc-done">🎉 இன்றைய எல்லாப் பாடவேளைகளும் முடிந்தன!</p>';
-      else {
-        var c = next.c, L = next.at ? findLesson(items, c, next.at.l, next.at.n) : null;
-        h += '<div class="tc-next" style="--cc:' + col(st, c) + '"><div class="tc-p">' + (next.s.p || '•') + '</div><div class="tc-b"><b>' + esc(TM.className(c)) + '</b>' +
-          '<div class="tc-l">' + lessonText(next) + '</div></div></div><div class="tc-btns">' +
-          (L ? '<a class="sb open" href="#/lp/' + encodeURIComponent(L.key) + '">📘 பாடக்குறிப்பு</a><a class="sb open ws" href="#/ws/' + encodeURIComponent(L.key) + '">📝 பயிற்சித் தாள்</a>' :
-            next.at ? '<a class="sb make" href="#/' + (later ? 'day/' + TM.iso(d) : 'today') + '">✨ பாடக்குறிப்பு உருவாக்கு</a>' : '') +
-          '<a class="sb undo" href="#/' + (later ? 'day/' + TM.iso(d) : 'today') + '">எல்லாம் (' + list.length + ') →</a></div>';
+      var schemes = r[0], items = r[1], cache = {}, t0 = today(), now = new Date();
+      var td = dayEntries(st, schemes, t0, cache), nd = t0, ne;
+      for (var k = 1; k < 21; k++) { nd = addDays(t0, k); ne = dayEntries(st, schemes, nd, cache); if (!ne.off && ne.list.length) break; }
+      var tList = td.off ? [] : td.list, tLeft = tList.filter(function (e) { return !e.mark; });
+      var auto = (!tList.length || !tLeft.length || now.getHours() * 60 + now.getMinutes() >= 13 * 60 + 30) ? 'next' : 'today';
+      var mode = homeMode || auto;
+      function planOf(e) { return e.at ? findLesson(items, e.c, e.at.l, e.at.n) : null; }
+      function ready(list) { var need = list.filter(function (e) { return e.mark !== 's' && e.at; }); return { n: need.length, ok: need.filter(planOf).length }; }
+      var nList = (ne && !ne.off) ? ne.list : [], nR = ready(nList);
+      var isTomorrow = +nd === +addDays(t0, 1), nName = isTomorrow ? 'நாளை' : 'அடுத்த பாடசாலை நாள்';
+      var h = '<div class="tc-tabs"><button type="button" class="' + (mode === 'today' ? 'on' : '') + '" data-hm="today">இன்று</button><button type="button" class="' + (mode === 'next' ? 'on' : '') + '" data-hm="next">' + nName + (nR.n && nR.ok < nR.n ? ' <i>' + (nR.n - nR.ok) + '</i>' : '') + '</button></div>';
+      if (mode === 'today') {
+        var done = tList.filter(function (e) { return e.mark === 'd'; }).length, next = tLeft[0];
+        h += '<div class="tc-h"><b>' + esc(dayLabel(t0)) + '</b><span>' + (td.off ? '🌴 ' + esc(td.off) : tList.length + ' பாடவேளை' + (done ? ' · ✓ ' + done : '')) + '</span></div>';
+        if (td.off || !tList.length) h += '<p class="small muted">இன்று பாடவேளைகள் இல்லை.</p>';
+        else if (!next) h += '<p class="tc-done">🎉 இன்றைய எல்லாப் பாடவேளைகளும் முடிந்தன!</p>';
+        else {
+          var L = planOf(next);
+          h += '<div class="tc-next" style="--cc:' + col(st, next.c) + '"><div class="tc-p">' + (next.s.p || '•') + '</div><div class="tc-b"><b>' + esc(TM.className(next.c)) + '</b>' +
+            '<div class="tc-l">' + lessonText(next) + '</div></div></div><div class="tc-btns">' +
+            (L ? '<a class="sb open" href="#/lp/' + encodeURIComponent(L.key) + '">📘 பாடக்குறிப்பு</a><a class="sb open ws" href="#/ws/' + encodeURIComponent(L.key) + '">📝 பயிற்சித் தாள்</a>' :
+              next.at ? '<a class="sb make" href="#/today">✨ பாடக்குறிப்பு உருவாக்கு</a>' : '') +
+            '<a class="sb undo" href="#/today">எல்லாம் (' + tList.length + ') →</a></div>';
+        }
+        if (nList.length) h += '<a class="tc-line" href="#/day/' + TM.iso(nd) + '">' + nName + ': ' + nList.length + ' பாடவேளை · தயார் ' + nR.ok + '/' + nR.n + ' →</a>';
+      } else {
+        h += '<div class="tc-h"><b>' + nName + ' · ' + esc(dayLabel(nd)) + '</b><span>' + (nList.length ? 'தயார் <b class="' + (nR.ok === nR.n ? 'okc' : 'warnc') + '">' + nR.ok + '/' + nR.n + '</b>' : '') + '</span></div>';
+        if (!nList.length) h += '<p class="small muted">அடுத்த மூன்று வாரங்களில் பாடவேளைகள் இல்லை – <a href="#/tt">🗓 நேரசூசி</a></p>';
+        else {
+          h += '<div class="tc-rows">' + nList.map(function (e) {
+            var L = planOf(e), tag = e.mark === 's' ? '' : !e.at ? '<span class="tc-tag">மீட்டல்</span>' : L ? '<a class="tc-ok" href="#/lp/' + encodeURIComponent(L.key) + '">📘 ✓</a>' : '<span class="tc-miss">✨ இல்லை</span>';
+            return '<div class="tc-row" style="--cc:' + col(st, e.c) + '"><span class="tc-pp">' + (e.s.p || '•') + '</span><span class="tc-rc">' + esc(short(e.c)) + ' ' + esc(subj(e.c)) + '</span><span class="tc-rl">' + (e.at ? esc(e.at.l.lvl) + ' · ' + e.at.n + '/' + e.at.of : '') + '</span>' + tag + '</div>';
+          }).join('') + '</div>';
+          h += '<div class="tc-btns"><a class="sb ' + (nR.ok < nR.n ? 'make' : 'open') + '" href="#/day/' + TM.iso(nd) + '">' + (nR.ok < nR.n ? '✨ இல்லாதவற்றை உருவாக்கு / திற' : (isTomorrow ? '📋 நாளைய திட்டம் →' : '📋 அந்த நாளின் திட்டம் →')) + '</a></div>';
+        }
       }
       // term progress per class (taught = periods marked ✓ this term)
       var ti = termOf(st, t0);
       if (ti >= 0) {
         var rows = (st.classes || []).map(function (c, ci) {
           if (!schemes[ci]) return '';
-          var A = alloc(st, schemes, ci, ti, cache), tot = A.al.slots.length, dn = A.all.filter(function (s) { return s.mark === 'd'; }).length;
+          var A = alloc(st, schemes, ci, ti, cache), tot = A.al.slots.length, dn = A.all.filter(function (x) { return x.mark === 'd'; }).length;
           if (!tot) return '';
           var pc = Math.min(100, Math.round(dn * 100 / tot));
           return '<div class="tc-pr"><span>' + esc(short(c)) + ' ' + esc(subj(c)) + '</span><i><u style="width:' + pc + '%;background:' + col(st, c) + '"></u></i><em>' + pc + '%</em></div>';
@@ -407,6 +430,7 @@ var GPTT = (function () {
         if (rows) h += '<div class="tc-prs"><div class="small muted">' + TM.TERM_NAMES[ti] + ' – பாடத்திட்ட முன்னேற்றம்</div>' + rows + '</div>';
       }
       el.innerHTML = h;
+      Array.prototype.forEach.call(el.querySelectorAll('[data-hm]'), function (b) { b.onclick = function () { homeMode = b.dataset.hm; homeCard(env, el); }; });
     }).catch(function () { el.innerHTML = ''; });
   }
   return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT, homeCard: homeCard };

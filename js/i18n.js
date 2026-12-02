@@ -221,6 +221,8 @@ var GPI18N = (function () {
     'மேல் வலது|Top right|ඉහළ දකුණේ', 'அழுத்துக.|press it.|ඔබන්න.', 'தெரிக.|choose it.|තෝරන්න.', 'Chrome இல் மீண்டும்|In Chrome, press|Chrome හි නැවත',
     'Safari இல் கீழே உள்ள|In Safari, press the|Safari හි පහළ ඇති', 'பொத்தானை அழுத்துக.|button at the bottom.|බොත්තම ඔබන්න.', '(முகப்புத் திரையில் சேர்) தெரிக.|(add to home screen).|(මුල් තිරයට එක් කරන්න) තෝරන්න.', 'மேலே|At the top press|ඉහළින්',
     'Chrome இல் மேல் வலது|In Chrome, top right, press|Chrome හි ඉහළ දකුණේ', 'அல்லது|or|හෝ',
+    'நாளை|Tomorrow|හෙට', 'தயார்|ready|සූදානම්', '✨ இல்லாதவற்றை உருவாக்கு / திற|✨ Create the missing / open|✨ නැති ඒවා සාදන්න / විවෘත කරන්න', '📋 நாளைய திட்டம் →|📋 Tomorrow\'s plan →|📋 හෙට සැලැස්ම →', '📋 அந்த நாளின் திட்டம் →|📋 That day\'s plan →|📋 එදින සැලැස්ම →',
+    '✨ இல்லை|✨ missing|✨ නැත', 'இன்று பாடவேளைகள் இல்லை.|No periods today.|අද කාලච්ඡේද නැත.', 'அடுத்த மூன்று வாரங்களில் பாடவேளைகள் இல்லை –|No periods in the next three weeks –|ඉදිරි සති තුනේ කාලච්ඡේද නැත –', '🗓 நேரசூசி|🗓 Timetable|🗓 කාලසටහන',
     // help
     '❓ உதவி|❓ Help|❓ උදව්', 'உதவி|Help|උදව්', 'உதவி – GuruPlan ஐப் பயன்படுத்துவது எப்படி?|Help – how to use GuruPlan|උදව් – GuruPlan භාවිත කරන්නේ කෙසේද?',
     // subjects
