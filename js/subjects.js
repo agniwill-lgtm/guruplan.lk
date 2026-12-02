@@ -45,5 +45,38 @@ var GPSubjects = (function () {
   }
   function flat(grade, year) { return forGrade(grade, year).reduce(function (a, x) { return a.concat(x.items); }, []); }
   function all() { var seen = {}, out = []; [['00', 2000], ['01', 2000], ['03', 2000], ['06', 2000], ['10', 2000], ['12', 2000], ['01', 2030], ['06', 2030]].forEach(function (x) { flat(x[0], x[1]).forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } }); }); return out; }
-  return { forGrade: forGrade, flat: flat, all: all };
+  /* periods per week (40 a week, 8 × 40 min a day) – circular 32/2026 (2027 →): §5.0 new curriculum grades 6–9, §10.0 old
+     curriculum grades 6–9, §12.0 grades 10–11, §14.0 grades 12–13. null = not in the circular (teacher sets it). */
+  var REL_RE = /சைவ|இஸ்லாம்|கத்தோலி|கிறிஸ்தவ|பௌத்த|சமயம்/;
+  function perWeek(grade, year, subject) {
+    var n = parseInt(grade, 10), s = String(subject || '');
+    if (isNaN(n) || n < 6) return null;
+    if (REL_RE.test(s) && !/நாகரிகம்/.test(s)) return 2;
+    var reform = window.GPTerm && GPTerm.isReform(n, year || new Date().getFullYear());
+    if (n <= 9 && reform) {
+      if (/^தமிழ்|ஆங்கில|^கணிதம்|^விஞ்ஞானம்/.test(s)) return 5;
+      if (/சுகாதார|தகவல்|வாழ்க்கைக்கான/.test(s)) return 2;
+      if (/வரலாறு|புவியியல்|குடியியல்/.test(s)) return 4; // social studies together: 4
+      if (/அழகியல்|சித்திர|சங்கீத|நடன|நாடக/.test(s)) return 3;
+      if (/சிங்களம்|தொழில்முனைவு/.test(s)) return 1;
+      return 1;
+    }
+    if (n <= 9) {
+      if (/^தமிழ்|ஆங்கில|^கணிதம்|^விஞ்ஞானம்/.test(s)) return 5;
+      if (/வரலாறு|புவியியல்|குடியியல்|சிங்களம்/.test(s)) return 2;
+      if (/சித்திர|சங்கீத|நடன|நாடக|அழகியல்|செயன்முறை|சுகாதார/.test(s)) return 3;
+      if (/தகவல்/.test(s)) return 1;
+      return null;
+    }
+    if (n <= 11) {
+      if (/^கணிதம்|^விஞ்ஞானம்/.test(s)) return 6;
+      if (/^தமிழ்$|ஆங்கில/.test(s)) return 5;
+      if (/வரலாறு/.test(s)) return 3;
+      return 3; // basket subjects I, II, III
+    }
+    if (/பொது ஆங்கில/.test(s)) return 6;
+    if (/பொதுச் சாதாரண|GIT/.test(s)) return 2;
+    return 10; // each A/L subject
+  }
+  return { forGrade: forGrade, flat: flat, all: all, perWeek: perWeek };
 })();

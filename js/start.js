@@ -53,7 +53,7 @@ var GPStart = (function () {
       }
       if (k === 'year') {
         var y = new Date().getFullYear(), ys = [y, y + 1];
-        frame('எந்தக் கல்வியாண்டுக்கான திட்டம்?', '<div class="chips">' + ys.map(function (x) { return chip(x, x, d.year === x); }).join('') + '</div>', { sub: 'சீர்திருத்த வகுப்புகளின் பாடவேளை நேரம் (40 / 50 நிமி) இதன்படி தானாக அமையும்.' });
+        frame('எந்தக் கல்வியாண்டுக்கான திட்டம்?', '<div class="chips">' + ys.map(function (x) { return chip(x, x, d.year === x); }).join('') + '</div>', { sub: 'பாடத்திட்டமும் தவணைக் கலண்டரும் இதன்படி தானாக அமையும்.' });
         return chips(null, function (v) { if (d.year !== +v) d.cal = null; d.year = +v; show(); });
       }
       if (k === 'grade') {
@@ -71,7 +71,7 @@ var GPStart = (function () {
         if (cur.subject && fl.indexOf(cur.subject) < 0 && !cur._own) cur.subject = '';
         frame('தரம் ' + esc(cur.grade) + (cur.div ? ' ' + esc(cur.div) : '') + ' – எந்தப் பாடம்?', groups(sl, cur.subject) +
           '<input class="ob-in" id="obV" value="' + (cur.subject && fl.indexOf(cur.subject) < 0 ? esc(cur.subject) : '') + '" placeholder="பட்டியலில் இல்லையெனின் இங்கே எழுதுக" style="margin-top:.8rem">',
-          { sub: TM.isReform(cur.grade, d.year) ? 'தரம் ' + esc(cur.grade) + ' – ' + d.year + ' இல் புதிய கலைத்திட்டம்: module / credit அடிப்படை, 50 நிமிடப் பாடவேளை. பட்டியலில் இல்லையெனின் கீழே எழுதுக.' : '',
+          { sub: TM.isReform(cur.grade, d.year) ? 'தரம் ' + esc(cur.grade) + ' – ' + d.year + ' இல் புதிய கலைத்திட்டம்: module / credit அடிப்படை; பாடவேளை 40 நிமிடம் (சுற்றறிக்கை 32/2026). பட்டியலில் இல்லையெனின் கீழே எழுதுக.' : '',
             check: function () { var v = val(); if (v) { cur.subject = v; cur._own = true; } return need(cur.subject, 'பாடத்தைத் தெரிக'); } });
         return chips(null, function (v) { cur.subject = v; next(); });
       }
@@ -79,7 +79,8 @@ var GPStart = (function () {
         var pm = TM.classPmin(cur, d.year), body = '<div class="ttg">' + [1, 2, 3, 4, 5].map(function (dd) {
           var n = +cur.tt[dd] || 0;
           return '<div class="ttr"><b>' + TM.DAYS[dd] + '</b><button class="stp" data-d="' + dd + '" data-x="-1">−</button><span class="ttn">' + n + '</span><button class="stp" data-d="' + dd + '" data-x="1">+</button></div>';
-        }).join('') + '</div><p class="ob-p" id="obPw">வாரம் <b>' + TM.perWeek(cur) + '</b> பாடவேளைகள் · ஒவ்வொன்றும் ' + pm + ' நிமிடம்</p>';
+        }).join('') + '</div><p class="ob-p" id="obPw">வாரம் <b>' + TM.perWeek(cur) + '</b> பாடவேளைகள் · ஒவ்வொன்றும் ' + pm + ' நிமிடம்</p>' +
+          (GPSubjects.perWeek(cur.grade, d.year, cur.subject) ? '<p class="small muted">சுற்றறிக்கை 32/2026 படி இப் பாடத்துக்கு வாரம் <b>' + GPSubjects.perWeek(cur.grade, d.year, cur.subject) + '</b> பாடவேளைகள்.</p>' : '');
         frame(esc(TM.className(cur)) + ' – நேரசூசியில் எந்த நாட்களில் எத்தனை பாடவேளை?', body, { sub: 'இதைக் கொண்டே பாடக்குறிப்பு, தவணைத் திட்டத் திகதிகள் தானாகக் கணிக்கப்படும்.', check: function () { return need(TM.perWeek(cur) > 0 ? 'ok' : '', 'குறைந்தது ஒரு நாளில் பாடவேளையை இடுக'); } });
         Array.prototype.forEach.call(env.app.querySelectorAll('.stp'), function (b) {
           b.onclick = function () { var dd = b.dataset.d; cur.tt[dd] = Math.max(0, Math.min(8, (+cur.tt[dd] || 0) + (+b.dataset.x))); b.parentNode.querySelector('.ttn').textContent = cur.tt[dd]; document.getElementById('obPw').innerHTML = 'வாரம் <b>' + TM.perWeek(cur) + '</b> பாடவேளைகள் · ஒவ்வொன்றும் ' + pm + ' நிமிடம்'; };

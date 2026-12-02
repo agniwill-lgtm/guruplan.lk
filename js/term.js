@@ -10,7 +10,10 @@ var GPTerm = (function () {
     if (y >= 2030) return g >= 1 && g <= 11;
     return (REFORM[y] || []).indexOf(g) >= 0;
   }
-  function autoMin(grade, year) { return isReform(grade, year) ? 50 : 40; }
+  /* period length: circular 32/2026 (from 2027) – Grades 5 to A/L 8 periods × 40 minutes, reform grades included
+     (the 50-minute plan of 2025 was not carried out). 50 stays as a manual choice per class (⚙). */
+  var PERIOD_MIN = { 2026: 40, 2027: 40 };
+  function autoMin(grade, year) { return PERIOD_MIN[+year] || 40; }
   var DAYS = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
   var TERM_NAMES = ['முதலாம் தவணை', 'இரண்டாம் தவணை', 'மூன்றாம் தவணை'];
   function termIndex(name) {

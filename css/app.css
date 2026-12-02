@@ -352,3 +352,12 @@ body.bw .bxcover .bad { color: inherit; }
 .help-sec { border: 1px solid #dfe5f0; border-radius: .8rem; margin: .6rem 0; padding: .3rem .9rem; background: #fff; }
 .help-sec summary { font-weight: 700; font-size: 1.08rem; cursor: pointer; padding: .4rem 0; }
 .help-sec li { margin: .35rem 0; }
+/* periods per weekday */
+.ppdrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; margin: .4rem 0 .6rem; }
+.ppdd { text-align: center; background: #F4F7FC; border-radius: .7rem; padding: .4rem .2rem; font-size: .85rem; }
+.ppdd > div { display: flex; align-items: center; justify-content: center; gap: .1rem; margin-top: .25rem; flex-wrap: wrap; }
+.ppdd b { display: block; font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ppdd .stp { width: 1.55rem; height: 1.55rem; font-size: 1.1rem; border-radius: 50%; padding: 0; }
+.ppdd span { min-width: 1.2rem; font-weight: 700; font-size: 1.05rem; }
+.ttgrid td.off { background: repeating-linear-gradient(45deg, #f1f3f7, #f1f3f7 4px, #e6e9f0 4px, #e6e9f0 8px); border-style: solid; cursor: default; }
+.wkt td.wk-off { background: #f3f3f3; }

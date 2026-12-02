@@ -479,7 +479,7 @@ def main():
     if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
     rules = read_text(a, 'data/prompt/rules-full.txt')
     m0, levels = sch['meta'], sch['levels']
-    pmin = 50 if is_reform(m0['grade'], a.year) else 40
+    pmin = 40  # circular 32/2026: 40-minute periods from 2027, reform grades included
     out = a.out or (os.path.join(a.repo, 'data', 'lessons', a.scheme) if a.repo else os.path.join('GuruPlan_library', a.scheme))
     os.makedirs(os.path.join(out, '_outline'), exist_ok=True)
     only = [x.strip() for x in a.only.split(',')] if a.only else None

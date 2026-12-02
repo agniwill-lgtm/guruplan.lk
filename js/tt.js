@@ -7,8 +7,13 @@ var GPTT = (function () {
   var COLORS = ['#2F6FDB', '#2E9E57', '#E2463A', '#C98A00', '#7B4FD0', '#0F8FA0', '#D2611C', '#5b6780'];
   var $ = function (s) { return document.querySelector(s); };
 
-  function ppd(st) {
+  /* periods on a weekday d (1–5): the teacher's own count (st.ppdDay), else one number for every day (st.ppd), else the
+     circular's default – 8 periods; Muslim schools: Friday 4 periods (school ends 11.15 a.m. for Jumu'ah). Without d: the most on any day. */
+  function ppd(st, d) {
+    if (!d) return Math.max.apply(null, [1, 2, 3, 4, 5].map(function (x) { return ppd(st, x); }));
+    var own = (st.ppdDay || {})[d]; if (+own) return +own;
     if (+st.ppd) return +st.ppd;
+    if (+d === 5 && st.schoolType === 'mu') return 4;
     var cl = st.classes || [];
     return cl.length && cl.every(function (c) { return TM.classPmin(c, st.year) === 50; }) ? 7 : 8;
   }
@@ -18,8 +23,7 @@ var GPTT = (function () {
   function subj(c) { var s = String(c.subject || ''); return s.length > 9 ? s.slice(0, 8) + '…' : s; }
   function syncTT(st) {
     if (!TM.gridOn(st)) return;
-    var P = ppd(st);
-    [1, 2, 3, 4, 5].forEach(function (d) { var r = (st.grid || {})[d]; if (r && r.length > P) r.length = P; }); // rows beyond the day's periods are not lessons
+    [1, 2, 3, 4, 5].forEach(function (d) { var r = (st.grid || {})[d], P = ppd(st, d); if (r && r.length > P) r.length = P; }); // rows beyond the day's periods are not lessons
     (st.classes || []).forEach(function (c) {
       if (!TM.inGrid(st, c)) return; // a class not yet placed on the grid keeps its day counts
       var tt = {};
@@ -180,7 +184,7 @@ var GPTT = (function () {
       var h = '<div class="wk-head"><h1>வாராந்தத் திட்டம் <small>(Weekly Plan)</small></h1><span>' + esc(st.name || '') + (st.school ? ' · ' + esc(st.school) : '') + '</span></div>' +
         '<table class="wkt"><thead><tr><th>பா.வே.</th>' + days.map(function (d, i) { return '<th>' + TM.DAYS[d.getDay()] + '<small>' + TM.lk(d).slice(0, 5) + '</small>' + (des[i].off ? '<em>' + esc(des[i].off) + '</em>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
       for (var p = 1; p <= P; p++) {
-        h += '<tr><th>' + p + '</th>' + des.map(function (de) { return '<td>' + de.list.filter(function (e) { return e.s.p === p; }).map(cell).join('') + '</td>'; }).join('') + '</tr>';
+        h += '<tr><th>' + p + '</th>' + des.map(function (de, i) { return p > ppd(st, days[i].getDay()) ? '<td class="wk-off"></td>' : '<td>' + de.list.filter(function (e) { return e.s.p === p; }).map(cell).join('') + '</td>'; }).join('') + '</tr>';
       }
       var loose = des.some(function (de) { return de.list.some(function (e) { return !e.s.p; }); });
       if (loose) h += '<tr><th>?</th>' + des.map(function (de) { return '<td>' + de.list.filter(function (e) { return !e.s.p; }).map(cell).join('') + '</td>'; }).join('') + '</tr>';
@@ -288,7 +292,7 @@ var GPTT = (function () {
     if (!(st.classes || []).length) return noClasses(env, 'நேரசூசி');
     st.grid = st.grid || {};
     // weekly target per class (from the first set-up); the grid may not silently go above it
-    (st.classes || []).forEach(function (c) { if (!(+c.want > 0)) { var n = TM.inGrid(st, c) ? painted(st, c) : TM.perWeek(c); if (n > 0) c.want = n; } });
+    (st.classes || []).forEach(function (c) { if (!(+c.want > 0)) { var n = TM.inGrid(st, c) ? painted(st, c) : TM.perWeek(c); if (!(n > 0)) n = GPSubjects.perWeek(c.grade, st.year, c.subject) || 0; if (n > 0) c.want = n; } });
     function draw() {
       var P = ppd(st);
       var chips = (st.classes || []).map(function (c) {
@@ -307,14 +311,18 @@ var GPTT = (function () {
         '<section class="ttwrap"><table class="ttgrid"><thead><tr><th></th>' + [1, 2, 3, 4, 5].map(function (d) { return '<th>' + TM.DAYS[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
       for (var p = 1; p <= P; p++) {
         h += '<tr><th>' + p + '</th>' + [1, 2, 3, 4, 5].map(function (d) {
+          if (p > ppd(st, d)) return '<td class="off" title="இந்த நாளில் பாடவேளை இல்லை"></td>';
           var c = byId(st, (st.grid[d] || [])[p - 1]);
           return '<td data-d="' + d + '" data-p="' + p + '"' + (c ? ' class="f" style="--cc:' + col(st, c) + '"' : '') + '>' + (c ? '<b>' + esc(short(c)) + '</b><span>' + esc(subj(c)) + '</span>' : '') + '</td>';
         }).join('') + '</tr>';
       }
       h += '</tbody></table></section><section><h3>வாராந்தப் பாடவேளைகள் (வகுப்புக்கு)</h3><div class="wants">' + rows + '</div>' +
         '<p class="small muted">தவணைத் திட்டமும் திகதிகளும் அட்டவணையில் இடப்பட்ட கட்டங்களைக் கொண்டே கணிக்கப்படும். தேவையை விட அதிகம் இட முயன்றால் app முதலில் கேட்கும்.</p></section>' +
-        '<section><div class="row"><label>நாளுக்குப் பாடவேளைகள்<select id="ppd">' + [['', 'தானாக (' + ppd(Object.assign({}, st, { ppd: 0 })) + ')'], ['7', '7 (சீர்திருத்தம் · 50 நிமி)'], ['8', '8 (40 நிமி)'], ['9', '9']].map(function (o) { return '<option value="' + o[0] + '"' + (String(st.ppd || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
-        '<a class="btn" href="#/today" style="text-decoration:none">📆 இன்றைய திரை →</a><button class="btn" id="clr">🧹 முழுவதும் அழி</button></div></section></div>';
+        '<section><h3>நாளுக்குப் பாடவேளைகள்</h3><div class="ppdrow">' + [1, 2, 3, 4, 5].map(function (d) {
+          return '<div class="ppdd"><b>' + TM.DAYS[d] + '</b><div><button class="stp" data-pd="' + d + '" data-x="-1">−</button><span>' + ppd(st, d) + '</span><button class="stp" data-pd="' + d + '" data-x="1">+</button></div></div>';
+        }).join('') + '</div><div class="row"><button class="btn" data-pp="std">எல்லா நாளும் 8</button><button class="btn" data-pp="mu">முஸ்லிம் பாடசாலை (வெள்ளி 4)</button></div>' +
+        '<p class="small muted">சுற்றறிக்கை 32/2026 (2027): தரம் 5 – உயர்தரம் நாளுக்கு 8 பாடவேளைகள் × 40 நிமிடம். முஸ்லிம் பாடசாலைகளில் வெள்ளி 4 பாடவேளைகள்; செவ்வாய் – வியாழன் நேரம் நீண்டால் உங்கள் பாடசாலை நேரசூசிப்படி + அழுத்துக.</p>' +
+        '<div class="row"><a class="btn" href="#/today" style="text-decoration:none">📆 இன்றைய திரை →</a><button class="btn" id="clr">🧹 முழுவதும் அழி</button></div></section></div>';
       env.app.querySelector('#ttb').innerHTML = h;
       Array.prototype.forEach.call(env.app.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { brush = b.dataset.b || null; draw(); }; });
       Array.prototype.forEach.call(env.app.querySelectorAll('[data-w]'), function (b) {
@@ -340,12 +348,19 @@ var GPTT = (function () {
           syncTT(st); TM.save(st); draw(); window.scrollTo(0, y);
         };
       });
-      $('#ppd').onchange = function (e) {
-        var nv = +e.target.value || 0, np = ppd(Object.assign({}, st, { ppd: nv })), lost = 0;
-        [1, 2, 3, 4, 5].forEach(function (d) { (st.grid[d] || []).forEach(function (x, i) { if (x && i >= np) lost++; }); });
-        if (lost && !confirm(np + ' பாடவேளைகளுக்கு மேலுள்ள ' + lost + ' கட்டங்கள் அழிக்கப்படும். தொடரவா?')) { e.target.value = String(st.ppd || ''); return; }
-        st.ppd = nv; syncTT(st); TM.save(st); draw();
-      };
+      function setDays(nv) { // nv = {1..5: n}; asks before boxes above the new count are cleared
+        var lost = 0;
+        [1, 2, 3, 4, 5].forEach(function (d) { (st.grid[d] || []).forEach(function (x, i) { if (x && i >= nv[d]) lost++; }); });
+        if (lost && !confirm('குறைக்கப்பட்ட நாட்களில் ' + lost + ' கட்டங்கள் அழிக்கப்படும். தொடரவா?')) return;
+        st.ppdDay = nv; st.ppd = 0; syncTT(st); TM.save(st); var y = window.scrollY; draw(); window.scrollTo(0, y);
+      }
+      function cur() { var o = {}; [1, 2, 3, 4, 5].forEach(function (d) { o[d] = ppd(st, d); }); return o; }
+      Array.prototype.forEach.call(env.app.querySelectorAll('[data-pd]'), function (b) {
+        b.onclick = function () { var o = cur(), d = b.dataset.pd; o[d] = Math.max(1, Math.min(10, o[d] + (+b.dataset.x))); setDays(o); };
+      });
+      Array.prototype.forEach.call(env.app.querySelectorAll('[data-pp]'), function (b) {
+        b.onclick = function () { setDays(b.dataset.pp === 'mu' ? { 1: 8, 2: 8, 3: 8, 4: 8, 5: 4 } : { 1: 8, 2: 8, 3: 8, 4: 8, 5: 8 }); };
+      });
       $('#clr').onclick = function () { if (confirm('முழு நேரசூசியையும் அழிக்கவா?')) { st.grid = {}; TM.save(st); draw(); } };
     }
     env.app.innerHTML = env.bar('நேரசூசி அட்டவணை', '<a class="ib" href="#/week/0">🗓 வாரம்</a>') + '<div id="ttb"></div>';
