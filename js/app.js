@@ -154,7 +154,7 @@
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடையுடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
       '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>உங்கள் முறையில் · AI</small></a>' +
-      '</div><div class="hlinks">' +
+      '</div><div class="hlinks">' + GPInstall.pill() +
       '<a href="#/backup" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பு</label></div>' +

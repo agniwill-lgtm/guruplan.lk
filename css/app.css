@@ -389,3 +389,12 @@ body.bw .bxcover .bad { color: inherit; }
 .hlinks a, .hlinks label { font-size: .8rem; padding: .35rem .7rem; border-radius: 99px; background: #fff; border: 1px solid #d9e1ee; color: var(--ink); text-decoration: none; cursor: pointer; }
 .hlinks .warn { border-color: #F5B50A; background: #FFF7E0; } .hlinks .ok { border-color: #2E9E57; color: #2E9E57; }
 .home .foot { margin-top: .5rem; font-size: .72rem; }
+/* install */
+.inst { margin: .9rem 0 .3rem; padding: .8rem .9rem; border-radius: 1rem; background: #EAF1FC; border: 1px solid #c9d8f2; }
+.inst-h { display: flex; gap: .6rem; align-items: center; margin-bottom: .55rem; } .inst-h > span { font-size: 1.8rem; }
+.inst-h b { display: block; } .inst-h small { color: var(--mut); font-size: .82rem; }
+.inst .bigbtn { width: 100%; } .inst-steps ol, .inst-pop ol { margin: .5rem 0 .2rem 1.1rem; padding: 0; } .inst-steps li, .inst-pop li { margin: .25rem 0; }
+.hlinks .instpill { background: #2F6FDB; color: #fff; border-color: #2F6FDB; font-weight: 600; }
+.inst-pop { position: fixed; inset: 0; background: rgba(20,33,61,.45); display: grid; place-items: center; z-index: 1000; padding: 1rem; }
+.inst-pop-in { background: #fff; border-radius: 1rem; padding: 1rem 1.1rem; max-width: 360px; width: 100%; }
+@media print { .inst, .instpill, .inst-pop { display: none !important; } }

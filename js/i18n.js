@@ -213,6 +213,14 @@ var GPI18N = (function () {
     'பாடத்திட்ட முன்னேற்றம்|syllabus progress|විෂය නිර්දේශ ප්‍රගතිය', '(தவணைப் பாடங்கள் முடிந்தன)|(term lessons finished)|(වාර පාඩම් අවසන්)', '💾 Backup இல்லை|💾 No backup|💾 උපස්ථයක් නැත', '📁 கோப்பு|📁 File|📁 ගොනුව',
     'பாடவேளைகள் இல்லை –|No periods –|කාලච්ඡේද නැත –', '🗓 நேரசூசியை அமைக்க|🗓 set the timetable|🗓 කාලසටහන සකසන්න', '👋 தொடங்குவோம்|👋 Let\'s start|👋 පටන් ගනිමු', 'உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்|Add your classes – one minute|ඔබේ පන්ති ඇතුළත් කරන්න – විනාඩියක්',
     'அச்சு|print|මුද්‍රණය', 'தவணைப் பாடங்கள் முடிந்தன|term lessons finished|වාර පාඩම් අවසන්',
+    // install
+    '📲 App ஆக நிறுவு|📲 Install the app|📲 App එක ස්ථාපනය කරන්න', 'GuruPlan ஐ app ஆக நிறுவுக|Install GuruPlan as an app|GuruPlan app එකක් ලෙස ස්ථාපනය කරන්න',
+    'தொலைபேசியின் முகப்புத் திரையில் ஐகான் · ஒரு தொடுகையில் திறக்கும் · இணையமின்றியும் வேலை செய்யும்|An icon on your home screen · opens in one tap · works offline too|දුරකථනයේ මුල් තිරයේ අයිකනයක් · එක් ස්පර්ශයකින් විවෘත වේ · අන්තර්ජාලය නැතිවත් ක්‍රියා කරයි',
+    '📲 GuruPlan ஐ நிறுவ|📲 To install GuruPlan|📲 GuruPlan ස්ථාපනය කිරීමට', 'சரி|OK|හරි',
+    'இந்த உலாவியில் (WhatsApp / Facebook) நிறுவ முடியாது.|It cannot be installed in this browser (WhatsApp / Facebook).|මෙම බ්‍රව්සරයේ (WhatsApp / Facebook) ස්ථාපනය කළ නොහැක.',
+    'மேல் வலது|Top right|ඉහළ දකුණේ', 'அழுத்துக.|press it.|ඔබන්න.', 'தெரிக.|choose it.|තෝරන්න.', 'Chrome இல் மீண்டும்|In Chrome, press|Chrome හි නැවත',
+    'Safari இல் கீழே உள்ள|In Safari, press the|Safari හි පහළ ඇති', 'பொத்தானை அழுத்துக.|button at the bottom.|බොත්තම ඔබන්න.', '(முகப்புத் திரையில் சேர்) தெரிக.|(add to home screen).|(මුල් තිරයට එක් කරන්න) තෝරන්න.', 'மேலே|At the top press|ඉහළින්',
+    'Chrome இல் மேல் வலது|In Chrome, top right, press|Chrome හි ඉහළ දකුණේ', 'அல்லது|or|හෝ',
     // help
     '❓ உதவி|❓ Help|❓ උදව්', 'உதவி|Help|උදව්', 'உதவி – GuruPlan ஐப் பயன்படுத்துவது எப்படி?|Help – how to use GuruPlan|උදව් – GuruPlan භාවිත කරන්නේ කෙසේද?',
     // subjects

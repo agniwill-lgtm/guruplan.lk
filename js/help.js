@@ -33,7 +33,7 @@ var GPHelp = (function () {
         ['🌐 மொழி', [
           'மேலே <b>🌐</b> பொத்தான் → தமிழ் / English / සිංහල. பொத்தான்களும் செய்திகளும் மாறும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.']],
         ['📱 தொலைபேசியில் app ஆக', [
-          'Chrome இல் GuruPlan ஐத் திறந்து ⋮ → <b>Add to Home screen / Install app</b>. பின் இணையமின்றியும் சேமித்தவை திறக்கும்.']],
+          'முதல் திரையில் அல்லது முகப்பில் <b>📲 App ஆக நிறுவு</b> அழுத்துக (iPhone: Safari → Share ⬆ → Add to Home Screen). WhatsApp இல் இணைப்பைத் திறந்தால் முதலில் ⋮ → Open in Chrome. பின் இணையமின்றியும் சேமித்தவை திறக்கும்.']],
         ['❔ பிரச்சினைகள்', [
           '<b>«இன்றைய இலவச வரம்பு முடிந்தது»</b> – Google இன் நாள் வரம்பு; இலங்கை நேரம் ஏறத்தாழ பிற்பகல் 1:30 க்குப் புதுப்பிக்கப்படும். அதுவரை 📋 Copy முறை.',
           '<b>«Key ஏற்கப்படவில்லை»</b> – AI Studio இல் ஏற்கனவே உள்ள key ஐயே Copy செய்க; ஒவ்வொரு முறையும் புதிய key உருவாக்க வேண்டாம்.',
@@ -72,7 +72,7 @@ var GPHelp = (function () {
         ['🌐 Language', [
           'The <b>🌐</b> button at the top → தமிழ் / English / සිංහල. Buttons and messages change; lesson plans stay in Tamil medium.']],
         ['📱 As an app on your phone', [
-          'Open GuruPlan in Chrome → ⋮ → <b>Add to Home screen / Install app</b>. Saved items then open even without internet.']],
+          'Press <b>📲 Install the app</b> on the first screen or on home (iPhone: Safari → Share ⬆ → Add to Home Screen). If you opened the link in WhatsApp, first ⋮ → Open in Chrome. Saved items then open even without internet.']],
         ['❔ Problems', [
           '<b>«Today\'s free limit is used up»</b> – Google\'s daily limit; it renews around 1:30 pm Sri Lanka time. Until then use 📋 Copy.',
           '<b>«Key not accepted»</b> – copy the key that is already in AI Studio; do not create a new key every time.',
@@ -111,7 +111,7 @@ var GPHelp = (function () {
         ['🌐 භාෂාව', [
           'ඉහළ <b>🌐</b> බොත්තම → தமிழ் / English / සිංහල. බොත්තම් හා පණිවිඩ වෙනස් වේ; පාඩම් සැලසුම් දෙමළ මාධ්‍යයෙන්ම පවතී.']],
         ['📱 දුරකථනයේ app එකක් ලෙස', [
-          'Chrome හි GuruPlan විවෘත කර ⋮ → <b>Add to Home screen / Install app</b>. පසුව අන්තර්ජාලය නැතිවත් සුරැකි දේ විවෘත වේ.']],
+          'පළමු තිරයේ හෝ මුල් පිටුවේ <b>📲 App එක ස්ථාපනය කරන්න</b> ඔබන්න (iPhone: Safari → Share ⬆ → Add to Home Screen). WhatsApp හි සබැඳිය විවෘත කළේ නම් පළමුව ⋮ → Open in Chrome. පසුව අන්තර්ජාලය නැතිවත් සුරැකි දේ විවෘත වේ.']],
         ['❔ ගැටලු', [
           '<b>«අද නොමිලේ සීමාව අවසන්»</b> – Google දෛනික සීමාව; ශ්‍රී ලංකා වේලාවෙන් දළ වශයෙන් ප.ව. 1:30ට අලුත් වේ. ඒ දක්වා 📋 Copy ක්‍රමය.',
           '<b>«Key පිළිගත්තේ නැත»</b> – AI Studio හි දැනටමත් ඇති key එකම පිටපත් කරන්න; සෑම වරම නව key සාදන්න එපා.',
