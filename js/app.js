@@ -50,7 +50,7 @@
   function findLesson(key) {
     var k = decodeURIComponent(key), p = k.lastIndexOf('~'), id = k.slice(0, p), i = +k.slice(p + 1);
     if (id.indexOf('lib:') === 0) return getJSON(id.slice(4)).then(function (d) { return { meta: d.meta || {}, L: d.lessons[i] }; });
-    var f = myFiles()[id]; return Promise.resolve(f ? { meta: f.data.meta || {}, L: f.data.lessons[i] } : null);
+    var f = myFiles()[id]; return Promise.resolve(f ? { meta: f.data.meta || {}, L: f.data.lessons[i], mine: true, fid: id } : null);
   }
   function schemeFor(c) {
     var e = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
@@ -116,7 +116,7 @@
       img.onerror = function () { rej(new Error('svg')); }; img.src = url;
     });
   }
-  function toWord(html, name) {
+  function toWord(html, name, asBlob) {
     var box = document.createElement('div'); box.className = 'doc'; box.style.cssText = 'position:fixed;left:-99999px;top:0;width:190mm';
     box.innerHTML = html; document.body.appendChild(box); plainMath(box);
     Array.prototype.forEach.call(box.querySelectorAll('.no-print,button,script'), function (x) { x.remove(); });
@@ -133,6 +133,7 @@
         'table{border-collapse:collapse;table-layout:fixed;width:100% !important;max-width:100%}td,th{border:1px solid #444 !important;padding:3pt 4pt;vertical-align:top}div,section,header,main,p{width:auto !important;max-width:100% !important;margin-left:0 !important;margin-right:0 !important}.page,.lp,.ws{box-shadow:none;margin:0;padding:0;width:auto;min-height:0}</style></head><body><div class="WordSection1 doc">' + box.innerHTML + '</div></body></html>';
       document.body.removeChild(box);
       var blob = new Blob(['\ufeff' + doc], { type: 'application/msword' }), a = document.createElement('a');
+      if (asBlob) return blob;
       a.href = URL.createObjectURL(blob); a.download = name.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.doc'; document.body.appendChild(a); a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     }, function (e) { if (box.parentNode) document.body.removeChild(box); throw e; });
@@ -153,6 +154,7 @@
       '</div><div class="opens"><a class="open" href="#/paste">📋 Gemini பதிலை ஒட்டு<small>Copy செய்த JSON ஐ ஒட்டித் திறக்க (தொலைபேசிக்குச் சிறந்தது)</small></a>' +
       '<label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 JSON கோப்பைத் திற<small>gemini-code-….json</small></label></div>' +
       (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
+      '<a class="hint" href="#/backup">' + (GPDrive.connected() ? '☁ Google Drive backup ✓' : '💾 உங்கள் தரவுக்கு backup இல்லை – Google Drive உடன் இணைக்க / கோப்பாகச் சேமிக்க →') + '</a>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358 / 078 864 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
   }
@@ -189,13 +191,23 @@
       var sel = cls.length > 1 ? '<select class="ib" id="clsSel">' + cls.map(function (c, i) { return '<option value="' + i + '">' + esc(TM.className(c)) + '</option>'; }).join('') + '</select>' : '';
       var keyBtn = kind === 'ws' ? '<button class="ib tg" id="keyBtn">🔑 விடை: இல்லை</button>' : '';
       var altBtn = kind === 'lp' ? '<button class="ib" id="altBtn" title="இதே பாடப்பரப்பை வேறு கற்பித்தல் முறையில் உருவாக்க">🔄 முறையை மாற்று</button>' : '';
-      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + altBtn + keyBtn + printBtns() + '<button class="ib pr" id="docBtn" title="Word கோப்பாகப் பதிவிறக்கு – திருத்தக்கூடியது">📝 Word</button>') + '<main id="doc" class="doc"></main>';
+      app.innerHTML = bar(esc(L.topic_short || L.topic), sel + altBtn + keyBtn + printBtns() + '<button class="ib pr" id="docBtn" title="Word கோப்பாகப் பதிவிறக்கு – திருத்தக்கூடியது">📝 Word</button>' +
+        (GPDrive.connected() ? '<button class="ib pr" id="drvBtn" title="Word கோப்பாக உங்கள் Google Drive இல் (GuruPlan folder) சேமி">☁ Drive</button>' : '') +
+        (x.mine ? '<a class="ib" href="#/share/' + encodeURIComponent(x.fid) + '" title="இந்தப் பாடக்குறிப்பை GuruPlan நூலகத்துக்குப் பகிர்">📤 பகிர்</a>' : '')) + '<main id="doc" class="doc"></main>';
       var lastCtx = null;
       $('#docBtn').onclick = function () {
         var b = $('#docBtn'); b.disabled = true; b.textContent = '⏳ Word…';
         toWord(kind === 'ws' ? R.worksheets(meta, L, lastCtx, withKey) : R.lesson(meta, L, lastCtx), (kind === 'ws' ? 'பயிற்சித்தாள்' : 'பாடக்குறிப்பு') + ' தரம்' + (meta.grade || '') + ' ' + (L.lvl || '') + ' பாவே' + (L.n || ''))
           .then(function () { toast('Word கோப்பு பதிவிறக்கப்பட்டது ✓ (Word / WPS / Google Docs இல் திறக்கலாம்)'); }, function (e) { toast('Word பிழை: ' + e.message); })
           .then(function () { b.disabled = false; b.textContent = '📝 Word'; });
+      };
+      if ($('#drvBtn')) $('#drvBtn').onclick = function () {
+        var b = $('#drvBtn'), nm = (kind === 'ws' ? 'பயிற்சித்தாள்' : 'பாடக்குறிப்பு') + ' தரம்' + (meta.grade || '') + ' ' + (meta.subject || '') + ' ' + (L.lvl || '') + ' பா.வே' + (L.n || '');
+        b.disabled = true; b.textContent = '⏳ Drive…';
+        toWord(kind === 'ws' ? R.worksheets(meta, L, lastCtx, withKey) : R.lesson(meta, L, lastCtx), nm, true)
+          .then(function (blob) { return GPDrive.upload(nm.replace(/[\\/:*?"<>|]+/g, ' ').trim() + '.doc', blob, 'application/msword'); })
+          .then(function (f) { toast('☁ Drive இல் சேமிக்கப்பட்டது ✓ (GuruPlan folder)'); if (f && f.webViewLink) window.open(f.webViewLink, '_blank', 'noopener'); }, function (e) { toast('✗ ' + GPDrive.errText(e)); })
+          .then(function () { b.disabled = false; b.textContent = '☁ Drive'; });
       };
       function draw() {
         var c = cls[clsIdx], ctx = { bw: !st.color, teacher: st.name, school: st.school }; lastCtx = ctx;
@@ -304,6 +316,34 @@
   /* ---------- settings ---------- */
   var GRADES = ['முன்பள்ளி', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13'];
   var SUBJECTS = GPSubjects.all();
+  /* 📤 share a lesson file the teacher made (or changed) with the GuruPlan library – reviewed before it is published */
+  function shareView(fid) {
+    pageSize('A4');
+    var f = myFiles()[fid];
+    if (!f) { app.innerHTML = bar('கிடைக்கவில்லை') + '<p class="muted pad">கோப்பு கிடைக்கவில்லை.</p>'; wireBar(); return; }
+    var d = f.data || {}, m = d.meta || {}, ls = d.lessons || [];
+    var h = '<div class="settings"><section><h3>📤 நூலகத்துக்குப் பகிர்</h3>' +
+      '<p><b>' + esc(ls.map(function (L) { return L.topic_short || L.topic; }).join(' · ')) + '</b><br><span class="small">தரம் ' + esc(m.grade || '') + ' · ' + esc(m.subject || '') + ' · ' + ls.length + ' பாடவேளை</span></p>' +
+      '<p class="small">உங்கள் கற்பித்தல் முறை மற்ற ஆசிரியர்களுக்கும் பயன்படட்டும். மீளாய்வின் பின் GuruPlan நூலகத்தில் «மாற்றுப் பதிப்பு» ஆக உங்கள் பெயருடன் சேர்க்கப்படும்.</p>' +
+      '<label>உங்கள் பெயர் (நூலகத்தில் காட்டப்படும்)<input id="shName" value="' + esc(st.name || '') + '"></label>' +
+      '<label>பாடசாலை<input id="shSchool" value="' + esc(st.school || '') + '"></label>' +
+      '<label>வலயம் / மாவட்டம் (விருப்பம்)<input id="shDist"></label>' +
+      '<label>குறிப்பு (விருப்பம் – எ.கா. «குழுச் செயற்பாட்டுடன், 35 மாணவர்»)<input id="shNote"></label>' +
+      '<label class="chk"><input type="checkbox" id="shOk"> இது நான் உருவாக்கிய / திருத்திய பாடக்குறிப்பு; மாணவர் தனிப்பட்ட தகவல் இல்லை; GuruPlan நூலகத்தில் என் பெயருடன் வெளியிட அனுமதிக்கிறேன்.</label>' +
+      '<div class="row"><button class="bigbtn copy" id="shGo">📤 பகிர்</button></div><p class="small" id="shMsg"></p>' +
+      (GPConfig.shareUrl ? '' : '<p class="small muted">(நூலகப் பெட்டி இன்னும் அமைக்கப்படவில்லை – ஒரு கோப்பு பதிவிறக்கப்படும்; அதை WhatsApp ' + esc(GPConfig.contact || '') + ' க்கு அனுப்புக.)</p>') +
+      '</section></div>';
+    app.innerHTML = bar('📤 பகிர்') + h; wireBar();
+    $('#shGo').onclick = function () {
+      var msg = $('#shMsg');
+      if (!$('#shOk').checked) { msg.textContent = 'அனுமதிப் பெட்டியைத் தெரிக.'; return; }
+      if (!$('#shName').value.trim()) { msg.textContent = 'உங்கள் பெயரை இடுக.'; return; }
+      $('#shGo').disabled = true; msg.textContent = 'அனுப்புகிறது…';
+      GPDrive.share(f, { name: $('#shName').value.trim(), school: $('#shSchool').value.trim(), district: $('#shDist').value.trim(), note: $('#shNote').value.trim() })
+        .then(function (how) { msg.textContent = how === 'file' ? '✓ கோப்பு பதிவிறக்கப்பட்டது – WhatsApp ' + (GPConfig.contact || '') + ' க்கு அனுப்புக. நன்றி!' : '✓ அனுப்பப்பட்டது – மீளாய்வின் பின் நூலகத்தில் சேர்க்கப்படும். நன்றி! 🙏'; },
+          function (e) { $('#shGo').disabled = false; msg.textContent = '✗ ' + GPDrive.errText(e); });
+    };
+  }
   function settings() {
     pageSize('A4');
     function cls(c, i) {
@@ -330,6 +370,7 @@
         return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
       '<section><h3>✨ Gemini (பாடக்குறிப்பு உருவாக்க)</h3>' + GPAI.keyCard('sk') + (GPAI.hasKey() ? '<button class="btn" id="skDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
+      '<section><h3>💾 Backup / மீள ஏற்று</h3><p class="small">' + (GPDrive.connected() ? '☁ Google Drive உடன் இணைக்கப்பட்டுள்ளது – தானாக backup ஆகிறது.' : 'உங்கள் தரவு இந்தத் தொலைபேசியில் மட்டும் உள்ளது. தொலைபேசி மாறினால் இழக்காமலிருக்க backup செய்க.') + '</p><a class="btn" href="#/backup" style="text-decoration:none;display:inline-block">💾 Backup / ☁ Google Drive →</a></section>' +
       '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
       '<section><h3>🌐 இடைமுக மொழி</h3>' + GPI18N.picker() + '<p class="small muted">பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.</p></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
@@ -380,7 +421,7 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
-    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste' && p[0] !== 'help')) {
+    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
       pageSize('A4');
       return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
     }
@@ -395,6 +436,8 @@
       case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
       case 'help': pageSize('A4'); return GPHelp.view({ app: app, bar: bar, wireBar: wireBar });
+      case 'backup': pageSize('A4'); return GPDrive.view({ app: app, bar: bar, wireBar: wireBar });
+      case 'share': return shareView(decodeURIComponent(p[1] || ''));
       case 'paste': return paste();
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast, addData: addData });
       default: return home();

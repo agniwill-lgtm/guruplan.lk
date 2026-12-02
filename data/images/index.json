@@ -1,1 +1,182 @@
-{}
+{
+ "mat-parallelogram": {
+  "src": "data/images/mat-parallelogram.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bacteria": {
+  "src": "data/images/sci-bacteria.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bar-magnet-field": {
+  "src": "data/images/sci-bar-magnet-field.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-beaker": {
+  "src": "data/images/sci-beaker.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bell": {
+  "src": "data/images/sci-bell.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bird-mammal": {
+  "src": "data/images/sci-bird-mammal.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bottles-water": {
+  "src": "data/images/sci-bottles-water.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-bryophyllum-leaf": {
+  "src": "data/images/sci-bryophyllum-leaf.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-cactus": {
+  "src": "data/images/sci-cactus.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-clinometer-diy": {
+  "src": "data/images/sci-clinometer-diy.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-density-beaker": {
+  "src": "data/images/sci-density-beaker.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-disaster-collage": {
+  "src": "data/images/sci-disaster-collage.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-dmc-warning": {
+  "src": "data/images/sci-dmc-warning.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-drum": {
+  "src": "data/images/sci-drum.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-drum-balloon": {
+  "src": "data/images/sci-drum-balloon.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earth-moon-sun-model": {
+  "src": "data/images/sci-earth-moon-sun-model.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earth-orbit": {
+  "src": "data/images/sci-earth-orbit.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earth-rotation": {
+  "src": "data/images/sci-earth-rotation.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earth-seasons": {
+  "src": "data/images/sci-earth-seasons.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earth-tilt-diagram": {
+  "src": "data/images/sci-earth-tilt-diagram.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-eclipse-outline": {
+  "src": "data/images/sci-eclipse-outline.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-emergency-kit": {
+  "src": "data/images/sci-emergency-kit.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-flood-river": {
+  "src": "data/images/sci-flood-river.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-flowering-plant": {
+  "src": "data/images/sci-flowering-plant.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-food-preservation": {
+  "src": "data/images/sci-food-preservation.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-hammer-test": {
+  "src": "data/images/sci-hammer-test.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-herbarium-sheet": {
+  "src": "data/images/sci-herbarium-sheet.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-human-brain": {
+  "src": "data/images/sci-human-brain.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-human-skin": {
+  "src": "data/images/sci-human-skin.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-hydra-earthworm": {
+  "src": "data/images/sci-hydra-earthworm.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-hydrilla-exp": {
+  "src": "data/images/sci-hydrilla-exp.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-kidney-section": {
+  "src": "data/images/sci-kidney-section.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-leaf-adaptations": {
+  "src": "data/images/sci-leaf-adaptations.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-led-symbol": {
+  "src": "data/images/sci-led-symbol.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-lightning-cloud": {
+  "src": "data/images/sci-lightning-cloud.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-magnet-test": {
+  "src": "data/images/sci-magnet-test.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-materials": {
+  "src": "data/images/sci-materials.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-matter-particles": {
+  "src": "data/images/sci-matter-particles.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-moon-phases": {
+  "src": "data/images/sci-moon-phases.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-mosquito-cycle": {
+  "src": "data/images/sci-mosquito-cycle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-orion-constellation": {
+  "src": "data/images/sci-orion-constellation.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-particle-density": {
+  "src": "data/images/sci-particle-density.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-plant-cycle": {
+  "src": "data/images/sci-plant-cycle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-rocket": {
+  "src": "data/images/sci-rocket.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-root-adaptations": {
+  "src": "data/images/sci-root-adaptations.svg",
+  "ai": "gemini-3-flash-preview"
+ }
+}
