@@ -410,3 +410,26 @@ body.bw .bxcover .bad { color: inherit; }
 .tc-rc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .tc-rl { color: var(--mut); }
 .tc-ok { color: #2E9E57; font-weight: 700; text-decoration: none; } .tc-miss { color: #b8322a; font-weight: 600; } .tc-tag { color: var(--mut); }
 .okc { color: #2E9E57; } .warnc { color: #b8322a; }
+
+/* 🧭 guided tour */
+.tour { position: fixed; inset: 0; z-index: 9999; font-size: 1rem; }
+.tour-catch { position: fixed; inset: 0; }
+.tour-spot { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(10, 18, 40, .72); outline: 3px solid #FFC83D; outline-offset: 0; transition: all .25s ease; pointer-events: none; }
+.tour.busy .tour-bub { opacity: 0; }
+.tour-top { position: fixed; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; background: #14213D; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+.tour-top span { opacity: .8; font-size: .9rem; }
+.tour-skip { margin-left: auto; background: #fff; color: #14213D; border: 0; border-radius: 999px; padding: .45rem .95rem; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.tour-bub { position: fixed; background: #fff; color: #14213D; border-radius: 16px; padding: 1rem 1rem .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: opacity .15s, top .25s, left .25s; line-height: 1.55; }
+.tour-tx { font-size: 1.02rem; }
+.tour-ar { position: absolute; width: 18px; height: 18px; background: #fff; transform: rotate(45deg); }
+.tour-bub.dn .tour-ar { top: -8px; }
+.tour-bub.up .tour-ar { bottom: -8px; }
+.tour-bub.mid .tour-ar { display: none; }
+.tour-bub.mid { border-top: 6px solid #FFC83D; }
+.tour-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: .8rem; }
+.tour-nav button { border: 0; border-radius: 12px; padding: .65rem 1rem; font-size: 1rem; font-weight: 700; cursor: pointer; }
+.tour-back { background: #EEF1F6; color: #14213D; }
+.tour-next { background: #2F6FDB; color: #fff; flex: 1; max-width: 60%; margin-left: auto; }
+.tourbtn { display: block; width: 100%; text-align: center; text-decoration: none; margin: .2rem 0 1rem; }
+@media print { .tour { display: none !important; } }
+.tour-top.low { top: auto; bottom: 0; }

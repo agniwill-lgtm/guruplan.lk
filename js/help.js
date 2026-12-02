@@ -44,6 +44,7 @@ var GPHelp = (function () {
     },
     en: {
       title: 'Help – how to use GuruPlan',
+      tour: '🧭 Guided tour – show me step by step',
       intro: 'GuruPlan uses your timetable to show which class and lesson you have each day, and prepares lesson plans (NIE 01–17), worksheets and A3 term plans. Everything is free; your details stay on your phone. Lesson plans are written in Tamil medium.',
       sec: [
         ['🚀 First day – 5 steps', [
@@ -83,6 +84,7 @@ var GPHelp = (function () {
     },
     si: {
       title: 'උදව් – GuruPlan භාවිත කරන්නේ කෙසේද?',
+      tour: '🧭 මඟපෙන්වීමේ චාරිකාව – පියවරෙන් පියවර',
       intro: 'GuruPlan ඔබේ කාලසටහන අනුව සෑම දිනකම කුමන පන්තියට කුමන පාඩමද යන්න පෙන්වා, පාඩම් සැලසුම් (NIE 01–17), වැඩ පත්‍රිකා සහ A3 වාර සැලසුම් සකසයි. සියල්ල නොමිලේ; ඔබේ තොරතුරු ඔබේ දුරකථනයේ පමණි. පාඩම් සැලසුම් දෙමළ මාධ්‍යයෙන් ලියැවේ.',
       sec: [
         ['🚀 පළමු දිනය – පියවර 5', [
@@ -126,7 +128,7 @@ var GPHelp = (function () {
     var h = '<div class="help noi18n"><p class="help-intro">' + L.intro + '</p>' + L.sec.map(function (s, i) {
       return '<details class="help-sec"' + (i === 0 ? ' open' : '') + '><summary>' + s[0] + '</summary><ol>' + s[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></details>';
     }).join('') + '<p class="small muted">' + L.contact + '</p></div>';
-    env.app.innerHTML = env.bar(L.title) + h;
+    env.app.innerHTML = env.bar(L.title) + '<div class="help"><a href="#" class="bigbtn gem tourbtn" data-tour>' + (L.tour || '🧭 வழிகாட்டல் சுற்றுலா – படிப்படியாகக் காட்டு') + '</a></div>' + h;
     env.wireBar();
   }
   return { view: view };

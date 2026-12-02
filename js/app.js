@@ -160,7 +160,7 @@
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பு</label></div>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
-    if (has) GPTT.homeCard(ttEnv(), $('#tcard')); else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>';
+    if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>';
   }
   function list(kind) {
     pageSize('A4');
@@ -375,7 +375,7 @@
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
       '<section><h3>✨ Gemini (பாடக்குறிப்பு உருவாக்க)</h3>' + GPAI.keyCard('sk') + (GPAI.hasKey() ? '<button class="btn" id="skDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
       '<section><h3>💾 Backup / மீள ஏற்று</h3><p class="small">' + (GPDrive.connected() ? '☁ Google Drive உடன் இணைக்கப்பட்டுள்ளது – தானாக backup ஆகிறது.' : 'உங்கள் தரவு இந்தத் தொலைபேசியில் மட்டும் உள்ளது. தொலைபேசி மாறினால் இழக்காமலிருக்க backup செய்க.') + '</p><a class="btn" href="#/backup" style="text-decoration:none;display:inline-block">💾 Backup / ☁ Google Drive →</a></section>' +
-      '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
+      '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#" data-tour style="text-decoration:none;display:inline-block;margin:0 .4rem .4rem 0">🧭 வழிகாட்டல் சுற்றுலா</a><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
       '<section><h3>🌐 இடைமுக மொழி</h3>' + GPI18N.picker() + '<p class="small muted">பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.</p></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
       '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
