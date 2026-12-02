@@ -13,7 +13,7 @@ var GPStart = (function () {
     var d = { name: st.name || '', school: st.school || '', stype: st.schoolType || '', year: y0, manual: false, cal: null, classes: JSON.parse(JSON.stringify(st.classes || [])),
       terms: JSON.parse(JSON.stringify(st.terms)), ai: (function () { try { return (JSON.parse(localStorage.getItem('gp.pick') || '{}').mode) === 'skill' ? 'skill' : 'full'; } catch (e) { return 'full'; } })() };
     var cur = null; // class being added
-    var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'ai', 'confirm'];
+    var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'confirm'];
     var i = 0;
 
     function groups(list, on) { return list.map(function (x) { return '<p class="ob-gh">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip(s, esc(s), on === s); }).join('') + '</div>'; }).join(''); }
@@ -129,7 +129,7 @@ var GPStart = (function () {
           '<tr><td>பெயர்</td><td>' + esc(d.name) + '</td></tr><tr><td>பாடசாலை</td><td>' + esc(d.school) + ' <small>(' + ({ ta: 'தமிழ்', mu: 'முஸ்லிம்', si: 'சிங்களம்' }[d.stype] || '') + ')</small></td></tr><tr><td>ஆண்டு</td><td>' + d.year + '</td></tr>' +
           '<tr><td>வகுப்புகள்</td><td>' + d.classes.map(function (c) { return esc(TM.className(c)) + ' <small>(' + [1, 2, 3, 4, 5].filter(function (x) { return +c.tt[x]; }).map(function (x) { return TM.DAYS[x] + (c.tt[x] > 1 ? ' ×' + c.tt[x] : ''); }).join(', ') + ' · ' + TM.classPmin(c, d.year) + ' நிமி)</small>'; }).join('<br>') + '</td></tr>' +
           '<tr><td>தவணைகள்</td><td>' + (function () { var tm = finalTerms(); return [0, 1, 2].map(function (t) { var x = tm.terms[t] || {}; return (t + 1) + ': ' + (x.start ? TM.termText(x) : '<i>பின்னர்</i>'); }).join('<br>') + (tm.calHolidays ? '<br><small>+ ' + tm.calHolidays.length + ' அரச விடுமுறைகள்</small>' : ''); })() + '</td></tr>' +
-          '<tr><td>AI</td><td>' + (d.ai === 'skill' ? 'GuruPlan Skill உண்டு' : 'முழு prompt (Skill தேவையில்லை)') + '</td></tr></table>', { next: '✓ சேமித்து உள்ளே செல்', sub: 'மாற்ற வேண்டுமெனின் «← பின்».' });
+          '</table>', { next: '✓ சேமித்து உள்ளே செல்', sub: 'மாற்ற வேண்டுமெனின் «← பின்».' });
         document.getElementById('obNext').onclick = save;
         return;
       }
@@ -146,7 +146,7 @@ var GPStart = (function () {
       st.name = d.name; st.school = d.school; st.schoolType = d.stype; st.year = d.year; st.classes = d.classes; st.terms = tm.terms; st.onboarded = true;
       if (tm.calHolidays) { st.calHolidays = tm.calHolidays; st.calYear = tm.calYear; st.calSource = tm.calSource; } else { delete st.calHolidays; }
       TM.save(st);
-      try { var p = JSON.parse(localStorage.getItem('gp.pick') || '{}'); p.mode = d.ai; var c = d.classes[0]; if (c) { p.grade = c.grade; p.subject = c.subject; p.cls = 0; p.lvl = ''; } localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (e) { }
+      try { var p = JSON.parse(localStorage.getItem('gp.pick') || '{}'); p.mode = 'full'; var c = d.classes[0]; if (c) { p.grade = c.grade; p.subject = c.subject; p.cls = 0; p.lvl = ''; } localStorage.setItem('gp.pick', JSON.stringify(p)); } catch (e) { }
       env.toast('சேமிக்கப்பட்டது ✓ – GuruPlan க்கு வரவேற்கிறோம்!');
       env.done();
     }

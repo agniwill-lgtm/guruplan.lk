@@ -38,7 +38,7 @@ var GPPlan = (function () {
   function buildPrompt(p, st, l, cp, pm, tot, ds, rules, api, ex) {
     var per = p.periods.slice().sort(function (a, b) { return a - b; });
     var ap = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0];
-    var full = api || p.mode === 'full';
+    var full = true; // always the full rules: no Gemini Gem / Skill needed (teachers never set one up)
     var lines = [full ? 'நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.' : SKILL, '',
       'பின்வரும் விபரங்களுக்கு GuruPlan JSON பாடக்குறிப்பையும் (NIE 01–17) பயிற்சித் தாளையும் தயாரிக்கவும்.', '',
       '• தரம்: ' + p.grade, '• பாடம்: ' + p.subject, '• மொழிமூலம்: தமிழ்',
@@ -117,7 +117,7 @@ var GPPlan = (function () {
       if ((st.classes || []).length) h += sec('★', 'என் வகுப்புகள்', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', 'தெரிந்தால் நேரமும் திகதியும் தானாக');
       h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
       h += sec(2, 'பாடம்', GPSubjects.forGrade(p.grade, st.year).map(function (x) { return '<p class="small muted" style="margin:.5rem 0 .3rem">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>'; }).join('') +
-        (inSkill || GPAI.hasKey() ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
+        (true ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
       // competency level
       var lvBody;
       if (scheme) {
@@ -153,11 +153,9 @@ var GPPlan = (function () {
         '<button class="bigbtn gem big1" id="pGen"' + (GPAI.hasKey() ? '' : ' disabled') + '>✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') + '</button>' +
         '<div id="pRes" class="pres"></div>' +
         '<details class="pk-alt"><summary>அல்லது 📋 prompt ஐ copy செய்து Gemini app / வேறு AI இல் (key இல்லாமல்)</summary>' +
-        '<div class="chips" style="margin:.5rem 0">' + chip('mode', 'skill', '<b>என்னிடம் GuruPlan Skill உண்டு</b><small>சிறிய prompt · Gemini</small>', p.mode !== 'full', ' style="flex-direction:column;align-items:flex-start"') +
-        chip('mode', 'full', '<b>Skill இல்லை / வேறு AI</b><small>முழு விதிகளுடன் · Gemini, ChatGPT, Claude</small>', p.mode === 'full', ' style="flex-direction:column;align-items:flex-start"') + '</div>' +
         '<textarea id="pOut" rows="10" readonly>' + esc(prompt()) + '</textarea>' +
         '<div class="pk-btns"><button class="bigbtn copy" id="pCopy">📋 Copy</button><a class="bigbtn gem" href="' + GEMINI + '" target="_blank" rel="noopener">✨ Gemini திற</a></div>' +
-        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + (p.mode === 'full' ? 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.' : 'Gemini இல் ஒட்டி அனுப்புக (Skill <code>' + SKILL + '</code> தானாக இயங்கும்).') + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></section>';
+        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.' + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></section>';
       env.app.innerHTML = env.bar('புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு', '<button class="ib" id="pReset" title="மீளமை">↺</button>') + '<div class="pick">' + h + '</div>';
       env.wireBar();
       wire();

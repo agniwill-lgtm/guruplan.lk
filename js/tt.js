@@ -372,5 +372,42 @@ var GPTT = (function () {
       return ps.length ? TM.DAYS[d] + ' (' + ps.join(', ') + ')' : '';
     }).filter(Boolean).join(' · ');
   }
-  return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT };
+  /* home screen card: today at a glance – the next lesson with its plan one tap away, and how far each class is in the term.
+     On a day without school: the next school day. Fills `el` (async). */
+  function homeCard(env, el) {
+    var st = env.st;
+    if (!(st.classes || []).length) { el.innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>'; return; }
+    Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
+      var schemes = r[0], items = r[1], cache = {}, t0 = today(), d = t0, de = dayEntries(st, schemes, d, cache), later = false;
+      for (var k = 1; k < 21 && (de.off || !de.list.length); k++) { d = addDays(t0, k); de = dayEntries(st, schemes, d, cache); later = true; }
+      var list = de.list || [], done = list.filter(function (e) { return e.mark === 'd'; }).length;
+      var next = list.filter(function (e) { return !e.mark; })[0];
+      var h = '<div class="tc-h"><b>' + (later ? 'அடுத்த பாடசாலை நாள் · ' : 'இன்று · ') + esc(dayLabel(d)) + '</b>' +
+        (list.length ? '<span>' + list.length + ' பாடவேளை' + (done ? ' · ✓ ' + done : '') + '</span>' : '') + '</div>';
+      if (!list.length) h += '<p class="small muted">பாடவேளைகள் இல்லை – <a href="#/tt">🗓 நேரசூசியை அமைக்க</a></p>';
+      else if (!next) h += '<p class="tc-done">🎉 இன்றைய எல்லாப் பாடவேளைகளும் முடிந்தன!</p>';
+      else {
+        var c = next.c, L = next.at ? findLesson(items, c, next.at.l, next.at.n) : null;
+        h += '<div class="tc-next" style="--cc:' + col(st, c) + '"><div class="tc-p">' + (next.s.p || '•') + '</div><div class="tc-b"><b>' + esc(TM.className(c)) + '</b>' +
+          '<div class="tc-l">' + lessonText(next) + '</div></div></div><div class="tc-btns">' +
+          (L ? '<a class="sb open" href="#/lp/' + encodeURIComponent(L.key) + '">📘 பாடக்குறிப்பு</a><a class="sb open ws" href="#/ws/' + encodeURIComponent(L.key) + '">📝 பயிற்சித் தாள்</a>' :
+            next.at ? '<a class="sb make" href="#/' + (later ? 'day/' + TM.iso(d) : 'today') + '">✨ பாடக்குறிப்பு உருவாக்கு</a>' : '') +
+          '<a class="sb undo" href="#/' + (later ? 'day/' + TM.iso(d) : 'today') + '">எல்லாம் (' + list.length + ') →</a></div>';
+      }
+      // term progress per class (taught = periods marked ✓ this term)
+      var ti = termOf(st, t0);
+      if (ti >= 0) {
+        var rows = (st.classes || []).map(function (c, ci) {
+          if (!schemes[ci]) return '';
+          var A = alloc(st, schemes, ci, ti, cache), tot = A.al.slots.length, dn = A.all.filter(function (s) { return s.mark === 'd'; }).length;
+          if (!tot) return '';
+          var pc = Math.min(100, Math.round(dn * 100 / tot));
+          return '<div class="tc-pr"><span>' + esc(short(c)) + ' ' + esc(subj(c)) + '</span><i><u style="width:' + pc + '%;background:' + col(st, c) + '"></u></i><em>' + pc + '%</em></div>';
+        }).join('');
+        if (rows) h += '<div class="tc-prs"><div class="small muted">' + TM.TERM_NAMES[ti] + ' – பாடத்திட்ட முன்னேற்றம்</div>' + rows + '</div>';
+      }
+      el.innerHTML = h;
+    }).catch(function () { el.innerHTML = ''; });
+  }
+  return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT, homeCard: homeCard };
 })();

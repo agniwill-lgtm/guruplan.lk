@@ -142,21 +142,25 @@
   /* ---------- views ---------- */
   function home() {
     pageSize('A4');
+    var has = st.classes && st.classes.length;
+    // one screen, no scrolling on a phone: brand bar · today card · 6 tiles (2 × 3) · small links
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
       '<div class="homer">' + GPI18N.button() + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
+      '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div>' +
       '<div class="tiles">' +
-      (st.classes && st.classes.length ? '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>இன்றைய பாடவேளைகள் · ✓ முடிந்தது / ⏭ தள்ளிவை</small></a>' +
-        '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம் · நேரசூசி</small></a>' : '') +
-      '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · A4</small></a>' +
-      '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடைக் குறிப்புடன்</small></a>' +
+      '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>பாடவேளைகள் · ✓ / ⏭</small></a>' +
+      '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
+      '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · அச்சு / PDF</small></a>' +
+      '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடையுடன்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
-      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>' + (GPAI.hasKey() ? 'தெரிவுகள் → ✨ உருவாக்கு' : 'தெரிவுகள் → Gemini · ஒருமுறை key') + '</small></a>' +
-      '</div><div class="opens"><a class="open" href="#/paste">📋 Gemini பதிலை ஒட்டு<small>Copy செய்த JSON ஐ ஒட்டித் திறக்க (தொலைபேசிக்குச் சிறந்தது)</small></a>' +
-      '<label class="open"><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 JSON கோப்பைத் திற<small>gemini-code-….json</small></label></div>' +
-      (st.classes && st.classes.length ? '' : '<a class="hint" href="#/settings">முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக →</a>') +
-      '<a class="hint" href="#/backup">' + (GPDrive.connected() ? '☁ Google Drive backup ✓' : '💾 உங்கள் தரவுக்கு backup இல்லை – Google Drive உடன் இணைக்க / கோப்பாகச் சேமிக்க →') + '</a>' +
-      '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358 / 078 864 7358</footer></div>';
+      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>உங்கள் முறையில் · AI</small></a>' +
+      '</div><div class="hlinks">' +
+      '<a href="#/backup" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' +
+      '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
+      '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பு</label></div>' +
+      '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
+    if (has) GPTT.homeCard(ttEnv(), $('#tcard')); else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>';
   }
   function list(kind) {
     pageSize('A4');
