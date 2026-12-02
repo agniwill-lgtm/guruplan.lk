@@ -1,0 +1,279 @@
+/* GuruPlan – interface language (தமிழ் / English / සිංහල).
+   The app is written in Tamil; for English or Sinhala this file translates what the teacher SEES on screen (buttons, titles,
+   messages, dialogs) after each screen is drawn. Lesson plans, worksheets, term plans (everything inside table.sheet),
+   text boxes and the prompts sent to Gemini stay in Tamil – the content language does not change.
+   Language: localStorage gp.lang = 'ta' | 'en' | 'si'.  Add a phrase: one line «தமிழ்|English|සිංහල» in DICT below. */
+var GPI18N = (function () {
+  'use strict';
+  var KEY = 'gp.lang', LANGS = [['ta', 'தமிழ்', 'த'], ['en', 'English', 'EN'], ['si', 'සිංහල', 'සි']];
+  var lang = 'ta';
+  try { lang = localStorage.getItem(KEY) || 'ta'; } catch (e) { }
+  if (!/^(ta|en|si)$/.test(lang)) lang = 'ta';
+
+  /* ---- dictionary: Tamil | English | Sinhala ---- */
+  var DICT = [
+    // common words (also used inside longer messages)
+    'தரம்|Grade|ශ්‍රේණිය', 'பாடம்|Subject|විෂය', 'பாடங்கள்|Subjects|විෂයයන්', 'வகுப்பு|Class|පන්තිය', 'வகுப்புகள்|Classes|පන්ති',
+    'பிரிவு|Division|අංශය', 'பாடவேளை|Period|කාලච්ඡේදය', 'பாடவேளைகள்|periods|කාලච්ඡේද', 'பா.வே.|P.|කා.', 'பா.வே|P.|කා.',
+    'நிமிடம்|minutes|මිනිත්තු', 'நிமி|min|මිනි.', 'வாரம்|Week|සතිය', 'தவணை|Term|වාරය', 'தவணைகள்|Terms|වාර',
+    'முதலாம் தவணை|First term|පළමු වාරය', 'இரண்டாம் தவணை|Second term|දෙවන වාරය', 'மூன்றாம் தவணை|Third term|තෙවන වාරය',
+    '1ம் தவணை|Term 1|1 වන වාරය', '2ம் தவணை|Term 2|2 වන වාරය', '3ம் தவணை|Term 3|3 වන වාරය',
+    'ஞாயிறு|Sunday|ඉරිදා', 'திங்கள்|Monday|සඳුදා', 'செவ்வாய்|Tuesday|අඟහරුවාදා', 'புதன்|Wednesday|බදාදා', 'வியாழன்|Thursday|බ්‍රහස්පතින්දා', 'வெள்ளி|Friday|සිකුරාදා', 'சனி|Saturday|සෙනසුරාදා',
+    'இன்று|Today|අද', 'இந்த வாரம்|This week|මෙම සතිය', 'இவ்வாரம்|This week|මෙම සතිය', 'திகதி|Date|දිනය', 'நேரம்|Time|කාලය',
+    'மட்டம்|Level|මට්ටම', 'தேர்ச்சி|Competency|නිපුණතාව', 'தேர்ச்சி மட்டம்|Competency level|නිපුණතා මට්ටම', 'தேர்ச்சி மட்டங்கள்|Competency levels|නිපුණතා මට්ටම්',
+    'அலகு|Unit|ඒකකය', 'பாடப்பரப்பு|Topic|විෂය කරුණ', 'மொத்தம்|Total|එකතුව', '=உண்டு|Yes|ඇත', '=இல்லை|No|නැත', '=ஆம்|Yes|ඔව්',
+    'பாடக்குறிப்பு|Lesson plan|පාඩම් සැලැස්ම', 'பாடக்குறிப்புகள்|Lesson plans|පාඩම් සැලසුම්', 'பயிற்சித் தாள்|Worksheet|වැඩ පත්‍රිකාව', 'பயிற்சித்தாள்|Worksheet|වැඩ පත්‍රිකාව', 'பயிற்சித் தாள்கள்|Worksheets|වැඩ පත්‍රිකා',
+    'தவணைத் திட்டம்|Term plan|වාර සැලැස්ම', 'நேரசூசி|Timetable|කාලසටහන', 'நேரசூசி அட்டவணை|Timetable grid|කාලසටහන් වගුව', 'அமைப்புகள்|Settings|සැකසුම්',
+    'நூலகம்|Library|පුස්තකාලය', 'பாடத்திட்டம்|Syllabus / scheme|විෂය නිර්දේශය', 'ஆசிரியர் வழிகாட்டி|Teacher\'s Guide|ගුරු මාර්ගෝපදේශය', 'பாடநூல்|Textbook|පෙළපොත',
+    'ஆசிரியர்|Teacher|ගුරුවරයා', 'பாடசாலை|School|පාසල', 'பெயர்|Name|නම', 'ஆண்டு|Year|වර්ෂය', 'ஆரம்பம்|Start|ආරම්භය', 'முடிவு|End|අවසානය', '=முதல்|From|සිට', '=வரை|To|දක්වා',
+    'விடுமுறை|Holiday|නිවාඩුව', 'விடுமுறைகள்|Holidays|නිවාඩු', 'கணிப்பீடு|Assessment|ඇගයීම', 'மீட்டல்|Revision|පුනරීක්ෂණය', 'குறிப்பு|Note|සටහන', '=தேவை|needed|අවශ්‍යයි',
+    'தானாக|Automatic|ස්වයංක්‍රීය', '=அடுத்து|Next|ඊළඟ', '=பின்|Back|ආපසු', '=பின்னர்|Later|පසුව', '=சேமி|Save|සුරකින්න', '=நீக்கு|Delete|මකන්න', 'பதிப்பு|Version|අනුවාදය', '=விருப்பம்|optional|විකල්ප',
+    'தமிழ்|Tamil|දෙමළ', 'சிங்களம்|Sinhala|සිංහල', 'முஸ்லிம்|Muslim|මුස්ලිම්', 'ஆங்கிலம்|English|ඉංග්‍රීසි', 'வகுப்பின் திறன்|Class ability|පන්තියේ හැකියාව',
+    '=குறைவு|short|අඩුයි', '=அதிகம்|too many|වැඩියි', '=தோல்வி|failed|අසාර්ථකයි', 'உருவாக்கப்பட்டன|created|සාදන ලදී', 'ஏற்றுகிறது…|Loading…|පූරණය වෙමින්…', 'சோதிக்கிறது…|Checking…|පරීක්ෂා කරමින්…',
+    // home
+    'ஆசிரியரின் திட்டத் துணை|The teacher\'s planning companion|ගුරුවරයාගේ සැලසුම් සහායකයා',
+    'இன்றைய பாடவேளைகள் · ✓ முடிந்தது / ⏭ தள்ளிவை|Today\'s periods · ✓ done / ⏭ postpone|අද කාලච්ඡේද · ✓ අවසන් / ⏭ කල් දමන්න',
+    'வாராந்தத் திட்டம் · நேரசூசி|Weekly plan · timetable|සතිපතා සැලැස්ම · කාලසටහන', 'மாணவருக்கு · விடைக் குறிப்புடன்|For students · with answer key|සිසුන්ට · පිළිතුරු සමඟ',
+    'A3 · திகதிகள் தானாக|A3 · dates filled automatically|A3 · දින ස්වයංක්‍රීයව', 'புதிய பாடக்குறிப்பு|New lesson plan|නව පාඩම් සැලැස්ම',
+    'தெரிவுகள் → ✨ உருவாக்கு|Choose → ✨ Create|තෝරන්න → ✨ සාදන්න', 'தெரிவுகள் → Gemini · ஒருமுறை key|Choose → Gemini · key once|තෝරන්න → Gemini · එක් වරක් key',
+    '📋 Gemini பதிலை ஒட்டு|📋 Paste Gemini answer|📋 Gemini පිළිතුර අලවන්න', 'Gemini பதிலை ஒட்டு|Paste Gemini answer|Gemini පිළිතුර අලවන්න',
+    'Copy செய்த JSON ஐ ஒட்டித் திறக்க (தொலைபேசிக்குச் சிறந்தது)|Paste the copied JSON to open it (best on phones)|පිටපත් කළ JSON අලවා විවෘත කරන්න (දුරකථනයට සුදුසුයි)',
+    '📁 JSON கோப்பைத் திற|📁 Open JSON file|📁 JSON ගොනුව විවෘත කරන්න',
+    'முதலில் அமைப்புகளில் உங்கள் வகுப்புகளையும் நேரசூசியையும் இடுக|First add your classes and timetable in Settings|පළමුව සැකසුම්වල ඔබේ පන්ති හා කාලසටහන ඇතුළත් කරන්න',
+    'எஸ். ஹுஸ்னி பாரிஜ்|S. Husni Pareej|එස්. හුස්නි පාරීජ්',
+    // lists
+    'பயிற்சித் தாள் – தெரிக|Worksheet – choose|වැඩ පත්‍රිකාව – තෝරන්න', 'பாடக்குறிப்பு – தெரிக|Lesson plan – choose|පාඩම් සැලැස්ම – තෝරන්න',
+    '📋 ஒட்டு|📋 Paste|📋 අලවන්න', '📁 திற|📁 Open|📁 විවෘත කරන්න', 'உங்கள் வகுப்புகளுக்கு|For your classes|ඔබේ පන්ති සඳහා', 'மாதிரிப் பாடக்குறிப்புகள்|Sample lesson plans|ආදර්ශ පාඩම් සැලසුම්',
+    'இன்னும் பாடக்குறிப்புகள் இல்லை|no lesson plans yet|තවම පාඩම් සැලසුම් නැත', '✨ புதிய பாடக்குறிப்பு உருவாக்கு|✨ Create a new lesson plan|✨ නව පාඩම් සැලැස්මක් සාදන්න',
+    'பாடக்குறிப்புகள் இல்லை.|No lesson plans.|පාඩම් සැලසුම් නැත.', 'இந்தக் கோப்பை நீக்கவா?|Delete this file?|මෙම ගොනුව මකන්නද?', 'பாடக்குறிப்பு கிடைக்கவில்லை|Lesson plan not found|පාඩම් සැලැස්ම හමු නොවීය', 'கிடைக்கவில்லை|Not found|හමු නොවීය',
+    '🔄 முறையை மாற்று|🔄 Change method|🔄 ක්‍රමය වෙනස් කරන්න', '🔑 விடை|🔑 Answers|🔑 පිළිතුරු', '🖨 அச்சிடு|🖨 Print|🖨 මුද්‍රණය', '🎨 வண்ணம்|🎨 Colour|🎨 වර්ණ',
+    'அச்சுப் பெட்டியில் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக|In the print box choose «Save as PDF»|මුද්‍රණ කවුළුවේ «Save as PDF» තෝරන්න',
+    'Word கோப்பு பதிவிறக்கப்பட்டது ✓ (Word / WPS / Google Docs இல் திறக்கலாம்)|Word file downloaded ✓ (open in Word / WPS / Google Docs)|Word ගොනුව බාගත විය ✓ (Word / WPS / Google Docs හි විවෘත කළ හැක)',
+    'கோப்பு சேர்க்கப்பட்டது ✓|File added ✓|ගොනුව එක් කළා ✓', 'வாசிக்க முடியாத கோப்பு|Unreadable file|කියවිය නොහැකි ගොනුවකි', 'சேமிக்க இடமில்லை – பழைய கோப்புகளை நீக்குக|No space to save – delete old files|සුරැකීමට ඉඩ නැත – පැරණි ගොනු මකන්න',
+    // term plan
+    'தவணைத் திட்டம் – வகுப்பைத் தெரிக|Term plan – choose a class|වාර සැලැස්ම – පන්තිය තෝරන්න', 'வகுப்புகள் இல்லை|No classes|පන්ති නැත', 'அமைப்புகளில் சேர்க்க|Add in Settings|සැකසුම්වල එක් කරන්න',
+    '📦 பாடக்குறிப்புகள்|📦 Lesson plans|📦 පාඩම් සැලසුම්', 'இப் பாடத்துக்குத் தவணைத் திட்டப் பொதி இன்னும் இல்லை|This subject has no term-plan scheme yet|මෙම විෂයට තවම වාර සැලසුම් පැකේජයක් නැත',
+    '✨ தவணைத் திட்டத்தை உருவாக்கு|✨ Create the term plan|✨ වාර සැලැස්ම සාදන්න', '✨ AI உருவாக்கிய பாடத்திட்டம்|✨ AI-made scheme|✨ AI සෑදූ සැලැස්ම', '🔄 நீக்கி மீள உருவாக்கு|🔄 Delete and remake|🔄 මකා නැවත සාදන්න',
+    'முதலில் Gemini key ஐ இட்டு «சேமி» அழுத்துக|First paste your Gemini key and press «Save»|පළමුව Gemini key අලවා «සුරකින්න» ඔබන්න', 'AI பாடத்திட்டத்தை நீக்கி மீண்டும் உருவாக்கவா?|Delete the AI scheme and make it again?|AI සැලැස්ම මකා නැවත සාදන්නද?',
+    // paste
+    '✓ திற|✓ Open|✓ විවෘත කරන්න', '📋 Clipboard இலிருந்து எடு|📋 Take from clipboard|📋 Clipboard එකෙන් ගන්න', '✕ அழி|✕ Clear|✕ මකන්න', 'பாடக்குறிப்பு சேமிக்கப்பட்டது|Lesson plan saved|පාඩම් සැලැස්ම සුරකින ලදී', 'சரிபார்ப்பு ✓|Checked ✓|පරීක්ෂා කළා ✓',
+    'கீழே ஒட்டி|Paste below and press|පහතින් අලවා ඔබන්න', 'அழுத்துக|press|ඔබන්න', 'அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி ஒட்டுக|No permission – long-press the box and paste|අවසරය නැත – කොටුව දිගු වේලා ඔබා අලවන්න',
+    // settings
+    'முன்பள்ளி|Pre-school|පෙර පාසල', 'அட்டவணையில் மாற்று|Change on the grid|වගුවේ වෙනස් කරන්න', 'நேரசூசி (நாளுக்குப் பாடவேளைகள்)|Timetable (periods per day)|කාලසටහන (දිනකට කාලච්ඡේද)',
+    'வகுப்புகளும் நேரசூசியும்|Classes and timetable|පන්ති හා කාලසටහන', 'சீர்திருத்த வகுப்புகள் 50 நிமிடம் (7 பாடவேளை), ஏனையவை 40 நிமிடம் (8 பாடவேளை) – தேவையெனின் மாற்றலாம்|Reform classes: 50 minutes (7 periods), others 40 minutes (8 periods) – you can change this|ප්‍රතිසංස්කරණ පන්ති මිනිත්තු 50 (කාලච්ඡේද 7), අනෙක් ඒවා මිනිත්තු 40 (කාලච්ඡේද 8) – අවශ්‍ය නම් වෙනස් කළ හැක',
+    '🗓 நேரசூசி அட்டவணை (கிழமை × பாடவேளை)|🗓 Timetable grid (day × period)|🗓 කාලසටහන් වගුව (දිනය × කාලච්ඡේදය)', '➕ வகுப்பைச் சேர்|➕ Add class|➕ පන්තියක් එක් කරන්න',
+    'தவணைத் திகதிகள்|Term dates|වාර දින', 'பாடசாலை வகை|School type|පාසල් වර්ගය', 'தமிழ்ப் பாடசாலை|Tamil school|දෙමළ පාසල', 'முஸ்லிம் பாடசாலை|Muslim school|මුස්ලිම් පාසල', 'சிங்களப் பாடசாலை|Sinhala school|සිංහල පාසල', 'தமிழ் / சிங்களப் பாடசாலை|Tamil / Sinhala school|දෙමළ / සිංහල පාසල',
+    '📅 அரசாங்கக் கலண்டரை ஏற்று|📅 Load the government calendar|📅 රජයේ දින දර්ශනය පූරණය කරන්න', 'அரச விடுமுறைகள்|Public holidays|රජයේ නිවාඩු', 'கட்டங்கள்|Phases|අදියර', 'விடுமுறை நாட்கள்|Holidays|නිවාඩු දින',
+    'போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்|Poya, public holidays, school events – Saturdays and Sundays are skipped automatically|පෝය, රජයේ නිවාඩු, පාසල් උත්සව – සෙනසුරාදා, ඉරිදා ස්වයංක්‍රීයව ඉවත් වේ',
+    '➕ விடுமுறை|➕ Holiday|➕ නිවාඩුව', '✨ Gemini (பாடக்குறிப்பு உருவாக்க)|✨ Gemini (to create lesson plans)|✨ Gemini (පාඩම් සැලසුම් සෑදීමට)', '🗑 Key ஐ நீக்கு|🗑 Remove key|🗑 Key ඉවත් කරන්න',
+    'ஆரம்ப அமைப்பு|First-time setup|මූලික සැකසුම', '🧭 கேள்வி-கேள்வியாக மீண்டும் அமை|🧭 Set up again, question by question|🧭 ප්‍රශ්නයෙන් ප්‍රශ්නය නැවත සකසන්න', 'காட்சி|Display|දර්ශනය',
+    'வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)|Colour printing (otherwise black & white)|වර්ණ මුද්‍රණය (නැතිනම් කළු-සුදු)', 'எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன|All settings are saved on this device only|සියලු සැකසුම් මෙම උපාංගයේ පමණක් සුරැකේ',
+    'Gemini key ஐ இந்தச் சாதனத்திலிருந்து நீக்கவா?|Remove the Gemini key from this device?|මෙම උපාංගයෙන් Gemini key ඉවත් කරන්නද?', 'இந்த வகுப்பை நீக்கவா?|Delete this class?|මෙම පන්තිය මකන්නද?',
+    'கலண்டர் ஏற்றப்பட்டது ✓|Calendar loaded ✓|දින දර්ශනය පූරණය විය ✓', 'கலண்டர் இன்னும் app இல் இல்லை|The calendar is not in the app yet|දින දර්ශනය තවම app එකේ නැත', 'மொழி|Language|භාෂාව', 'இடைமுக மொழி|App language|යෙදුම් භාෂාව',
+    'வளங்கள் · தரம்|Resources · Grade|සම්පත් · ශ්‍රේණිය', 'இந்தத் தேர்ச்சி மட்டத்துக்கான வளங்கள் விரைவில் சேர்க்கப்படும் (வள நூலகம்)|Resources for this competency level will be added soon (resource library)|මෙම නිපුණතා මට්ටමට සම්පත් ඉක්මනින් එක් කෙරේ',
+    '← பின்|← Back|← ආපසු', '🌐 இடைமுக மொழி|🌐 App language|🌐 යෙදුම් භාෂාව', 'பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.|Buttons and messages appear in this language; lesson plans stay in Tamil medium.|බොත්තම් හා පණිවිඩ මෙම භාෂාවෙන් පෙනේ; පාඩම් සැලසුම් දෙමළ මාධ්‍යයෙන්ම පවතී.',
+    // onboarding
+    'வணக்கம்! 🙏|Welcome! 🙏|ආයුබෝවන්! 🙏', 'GuruPlan உங்கள் பாடக்குறிப்பு, பயிற்சித் தாள், தவணைத் திட்டம் ஆகியவற்றைத் தானாகத் தயாரிக்கும்.|GuruPlan prepares your lesson plans, worksheets and term plans for you.|GuruPlan ඔබේ පාඩම් සැලසුම්, වැඩ පත්‍රිකා සහ වාර සැලසුම් ස්වයංක්‍රීයව සකසයි.',
+    'அதற்கு முன்|Before that, just|ඊට පෙර', 'சில கேள்விகள்|a few questions|ප්‍රශ්න කිහිපයක්', 'மட்டும் – ஒரு நிமிடம் போதும். பதில்கள் இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும்; பின்னர் ⚙ அமைப்புகளில் மாற்றலாம்.|– one minute is enough. Answers are saved on this phone only; you can change them later in ⚙ Settings.|පමණි – විනාඩියක් ප්‍රමාණවත්. පිළිතුරු මෙම දුරකථනයේ පමණක් සුරැකේ; පසුව ⚙ සැකසුම්වල වෙනස් කළ හැක.',
+    'தொடங்குவோம் →|Let\'s start →|අපි පටන් ගනිමු →', 'அடுத்து →|Next →|ඊළඟ →', 'உங்கள் பெயர் என்ன?|What is your name?|ඔබේ නම කුමක්ද?', 'பாடக்குறிப்பிலும் தவணைத் திட்டத்திலும் அச்சிடப்படும்.|It is printed on lesson plans and term plans.|පාඩම් සැලසුම් හා වාර සැලසුම්වල මුද්‍රණය වේ.',
+    'உங்கள் பாடசாலை?|Your school?|ඔබේ පාසල?', 'உங்கள் பாடசாலை வகை?|Your school type?|ඔබේ පාසල් වර්ගය?', 'தவணைகள் பல கட்டங்களாக|terms in several parts|වාර අදියර කිහිපයකින්',
+    'கல்வி அமைச்சின் தவணைக் கலண்டர் இதன்படி தானாக அமையும்.|The Ministry of Education term calendar is set from this.|අධ්‍යාපන අමාත්‍යාංශයේ වාර දින දර්ශනය මේ අනුව සැකසේ.',
+    'எந்தக் கல்வியாண்டுக்கான திட்டம்?|Plan for which school year?|කුමන අධ්‍යයන වර්ෂය සඳහාද?', 'சீர்திருத்த வகுப்புகளின் பாடவேளை நேரம் (40 / 50 நிமி) இதன்படி தானாக அமையும்.|Period length of reform classes (40 / 50 min) is set from this.|ප්‍රතිසංස්කරණ පන්තිවල කාලච්ඡේද දිග (මිනි. 40 / 50) මේ අනුව සැකසේ.',
+    'அடுத்த வகுப்பு – எந்தத் தரம்?|Next class – which grade?|ඊළඟ පන්තිය – කුමන ශ්‍රේණියද?', 'நீங்கள் கற்பிக்கும் வகுப்பு – எந்தத் தரம்?|The class you teach – which grade?|ඔබ උගන්වන පන්තිය – කුමන ශ්‍රේණියද?', 'ஒவ்வொரு வகுப்பையும் தனித்தனியாகச் சேர்ப்போம்.|We add each class one by one.|එක් එක් පන්තිය වෙන වෙනම එක් කරමු.',
+    'எந்தப் பிரிவு?|which division?|කුමන අංශයද?', 'பிரிவு இல்லை|No division|අංශයක් නැත', 'எந்தப் பாடம்?|which subject?|කුමන විෂයද?', 'பாடத்தைத் தெரிக|Choose the subject|විෂය තෝරන්න',
+    'நேரசூசியில் எந்த நாட்களில் எத்தனை பாடவேளை?|how many periods on which days?|කුමන දිනවල කාලච්ඡේද කීයද?', 'இதைக் கொண்டே பாடக்குறிப்பு, தவணைத் திட்டத் திகதிகள் தானாகக் கணிக்கப்படும்.|Lesson plan and term-plan dates are worked out from this.|පාඩම් හා වාර සැලසුම් දින මේ අනුව ගණනය වේ.',
+    'குறைந்தது ஒரு நாளில் பாடவேளையை இடுக|Add a period on at least one day|අවම වශයෙන් එක් දිනකට කාලච්ඡේදයක් දමන්න', 'பாடவேளைகள் · ஒவ்வொன்றும்|periods · each|කාලච්ඡේද · එකක්',
+    'வகுப்புகள் ✓|Classes ✓|පන්ති ✓', '➕ இன்னொரு வகுப்பு / பாடம்|➕ Another class / subject|➕ තවත් පන්තියක් / විෂයයක්', 'வேறு வகுப்புகளிலும் கற்பிக்கிறீர்களா?|Do you teach other classes too?|ඔබ වෙනත් පන්තිවලටත් උගන්වනවාද?',
+    'அரசாங்கக் கலண்டரைத் தேடுகிறது…|Looking for the government calendar…|රජයේ දින දර්ශනය සොයමින්…', 'தவணைகள் – தானாக ✓|Terms – automatic ✓|වාර – ස්වයංක්‍රීය ✓', 'அரச / போயா விடுமுறைகள் தானாகக் கழிக்கப்படும்|Public / Poya holidays are skipped automatically|රජයේ / පෝය නිවාඩු ස්වයංක්‍රීයව අඩු වේ',
+    '✎ எங்கள் பாடசாலைத் திகதிகள் வேறு – கையால் இடுக|✎ Our school dates differ – enter by hand|✎ අපේ පාසල් දින වෙනස් – අතින් ඇතුළත් කරන්න', 'கல்வி அமைச்சின் சுற்றறிக்கைப்படி|as per the Ministry of Education circular|අධ්‍යාපන අමාත්‍යාංශ චක්‍රලේඛය අනුව', '✓ சரி, அடுத்து|✓ OK, next|✓ හරි, ඊළඟ',
+    'அரசாங்கக் கலண்டர் இன்னும் app இல் இல்லை|The government calendar is not in the app yet|රජයේ දින දර්ශනය තවම app එකේ නැත', 'பின்னர் இடுகிறேன்|I\'ll add later|පසුව දමන්නම්',
+    'Gemini இல் GuruPlan Skill உங்களிடம் உள்ளதா?|Do you have the GuruPlan Skill in Gemini?|ඔබට Gemini හි GuruPlan Skill තිබේද?', 'இல்லை / தெரியாது|No / don\'t know|නැත / නොදනිමි', 'ஆம், உண்டு|Yes, I have|ඔව්, ඇත', 'சிறிய prompt|short prompt|කෙටි prompt',
+    'பரிந்துரை · எந்த Gmail, Gemini, ChatGPT இலும் வேலை செய்யும்|Recommended · works with any Gmail, Gemini, ChatGPT|නිර්දේශිතයි · ඕනෑම Gmail, Gemini, ChatGPT සමඟ ක්‍රියා කරයි',
+    'புதிய பாடக்குறிப்பு தயாரிக்க AI க்கு அனுப்பும் முறை. பின்னர் மாற்றலாம்|How new lesson plans are sent to AI. You can change it later|නව පාඩම් සැලසුම් AI වෙත යවන ආකාරය. පසුව වෙනස් කළ හැක',
+    'சரிபார்த்து உறுதிப்படுத்துக|Check and confirm|පරීක්ෂා කර තහවුරු කරන්න', '✓ சேமித்து உள்ளே செல்|✓ Save and go in|✓ සුරකා ඇතුළු වන්න', 'தயவுசெய்து நிரப்புக|Please fill this in|කරුණාකර පුරවන්න',
+    'சேமிக்கப்பட்டது ✓ – GuruPlan க்கு வரவேற்கிறோம்!|Saved ✓ – welcome to GuruPlan!|සුරැකිණි ✓ – GuruPlan වෙත සාදරයෙන් පිළිගනිමු!', 'முழு prompt (Skill தேவையில்லை)|Full prompt (no Skill needed)|සම්පූර්ණ prompt (Skill අවශ්‍ය නැත)', 'GuruPlan Skill உண்டு|Has GuruPlan Skill|GuruPlan Skill ඇත',
+    'பட்டியலில் இல்லையெனின் இங்கே எழுதுக|If not in the list, write it here|ලැයිස්තුවේ නැත්නම් මෙහි ලියන්න', 'உங்கள் இடைமுக மொழியைத் தெரிக|Choose your app language|ඔබේ යෙදුම් භාෂාව තෝරන්න',
+    // plan (teacher's choices)
+    'புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு|New lesson plan – teacher\'s choices|නව පාඩම් සැලැස්ම – ගුරු තේරීම්', 'என் வகுப்புகள்|My classes|මගේ පන්ති', 'தெரிந்தால் நேரமும் திகதியும் தானாக|pick one – time and date fill in automatically|තෝරාගත් විට කාලය හා දිනය ස්වයංක්‍රීයව',
+    'அணுகுமுறை|Approach|ප්‍රවේශය', 'கற்பித்தல் முறைகள்|Teaching methods|ඉගැන්වීමේ ක්‍රම', 'நுட்பங்கள்|Techniques|ශිල්පීය ක්‍රම', 'பல தெரியலாம்|you may choose several|කිහිපයක් තෝරා ගත හැක', 'சொந்த வேண்டுகோள்|Your own request|ඔබේම ඉල්ලීම',
+    'மாணவர் மையம்|Student-centred|ශිෂ්‍ය කේන්ද්‍රීය', 'ஆசிரியர் மையம்|Teacher-centred|ගුරු කේන්ද්‍රීය', 'கலப்பு|Mixed|මිශ්‍ර', 'சராசரி|Average|සාමාන්‍ය', 'உயர் அடைவு|High achieving|ඉහළ සාධන', 'அடைவு குறைந்தோர் அதிகம்|Many low achievers|අඩු සාධන සිසුන් වැඩි', 'கலப்புத் திறன்|Mixed ability|මිශ්‍ර හැකියා',
+    'பெரும்பாலான நேரம் மாணவர் செயற்பாடு; ஆசிரியர் வழிப்படுத்துநர்|Mostly student activity; the teacher guides|වැඩි කාලයක් සිසු ක්‍රියාකාරකම්; ගුරුවරයා මඟ පෙන්වයි',
+    'ஆசிரியர் விளக்கம் / செய்துகாட்டல்; வினாக்கள் மூலம் மாணவர் பங்கேற்பு|Teacher explains / demonstrates; students take part through questions|ගුරු පැහැදිලි කිරීම / ආදර්ශනය; ප්‍රශ්න මගින් සිසු සහභාගිත්වය',
+    'ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு|Teacher introduces → student activity → teacher sums up|ගුරු හැඳින්වීම → සිසු ක්‍රියාකාරකම → ගුරු සාරාංශය',
+    'குழுச் செயற்பாடு|Group work|කණ්ඩායම් ක්‍රියාකාරකම', 'செயற்பாட்டு முறை|Activity method|ක්‍රියාකාරකම් ක්‍රමය', 'செய்துகாட்டல்|Demonstration|ආදර්ශනය', 'கண்டறிதல் முறை|Discovery method|සොයාගැනීමේ ක්‍රමය', 'கலந்துரையாடல்|Discussion|සාකච්ඡාව',
+    'பரிசோதனை முறை|Experiment method|පරීක්ෂණ ක්‍රමය', 'வினாக்கட்டல்|Questioning|ප්‍රශ්න කිරීම', 'நடிப்பு / பாத்திரமேற்றல்|Drama / role play|රංගනය / චරිත නිරූපණය', 'கள ஆய்வு|Field study|ක්ෂේත්‍ර අධ්‍යයනය', 'செயற்றிட்ட முறை|Project method|ව්‍යාපෘති ක්‍රමය',
+    'பிரசினம் தீர்த்தல்|Problem solving|ගැටලු විසඳීම', '5E மாதிரி|5E model|5E ආකෘතිය', 'விரிவுரை கலந்த கலந்துரையாடல்|Lecture with discussion|දේශන සහිත සාකච්ඡාව', 'கதை கூறல்|Storytelling|කතන්දර කීම', 'விளையாட்டு முறை|Game method|ක්‍රීඩා ක්‍රමය',
+    'மூளைச்சலவை|Brainstorming|මොළයට කුණාටු', 'இணைந்து கற்றல்|Cooperative learning|සහයෝගී ඉගෙනුම', 'சிந்தி–இணை–பகிர்|Think–pair–share|සිතන්න–යුගල–බෙදාගන්න', 'நிலையச் சுழற்சி|Station rotation|මධ්‍යස්ථාන භ්‍රමණය', 'எண்ணக்கரு வரைபடம்|Concept map|සංකල්ප සිතියම', 'சக மதிப்பீடு|Peer assessment|සම වයස් ඇගයීම', 'வெளியேறும் அட்டை|Exit card|පිටවීමේ කාඩ්පත',
+    '🔒 மாணவர் பெயர், தொலைபேசி எண் போன்ற தனிப்பட்ட தகவல்களை இங்கே இட வேண்டாம் – இவை AI க்கு அனுப்பப்படும்.|🔒 Do not enter personal details such as student names or phone numbers – this is sent to AI.|🔒 සිසුන්ගේ නම්, දුරකථන අංක වැනි පුද්ගලික තොරතුරු මෙහි නොදමන්න – මේවා AI වෙත යවනු ලැබේ.',
+    'பாடக்குறிப்பை உருவாக்கு|Create the lesson plan|පාඩම් සැලැස්ම සාදන්න', '✨ உருவாக்கு|✨ Create|✨ සාදන්න', '✨ மீண்டும் உருவாக்கு (புதிய பதிப்பு)|✨ Create again (new version)|✨ නැවත සාදන්න (නව අනුවාදය)', '✨ மீண்டும்|✨ Again|✨ නැවත', '✨ தொடர்க|✨ Continue|✨ ඉදිරියට',
+    '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதி சேர்க்கப்படும் – பாடத்திட்டத்துக்கு இசைவாக.|📚 The Teacher\'s Guide + textbook pack is included – in line with the syllabus.|📚 ගුරු මාර්ගෝපදේශය + පෙළපොත් පැකේජය එක් කෙරේ – විෂය නිර්දේශයට අනුකූලව.',
+    'ஒவ்வொரு முறையும் வேறுபட்ட பதிப்பு வரும்.|Each time you get a different version.|සෑම වරම වෙනස් අනුවාදයක් ලැබේ.', 'அல்லது 📋 prompt ஐ copy செய்து Gemini app / வேறு AI இல் (key இல்லாமல்)|or 📋 copy the prompt into the Gemini app / another AI (no key)|නැතහොත් 📋 prompt පිටපත් කර Gemini app / වෙනත් AI එකක (key නැතිව)',
+    'என்னிடம் GuruPlan Skill உண்டு|I have the GuruPlan Skill|මට GuruPlan Skill ඇත', 'Skill இல்லை / வேறு AI|No Skill / another AI|Skill නැත / වෙනත් AI', '✨ Gemini திற|✨ Open Gemini|✨ Gemini විවෘත කරන්න',
+    'Copy ஆனது ✓ – இனி Gemini இல் ஒட்டுக|Copied ✓ – now paste it in Gemini|පිටපත් විය ✓ – දැන් Gemini හි අලවන්න', 'நீண்டு அழுத்தி Copy செய்க|Long-press and copy|දිගු වේලා ඔබා පිටපත් කරන්න', 'தெரிவுகளை மீளமைக்கவா?|Reset the choices?|තේරීම් යළි සකසන්නද?',
+    'பாடநூல் / ஆசிரியர் வழிகாட்டிப் பகுதிகளைத் தெரிகிறது…|Choosing textbook / Teacher\'s Guide parts…|පෙළපොත / ගුරු මාර්ගෝපදේශ කොටස් තෝරමින්…', 'பாடக்குறிப்பு தயார்|lesson plan(s) ready|පාඩම් සැලැස්ම සූදානම්', '✓ பாடக்குறிப்பு தயார்|✓ Lesson plan ready|✓ පාඩම් සැලැස්ම සූදානම්',
+    'பிடிக்கவில்லையா? தெரிவுகளை மாற்றி அல்லது அப்படியே மீண்டும்|Not happy? Change the choices, or just press again|කැමති නැද්ද? තේරීම් වෙනස් කර හෝ එලෙසම නැවත', 'புதிய பதிப்பு வரும்.|– a new version comes.|– නව අනුවාදයක් ලැබේ.',
+    'தவணைத் திகதிகளும் நேரசூசியும் அமைப்புகளில் இருந்தால் திகதி தானாக வரும்.|If term dates and timetable are in Settings, the date comes automatically.|වාර දින හා කාලසටහන සැකසුම්වල ඇත්නම් දිනය ස්වයංක්‍රීයව ලැබේ.',
+    'முறையை மாற்று|Change method|ක්‍රමය වෙනස් කරන්න', 'தற்போதைய முறைகள்|Current methods|වත්මන් ක්‍රම', '✕ சாதாரண முறைக்கு|✕ Back to normal|✕ සාමාන්‍ය ක්‍රමයට',
+    'வேறுபடுத்தப்பட்ட செயற்பாடுகள் – அடிப்படை / மேலதிகப் பணிகள்|Differentiated activities – basic / extra tasks|වෙනස් කළ ක්‍රියාකාරකම් – මූලික / අතිරේක කාර්ය', 'பாடநூல் மட்டத்தில், படிப்படியாக|At textbook level, step by step|පෙළපොත් මට්ටමින්, පියවරෙන් පියවර',
+    'சவாலான சிந்தனை வினாக்கள், ஆழமான பிரயோகம்|Challenging thinking questions, deeper application|අභියෝගාත්මක චින්තන ප්‍රශ්න, ගැඹුරු යෙදීම', 'சிறு படிகள், அதிக உதாரணங்கள், மீட்டல், எளிய மொழி, ஊக்கப்படுத்தல்|Small steps, more examples, revision, simple language, encouragement|කුඩා පියවර, වැඩි උදාහරණ, පුනරීක්ෂණය, සරල භාෂාව, දිරිගැන්වීම',
+    'அன்றாட வாழ்க்கை / உள்ளூர்ச் சூழல் உதாரணம்|Everyday life / local example|එදිනෙදා ජීවිතය / ප්‍රාදේශීය උදාහරණය', 'சிறு கதை அல்லது நிகழ்வு|Short story or event|කෙටි කතාවක් හෝ සිදුවීමක්', 'விளையாட்டு / போட்டி|Game / competition|ක්‍රීඩාව / තරගය', 'புதிர் அல்லது சவால் வினா|Puzzle or challenge question|ප්‍රහේලිකාව හෝ අභියෝග ප්‍රශ්නය',
+    'படம் / வரைபடம் / பொருள் காட்சி|Picture / diagram / object display|රූපය / රූප සටහන / වස්තු ප්‍රදර්ශනය', 'சிறு செயன்முறை அல்லது பரிசோதனை|Short activity or experiment|කෙටි ක්‍රියාකාරකමක් හෝ පරීක්ෂණයක්', 'குழு விவாதம் / பாத்திரமேற்றல்|Group debate / role play|කණ්ඩායම් විවාදය / චරිත නිරූපණය',
+    'மட்ட இலக்கம்|Level number|මට්ටම් අංකය', 'தேர்ச்சி மட்டம் / பாடப்பரப்பு|Competency level / topic|නිපුණතා මට්ටම / විෂය කරුණ', 'மொத்தப் பாடவேளை|Total periods|මුළු කාලච්ඡේද', 'பாடத்திட்டப் பொதி ஏற்றப்படுகிறது…|Loading the scheme…|සැලැස්ම පූරණය වෙමින්…', 'ஆசிரியர் வழிகாட்டியிலுள்ளவாறு|as in the Teacher\'s Guide|ගුරු මාර්ගෝපදේශයේ පරිදි',
+    'இப் பாடத்துக்குப் பொதி இன்னும் இல்லை – Gemini தனது அறிவைப் பயன்படுத்தும்; ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க.|No pack for this subject yet – Gemini uses its own knowledge; check with the Teacher\'s Guide.|මෙම විෂයට තවම පැකේජයක් නැත – Gemini තම දැනුම භාවිත කරයි; ගුරු මාර්ගෝපදේශය සමඟ පරීක්ෂා කරන්න.',
+    '📚 ஆசிரியர் வழிகாட்டிப் பகுதி சேர்க்கப்படும்.|📚 The Teacher\'s Guide part is included.|📚 ගුරු මාර්ගෝපදේශ කොටස එක් කෙරේ.', 'சிறிய prompt · Gemini|short prompt · Gemini|කෙටි prompt · Gemini', 'முழு விதிகளுடன் · Gemini, ChatGPT, Claude|with full rules · Gemini, ChatGPT, Claude|සම්පූර්ණ නීති සමඟ · Gemini, ChatGPT, Claude',
+    'எ.கா.|e.g.|උදා.', 'ஆ.வ.|TG|ගු.මා.',
+    // Gemini messages
+    'இன்றைய இலவச Gemini வரம்பு முடிந்தது. நாளை மீண்டும் முயல்க (அல்லது 📋 Copy மூலம் Gemini app இல்).|Today\'s free Gemini limit is used up. Try again tomorrow (or use 📋 Copy with the Gemini app).|අද නොමිලේ Gemini සීමාව අවසන්. හෙට නැවත උත්සාහ කරන්න (නැතහොත් 📋 Copy මගින් Gemini app එකේ).',
+    'இணைய இணைப்பு இல்லை – இணைப்பைச் சரிபார்த்து மீண்டும் அழுத்துக.|No internet – check the connection and press again.|අන්තර්ජාලය නැත – සම්බන්ධතාව පරීක්ෂා කර නැවත ඔබන්න.',
+    'Gemini key சரியில்லை அல்லது இயங்கவில்லை. ⚙ → 🔑 Gemini key இல் மீண்டும் இடுக.|The Gemini key is wrong or not working. Enter it again in ⚙ → 🔑 Gemini key.|Gemini key වැරදියි හෝ ක්‍රියා නොකරයි. ⚙ → 🔑 Gemini key හි නැවත ඇතුළත් කරන්න.',
+    'Gemini சேவை தாமதம் – மீண்டும் முயல்கிறது…|Gemini is slow – trying again…|Gemini සේවාව ප්‍රමාදයි – නැවත උත්සාහ කරමින්…', 'இணைய இணைப்புப் பிழை – மீண்டும் முயல்கிறது…|Connection error – trying again…|සම්බන්ධතා දෝෂයක් – නැවත උත්සාහ කරමින්…',
+    'எழுதுகிறது… 1–3 நிமிடம் ஆகலாம்|is writing… may take 1–3 minutes|ලියමින්… මිනිත්තු 1–3ක් ගත විය හැක', 'வேக வரம்பு|Speed limit|වේග සීමාව', 'வினாடி காத்திருக்கிறது…|seconds waiting…|තත්පර රැඳී සිටිමින්…',
+    'சிறு திருத்தம் தேவை – Gemini இடம் மீண்டும் கேட்கிறது…|Small fix needed – asking Gemini again…|කුඩා නිවැරදි කිරීමක් – Gemini වෙතින් නැවත අසමින්…', 'பதில் முழுமையில்லை – மீண்டும் கேட்கிறது…|Answer incomplete – asking again…|පිළිතුර අසම්පූර්ණයි – නැවත අසමින්…',
+    'பாடநூல் / ஆசிரியர் வழிகாட்டிப் பொதியை ஏற்றுகிறது…|Loading the textbook / Teacher\'s Guide pack…|පෙළපොත / ගුරු මාර්ගෝපදේශ පැකේජය පූරණය කරමින්…', 'பதில் நீளம் அதிகம் – குறைந்த பாடவேளைகளைத் தெரிக|Answer too long – choose fewer periods|පිළිතුර දිගු වැඩියි – කාලච්ඡේද අඩුවෙන් තෝරන්න',
+    // key card
+    '🔑 உங்கள் இலவச Gemini key – ஒருமுறை மட்டும்|🔑 Your free Gemini key – only once|🔑 ඔබේ නොමිලේ Gemini key – එක් වරක් පමණි', 'Key பெறுவது எப்படி? (2 நிமிடம்)|How to get a key? (2 minutes)|Key ලබා ගන්නේ කෙසේද? (මිනිත්තු 2)', 'புதிய key இடுவது எப்படி?|How to add a new key?|නව key එකක් දමන්නේ කෙසේද?',
+    '🔗 Google AI Studio ஐப் புதிய tab இல் திற|🔗 Open Google AI Studio in a new tab|🔗 Google AI Studio නව tab එකක විවෘත කරන්න', '(aistudio.google.com/apikey) – உங்கள் Gmail இல் உள்நுழைக.|(aistudio.google.com/apikey) – sign in with your Gmail.|(aistudio.google.com/apikey) – ඔබේ Gmail මගින් ඇතුළු වන්න.',
+    'ஏற்கனவே key பட்டியலில் இருந்தால் புதிதாக உருவாக்க வேண்டாம்|If a key is already in the list, do not create a new one|ලැයිස්තුවේ දැනටමත් key එකක් ඇත්නම් අලුතින් සාදන්න එපා', '– அந்த key ஐத் தொட்டு|– tap that key and|– එම key එක ඔබා', 'செய்க.|it.|කරන්න.',
+    'பட்டியல் வெறுமையாக இருந்தால் மட்டும்|Only if the list is empty, press|ලැයිස්තුව හිස් නම් පමණක්', 'அழுத்துக. «project» கேட்டால் காட்டப்படும் project ஐ (Default Gemini Project) அப்படியே தெரிக.|. If it asks for a «project», just choose the one shown (Default Gemini Project).|ඔබන්න. «project» ඉල්ලුවොත් පෙන්වන project එක (Default Gemini Project) එලෙසම තෝරන්න.',
+    'இந்தப் பக்கத்துக்குத் திரும்பி|Come back to this page and press|මෙම පිටුවට ආපසු පැමිණ', 'அழுத்துக (அல்லது பெட்டியில் நீண்டு அழுத்தி Paste) →|(or long-press the box and Paste) →|ඔබන්න (නැතහොත් කොටුව දිගු වේලා ඔබා Paste) →',
+    '📋 ஒட்டு|📋 Paste|📋 අලවන්න', '✓ Key சேமிக்கப்பட்டுள்ளது:|✓ Key saved:|✓ Key සුරකා ඇත:', '🔍 சோதி|🔍 Test|🔍 පරීක්ෂා කරන්න',
+    'இலவசம் – கட்டணம் இல்லை, கடன் அட்டை தேவையில்லை. Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்; Google க்கு மட்டுமே அனுப்பப்படும்.|Free – no payment, no credit card. The key is saved on this device only and sent only to Google.|නොමිලේ – ගෙවීමක් නැත, ණය කාඩ්පතක් අවශ්‍ය නැත. Key මෙම උපාංගයේ පමණක් සුරැකේ; Google වෙත පමණක් යවනු ලැබේ.',
+    'Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்பட்டுள்ளது; Google க்கு மட்டுமே அனுப்பப்படும்.|The key is saved on this device only and sent only to Google.|Key මෙම උපාංගයේ පමණක් සුරැකේ; Google වෙත පමණක් යවනු ලැබේ.',
+    'Key ஐ copy செய்தபின் இங்கே திரும்பி «📋 ஒட்டு» அழுத்துக.|After copying the key, come back here and press «📋 Paste».|Key පිටපත් කළ පසු මෙහි ආපසු පැමිණ «📋 අලවන්න» ඔබන්න.',
+    'Clipboard இல் Gemini key இல்லை – AI Studio இல் key ஐ Copy செய்து மீண்டும் அழுத்துக.|No Gemini key in the clipboard – copy the key in AI Studio and press again.|Clipboard එකේ Gemini key නැත – AI Studio හි key පිටපත් කර නැවත ඔබන්න.',
+    'அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி Paste செய்க.|No permission – long-press the box and Paste.|අවසරය නැත – කොටුව දිගු වේලා ඔබා Paste කරන්න.', 'பெட்டியில் நீண்டு அழுத்தி Paste செய்க.|Long-press the box and Paste.|කොටුව දිගු වේලා ඔබා Paste කරන්න.',
+    'Key ஐ ஒட்டுக.|Paste the key.|Key අලවන්න.', 'இது Gemini key போல் இல்லை – AIza… என ஆரம்பிக்கும் முழு key ஐயும் ஒட்டுக.|This does not look like a Gemini key – paste the whole key starting with AIza….|මෙය Gemini key එකක් ලෙස නොපෙනේ – AIza… යනුවෙන් ආරම්භ වන සම්පූර්ණ key එක අලවන්න.',
+    'இதே key ஏற்கனவே சேமிக்கப்பட்டுள்ளது ✓|This key is already saved ✓|මෙම key දැනටමත් සුරකා ඇත ✓', 'சோதிக்கிறது… (சில வினாடிகள்)|Checking… (a few seconds)|පරීක්ෂා කරමින්… (තත්පර කිහිපයක්)',
+    '✓ Key வேலை செய்கிறது –|✓ The key works –|✓ Key ක්‍රියා කරයි –', 'தயார்.|ready.|සූදානම්.',
+    '✓ Key சரி – ஆனால் இன்றைய இலவச வரம்பு முடிந்துள்ளது (நாளை தானாகப் புதுப்பிக்கப்படும்). இன்று 📋 Copy முறையைப் பயன்படுத்தலாம்.|✓ The key is fine – but today\'s free limit is used up (it renews by itself tomorrow). Today you can use the 📋 Copy method.|✓ Key හරි – නමුත් අද නොමිලේ සීමාව අවසන් (හෙට ස්වයංක්‍රීයව අලුත් වේ). අද 📋 Copy ක්‍රමය භාවිත කළ හැක.',
+    '✗ Key ஏற்கப்படவில்லை – முழு key ஐயும் மீண்டும் copy செய்து ஒட்டுக.|✗ Key not accepted – copy the whole key again and paste.|✗ Key පිළිගත්තේ නැත – සම්පූර්ණ key එක නැවත පිටපත් කර අලවන්න.',
+    '✗ இந்த இடத்திலிருந்து Gemini API க்கு அனுமதி இல்லை (Google கட்டுப்பாடு).|✗ Gemini API is not allowed from this location (Google restriction).|✗ මෙම ස්ථානයෙන් Gemini API භාවිතයට අවසර නැත (Google සීමාව).',
+    // pictures
+    '✨ AI வரை|✨ AI draw|✨ AI අඳින්න', '📷 படம் சேர்|📷 Add photo|📷 ඡායාරූපය එක් කරන්න', '⏳ வரைகிறது… (30 வினாடி – 1 நிமிடம்)|⏳ Drawing… (30 seconds – 1 minute)|⏳ අඳිමින්… (තත්පර 30 – මිනිත්තු 1)',
+    '✨ AI வரைந்தது – பாடநூல் படத்துடன் ஒப்பிட்டுச் சரிபார்க்க|✨ Drawn by AI – check against the textbook picture|✨ AI ඇන්දා – පෙළපොතේ රූපය සමඟ සසඳා පරීක්ෂා කරන්න',
+    'வரைய முடியவில்லை – மீண்டும் அழுத்துக அல்லது 📷 படம் சேர்க்கவும்.|Could not draw – press again or 📷 add a photo.|ඇඳීමට නොහැකි විය – නැවත ඔබන්න හෝ 📷 ඡායාරූපයක් එක් කරන්න.',
+    'இந்தப் படத்தை நீக்கி மீண்டும் வரையவா / புதிய படம் சேர்க்கவா?|Remove this picture to redraw it / add a new one?|මෙම රූපය ඉවත් කර නැවත අඳින්නද / නව රූපයක් එක් කරන්නද?', '🖼 படங்களை வரைகிறது|🖼 Drawing the pictures|🖼 රූප අඳිමින්',
+    'சாதனத்தில் இடமில்லை – சிறிய படத்தைத் தெரிக.|No space on the device – choose a smaller picture.|උපාංගයේ ඉඩ නැත – කුඩා රූපයක් තෝරන්න.', 'படத்தைத் திறக்க முடியவில்லை.|Could not open the picture.|රූපය විවෘත කළ නොහැකි විය.',
+    // today / week / timetable
+    '🧭 ஆரம்ப அமைப்பு|🧭 First-time setup|🧭 මූලික සැකසුම', '✓ எல்லாம் முடிந்தது|✓ All done|✓ සියල්ල අවසන්', 'இன்று பாடவேளைகள் இல்லை|No periods today|අද කාලච්ඡේද නැත', 'இந்த நாளில் உங்களுக்குப் பாடவேளைகள் இல்லை|You have no periods on this day|මෙම දිනයේ ඔබට කාලච්ඡේද නැත',
+    'நேரசூசியை மாற்ற|Change the timetable|කාලසටහන වෙනස් කරන්න', '↩ மீள்|↩ Undo|↩ ආපසු', '✓ முடிந்தது|✓ Done|✓ අවසන්', '⏭ தள்ளிவை|⏭ Postpone|⏭ කල් දමන්න', '⏭ தள்ளிவைக்கப்பட்டது|⏭ Postponed|⏭ කල් දැමිණි', '✓ குறிக்கப்பட்டது|✓ Marked|✓ සලකුණු කළා', '↩ மீளமைக்கப்பட்டது|↩ Undone|↩ යළි සැකසිණි',
+    '⏭ தள்ளிவைக்கப்பட்டது – மீதிப் பாடங்கள் நகர்ந்தன|⏭ Postponed – the remaining lessons moved forward|⏭ කල් දැමිණි – ඉතිරි පාඩම් ඉදිරියට ගියේය', 'இந்தப் பாடவேளையின் பாடம் அடுத்த பாடவேளைக்கு நகர்ந்தது|This period\'s lesson moved to the next period|මෙම කාලච්ඡේදයේ පාඩම ඊළඟ කාලච්ඡේදයට ගියේය',
+    '⏳ உருவாக்குகிறது…|⏳ Creating…|⏳ සාදමින්…', 'வார இறுதி|Weekend|සති අන්තය', 'தவணைக் காலம் அல்ல|Not a term period|වාර කාලයක් නොවේ', 'தவணைக் காலம்|Term period|වාර කාලය', 'பாடத்திட்டம் (scheme) இணைக்கப்படவில்லை|No scheme linked|සැලැස්මක් (scheme) සම්බන්ධ කර නැත', 'மீட்டல் / கணிப்பீடு|Revision / assessment|පුනරීක්ෂණය / ඇගයීම',
+    '🗓 நேரசூசி அட்டவணையை (பாடவேளை இலக்கங்களுடன்) அமைத்தால் வரிசை சரியாகத் தெரியும்|Set up the 🗓 timetable grid (with period numbers) to see the right order|🗓 කාලසටහන් වගුව (කාලච්ඡේද අංක සමඟ) සැකසූ විට නිවැරදි පිළිවෙළ පෙනේ',
+    '⚠ முந்திய நாட்களில்|⚠ On earlier days|⚠ පෙර දිනවල', 'பாடவேளைகள் குறிக்கப்படவில்லை|periods not marked|කාලච්ඡේද සලකුණු කර නැත', 'வாராந்தத் திட்டம்|Weekly plan|සතිපතා සැලැස්ම', 'இவ்வாரப் பாடப்பரப்பு|This week\'s topics|මෙම සතියේ විෂය කරුණු',
+    'இந்த வாரம் தவணைக் காலம் அல்ல. ◀ ▶ மூலம் தவணை வாரங்களுக்குச் செல்க (தவணைத் திகதிகள்: ⚙ அமைப்புகள்)|This week is not in a term. Use ◀ ▶ to go to term weeks (term dates: ⚙ Settings)|මෙම සතිය වාර කාලයක් නොවේ. ◀ ▶ මගින් වාර සතිවලට යන්න (වාර දින: ⚙ සැකසුම්)',
+    '📦 ஒரே PDF|📦 One PDF|📦 එක් PDF එකක්', '📘 + 📝 இரண்டும்|📘 + 📝 both|📘 + 📝 දෙකම', 'தவணைப் பாடக்குறிப்புகள்|Term lesson plans|වාර පාඩම් සැලසුම්', 'வாரப் பாடக்குறிப்புகள்|Weekly lesson plans|සතිපතා පාඩම් සැලසුම්', 'பாடக்குறிப்பு உள்ளவை|with lesson plans|පාඩම් සැලසුම් ඇති',
+    'பாடவேளைகளுக்குப் பாடக்குறிப்பு இன்னும் இல்லை|periods have no lesson plan yet|කාලච්ඡේදවලට තවම පාඩම් සැලසුම් නැත', 'பாடக்குறிப்புகளையும் உருவாக்கு|lesson plans too – create|පාඩම් සැලසුම් ද සාදන්න', '✨ இல்லாத|✨ Create the missing|✨ නැති',
+    'ஒவ்வொரு தொகுதிக்கும் 1–3 நிமிடம் · திரையை மூடாதீர்கள்|1–3 minutes per batch · do not close the screen|එක් කාණ්ඩයකට මිනිත්තු 1–3 · තිරය වසන්න එපා',
+    'இந்தக் காலத்தில் பாடவேளைகள் இல்லை (தவணைத் திகதிகள், நேரசூசி, பாடத்திட்டம் – ⚙ அமைப்புகள்)|No periods in this time (term dates, timetable, scheme – ⚙ Settings)|මෙම කාලයේ කාලච්ඡේද නැත (වාර දින, කාලසටහන, සැලැස්ම – ⚙ සැකසුම්)',
+    '1. வகுப்பைத் தெரிக → 2. அதன் பாடவேளைக் கட்டங்களைத் தொடுக|1. Choose a class → 2. tap its period boxes|1. පන්තිය තෝරන්න → 2. එහි කාලච්ඡේද කොටු ඔබන්න', '⌫ அழிப்பான்|⌫ Eraser|⌫ මකනය',
+    'வகுப்புப் பொத்தானிலுள்ள எண் = இடப்பட்டவை / வாரத்துக்குத் தேவையானவை. அதே வகுப்புள்ள கட்டத்தை மீண்டும் தொட்டால் அழியும். மாற்றங்கள் தானாகச் சேமிக்கப்படும்.|The number on a class button = placed / needed per week. Tap a box of the same class again to clear it. Changes are saved automatically.|පන්ති බොත්තමේ අංකය = දැමූ / සතියට අවශ්‍ය. එම පන්තියේ කොටුව නැවත ඔබුවොත් මැකේ. වෙනස්කම් ස්වයංක්‍රීයව සුරැකේ.',
+    'வாராந்தப் பாடவேளைகள் (வகுப்புக்கு)|Periods per week (per class)|සතියකට කාලච්ඡේද (පන්තියකට)', 'இடப்பட்டவை|placed|දැමූ', 'வாரத்துக்குத் தேவை|needed per week|සතියට අවශ්‍ය', 'இன்னும் இடவும்|more to place|තව දැමිය යුතුය',
+    'தவணைத் திட்டமும் திகதிகளும் அட்டவணையில் இடப்பட்ட கட்டங்களைக் கொண்டே கணிக்கப்படும். தேவையை விட அதிகம் இட முயன்றால் app முதலில் கேட்கும்.|The term plan and dates are worked out from the boxes on the grid. If you try to place more than needed, the app asks first.|වාර සැලැස්ම හා දින වගුවේ කොටු අනුව ගණනය වේ. අවශ්‍ය ප්‍රමාණයට වඩා දැමීමට උත්සාහ කළොත් app එක පළමුව අසයි.',
+    'நாளுக்குப் பாடவேளைகள்|Periods per day|දිනකට කාලච්ඡේද', '7 (சீர்திருத்தம் · 50 நிமி)|7 (reform · 50 min)|7 (ප්‍රතිසංස්කරණ · මිනි. 50)', '8 (40 நிமி)|8 (40 min)|8 (මිනි. 40)', '📆 இன்றைய திரை|📆 Today screen|📆 අද තිරය', '🧹 முழுவதும் அழி|🧹 Clear all|🧹 සියල්ල මකන්න',
+    'முழு நேரசூசியையும் அழிக்கவா?|Clear the whole timetable?|සම්පූර්ණ කාලසටහනම මකන්නද?', 'ம் பாடவேளையில் ஏற்கனவே|period already has|කාලච්ඡේදයේ දැනටමත්', 'உள்ளது.|.|ඇත.', 'ஆல் மாற்றவா?|– replace with it?|– එයින් ප්‍රතිස්ථාපනය කරන්නද?',
+    'க்கு வாரம்|has|සඳහා සතියට', 'பாடவேளைகள் ஏற்கனவே இடப்பட்டுள்ளன.|periods per week placed already.|කාලච්ඡේද දැනටමත් දමා ඇත.', 'ஆக அதிகரிக்கவா? (இல்லையெனில் முதலில் ஒரு கட்டத்தை அழிக்கவும்)|– increase to this? (otherwise clear a box first)|දක්වා වැඩි කරන්නද? (නැතිනම් පළමුව කොටුවක් මකන්න)',
+    'பாடவேளைகளுக்கு மேலுள்ள|– boxes above this number:|ට ඉහළ කොටු', 'கட்டங்கள் அழிக்கப்படும். தொடரவா?|will be cleared. Continue?|මැකේ. ඉදිරියට යන්නද?',
+    'ஆசிரியர் ஒப்பம்|Teacher\'s signature|ගුරු අත්සන', 'பகுதித் தலைவர்|Section head|අංශ ප්‍රධානී', 'அதிபர்|Principal|විදුහල්පති', 'வகுப்பு|Class|පන්තිය',
+    // help
+    '❓ உதவி|❓ Help|❓ උදව්', 'உதவி|Help|උදව්', 'உதவி – GuruPlan ஐப் பயன்படுத்துவது எப்படி?|Help – how to use GuruPlan|උදව් – GuruPlan භාවිත කරන්නේ කෙසේද?',
+    // subjects
+    'விஞ்ஞானம்|Science|විද්‍යාව', 'கணிதம்|Mathematics|ගණිතය', 'வரலாறு|History|ඉතිහාසය', 'புவியியல்|Geography|භූගෝල විද්‍යාව', 'குடியியல் கல்வி|Civic Education|පුරවැසි අධ්‍යාපනය', 'சுகாதாரமும் உடற்கல்வியும்|Health and Physical Education|සෞඛ්‍ය හා ශාරීරික අධ්‍යාපනය',
+    'தகவல் தொடர்பாடல் தொழினுட்பம்|ICT|තොරතුරු හා සන්නිවේදන තාක්ෂණය', 'செயன்முறைத் தொழினுட்பத் திறன்கள்|Practical and Technical Skills|ප්‍රායෝගික හා තාක්ෂණික කුසලතා', 'சைவநெறி|Saivism|ශෛව ධර්මය', 'இஸ்லாம்|Islam|ඉස්ලාම් ධර්මය', 'கத்தோலிக்கம்|Catholicism|කතෝලික ධර්මය', 'கிறிஸ்தவம்|Christianity|ක්‍රිස්තු ධර්මය', 'பௌத்தம்|Buddhism|බුද්ධ ධර්මය',
+    'சித்திரம்|Art|චිත්‍ර', 'சங்கீதம்|Music|සංගීතය', 'நடனம்|Dance|නර්තනය', 'நாடகமும் அரங்கியலும்|Drama and Theatre|නාට්‍ය හා රංග කලාව', 'தமிழ் மொழியும் இலக்கியமும்|Tamil Language and Literature|දෙමළ භාෂාව හා සාහිත්‍යය', 'சிங்களம் (இரண்டாம் மொழி)|Sinhala (second language)|සිංහල (දෙවන භාෂාව)',
+    'சிங்களம் (இரண்டாம் தேசிய மொழி)|Sinhala (second national language)|සිංහල (දෙවන ජාතික භාෂාව)', 'வாழ்க்கைக்கான தொழினுட்பம்|Technology for Life|ජීවිතය සඳහා තාක්ෂණය', 'அழகியல் கல்வி|Aesthetic Education|සෞන්දර්ය අධ්‍යාපනය', 'தொழில்முனைவும் நிதிசார் அறிவும்|Entrepreneurship and Financial Literacy|ව්‍යවසායකත්වය හා මූල්‍ය සාක්ෂරතාව',
+    'சமயமும் விழுமியக் கல்வியும்|Religion and Value Education|ආගම හා සාරධර්ම අධ්‍යාපනය', 'தாய்மொழி – தமிழ்|Mother tongue – Tamil|මව් භාෂාව – දෙමළ', 'அடிப்படை விஞ்ஞானமும் சுற்றாடல் செயற்பாடுகளும்|Basic Science and Environment Activities|මූලික විද්‍යාව හා පරිසර ක්‍රියාකාරකම්', 'சமயம்|Religion|ආගම',
+    'பிரதான பாடங்கள்|Main subjects|ප්‍රධාන විෂයයන්', 'ஏனைய பாடங்கள்|Other subjects|වෙනත් විෂයයන්', 'அழகியல்|Aesthetics|සෞන්දර්ය', 'கட்டாயப் பாடங்கள்|Compulsory subjects|අනිවාර්ය විෂයයන්', 'தொகுதி I|Basket I|කාණ්ඩය I', 'தொகுதி II|Basket II|කාණ්ඩය II', 'தொகுதி III|Basket III|කාණ්ඩය III',
+    'சுற்றாடல் சார்ந்த செயற்பாடுகள்|Environment Related Activities|පරිසරය ආශ්‍රිත ක්‍රියාකාරකම්', 'முன்பள்ளிச் செயற்பாடுகள்|Pre-school activities|පෙර පාසල් ක්‍රියාකාරකම්', 'அத்தியாவசியக் கற்றல் (புதிய கலைத்திட்டம்)|Essential learning (new curriculum)|අත්‍යවශ්‍ය ඉගෙනුම (නව විෂයමාලාව)',
+    'அத்தியாவசியக் கற்றல் – 14 பாடங்கள் (புதிய கலைத்திட்டம்)|Essential learning – 14 subjects (new curriculum)|අත්‍යවශ්‍ය ඉගෙනුම – විෂයයන් 14 (නව විෂයමාලාව)', 'மேலதிகக் கற்றல் / குறுக்குத் திறன் தொகுதிகள் (பெயர்கள் உறுதிப்படுத்த)|Additional learning / transversal skill modules (names to be confirmed)|අතිරේක ඉගෙනුම / හරස් කුසලතා මොඩියුල (නම් තහවුරු කළ යුතුය)',
+    'வணிகமும் கணக்கீட்டுக் கல்வியும்|Business and Accounting Studies|ව්‍යාපාර හා ගිණුම්කරණ අධ්‍යයනය', 'பொருளியல்|Economics|ආර්ථික විද්‍යාව', 'விஞ்ஞானப் பிரிவு|Science stream|විද්‍යා අංශය', 'வர்த்தகப் பிரிவு|Commerce stream|වාණිජ අංශය', 'கலைப் பிரிவு|Arts stream|කලා අංශය', 'தொழினுட்பப் பிரிவு|Technology stream|තාක්ෂණ අංශය',
+    'இணைந்த கணிதம்|Combined Mathematics|සංයුක්ත ගණිතය', 'பௌதிகவியல்|Physics|භෞතික විද්‍යාව', 'இரசாயனவியல்|Chemistry|රසායන විද්‍යාව', 'உயிரியல்|Biology|ජීව විද්‍යාව', 'கணக்கீடு|Accounting|ගිණුම්කරණය', 'வணிகக் கல்வி|Business Studies|ව්‍යාපාර අධ්‍යයනය', 'பொதுப் பாடங்கள்|Common subjects|පොදු විෂයයන්'
+  ];
+  var MAP = { en: {}, si: {} }, KEYS = [];
+  DICT.forEach(function (row) { var p = row.split('|'); if (p.length < 3) return; var ex = p[0].charAt(0) === '=', k = norm(ex ? p[0].slice(1) : p[0]); MAP.en[k] = p[1]; MAP.si[k] = p[2]; if (!ex) KEYS.push(k); }); // «=» = whole text only
+  KEYS.sort(function (a, b) { return b.length - a.length; });
+  function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+  function reEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  var RE = null;
+  function re() {
+    if (RE) return RE;
+    var TA = '஀-௿';
+    try { RE = new RegExp('(?<![' + TA + '])(' + KEYS.map(reEsc).join('|') + ')(?![' + TA + '])', 'g'); }
+    catch (e) { RE = new RegExp('(' + KEYS.map(reEsc).join('|') + ')', 'g'); } // very old browsers: no look-behind
+    return RE;
+  }
+  var HAS_TA = /[஀-௿]/;
+  function tr(s) {
+    if (lang === 'ta' || s == null) return s;
+    var str = String(s); if (!HAS_TA.test(str)) return str;
+    var m = MAP[lang], k = norm(str);
+    if (m[k] != null) { var lead = /^\s*/.exec(str)[0], tail = /\s*$/.exec(str)[0]; return lead + m[k] + tail; }
+    return str.replace(re(), function (x) { return m[norm(x)] != null ? m[norm(x)] : x; });
+  }
+  var SKIP = 'table.sheet, textarea, script, style, code, .noi18n, [contenteditable], .lp-doc, #doc';
+  function skip(el) { return el && el.closest && el.closest(SKIP); }
+  function applyTo(root) {
+    if (lang === 'ta' || !root) return;
+    if (root.nodeType === 3) { if (!skip(root.parentNode)) { var v0 = root.nodeValue, t0 = tr(v0); if (t0 !== v0) root.nodeValue = t0; } return; }
+    if (root.nodeType !== 1 || skip(root)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
+      acceptNode: function (n) { if (n.nodeType === 1) return n.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP; return HAS_TA.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }
+    }), list = [], n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(function (t) { var v = t.nodeValue, x = tr(v); if (x !== v) t.nodeValue = x; });
+    var els = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[placeholder],[title],[aria-label],input[type=button],input[type=submit]')));
+    els.forEach(function (e) {
+      if (skip(e)) return;
+      ['placeholder', 'title', 'aria-label'].forEach(function (a) { var v = e.getAttribute && e.getAttribute(a); if (v && HAS_TA.test(v)) e.setAttribute(a, tr(v)); });
+      if ((e.type === 'button' || e.type === 'submit') && HAS_TA.test(e.value)) e.value = tr(e.value);
+    });
+  }
+  /* watch the screen: whatever the app draws is translated straight away */
+  var obs = null, queue = [], pending = false;
+  function flush() { pending = false; var q = queue; queue = []; q.forEach(applyTo); if (HAS_TA.test(document.title)) document.title = tr(document.title); }
+  function watch() {
+    if (obs || lang === 'ta' || typeof MutationObserver === 'undefined') return;
+    obs = new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'characterData') queue.push(m.target);
+        else Array.prototype.forEach.call(m.addedNodes, function (x) { queue.push(x); });
+      });
+      if (!pending) { pending = true; (window.queueMicrotask || setTimeout)(flush); }
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    applyTo(document.body); flush();
+  }
+  // dialogs
+  var _c = window.confirm, _a = window.alert;
+  window.confirm = function (m) { return _c.call(window, tr(m)); };
+  window.alert = function (m) { return _a.call(window, tr(m)); };
+
+  function set(l) {
+    if (!/^(ta|en|si)$/.test(l) || l === lang) return;
+    try { localStorage.setItem(KEY, l); } catch (e) { }
+    location.reload(); // simplest and safe: every screen is drawn again in the new language
+  }
+  function short() { return LANGS.filter(function (x) { return x[0] === lang; })[0][2]; }
+  /* 🌐 button for the top bar; tapping opens the three choices */
+  function button() { return '<button class="ib langbtn noi18n" type="button" data-langmenu aria-label="Language / மொழி / භාෂාව">🌐 ' + short() + '</button>'; }
+  /* three big choices (first-run screen, settings) */
+  function picker() { return '<div class="langpick noi18n">' + LANGS.map(function (x) { return '<button type="button" class="chip big' + (x[0] === lang ? ' on' : '') + '" data-setlang="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>'; }
+  document.addEventListener('click', function (e) {
+    var s = e.target.closest && e.target.closest('[data-setlang]');
+    if (s) { e.preventDefault(); e.stopPropagation(); set(s.dataset.setlang); return; }
+    var b = e.target.closest && e.target.closest('[data-langmenu]'), old = document.getElementById('langMenu');
+    if (old && !(e.target.closest && e.target.closest('#langMenu'))) old.parentNode.removeChild(old);
+    if (!b) return;
+    if (old) return;
+    var r = b.getBoundingClientRect(), m = document.createElement('div');
+    m.id = 'langMenu'; m.className = 'langmenu noi18n';
+    m.style.top = (r.bottom + window.scrollY + 4) + 'px'; m.style.right = Math.max(6, document.documentElement.clientWidth - r.right) + 'px';
+    m.innerHTML = LANGS.map(function (x) { return '<button type="button" data-setlang="' + x[0] + '"' + (x[0] === lang ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('');
+    document.body.appendChild(m);
+  }, true);
+  if (lang !== 'ta') {
+    document.documentElement.lang = lang;
+    if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
+  }
+  return { lang: function () { return lang; }, set: set, t: tr, apply: applyTo, button: button, picker: picker };
+})();

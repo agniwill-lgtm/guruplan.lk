@@ -35,7 +35,7 @@ Add "fig" to a question or a step only where a picture really helps (max 3 per l
 - "chart": bar / line / pie with exact "data" - the app draws it.
 - "diagram": a "template" from the list with exact "params" (number_line, coordinate_plane, triangle, angle, polygon, circle, circuit, food_chain, cycle, flow, venn, grid) - the app draws it accurately.
   Circuits: "items" = parts in the main loop in order (cell, switch, bulb, ammeter, resistor). A voltmeter is NEVER in "items": put it in "across", e.g. "across":{"voltmeter":"bulb"}. Parallel bulbs: "type":"parallel","branches":[["bulb"],["bulb"]].
-- "image": a real object/animal/plant/apparatus. "id" = subject code + English noun, lowercase with hyphens (sci-drum, sci-human-heart, geo-volcano), plus Tamil "desc" (how it should look, black-and-white line art) and "labels" (letters or Tamil words; never put text inside the picture itself).
+- "image": a real object/animal/plant/apparatus. "id" = subject code + English noun, lowercase with hyphens (sci-drum, sci-human-heart, geo-volcano), plus Tamil "desc" and "labels" (letters or Tamil words; never put text inside the picture itself). The app draws the picture from "desc", so "desc" must be specific: what object, which view (side / top / cross-section), the main parts and their positions, and which part each label points to (e.g. "இதயம் – நெடுக்கு வெட்டுமுகம்; A = வலது சோணையறை, B = இடது இதயவறை"). Prefer a "diagram" template whenever one fits.
 - "textbook": "ref" to the textbook figure number and page, for complex figures.
 Numbers in charts/diagrams must be correct and must match the questions and the answer key.
 

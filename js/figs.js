@@ -408,16 +408,108 @@ var GPFig = (function () {
     return wrapFig(svg + r.s + '</svg>' + lbl, fig, 'f-' + fig.template);
   }
 
-  /* picture bank: GPFig.bank = { "sci-drum": {src:"data/images/sci-drum.svg", labels:{A:[x%,y%]}} } */
-  var bank = {};
+  /* pictures for «image» figures, in this order:
+     1) picture bank  data/images/index.json  { "sci-drum": {src:"data/images/sci-drum.svg", labels:{A:[x%,y%]}} }  (library, shared by everyone)
+     2) this device   localStorage gp.imgs   { id: {src: "data:image/…"} }  – drawn by ✨ AI (SVG) or a 📷 photo the teacher added
+     3) fig.svg        an SVG carried inside the lesson JSON
+     4) otherwise a placeholder with «✨ AI வரை» / «📷 படம் சேர்» buttons (not printed) */
+  var bank = {}, LOC = 'gp.imgs', pend = {};
+  function locAll() { try { return JSON.parse(localStorage.getItem(LOC) || '{}') || {}; } catch (e) { return {}; } }
+  function locGet(id) { return id ? locAll()[id] : null; }
+  function locSet(id, v) {
+    var a = locAll(); if (v) a[id] = v; else delete a[id];
+    for (var tries = 0; tries < 30; tries++) {
+      try { localStorage.setItem(LOC, JSON.stringify(a)); return true; } catch (e) { // full: drop the oldest photo, keep trying
+        var ks = Object.keys(a).filter(function (k) { return k !== id; }); if (!ks.length) return false;
+        ks.sort(function (x, y) { return (a[x].t || 0) - (a[y].t || 0); }); delete a[ks[0]];
+      }
+    }
+    return false;
+  }
+  /* keep only safe SVG: no scripts, no event handlers, no outside links → returned as a data: URL used in <img> (never inline) */
+  function cleanSvg(txt) {
+    var t = String(txt || ''), a = t.indexOf('<svg'), b = t.lastIndexOf('</svg>');
+    if (a < 0 || b < a) return '';
+    t = t.slice(a, b + 6);
+    if (typeof DOMParser !== 'undefined') {
+      var doc = new DOMParser().parseFromString(t, 'image/svg+xml'), root = doc.documentElement;
+      if (!root || root.nodeName !== 'svg' || doc.getElementsByTagName('parsererror').length) return '';
+      Array.prototype.slice.call(root.querySelectorAll('script,foreignObject,iframe,image,use[href^="http"],a')).forEach(function (n) { n.parentNode.removeChild(n); });
+      Array.prototype.slice.call(root.querySelectorAll('*')).concat([root]).forEach(function (n) {
+        Array.prototype.slice.call(n.attributes).forEach(function (at) {
+          var nm = at.name.toLowerCase(), v = String(at.value || '');
+          if (/^on/.test(nm) || ((nm === 'href' || nm === 'xlink:href') && v.charAt(0) !== '#') || /javascript:|url\((?!#)/i.test(v)) n.removeAttribute(at.name);
+        });
+      });
+      if (!root.getAttribute('xmlns')) root.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      if (!root.getAttribute('viewBox')) { var w = parseFloat(root.getAttribute('width')) || 400, h = parseFloat(root.getAttribute('height')) || 300; root.setAttribute('viewBox', '0 0 ' + w + ' ' + h); }
+      var vb = String(root.getAttribute('viewBox')).split(/[\s,]+/).map(Number); // intrinsic size for <img>
+      if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) { root.setAttribute('width', vb[2]); root.setAttribute('height', vb[3]); }
+      t = new XMLSerializer().serializeToString(root);
+    } else if (/<script|\bon\w+\s*=|javascript:/i.test(t)) return '';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+  }
+  function hasArt(fig) { return !!(fig && fig.type === 'image' && ((bank[fig.id] && bank[fig.id].src) || locGet(fig.id) || fig.svg)); }
   function image(fig) {
-    var b = bank[fig.id], labs = fig.labels || [];
+    var b = bank[fig.id], labs = fig.labels || [], lo = locGet(fig.id);
     if (b && b.src) {
       var ov = labs.map(function (l) { var p = (b.labels || {})[l]; return p ? '<span class="img-lab" style="left:' + p[0] + '%;top:' + p[1] + '%">' + esc(l) + '</span>' : ''; }).join('');
       return wrapFig('<div class="img-wrap"><img src="' + esc(b.src) + '" alt="' + esc(fig.desc || fig.id) + '">' + ov + '</div>', fig, 'f-image');
     }
-    return wrapFig('<div class="img-ph"><div class="img-ph-id">🖼 ' + esc(fig.id || '') + '</div><div class="img-ph-desc">' + esc(fig.desc || '') + '</div>' +
-      (labs.length ? '<div class="img-ph-labs">' + labs.map(function (l) { return '<b>' + esc(l) + '</b>'; }).join(' ') + '</div>' : '') + '</div>', fig, 'f-image');
+    var src = lo && lo.src ? lo.src : (fig.svg ? cleanSvg(fig.svg) : '');
+    if (src) return wrapFig('<div class="img-wrap" data-imgid="' + esc(fig.id || '') + '"><img src="' + esc(src) + '" alt="' + esc(fig.desc || fig.id) + '">' +
+      (lo ? '<button class="figbtn fig-x no-print" type="button" data-figdel="' + esc(fig.id) + '" title="படத்தை மாற்று">↺</button>' : '') + '</div>' +
+      (lo && lo.ai ? '<div class="fig-labels no-print">✨ AI வரைந்தது – பாடநூல் படத்துடன் ஒப்பிட்டுச் சரிபார்க்க</div>' : ''), fig, 'f-image');
+    if (fig.id) pend[fig.id] = fig;
+    return wrapFig('<div class="img-ph" data-imgid="' + esc(fig.id || '') + '"><div class="img-ph-id">🖼 ' + esc(fig.desc || fig.id || '') + '</div>' +
+      (labs.length ? '<div class="img-ph-labs">' + labs.map(function (l) { return '<b>' + esc(l) + '</b>'; }).join(' ') + '</div>' : '') +
+      (fig.id ? '<div class="figbtns no-print"><button class="figbtn" type="button" data-figai="' + esc(fig.id) + '">✨ AI வரை</button>' +
+        '<label class="figbtn">📷 படம் சேர்<input type="file" accept="image/*" data-figup="' + esc(fig.id) + '" hidden></label></div>' +
+        '<div class="small no-print figmsg"></div>' : '') + '</div>', fig, 'f-image');
+  }
+  /* after a picture is added: redraw every figure with that id on the screen */
+  function refresh(id) {
+    var fig = pend[id] || { type: 'image', id: id };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-imgid="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'), function (el) {
+      var f = el.closest('figure.fig'); if (f) f.outerHTML = image(fig);
+    });
+  }
+  function photo(file, id) {
+    return new Promise(function (res, rej) {
+      var rd = new FileReader();
+      rd.onerror = function () { rej(new Error('read')); };
+      rd.onload = function () {
+        var im = new Image();
+        im.onerror = function () { rej(new Error('img')); };
+        im.onload = function () {
+          var M = 1000, k = Math.min(1, M / Math.max(im.width, im.height)), c = document.createElement('canvas');
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+          var url = c.toDataURL('image/jpeg', 0.72);
+          if (!locSet(id, { src: url, t: Date.now() })) return rej(new Error('space'));
+          res();
+        };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(file);
+    });
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-figai]'), d = e.target.closest && e.target.closest('[data-figdel]');
+      if (d) { if (confirm('இந்தப் படத்தை நீக்கி மீண்டும் வரையவா / புதிய படம் சேர்க்கவா?')) { var id0 = d.dataset.figdel; locSet(id0, null); refresh(id0); } return; }
+      if (!a) return;
+      var id = a.dataset.figai, fig = pend[id], box = a.closest('.img-ph'), msg = box && box.querySelector('.figmsg');
+      if (!window.GPAI || !GPAI.hasKey()) { if (msg) msg.innerHTML = '🔑 முதலில் Gemini key தேவை – <a href="#/settings">⚙ அமைப்புகள்</a>. அல்லது 📷 படம் சேர்க்கவும்.'; return; }
+      a.disabled = true; if (msg) msg.textContent = '⏳ வரைகிறது… (30 வினாடி – 1 நிமிடம்)';
+      GPAI.drawFigs([fig]).then(function (n) { if (n) refresh(id); else { a.disabled = false; if (msg) msg.textContent = 'வரைய முடியவில்லை – மீண்டும் அழுத்துக அல்லது 📷 படம் சேர்க்கவும்.'; } },
+        function (er) { a.disabled = false; if (msg) msg.textContent = '✗ ' + GPAI.errText(er); });
+    });
+    document.addEventListener('change', function (e) {
+      var inp = e.target; if (!inp || !inp.dataset || !inp.dataset.figup || !inp.files || !inp.files[0]) return;
+      var id = inp.dataset.figup, box = inp.closest('.img-ph'), msg = box && box.querySelector('.figmsg');
+      photo(inp.files[0], id).then(function () { refresh(id); }, function (er) { if (msg) msg.textContent = er.message === 'space' ? 'சாதனத்தில் இடமில்லை – சிறிய படத்தைத் தெரிக.' : 'படத்தைத் திறக்க முடியவில்லை.'; });
+    });
   }
   function textbook(fig, opt) {
     var qr = (opt && opt.qrUrl && window.GPQR) ? GPQR.svg(opt.qrUrl, 56) : '';
@@ -437,5 +529,6 @@ var GPFig = (function () {
     } catch (e) { console.error(e); return '<div class="fig-missing">படம் வரைய முடியவில்லை (' + esc(fig.type) + ')</div>'; }
     return '';
   }
-  return { render: render, bank: bank, setBank: function (b) { Object.keys(b || {}).forEach(function (k) { bank[k] = b[k]; }); }, names: NAMES };
+  return { render: render, bank: bank, setBank: function (b) { Object.keys(b || {}).forEach(function (k) { bank[k] = b[k]; }); }, names: NAMES,
+    hasArt: hasArt, cleanSvg: cleanSvg, saveArt: function (id, v) { return locSet(id, v); }, refresh: refresh };
 })();

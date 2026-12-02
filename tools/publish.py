@@ -130,8 +130,10 @@ def main():
     if skipped:
         print('\nவிலக்கப்பட்டவை (பிழை – generator ஐ மீண்டும் ஓட்டினால் மீள உருவாகும்):'); [print('  - ' + s) for s in skipped]
     if a.push:
-        git(a.repo, 'add', '-A', 'data', 'sw.js')
-        r = git(a.repo, 'commit', '-m', 'Library update: %d lessons, %d packs (publish.py)' % (nl, np_))
+        # app files too: updates that Claude places in this folder (js, css, guide …) go out with the library
+        paths = [x for x in ('data', 'sw.js', 'index.html', 'js', 'css', 'img', 'fonts', 'tools', 'help', 'manifest.webmanifest', 'README.md') if os.path.exists(os.path.join(a.repo, x))]
+        git(a.repo, 'add', '-A', *paths)
+        r = git(a.repo, 'commit', '-m', 'Update: %d lessons, %d packs (publish.py)' % (nl, np_))
         if r.returncode and 'nothing to commit' in (r.stdout + r.stderr): print('No changes - nothing to publish (மாற்றம் இல்லை).'); return 0
         r = git(a.repo, 'push')
         if r.returncode: print('git push error / பிழை:\n' + r.stderr[-1200:]); return 1

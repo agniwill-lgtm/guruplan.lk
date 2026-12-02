@@ -64,7 +64,7 @@
   function pageSize(sz) { $('#pagesize').textContent = '@page{size:' + sz + ';margin:' + (sz.indexOf('A3') === 0 ? '10mm' : '9mm 10mm 10mm 10mm') + '}'; }
   function bar(title, extra) {
     return '<header class="bar no-print"><button class="ib" onclick="history.length>1?history.back():location.hash=\'#/\'" aria-label="பின்">←</button><h2>' + title + '</h2><div class="bar-r">' + (extra || '') +
-      '<button class="ib tg" id="bwBtn" title="வண்ணம் / கறுப்பு-வெள்ளை">' + (st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W') + '</button></div></header>';
+      '<button class="ib tg" id="bwBtn" title="வண்ணம் / கறுப்பு-வெள்ளை">' + (st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W') + '</button>' + GPI18N.button() + '<a class="ib" href="#/help" title="உதவி">❓</a></div></header>';
   }
   function wireBar(rerender) {
     var b = $('#bwBtn'); if (b) b.onclick = function () { setColor(!st.color); b.innerHTML = st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W'; if (rerender) rerender(); };
@@ -142,7 +142,7 @@
   function home() {
     pageSize('A4');
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
-      '<a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div>' +
+      '<div class="homer">' + GPI18N.button() + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
       '<div class="tiles">' +
       (st.classes && st.classes.length ? '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>இன்றைய பாடவேளைகள் · ✓ முடிந்தது / ⏭ தள்ளிவை</small></a>' +
         '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம் · நேரசூசி</small></a>' : '') +
@@ -281,6 +281,8 @@
     wireBar();
     var ta = $('#pcTxt'), res = $('#pcRes');
     function go() {
+      var sc = GPAI.importScheme(ta.value); // a term-plan scheme (from a Gemini Gem) instead of lessons
+      if (sc) { res.innerHTML = sc.error ? '<p class="pk-warn"><b>' + esc(sc.error) + '</b></p>' : '<p class="pk-dates">✓ தவணைத் திட்டப் பொதி சேமிக்கப்பட்டது: தரம் ' + esc(sc.grade) + ' ' + esc(sc.subject) + ' · ' + sc.levels + ' தேர்ச்சி மட்டங்கள் · ' + sc.periods + ' பாடவேளைகள். <a href="#/term">📅 தவணைத் திட்டம் →</a></p>'; return; }
       var r = GPCheck.parse(ta.value);
       if (r.error) { res.innerHTML = '<p class="pk-warn"><b>' + esc(r.error) + '</b>' + (r.hint ? '<br>' + esc(r.hint) : '') + '</p>'; return; }
       var meta = r.data.meta || {}, name = 'ஒட்டியது · தரம் ' + (meta.grade || '?') + ' ' + (meta.subject || '') + ' · ' + new Date().toLocaleDateString('en-GB');
@@ -329,6 +331,7 @@
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
       '<section><h3>✨ Gemini (பாடக்குறிப்பு உருவாக்க)</h3>' + GPAI.keyCard('sk') + (GPAI.hasKey() ? '<button class="btn" id="skDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
       '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
+      '<section><h3>🌐 இடைமுக மொழி</h3>' + GPI18N.picker() + '<p class="small muted">பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.</p></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
       '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
       '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.</p></div>';
@@ -345,7 +348,7 @@
     app.querySelectorAll('.cls').forEach(function (box) {
       var i = +box.dataset.i, c = st.classes[i];
       box.querySelectorAll('[data-k]').forEach(function (el) { el.onchange = function () { c[el.dataset.k] = el.value; commit(el.dataset.k === 'grade'); }; });
-      box.querySelectorAll('[data-tt]').forEach(function (el) { el.onchange = function () { c.tt = c.tt || {}; c.tt[el.dataset.tt] = Math.max(0, +el.value || 0); commit(); box.querySelector('.pw').textContent = 'வாரம் ' + TM.perWeek(c); }; });
+      box.querySelectorAll('[data-tt]').forEach(function (el) { el.onchange = function () { c.tt = c.tt || {}; c.tt[el.dataset.tt] = Math.max(0, +el.value || 0); c.want = TM.perWeek(c) || c.want; commit(); box.querySelector('.pw').textContent = 'வாரம் ' + TM.perWeek(c); }; });
     });
     app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('இந்த வகுப்பை நீக்கவா?')) { st.classes.splice(+b.dataset.del, 1); commit(true); } }; });
     app.querySelectorAll('[data-term]').forEach(function (el) { el.onchange = function () { var x = st.terms[+el.dataset.term]; x[el.dataset.k] = el.value; delete x.ranges; delete x.auto; commit(); }; });
@@ -377,7 +380,7 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
-    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste')) {
+    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste' && p[0] !== 'help')) {
       pageSize('A4');
       return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
     }
@@ -391,6 +394,7 @@
       case 'day': pageSize('A4'); return GPTT.day(ttEnv(), p[1]);
       case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
+      case 'help': pageSize('A4'); return GPHelp.view({ app: app, bar: bar, wireBar: wireBar });
       case 'paste': return paste();
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast, addData: addData });
       default: return home();

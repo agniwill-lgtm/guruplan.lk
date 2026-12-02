@@ -18,12 +18,16 @@ var GPTT = (function () {
   function subj(c) { var s = String(c.subject || ''); return s.length > 9 ? s.slice(0, 8) + '…' : s; }
   function syncTT(st) {
     if (!TM.gridOn(st)) return;
+    var P = ppd(st);
+    [1, 2, 3, 4, 5].forEach(function (d) { var r = (st.grid || {})[d]; if (r && r.length > P) r.length = P; }); // rows beyond the day's periods are not lessons
     (st.classes || []).forEach(function (c) {
+      if (!TM.inGrid(st, c)) return; // a class not yet placed on the grid keeps its day counts
       var tt = {};
       [1, 2, 3, 4, 5].forEach(function (d) { tt[d] = ((st.grid || {})[d] || []).filter(function (x) { return x === c.id; }).length; });
       c.tt = tt;
     });
   }
+  function painted(st, c) { return [1, 2, 3, 4, 5].reduce(function (a, d) { return a + ((st.grid[d] || []).filter(function (x) { return x === c.id; }).length); }, 0); }
   function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
   function termOf(st, d) {
     for (var i = 0; i < 3; i++) if (TM.ranges(st.terms[i] || {}).some(function (r) { return d >= r[0] && d <= r[1]; })) return i;
@@ -283,14 +287,23 @@ var GPTT = (function () {
     var st = env.st, brush = ((st.classes || [])[0] || {}).id || null;
     if (!(st.classes || []).length) return noClasses(env, 'நேரசூசி');
     st.grid = st.grid || {};
+    // weekly target per class (from the first set-up); the grid may not silently go above it
+    (st.classes || []).forEach(function (c) { if (!(+c.want > 0)) { var n = TM.inGrid(st, c) ? painted(st, c) : TM.perWeek(c); if (n > 0) c.want = n; } });
     function draw() {
       var P = ppd(st);
       var chips = (st.classes || []).map(function (c) {
-        var n = [1, 2, 3, 4, 5].reduce(function (a, d) { return a + ((st.grid[d] || []).filter(function (x) { return x === c.id; }).length); }, 0);
-        return '<button class="bchip' + (brush === c.id ? ' on' : '') + '" data-b="' + c.id + '" style="--cc:' + col(st, c) + '">' + esc(TM.className(c)) + ' <i>' + n + '</i></button>';
+        var n = painted(st, c), w = +c.want || 0, cls = !w ? '' : n === w ? ' okc' : n > w ? ' over' : ' under';
+        return '<button class="bchip' + (brush === c.id ? ' on' : '') + cls + '" data-b="' + c.id + '" style="--cc:' + col(st, c) + '">' + esc(TM.className(c)) + ' <i>' + n + (w ? '/' + w : '') + '</i></button>';
       }).join('') + '<button class="bchip er' + (brush === null ? ' on' : '') + '" data-b="">⌫ அழிப்பான்</button>';
+      var rows = (st.classes || []).map(function (c, i) {
+        var n = painted(st, c), w = +c.want || 0;
+        return '<div class="wantr"><span class="dot" style="background:' + col(st, c) + '"></span><b>' + esc(TM.className(c)) + '</b>' +
+          '<span class="wantn">இடப்பட்டவை <b>' + n + '</b> / வாரத்துக்குத் தேவை</span>' +
+          '<button class="stp" data-w="' + i + '" data-x="-1">−</button><b class="wv">' + (w || '–') + '</b><button class="stp" data-w="' + i + '" data-x="1">+</button>' +
+          (w && n !== w ? '<span class="' + (n > w ? 'over' : 'under') + 't">' + (n > w ? '⚠ ' + (n - w) + ' அதிகம்' : (w - n) + ' இன்னும் இடவும்') + '</span>' : (w ? '<span class="okt">✓</span>' : '')) + '</div>';
+      }).join('');
       var h = '<div class="settings"><section><h3>1. வகுப்பைத் தெரிக → 2. அதன் பாடவேளைக் கட்டங்களைத் தொடுக</h3><div class="bchips">' + chips + '</div>' +
-        '<p class="small muted">அதே வகுப்புள்ள கட்டத்தை மீண்டும் தொட்டால் அழியும். மாற்றங்கள் தானாகச் சேமிக்கப்படும்.</p></section>' +
+        '<p class="small muted">வகுப்புப் பொத்தானிலுள்ள எண் = இடப்பட்டவை / வாரத்துக்குத் தேவையானவை. அதே வகுப்புள்ள கட்டத்தை மீண்டும் தொட்டால் அழியும். மாற்றங்கள் தானாகச் சேமிக்கப்படும்.</p></section>' +
         '<section class="ttwrap"><table class="ttgrid"><thead><tr><th></th>' + [1, 2, 3, 4, 5].map(function (d) { return '<th>' + TM.DAYS[d] + '</th>'; }).join('') + '</tr></thead><tbody>';
       for (var p = 1; p <= P; p++) {
         h += '<tr><th>' + p + '</th>' + [1, 2, 3, 4, 5].map(function (d) {
@@ -298,19 +311,41 @@ var GPTT = (function () {
           return '<td data-d="' + d + '" data-p="' + p + '"' + (c ? ' class="f" style="--cc:' + col(st, c) + '"' : '') + '>' + (c ? '<b>' + esc(short(c)) + '</b><span>' + esc(subj(c)) + '</span>' : '') + '</td>';
         }).join('') + '</tr>';
       }
-      h += '</tbody></table></section><section><div class="row"><label>நாளுக்குப் பாடவேளைகள்<select id="ppd">' + [['', 'தானாக (' + ppd(Object.assign({}, st, { ppd: 0 })) + ')'], ['7', '7 (சீர்திருத்தம் · 50 நிமி)'], ['8', '8 (40 நிமி)']].map(function (o) { return '<option value="' + o[0] + '"' + (String(st.ppd || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      h += '</tbody></table></section><section><h3>வாராந்தப் பாடவேளைகள் (வகுப்புக்கு)</h3><div class="wants">' + rows + '</div>' +
+        '<p class="small muted">தவணைத் திட்டமும் திகதிகளும் அட்டவணையில் இடப்பட்ட கட்டங்களைக் கொண்டே கணிக்கப்படும். தேவையை விட அதிகம் இட முயன்றால் app முதலில் கேட்கும்.</p></section>' +
+        '<section><div class="row"><label>நாளுக்குப் பாடவேளைகள்<select id="ppd">' + [['', 'தானாக (' + ppd(Object.assign({}, st, { ppd: 0 })) + ')'], ['7', '7 (சீர்திருத்தம் · 50 நிமி)'], ['8', '8 (40 நிமி)'], ['9', '9']].map(function (o) { return '<option value="' + o[0] + '"' + (String(st.ppd || '') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
         '<a class="btn" href="#/today" style="text-decoration:none">📆 இன்றைய திரை →</a><button class="btn" id="clr">🧹 முழுவதும் அழி</button></div></section></div>';
       env.app.querySelector('#ttb').innerHTML = h;
       Array.prototype.forEach.call(env.app.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { brush = b.dataset.b || null; draw(); }; });
+      Array.prototype.forEach.call(env.app.querySelectorAll('[data-w]'), function (b) {
+        b.onclick = function () { var c = st.classes[+b.dataset.w]; c.want = Math.max(1, Math.min(20, (+c.want || painted(st, c) || 0) + (+b.dataset.x))); TM.save(st); var y = window.scrollY; draw(); window.scrollTo(0, y); };
+      });
       Array.prototype.forEach.call(env.app.querySelectorAll('td[data-d]'), function (td) {
         td.onclick = function () {
           var d = td.dataset.d, i = +td.dataset.p - 1, row = st.grid[d] = st.grid[d] || [];
           while (row.length <= i) row.push(null);
-          row[i] = row[i] === brush ? null : brush;
-          syncTT(st); TM.save(st); draw();
+          var cur = row[i], y = window.scrollY;
+          if (cur === brush) row[i] = null; // tap again = clear
+          else {
+            if (brush) {
+              var c = byId(st, brush), other = byId(st, cur), n = painted(st, c), w = +c.want || 0;
+              if (other && !confirm(TM.DAYS[d] + ' ' + (i + 1) + 'ம் பாடவேளையில் ஏற்கனவே ' + TM.className(other) + ' உள்ளது. ' + TM.className(c) + ' ஆல் மாற்றவா?')) return;
+              if (w && n >= w) {
+                if (!confirm(TM.className(c) + ' க்கு வாரம் ' + w + ' பாடவேளைகள் ஏற்கனவே இடப்பட்டுள்ளன.\n' + (n + 1) + ' ஆக அதிகரிக்கவா? (இல்லையெனில் முதலில் ஒரு கட்டத்தை அழிக்கவும்)')) return;
+                c.want = n + 1;
+              }
+            }
+            row[i] = brush;
+          }
+          syncTT(st); TM.save(st); draw(); window.scrollTo(0, y);
         };
       });
-      $('#ppd').onchange = function (e) { st.ppd = +e.target.value || 0; TM.save(st); draw(); };
+      $('#ppd').onchange = function (e) {
+        var nv = +e.target.value || 0, np = ppd(Object.assign({}, st, { ppd: nv })), lost = 0;
+        [1, 2, 3, 4, 5].forEach(function (d) { (st.grid[d] || []).forEach(function (x, i) { if (x && i >= np) lost++; }); });
+        if (lost && !confirm(np + ' பாடவேளைகளுக்கு மேலுள்ள ' + lost + ' கட்டங்கள் அழிக்கப்படும். தொடரவா?')) { e.target.value = String(st.ppd || ''); return; }
+        st.ppd = nv; syncTT(st); TM.save(st); draw();
+      };
       $('#clr').onclick = function () { if (confirm('முழு நேரசூசியையும் அழிக்கவா?')) { st.grid = {}; TM.save(st); draw(); } };
     }
     env.app.innerHTML = env.bar('நேரசூசி அட்டவணை', '<a class="ib" href="#/week/0">🗓 வாரம்</a>') + '<div id="ttb"></div>';

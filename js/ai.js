@@ -184,6 +184,22 @@ var GPAI = (function () {
     });
   }
 
+  /* a scheme JSON pasted from a Gemini Gem → saved like an AI-made one; returns null when the text is not a scheme */
+  function importScheme(txt) {
+    var t = String(txt || ''), a = t.indexOf('{'), b = t.lastIndexOf('}'), j;
+    if (a < 0 || !/"levels"\s*:/.test(t) || /"lessons"\s*:/.test(t)) return null;
+    try { j = JSON.parse(t.slice(a, b + 1)); } catch (e) { return { error: 'JSON முழுமையில்லை – Gem பதிலின் code பெட்டியை முழுமையாக Copy செய்து ஒட்டுக.' }; }
+    var m = j.meta || {};
+    if (!j.levels || !j.levels.length) return { error: 'தேர்ச்சி மட்டங்கள் («levels») இல்லை.' };
+    if (!m.grade || !m.subject) return { error: 'meta இல் «grade», «subject» தேவை (எ.கா. "grade":"09","subject":"விஞ்ஞானம்").' };
+    var pbt = [0, 0, 0];
+    j.levels.forEach(function (l) { l.lvl = String(l.lvl || ''); l.periods = Math.max(1, +l.periods || 1); l.term = Math.min(3, Math.max(1, +l.term || 1)); pbt[l.term - 1] += l.periods; });
+    m.grade = String(m.grade).replace(/^(\d)$/, '0$1'); m.periods_by_term = pbt; m.periods_total = pbt[0] + pbt[1] + pbt[2]; m.made = new Date().toISOString().slice(0, 10); m.ai = m.ai || 'Gemini Gem'; j.meta = m;
+    var s = schemes(); s[schemeId(m.grade, m.subject)] = j;
+    if (!ls.set(SCH, s)) return { error: 'சாதனத்தில் சேமிக்க இடமில்லை' };
+    return { grade: m.grade, subject: m.subject, levels: j.levels.length, periods: m.periods_total };
+  }
+
   /* ---------- lesson: fix + check (same rules as tools/gen_library.py) ---------- */
   var HARD = /இல்லை|நேரம்|படிகள்|SMART/;
   function fixLesson(L, o) {
@@ -215,41 +231,116 @@ var GPAI = (function () {
     }
     return once(prompt).then(function (d) {
       var hp = hardProblems(d);
-      if (!hp.length) return d;
+      if (!hp.length) return autoDraw(d, say);
       say('சிறு திருத்தம் தேவை – Gemini இடம் மீண்டும் கேட்கிறது…');
-      return once(prompt + '\n\n!!! முந்திய பதிலில் இப் பிழைகள் இருந்தன – திருத்தி முழு JSON ஐயும் மீண்டும் தருக:\n- ' + hp.join('\n- ')).then(function (d2) { return hardProblems(d2).length <= hp.length ? d2 : d; }, function () { return d; });
+      return once(prompt + '\n\n!!! முந்திய பதிலில் இப் பிழைகள் இருந்தன – திருத்தி முழு JSON ஐயும் மீண்டும் தருக:\n- ' + hp.join('\n- ')).then(function (d2) { return hardProblems(d2).length <= hp.length ? d2 : d; }, function () { return d; }).then(function (x) { return autoDraw(x, say); });
     }, function (e) {
       if (!e.soft) throw e;
       say('பதில் முழுமையில்லை – மீண்டும் கேட்கிறது…');
-      return once(prompt);
+      return once(prompt).then(function (x) { return autoDraw(x, say); });
     });
   }
 
+  /* ---------- pictures: «image» figures drawn as simple black-and-white SVG line art (one request for all pictures of a lesson) ---------- */
+  function figPrompt(figs) {
+    return ['You are an illustrator for Sri Lankan school textbooks (NIE). Draw each picture below as a clean, simple, accurate BLACK-AND-WHITE line-art SVG for printing on A4 lesson plans and worksheets.',
+      'Rules for every SVG:',
+      '- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"> (other sizes allowed, landscape or portrait); white background; stroke="#000", stroke-width 1.5–2.5; fills only white, #fff, #ddd, #999 or #000; no gradients, no images, no scripts, no external links, no CSS @import.',
+      '- Scientifically / mathematically correct shapes and proportions, like a textbook diagram (not cartoon). Keep it simple: 15–80 elements.',
+      '- If "labels" are given, put each label (letter or Tamil word, exactly as given) in a small <text> (font-size 14–16, font-family sans-serif) with a thin leader line pointing to the correct part. No other text, no title inside the picture.',
+      '- The "desc" (Tamil) says what to draw.',
+      'Answer with ONE JSON object only: {"<id>": "<svg …>…</svg>", …} – one entry for every id below.',
+      '', JSON.stringify(figs.map(function (f) { return { id: f.id, desc: f.desc || '', labels: f.labels || [], subject_hint: String(f.id || '').split('-')[0] }; }), null, 1)].join('\n');
+  }
+  /* drawFigs([fig…], onStatus) → number of pictures saved on this device */
+  function drawFigs(figs, onStatus) {
+    var seen = {}, todo = (figs || []).filter(function (f) { if (!f || f.type !== 'image' || !f.id || seen[f.id] || (window.GPFig && GPFig.hasArt(f))) return false; seen[f.id] = 1; return true; }).slice(0, 6);
+    if (!todo.length) return Promise.resolve(0);
+    return ask(figPrompt(todo), { temp: 0.4, onStatus: onStatus }).then(function (r) {
+      var t = r.text, a = t.indexOf('{'), b = t.lastIndexOf('}'), j = {};
+      try { j = JSON.parse(t.slice(a, b + 1)); } catch (e) { j = {}; }
+      var n = 0;
+      todo.forEach(function (f) {
+        var url = window.GPFig ? GPFig.cleanSvg(j[f.id]) : '';
+        if (url && GPFig.saveArt(f.id, { src: url, ai: r.model, t: Date.now() })) n++;
+      });
+      return n;
+    });
+  }
+  function figsOf(d) {
+    var out = [];
+    (function walk(x) { if (!x || typeof x !== 'object') return; if (Array.isArray(x)) return x.forEach(walk); if (x.type === 'image' && x.id && (x.desc || x.labels)) out.push(x); Object.keys(x).forEach(function (k) { if (k !== 'meta') walk(x[k]); }); })(d && d.lessons);
+    return out;
+  }
+  /* after a lesson is made: draw its pictures too (failures are quiet – the teacher still has «✨ AI வரை» / «📷 படம் சேர்») */
+  function autoDraw(d, say) {
+    var f = figsOf(d).filter(function (x) { return !(window.GPFig && GPFig.hasArt(x)); });
+    if (!f.length || ls.get('gp.noautoimg', false)) return Promise.resolve(d);
+    (say || function () { })('🖼 படங்களை வரைகிறது (' + f.length + ')…');
+    return drawFigs(f, say).then(function () { return d; }, function () { return d; });
+  }
+
+  /* real check of a key: list models + one tiny request → {ok, model, quota, msg} */
+  function testKey() {
+    return models(true).then(function (list) {
+      var avail = list.filter(function (m) { return exhausted().indexOf(m) < 0; }), m = avail[0] || list[0];
+      return req('models/' + m + ':generateContent', { contents: [{ role: 'user', parts: [{ text: 'Reply with the single word OK' }] }], generationConfig: { maxOutputTokens: 20, temperature: 0 } }).then(function (r) {
+        if (r.ok) return { ok: true, model: m, msg: '✓ Key வேலை செய்கிறது – ' + m + ' தயார்.' };
+        if (r.status === 429) return { ok: true, quota: true, model: m, msg: '✓ Key சரி – ஆனால் இன்றைய இலவச வரம்பு முடிந்துள்ளது (நாளை தானாகப் புதுப்பிக்கப்படும்). இன்று 📋 Copy முறையைப் பயன்படுத்தலாம்.' };
+        if (r.status === 400 && /location|region|country/i.test(r.t)) return { ok: false, msg: '✗ இந்த இடத்திலிருந்து Gemini API க்கு அனுமதி இல்லை (Google கட்டுப்பாடு).' };
+        if (r.status === 400 || r.status === 403) return { ok: false, bad: true, msg: '✗ Key ஏற்கப்படவில்லை – முழு key ஐயும் மீண்டும் copy செய்து ஒட்டுக.' };
+        return { ok: true, model: m, msg: '✓ Key சேமிக்கப்பட்டது (Gemini சேவை தற்போது தாமதம்: HTTP ' + r.status + ').' };
+      });
+    }, function (e) {
+      if (String(e.message) === 'KEY') return { ok: false, bad: true, msg: '✗ Key ஏற்கப்படவில்லை – முழு key ஐயும் மீண்டும் copy செய்து ஒட்டுக.' };
+      return { ok: true, msg: '✓ சேமிக்கப்பட்டது (இப்போது சோதிக்க முடியவில்லை: ' + errText(e) + ')' };
+    });
+  }
+  /* AIza… key out of whatever was pasted (quotes, spaces, «API key: …») */
+  function pickKey(txt) { var m = /AIza[0-9A-Za-z_\-]{30,}/.exec(String(txt || '')); return m ? m[0] : String(txt || '').trim(); }
+  var KEYURL = 'https://aistudio.google.com/apikey';
   /* key setup card (shared by #/plan and settings) */
   function keyCard(id) {
-    var k = key();
+    var k = key(), saved = ls.get('gp.gkeyAt', '');
     return '<div class="aikey" id="' + id + '"><h4>🔑 உங்கள் இலவச Gemini key – ஒருமுறை மட்டும்</h4>' +
-      '<ol class="pk-how"><li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/apikey</b></a> ஐத் திறந்து உங்கள் Gmail இல் உள்நுழைக.</li>' +
-      '<li><b>Create API key</b> அழுத்தி, வரும் key ஐ <b>Copy</b> செய்க (AIza… என ஆரம்பிக்கும்).</li><li>கீழே ஒட்டி <b>சேமி</b> அழுத்துக.</li></ol>' +
-      '<div class="row"><input class="grow" type="password" autocomplete="off" id="' + id + 'In" placeholder="AIza…" value="' + (k ? '••••••••' + k.slice(-4) : '') + '">' +
-      '<button class="bigbtn copy" type="button" id="' + id + 'Save">சேமி</button></div><p class="small muted" id="' + id + 'Msg">' +
-      (k ? '✓ key சேமிக்கப்பட்டுள்ளது (இந்தச் சாதனத்தில் மட்டும்).' : 'இலவசம் – கட்டணம் இல்லை. Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்; Google க்கு மட்டுமே அனுப்பப்படும்.') + '</p></div>';
+      (k ? '<p class="keyok">✓ Key சேமிக்கப்பட்டுள்ளது: <code>AIza…' + hx(k.slice(-4)) + '</code>' + (saved ? ' · ' + hx(saved) : '') + ' <button class="figbtn" type="button" id="' + id + 'Test">🔍 சோதி</button></p>' : '') +
+      '<details class="keyhow"' + (k ? '' : ' open') + '><summary>' + (k ? 'புதிய key இடுவது எப்படி?' : 'Key பெறுவது எப்படி? (2 நிமிடம்)') + '</summary>' +
+      '<ol class="pk-how"><li><button class="bigbtn gem" type="button" id="' + id + 'Open">🔗 Google AI Studio ஐப் புதிய tab இல் திற</button><br><small class="muted">(aistudio.google.com/apikey) – உங்கள் Gmail இல் உள்நுழைக.</small></li>' +
+      '<li><b>ஏற்கனவே key பட்டியலில் இருந்தால் புதிதாக உருவாக்க வேண்டாம்</b> – அந்த key ஐத் தொட்டு <b>Copy</b> செய்க.<br>பட்டியல் வெறுமையாக இருந்தால் மட்டும் <b>Create API key</b> அழுத்துக. «project» கேட்டால் காட்டப்படும் project ஐ (Default Gemini Project) அப்படியே தெரிக.</li>' +
+      '<li>இந்தப் பக்கத்துக்குத் திரும்பி <b>📋 ஒட்டு</b> அழுத்துக (அல்லது பெட்டியில் நீண்டு அழுத்தி Paste) → <b>சேமி</b>.</li></ol></details>' +
+      '<div class="row"><input class="grow" type="password" autocomplete="off" id="' + id + 'In" placeholder="AIza…">' +
+      '<button class="bigbtn" type="button" id="' + id + 'Paste">📋 ஒட்டு</button><button class="bigbtn copy" type="button" id="' + id + 'Save">சேமி</button></div><p class="small muted" id="' + id + 'Msg">' +
+      (k ? 'Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்பட்டுள்ளது; Google க்கு மட்டுமே அனுப்பப்படும்.' : 'இலவசம் – கட்டணம் இல்லை, கடன் அட்டை தேவையில்லை. Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்; Google க்கு மட்டுமே அனுப்பப்படும்.') + '</p></div>';
   }
+  function hx(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function wireKeyCard(id, done) {
     var b = document.getElementById(id + 'Save'), inp = document.getElementById(id + 'In'), msg = document.getElementById(id + 'Msg');
     if (!b) return;
-    inp.onfocus = function () { if (/^•/.test(inp.value)) inp.value = ''; };
+    var op = document.getElementById(id + 'Open'), pa = document.getElementById(id + 'Paste'), te = document.getElementById(id + 'Test');
+    if (op) op.onclick = function () { var w = window.open(KEYURL, '_blank', 'noopener'); if (!w) location.href = KEYURL; msg.textContent = 'Key ஐ copy செய்தபின் இங்கே திரும்பி «📋 ஒட்டு» அழுத்துக.'; };
+    if (pa) pa.onclick = function () {
+      if (!navigator.clipboard || !navigator.clipboard.readText) { inp.focus(); msg.textContent = 'பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; return; }
+      navigator.clipboard.readText().then(function (t) { var v = pickKey(t); if (/^AIza/.test(v)) { inp.value = v; inp.type = 'password'; b.click(); } else msg.textContent = 'Clipboard இல் Gemini key இல்லை – AI Studio இல் key ஐ Copy செய்து மீண்டும் அழுத்துக.'; },
+        function () { inp.focus(); msg.textContent = 'அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; });
+    };
+    inp.onpaste = function () { setTimeout(function () { var v = pickKey(inp.value); if (/^AIza/.test(v)) { inp.value = v; b.click(); } }, 30); };
+    if (te) te.onclick = function () { te.disabled = true; msg.textContent = 'சோதிக்கிறது…'; testKey().then(function (r) { te.disabled = false; msg.textContent = r.msg; }); };
     b.onclick = function () {
-      var v = inp.value.trim();
-      if (/^•/.test(v) || !v) { msg.textContent = 'Key ஐ ஒட்டுக.'; return; }
+      var v = pickKey(inp.value);
+      if (!v) { msg.textContent = 'Key ஐ ஒட்டுக.'; return; }
       if (!/^[A-Za-z0-9_\-]{30,}$/.test(v)) { msg.textContent = 'இது Gemini key போல் இல்லை – AIza… என ஆரம்பிக்கும் முழு key ஐயும் ஒட்டுக.'; return; }
-      var old = key(); setKey(v); msg.textContent = 'சோதிக்கிறது…'; b.disabled = true;
-      models(true).then(function (l) { msg.textContent = '✓ சரி – ' + l[0] + ' பயன்படுத்தப்படும்.'; b.disabled = false; if (done) done(); },
-        function (e) { b.disabled = false; if (String(e.message) === 'KEY') { setKey(old); msg.textContent = '✗ Key ஏற்கப்படவில்லை – மீண்டும் copy செய்து ஒட்டுக.'; } else msg.textContent = '✓ சேமிக்கப்பட்டது (இப்போது சோதிக்க முடியவில்லை: ' + errText(e) + ')'; if (done && String(e.message) !== 'KEY') done(); });
+      if (v === key()) { msg.textContent = 'இதே key ஏற்கனவே சேமிக்கப்பட்டுள்ளது ✓'; return; }
+      var old = key(); setKey(v); msg.textContent = 'சோதிக்கிறது… (சில வினாடிகள்)'; b.disabled = true;
+      testKey().then(function (r) {
+        b.disabled = false; msg.textContent = r.msg;
+        if (r.bad) { setKey(old); return; }
+        var d = new Date(); ls.set('gp.gkeyAt', d.getDate() + '.' + (d.getMonth() + 1) + '.' + d.getFullYear());
+        inp.value = ''; if (done) setTimeout(done, 1200);
+      });
     };
   }
 
   return { hasKey: hasKey, key: key, setKey: setKey, models: models, ask: ask, errText: errText, pack: pack, packEntry: packEntry, excerpt: excerpt,
-    schemeEntries: schemeEntries, localScheme: localScheme, deleteScheme: deleteScheme, makeScheme: makeScheme, schemeId: schemeId,
-    generate: generate, fixLesson: fixLesson, keyCard: keyCard, wireKeyCard: wireKeyCard };
+    schemeEntries: schemeEntries, importScheme: importScheme, localScheme: localScheme, deleteScheme: deleteScheme, makeScheme: makeScheme, schemeId: schemeId,
+    generate: generate, testKey: testKey, fixLesson: fixLesson, drawFigs: drawFigs, figsOf: figsOf, keyCard: keyCard, wireKeyCard: wireKeyCard };
 })();
