@@ -133,6 +133,23 @@ var GPTerm = (function () {
     if (!s) return { lvlPeriods: r.periods };
     return { date: lk(s.date), day: s.day, week: s.week, slot: idx + 1, total: al.slots.length, lvlPeriods: r.periods };
   }
+  /* what class c teaches on date d (yyyy-mm-dd) by the timetable + term plan: {ti, off, items:[{p, l, n, of}]} (l = null → மீட்டல் / கணிப்பீடு) */
+  function atDate(st, c, scheme, ds) {
+    var d = parse(ds), res = { ti: -1, off: '', items: [] };
+    if (!d || !c) { res.off = 'திகதி இல்லை'; return res; }
+    for (var i = 0; i < 3; i++) if (ranges(st.terms[i] || {}).some(function (r) { return d >= r[0] && d <= r[1]; })) { res.ti = i; break; }
+    if (d.getDay() % 6 === 0) { res.off = 'வார இறுதி'; return res; }
+    var hol = holidaySet(st)[iso(d)]; if (hol) { res.off = hol; return res; }
+    if (res.ti < 0) { res.off = 'தவணைக் காலம் அல்ல (⚙ அமைப்புகளில் தவணைத் திகதிகள்)'; return res; }
+    var al = allocate(st, c, scheme, res.ti), key = iso(d);
+    al.slots.forEach(function (s, idx) {
+      if (iso(s.date) !== key) return;
+      var r = al.rows.filter(function (x) { return idx >= x.start && idx < x.start + x.periods; })[0];
+      res.items.push({ p: s.p, l: r ? r.l : null, n: r ? idx - r.start + 1 : 0, of: r ? r.periods : 0 });
+    });
+    if (!res.items.length) res.off = DAYS[d.getDay()] + ' – இவ்வகுப்புக்கு நேரசூசியில் பாடவேளை இல்லை (அல்லது ⏭ தள்ளிவைக்கப்பட்டது)';
+    return res;
+  }
 
   /* ---------- A3 term plan ---------- */
   function plan(st, c, scheme, ti, bw) {
@@ -174,5 +191,5 @@ var GPTerm = (function () {
     return '<table class="sheet a3"><thead><tr><td><div class="run">' + head + '</div></td></tr></thead><tbody><tr><td>' + h + '</td></tr></tbody></table>';
   }
   return { isReform: isReform, autoMin: autoMin, load: load, save: save, classPmin: classPmin, perWeek: perWeek, className: className,
-    slots: slots, allocate: allocate, gridOn: gridOn, inGrid: inGrid, normalize: normalize, holidaySet: holidaySet, iso: iso, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
+    slots: slots, allocate: allocate, gridOn: gridOn, inGrid: inGrid, normalize: normalize, holidaySet: holidaySet, iso: iso, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, atDate: atDate, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
 })();
