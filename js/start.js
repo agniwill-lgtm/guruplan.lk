@@ -13,7 +13,7 @@ var GPStart = (function () {
     var d = { name: st.name || '', school: st.school || '', stype: st.schoolType || '', year: y0, manual: false, cal: null, classes: JSON.parse(JSON.stringify(st.classes || [])),
       terms: JSON.parse(JSON.stringify(st.terms)), ai: (function () { try { return (JSON.parse(localStorage.getItem('gp.pick') || '{}').mode) === 'skill' ? 'skill' : 'full'; } catch (e) { return 'full'; } })() };
     var cur = null; // class being added
-    var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'confirm'];
+    var steps = ['welcome', 'name', 'school', 'stype', 'year', 'grade', 'div', 'subject', 'tt', 'more', 'terms', 'connect', 'confirm'];
     var i = 0;
 
     function groups(list, on) { return list.map(function (x) { return '<p class="ob-gh">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip(s, esc(s), on === s); }).join('') + '</div>'; }).join(''); }
@@ -28,7 +28,7 @@ var GPStart = (function () {
         (opts.noNext ? '' : '<button class="bigbtn copy" id="obNext"' + (opts.disabled ? ' disabled' : '') + '>' + (opts.next || 'அடுத்து →') + '</button>') + '</div></div>';
       var b = document.getElementById('obBack'); if (b) b.onclick = back;
       var nx = document.getElementById('obNext'); if (nx) nx.onclick = function () { if (!opts.check || opts.check()) next(); };
-      var inp = env.app.querySelector('.ob-body input'); if (inp) { inp.focus(); inp.onkeydown = function (e) { if (e.key === 'Enter' && nx) nx.click(); }; }
+      var inp = opts.nofocus ? null : env.app.querySelector('.ob-body input'); if (inp) { inp.focus(); inp.onkeydown = function (e) { if (e.key === 'Enter' && nx) nx.click(); }; }
     }
     function go(k) { i = steps.indexOf(k); show(); }
     function next() { i = Math.min(i + 1, steps.length - 1); show(); }
@@ -124,10 +124,21 @@ var GPStart = (function () {
           chip('skill', '<b>ஆம், உண்டு</b><small>சிறிய prompt</small>', d.ai === 'skill', 'col'), { noNext: true, sub: 'புதிய பாடக்குறிப்பு தயாரிக்க AI க்கு அனுப்பும் முறை. பின்னர் மாற்றலாம்.' });
         return chips(null, function (v) { d.ai = v; next(); });
       }
+      if (k === 'connect') {
+        var on = GPAI.hasKey();
+        frame('🔌 இணைப்புகள் – ஒருமுறை மட்டும்',
+          '<div class="ob-con"><h3>✨ AI (Gemini) – புதிய பாடக்குறிப்பு உருவாக்க ' + (on ? '<span class="keyok">✓ இணைக்கப்பட்டது</span>' : '') + '</h3>' + GPAI.keyCard('ob') + '</div>' +
+          '<div class="ob-con"><h3>☁ Google Drive – தானியங்கு backup</h3><p class="small muted">' + (GPDrive.configured() ? 'உள்ளே சென்றபின் ⚙ → 🔌 இணைப்புகள் இல் ஒரே தொடுகையில் இணைக்கலாம்.' : 'விரைவில் – தயாரானதும் ⚙ → 🔌 இணைப்புகள் இல் தோன்றும்.') + '</p></div>' +
+          '<p class="small muted">நூலகத்திலுள்ள பாடக்குறிப்புகளுக்கு இணைப்பு எதுவும் தேவையில்லை. இப்போது வேண்டாமெனின் «பின்னர்».</p>',
+          { nofocus: true, sub: 'இலவசம் · கடன் அட்டை தேவையில்லை · 2 நிமிடம்', next: on ? 'அடுத்து →' : 'பின்னர் →' });
+        GPAI.wireKeyCard('ob', function () { show(); });
+        return;
+      }
       if (k === 'confirm') {
         frame('சரிபார்த்து உறுதிப்படுத்துக', '<table class="ob-sum">' +
           '<tr><td>பெயர்</td><td>' + esc(d.name) + '</td></tr><tr><td>பாடசாலை</td><td>' + esc(d.school) + ' <small>(' + ({ ta: 'தமிழ்', mu: 'முஸ்லிம்', si: 'சிங்களம்' }[d.stype] || '') + ')</small></td></tr><tr><td>ஆண்டு</td><td>' + d.year + '</td></tr>' +
           '<tr><td>வகுப்புகள்</td><td>' + d.classes.map(function (c) { return esc(TM.className(c)) + ' <small>(' + [1, 2, 3, 4, 5].filter(function (x) { return +c.tt[x]; }).map(function (x) { return TM.DAYS[x] + (c.tt[x] > 1 ? ' ×' + c.tt[x] : ''); }).join(', ') + ' · ' + TM.classPmin(c, d.year) + ' நிமி)</small>'; }).join('<br>') + '</td></tr>' +
+          '<tr><td>AI</td><td>' + (GPAI.hasKey() ? '✓ இணைக்கப்பட்டது' : '<i>பின்னர் (⚙ → 🔌 இணைப்புகள்)</i>') + '</td></tr>' +
           '<tr><td>தவணைகள்</td><td>' + (function () { var tm = finalTerms(); return [0, 1, 2].map(function (t) { var x = tm.terms[t] || {}; return (t + 1) + ': ' + (x.start ? TM.termText(x) : '<i>பின்னர்</i>'); }).join('<br>') + (tm.calHolidays ? '<br><small>+ ' + tm.calHolidays.length + ' அரச விடுமுறைகள்</small>' : ''); })() + '</td></tr>' +
           '</table>', { next: '✓ சேமித்து உள்ளே செல்', sub: 'மாற்ற வேண்டுமெனின் «← பின்».' });
         document.getElementById('obNext').onclick = save;

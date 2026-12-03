@@ -146,21 +146,38 @@
     // one screen, no scrolling on a phone: brand bar · today card · 6 tiles (2 × 3) · small links
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
       '<div class="homer">' + GPI18N.button() + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
+      '<div class="cnchips"><a href="#/connect" class="' + (GPAI.hasKey() ? 'ok' : 'warn') + '">' + (GPAI.hasKey() ? '✨ AI ✓' : '✨ AI இணை') + '</a>' +
+      '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
       '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div>' +
-      '<div class="tiles">' +
-      '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>பாடவேளைகள் · ✓ / ⏭</small></a>' +
-      '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
-      '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>NIE 01–17 · அச்சு / PDF</small></a>' +
+      '<p class="tgh">📚 பாடக்குறிப்புகள்</p><div class="tiles">' +
+      '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>நூலகம் · அச்சு / PDF</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடையுடன்</small></a>' +
-      '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · திகதிகள் தானாக</small></a>' +
-      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>உங்கள் முறையில் · AI</small></a>' +
-      '</div><div class="hlinks">' + GPInstall.pill() +
-      '<a href="#/backup" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' +
+      '<a class="tile t4 wide" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>வகுப்பு + திகதி → ஒரு தொடுகை · AI</small></a>' +
+      '</div><p class="tgh">🗓 திட்டமிடல்</p><div class="tiles t3col">' +
+      '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>✓ / ⏭</small></a>' +
+      '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
+      '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · தானாக</small></a>' +
+      '</div><details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
-      '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பு</label></div>' +
+      '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பைத் திற</label>' +
+      '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a></div></details>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
     if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>';
+  }
+  /* 🔌 one place for everything the teacher connects: Gemini key, Google Drive */
+  function connectView() {
+    var back = ''; try { back = sessionStorage.getItem('gp.back') || ''; } catch (e) { }
+    var ai = GPAI.hasKey(), dc = GPDrive.configured(), dr = GPDrive.connected();
+    app.innerHTML = bar('🔌 இணைப்புகள்') + '<div class="settings">' +
+      (back ? '<p class="pk-warn" style="margin-bottom:.7rem">இணைத்ததும் தானாகத் திரும்பும் → <a href="' + esc(back) + '">' + (back === '#/plan' ? '✨ புதிய பாடக்குறிப்பு' : 'முந்திய பக்கம்') + '</a></p>' : '') +
+      '<section><h3>✨ AI (Gemini) ' + (ai ? '<span class="keyok">✓ இணைக்கப்பட்டது</span>' : '<span class="cn-no">இணைக்கப்படவில்லை</span>') + '</h3><p class="small">புதிய பாடக்குறிப்பு, தவணைத் திட்டம் உருவாக்க. நூலகப் பாடக்குறிப்புகளுக்குத் தேவையில்லை.</p>' + GPAI.keyCard('ck') +
+      (ai ? '<button class="btn" id="ckDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
+      '<section><h3>☁ Google Drive ' + (dr ? '<span class="keyok">✓ இணைக்கப்பட்டது</span>' : dc ? '<span class="cn-no">இணைக்கப்படவில்லை</span>' : '<span class="cn-no">விரைவில்</span>') + '</h3><p class="small">தானியங்கு backup – தொலைபேசி மாறினாலும் வகுப்புகள், பாடக்குறிப்புகள் இழக்கப்படாது; Word பாடக்குறிப்புகளை Drive இல் சேமிக்கலாம்.</p>' +
+      (dc ? '<a class="bigbtn gem" href="#/backup" style="text-decoration:none;display:inline-block">' + (dr ? '☁ Drive / Backup அமைப்புகள் →' : '☁ Google Drive உடன் இணை →') + '</a>' : '<p class="small muted">Admin அமைத்ததும் இங்கே ஒரு தொடுகையில் இணைக்கலாம். அதுவரை <a href="#/backup">💾 கோப்பாக backup</a>.</p>') + '</section></div>';
+    wireBar();
+    GPAI.wireKeyCard('ck', function () { try { sessionStorage.removeItem('gp.back'); } catch (e) { } if (back) location.hash = back; else connectView(); });
+    var d = $('#ckDel'); if (d) d.onclick = function () { if (confirm('Gemini key ஐ இந்தச் சாதனத்திலிருந்து நீக்கவா?')) { GPAI.setKey(''); connectView(); } };
   }
   function list(kind) {
     pageSize('A4');
@@ -373,7 +390,7 @@
       '<section><h3>விடுமுறை நாட்கள்</h3><p class="small">போயா, அரச விடுமுறைகள், பாடசாலை நிகழ்வுகள் – சனி, ஞாயிறு தானாக விலக்கப்படும்.</p><div id="holList">' + (st.holidays || []).map(function (h, i) {
         return '<div class="row hol"><label>முதல்<input type="date" data-h="' + i + '" data-k="from" value="' + esc(h.from) + '"></label><label>வரை<input type="date" data-h="' + i + '" data-k="to" value="' + esc(h.to || '') + '"></label><label class="grow">பெயர்<input data-h="' + i + '" data-k="name" value="' + esc(h.name || '') + '"></label><button class="del" data-hdel="' + i + '">✕</button></div>';
       }).join('') + '</div><button class="btn" id="addHol">➕ விடுமுறை</button></section>' +
-      '<section><h3>✨ Gemini (பாடக்குறிப்பு உருவாக்க)</h3>' + GPAI.keyCard('sk') + (GPAI.hasKey() ? '<button class="btn" id="skDel" style="margin-top:.4rem">🗑 Key ஐ நீக்கு</button>' : '') + '</section>' +
+      '<section><h3>🔌 இணைப்புகள்</h3><p class="small">✨ AI (Gemini): <b>' + (GPAI.hasKey() ? '✓ இணைக்கப்பட்டது' : 'இல்லை') + '</b> · ☁ Google Drive: <b>' + (GPDrive.connected() ? '✓ இணைக்கப்பட்டது' : 'இல்லை') + '</b></p><a class="btn" href="#/connect" style="text-decoration:none;display:inline-block">🔌 இணைப்புகளை அமை →</a></section>' +
       '<section><h3>💾 Backup / மீள ஏற்று</h3><p class="small">' + (GPDrive.connected() ? '☁ Google Drive உடன் இணைக்கப்பட்டுள்ளது – தானாக backup ஆகிறது.' : 'உங்கள் தரவு இந்தத் தொலைபேசியில் மட்டும் உள்ளது. தொலைபேசி மாறினால் இழக்காமலிருக்க backup செய்க.') + '</p><a class="btn" href="#/backup" style="text-decoration:none;display:inline-block">💾 Backup / ☁ Google Drive →</a></section>' +
       '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#" data-tour style="text-decoration:none;display:inline-block;margin:0 .4rem .4rem 0">🧭 வழிகாட்டல் சுற்றுலா</a><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
       '<section><h3>🌐 இடைமுக மொழி</h3>' + GPI18N.picker() + '<p class="small muted">பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.</p></section>' +
@@ -434,6 +451,7 @@
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
       case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
       case 'settings': return settings();
+      case 'connect': pageSize('A4'); return connectView();
       case 'tt': pageSize('A4'); return GPTT.editor(ttEnv());
       case 'today': pageSize('A4'); return GPTT.day(ttEnv());
       case 'day': pageSize('A4'); return GPTT.day(ttEnv(), p[1]);

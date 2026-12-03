@@ -134,67 +134,73 @@ var GPPlan = (function () {
 
     function draw() {
       save(p);
-      var se = schemeEntry(), c = myClass(), pm = pmin(), auto = c ? GPTerm.classPmin(c, st.year) : GPTerm.autoMin(p.grade, st.year), tot = total();
+      var se = schemeEntry(), c = myClass(), pm = pmin(), auto0 = c ? GPTerm.classPmin(c, st.year) : GPTerm.autoMin(p.grade, st.year), tot = total();
       var inSkill = SKILL_SRC.some(function (s) { return +s.grade === +p.grade && s.subject === p.subject; });
       var h = '';
       if (p.alt) h += '<section class="pk altban"><h3><span class="pkno">🔄</span>முறையை மாற்று <small>«' + esc(p.alt.topic) + '»</small></h3>' +
         (p.alt.meth ? '<p class="small">தற்போதைய முறைகள்: ' + esc(p.alt.meth) + '</p>' : '') +
         '<p class="small"><b>5 அணுகுமுறை</b>, <b>6 கற்பித்தல் முறைகள்</b> இல் புதியவற்றைத் தெரிந்து, கீழே <b>📋 Copy</b> அழுத்துக. மற்ற விபரங்கள் ஏற்கனவே நிரப்பப்பட்டுள்ளன.</p>' +
         '<button type="button" class="chip" data-g="alt" data-v="">✕ சாதாரண முறைக்கு</button></section>';
-      // my classes (quick pick)
-      if ((st.classes || []).length) h += sec('★', 'என் வகுப்புகள்', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', 'தெரிந்தால் மட்டமும் பாடவேளையும் திகதிக்கேற்ப தானாக');
-      h += dayBox();
-      if (c) h += '<p class="small muted" style="margin:.2rem .3rem .8rem">தரம் ' + esc(p.grade) + ' · ' + esc(p.subject) + ' – «' + esc(GPTerm.className(c)) + '» இலிருந்து. வேறு தரம் / பாடம் வேண்டுமெனில் மேலே வகுப்பை மீண்டும் தொட்டு நீக்குக.</p>';
-      else h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
-      if (!c) h += sec(2, 'பாடம்', GPSubjects.forGrade(p.grade, st.year).map(function (x) { return '<p class="small muted" style="margin:.5rem 0 .3rem">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>'; }).join('') +
-        (true ? '' : '<p class="pk-warn">இந்தப் பாடத்தின் ஆசிரியர் வழிகாட்டி இன்னும் Skill இல் இல்லை – Gemini «notes» இல் குறிப்பிடும். தேவையெனின் TG பக்கங்களை Gemini chat இல் இணைக்கவும்.</p>'));
-      // competency level
+      // ★ class → 📅 day → everything else fills itself
+      if ((st.classes || []).length) h += sec('★', 'எந்த வகுப்புக்கு?', '<div class="chips">' + st.classes.map(function (k, i) { return chip('cls', i, esc(GPTerm.className(k)), p.cls === i); }).join('') + '</div>', c ? '' : 'தெரிந்தால் மற்றவை தானாக');
+      if (c) {
+        h += dayBox();
+        h += '<p class="small muted" style="margin:.2rem .3rem .8rem">தரம் ' + esc(p.grade) + ' · ' + esc(p.subject) + ' – «' + esc(GPTerm.className(c)) + '» இலிருந்து. வேறு தரம் / பாடம் வேண்டுமெனில் வகுப்பை மீண்டும் தொட்டு நீக்குக.</p>';
+      } else {
+        h += sec(1, 'தரம்', '<div class="chips">' + GRADES.map(function (g) { return chip('grade', g, g, p.grade === g); }).join('') + '</div>');
+        h += sec(2, 'பாடம்', GPSubjects.forGrade(p.grade, st.year).map(function (x) { return '<p class="small muted" style="margin:.5rem 0 .3rem">' + esc(x.h) + '</p><div class="chips">' + x.items.map(function (s) { return chip('subject', s, esc(s), p.subject === s); }).join('') + '</div>'; }).join(''));
+      }
+      // competency level + periods: a summary card when the date filled them, the full controls otherwise (or on ✎)
+      var l0 = level(), bd = byDate(), auto = !!(l0 && bd && bd.items.some(function (x) { return x.l === l0; }));
       var lvBody;
       if (scheme) {
-        var opts = '', grp = null, cur = level();
+        var opts = '', grp = null;
         (scheme.levels || []).forEach(function (l) {
           var g = (l.term ? GPTerm.TERM_NAMES[+l.term - 1] + ' · ' : '') + (l.comp ? 'தேர்ச்சி ' + l.comp : '') + (compOf(l) && compOf(l).comp_t ? ' – ' + compOf(l).comp_t : '');
           if (g !== grp) { opts += (grp !== null ? '</optgroup>' : '') + '<optgroup label="' + esc(g.slice(0, 90)) + '">'; grp = g; }
-          opts += '<option value="' + esc(l.lvl) + '"' + (cur === l ? ' selected' : '') + '>' + esc(l.lvl) + ' – ' + esc((l.lvl_t || l.unit || '').slice(0, 70)) + ' (' + (+l.periods || '?') + ' பா.வே.)</option>';
+          opts += '<option value="' + esc(l.lvl) + '"' + (l0 === l ? ' selected' : '') + '>' + esc(l.lvl) + ' – ' + esc((l.lvl_t || l.unit || '').slice(0, 70)) + ' (' + (+l.periods || '?') + ' பா.வே.)</option>';
         });
         if (grp !== null) opts += '</optgroup>';
-        lvBody = '<select id="pLvlSel" class="lvsel"><option value="">— தேர்ச்சி மட்டத்தைத் தெரிக (' + (scheme.levels || []).length + ') —</option>' + opts + '</select>' +
-          (cur ? '<div class="lvcard"><b>' + esc(cur.lvl) + '</b> ' + esc(cur.lvl_t || '') +
-            (compOf(cur) ? '<small>தேர்ச்சி ' + esc(compOf(cur).comp) + ' – ' + esc(compOf(cur).comp_t) + '</small>' : '') +
-            '<small>' + (cur.unit ? esc(cur.unit) + ' · ' : '') + 'மட்ட இலக்கம் ' + esc(cur.lvl) + ' · ' + (+cur.periods || '?') + ' பாடவேளைகள்' + (cur.term ? ' · ' + GPTerm.TERM_NAMES[+cur.term - 1] : '') + '</small></div>' : '') +
-          (scheme.meta && scheme.meta.status ? '<p class="small muted">' + esc(scheme.meta.status) + '</p>' : '');
+        lvBody = '<select id="pLvlSel" class="lvsel"><option value="">— தேர்ச்சி மட்டத்தைத் தெரிக (' + (scheme.levels || []).length + ') —</option>' + opts + '</select>';
       } else {
-        lvBody = '<div class="row"><label>மட்ட இலக்கம்<input id="pLvl" value="' + esc(p.lvl) + '" placeholder="3.5" size="5"></label>' +
+        lvBody = '<p class="small muted">' + (se ? 'பாடத்திட்டம் ஏற்றப்படுகிறது…' : 'ℹ இந்தப் பாடத்துக்குத் தேர்ச்சி மட்டப் பட்டியல் இன்னும் app இல் சேர்க்கப்படவில்லை (விரைவில்). விரும்பினால் கையால் இடுக – வெறுமையாக விட்டாலும் AI பொருத்தமானதைத் தெரியும்.') + '</p>' +
+          '<div class="row"><label>மட்ட இலக்கம்<input id="pLvl" value="' + esc(p.lvl) + '" placeholder="3.5" size="5"></label>' +
           '<label class="grow">தேர்ச்சி மட்டம் / பாடப்பரப்பு<input id="pLvlT" value="' + esc(p.lvl_t) + '" placeholder="ஆசிரியர் வழிகாட்டியிலுள்ளவாறு"></label>' +
-          '<label>மொத்தப் பாடவேளை<input id="pTot" type="number" min="1" max="40" value="' + (+p.total || '') + '"></label></div>' +
-          '<p class="small muted">' + (se ? 'பாடத்திட்டப் பொதி ஏற்றப்படுகிறது…' : 'ℹ இந்தப் பாடத்துக்குத் தேர்ச்சி மட்டப் பட்டியல் இன்னும் app இல் சேர்க்கப்படவில்லை (விரைவில்). இப்போதைக்கு மட்டத்தைக் கையால் இடுக – வெறுமையாக விட்டாலும் பரவாயில்லை, AI பொருத்தமானதைத் தெரியும்.') + '</p>';
+          '<label>மொத்தப் பாடவேளை<input id="pTot" type="number" min="1" max="40" value="' + (+p.total || '') + '"></label></div>';
       }
-      h += sec(3, 'தேர்ச்சி மட்டம்', lvBody);
-      // periods
-      var n = Math.max(tot, 1), perChips = '';
-      for (var i = 1; i <= Math.max(n, 1); i++) perChips += chip('per', i, i, p.periods.indexOf(i) >= 0);
-      if (!tot) perChips = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return chip('per', i, i, p.periods.indexOf(i) >= 0); }).join('');
-      h += sec(4, 'பாடவேளை', '<div class="chips">' + perChips + '</div>' +
-        '<div class="row"><span class="small">நேரம்:</span>' + chip('pmin', 'auto', 'தானாக (' + auto + ')', p.pmin === 'auto') + chip('pmin', '40', '40 நிமி', p.pmin === '40') + chip('pmin', '50', '50 நிமி', p.pmin === '50') + '</div>' +
-        '<div class="row"><span class="small">தவணை:</span>' + [0, 1, 2].map(function (t) { return chip('term', t, GPTerm.TERM_NAMES[t], +p.term === t); }).join('') + '</div>' +
-        datesBox(), (tot ? 'மொத்தம் ' + tot + ' · ' : '') + pm + ' நிமிடம் · பல தெரியலாம்');
-      h += sec(5, 'அணுகுமுறை', '<div class="chips">' + APPROACHES.map(function (a) { return chip('ap', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.approach === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>');
-      h += sec(6, 'கற்பித்தல் முறைகள்', '<div class="chips">' + METHODS.map(function (m) { return chip('meth', m, esc(m), p.meth.indexOf(m) >= 0); }).join('') + '</div>' +
-        '<p class="small muted" style="margin:.6rem 0 .3rem">நுட்பங்கள்</p><div class="chips">' + TECHS.map(function (m) { return chip('tech', m, esc(m), p.tech.indexOf(m) >= 0); }).join('') + '</div>', 'பல தெரியலாம்');
-      h += sec(7, 'வகுப்பின் திறன்', '<div class="chips">' + ABILITY.map(function (a) { return chip('ab', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.ability === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>');
-      h += sec(8, 'சொந்த வேண்டுகோள்', '<textarea id="pNote" rows="3" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை; பாடல் ஒன்றுடன் ஆரம்பிக்க; வெளிக்களச் செயற்பாடு வேண்டும்">' + esc(p.note) + '</textarea>' +
-        '<p class="privacy">🔒 மாணவர் பெயர், தொலைபேசி எண் போன்ற தனிப்பட்ட தகவல்களை இங்கே இட வேண்டாம் – இவை AI க்கு அனுப்பப்படும்.</p>', 'விருப்பம்');
-      var hasPack = !!GPAI.packEntry(env.lib, p.grade, p.subject);
-      h += '<section class="pk out aigo"><h3><span class="pkno">✨</span>பாடக்குறிப்பை உருவாக்கு</h3>' +
-        (GPAI.hasKey() ? '' : GPAI.keyCard('pk')) +
-        '<p class="small muted">' + (hasPack ? '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதி சேர்க்கப்படும் – பாடத்திட்டத்துக்கு இசைவாக.' : (scheme && level() && level().tg ? '📚 ஆசிரியர் வழிகாட்டிப் பகுதி சேர்க்கப்படும்.' : 'இப் பாடத்துக்குப் பொதி இன்னும் இல்லை – Gemini தனது அறிவைப் பயன்படுத்தும்; ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க.')) +
-        ' ஒவ்வொரு முறையும் வேறுபட்ட பதிப்பு வரும்.</p>' +
-        '<button class="bigbtn gem big1" id="pGen"' + (GPAI.hasKey() ? '' : ' disabled') + '>✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') + '</button>' +
-        '<div id="pRes" class="pres"></div>' +
-        '<details class="pk-alt"><summary>அல்லது 📋 prompt ஐ copy செய்து Gemini app / வேறு AI இல் (key இல்லாமல்)</summary>' +
-        '<textarea id="pOut" rows="10" readonly>' + esc(prompt()) + '</textarea>' +
+      var lvCard = l0 ? '<div class="lvcard"><b>' + esc(l0.lvl) + '</b> ' + esc(l0.lvl_t || '') +
+        (compOf(l0) ? '<small>தேர்ச்சி ' + esc(compOf(l0).comp) + ' – ' + esc(compOf(l0).comp_t) + '</small>' : '') +
+        '<small>' + (l0.unit ? esc(l0.unit) + ' · ' : '') + 'பா.வே. <b>' + p.periods.join(', ') + '</b> / ' + (+l0.periods || '?') + ' · ' + GPTerm.TERM_NAMES[+p.term] + ' · ' + pm + ' நிமிடம்</small></div>' : '';
+      if (auto && !p.edit) {
+        h += sec('📘', 'இந்தப் பாடம்', lvCard + '<div class="row" style="margin-top:.5rem">' + chip('edit', '1', '✎ மட்டம் / பாடவேளையை மாற்று', false) + '</div>');
+      } else {
+        var n = Math.max(tot, 1), perChips = '';
+        for (var i = 1; i <= n; i++) perChips += chip('per', i, i, p.periods.indexOf(i) >= 0);
+        if (!tot) perChips = [1, 2, 3, 4, 5, 6, 7, 8].map(function (i) { return chip('per', i, i, p.periods.indexOf(i) >= 0); }).join('');
+        h += sec('📘', 'தேர்ச்சி மட்டமும் பாடவேளையும்', lvBody + lvCard +
+          '<p class="small muted" style="margin:.7rem 0 .3rem">பாடவேளை' + (tot ? ' (மொத்தம் ' + tot + ')' : '') + ' – பல தெரியலாம்</p><div class="chips">' + perChips + '</div>' +
+          '<div class="row"><span class="small">நேரம்:</span>' + chip('pmin', 'auto', 'தானாக (' + auto0 + ')', p.pmin === 'auto') + chip('pmin', '40', '40 நிமி', p.pmin === '40') + chip('pmin', '50', '50 நிமி', p.pmin === '50') + '</div>' +
+          '<div class="row"><span class="small">தவணை:</span>' + [0, 1, 2].map(function (t) { return chip('term', t, GPTerm.TERM_NAMES[t], +p.term === t); }).join('') + '</div>' +
+          (c ? '' : datesBox()) + (p.edit && auto ? '<div class="row">' + chip('edit', '0', '✓ சரி', false) + '</div>' : ''));
+      }
+      // teaching approach etc. – folded, last choices kept
+      var ap0 = APPROACHES.filter(function (a) { return a.k === p.approach; })[0] || APPROACHES[0], ab0 = ABILITY.filter(function (a) { return a.k === p.ability; })[0] || ABILITY[0];
+      h += '<details class="pk pkadv" id="pAdv"' + (p.adv ? ' open' : '') + '><summary><span class="pkno">⚙</span><b>கற்பித்தல் முறை</b> <small>விருப்பம் · மாற்றத் தொடுக</small>' +
+        '<span class="advsum">' + esc(ap0.t) + ' · ' + esc(p.meth.slice(0, 3).join(', ') || '—') + (p.meth.length > 3 ? ' +' + (p.meth.length - 3) : '') + ' · ' + esc(ab0.t) + (p.note.trim() ? ' · ✎ வேண்டுகோள்' : '') + '</span></summary>' +
+        '<h4>அணுகுமுறை</h4><div class="chips">' + APPROACHES.map(function (a) { return chip('ap', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.approach === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>' +
+        '<h4>கற்பித்தல் முறைகள் <small>பல தெரியலாம்</small></h4><div class="chips">' + METHODS.map(function (m) { return chip('meth', m, esc(m), p.meth.indexOf(m) >= 0); }).join('') + '</div>' +
+        '<h4>நுட்பங்கள்</h4><div class="chips">' + TECHS.map(function (m) { return chip('tech', m, esc(m), p.tech.indexOf(m) >= 0); }).join('') + '</div>' +
+        '<h4>வகுப்பின் திறன்</h4><div class="chips">' + ABILITY.map(function (a) { return chip('ab', a.k, '<b>' + a.t + '</b><small>' + a.d + '</small>', p.ability === a.k, ' style="flex-direction:column;align-items:flex-start"'); }).join('') + '</div>' +
+        '<h4>சொந்த வேண்டுகோள்</h4><textarea id="pNote" rows="3" placeholder="எ.கா. 35 மாணவர்; கற்றலில் இடர்ப்பாடுடைய 4 பேர்; ஆய்வுகூடம் இல்லை; பாடல் ஒன்றுடன் ஆரம்பிக்க">' + esc(p.note) + '</textarea>' +
+        '<p class="privacy">🔒 மாணவர் பெயர், தொலைபேசி எண் போன்ற தனிப்பட்ட தகவல்களை இங்கே இட வேண்டாம் – இவை AI க்கு அனுப்பப்படும்.</p>' +
+        '<details class="pk-alt"><summary>📋 Key இல்லாமல்: prompt ஐ copy செய்து Gemini app / வேறு AI இல்</summary>' +
+        '<textarea id="pOut" rows="8" readonly>' + esc(prompt()) + '</textarea>' +
         '<div class="pk-btns"><button class="bigbtn copy" id="pCopy">📋 Copy</button><a class="bigbtn gem" href="' + GEMINI + '" target="_blank" rel="noopener">✨ Gemini திற</a></div>' +
-        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>' + 'Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.' + '</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></section>';
+        '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></details>';
+      var hasPack = !!GPAI.packEntry(env.lib, p.grade, p.subject), key = GPAI.hasKey();
+      h += '<div id="pRes" class="pres"></div>' +
+        '<div class="pk-go"><p class="small muted">' + (key ? (hasPack ? '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதியுடன்' : (l0 && l0.tg ? '📚 ஆசிரியர் வழிகாட்டிப் பகுதியுடன்' : 'பொதி இல்லை – AI தனது அறிவுடன்; ஆ.வ. உடன் சரிபார்க்க')) + ' · 1–3 நிமிடம்' : '🔌 AI இன்னும் இணைக்கப்படவில்லை – ஒருமுறை மட்டும், 2 நிமிடம்') + '</p>' +
+        '<button class="bigbtn gem big1" id="pGen">' + (key ? '✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') : '🔌 AI ஐ இணை → பின் உருவாக்கு') + '</button></div>';
       env.app.innerHTML = env.bar('புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு', '<button class="ib" id="pReset" title="மீளமை">↺</button>') + '<div class="pick">' + h + '</div>';
       env.wireBar();
       wire();
@@ -211,11 +217,12 @@ var GPPlan = (function () {
         b.onclick = function () {
           var g = b.dataset.g, v = b.dataset.v;
           if (g === 'alt' || g === 'grade' || g === 'subject' || g === 'lvl' || g === 'cls') { if (g === 'alt' || p.alt) { p.alt = null; if (g === 'alt') { var y0 = window.scrollY; draw(); window.scrollTo(0, y0); return; } } }
-          if (g === 'cls') { var k = st.classes[+v]; if (p.cls === +v) p.cls = -1; else { p.cls = +v; if (!p.day) p.day = todayISO(); if (k.grade !== p.grade || k.subject !== p.subject) { p.grade = k.grade; p.subject = k.subject; return reloadScheme(true, true); } applyDate(); } }
+          if (g === 'cls') { var k = st.classes[+v]; if (p.cls === +v) p.cls = -1; else { p.cls = +v; p.edit = false; if (!p.day) p.day = todayISO(); if (k.grade !== p.grade || k.subject !== p.subject) { p.grade = k.grade; p.subject = k.subject; return reloadScheme(true, true); } applyDate(); } }
           else if (g === 'grade') { if (p.grade === v) return; p.grade = v; p.cls = -1; var fl = GPSubjects.flat(v, st.year); if (fl.indexOf(p.subject) < 0) p.subject = fl[0]; return reloadScheme(true); }
           else if (g === 'subject') { if (p.subject === v) return; p.subject = v; p.cls = -1; return reloadScheme(true); }
           else if (g === 'lvl') { p.lvl = v; p.periods = [1]; }
-          else if (g === 'day') { p.day = v; applyDate(); }
+          else if (g === 'day') { p.day = v; p.edit = false; applyDate(); }
+          else if (g === 'edit') { p.edit = v === '1'; }
           else if (g === 'per') { var x = +v, at = p.periods.indexOf(x); if (at >= 0) { if (p.periods.length > 1) p.periods.splice(at, 1); } else p.periods.push(x); p.periods.sort(function (a, b) { return a - b; }); }
           else if (g === 'pmin') p.pmin = v;
           else if (g === 'term') p.term = +v;
@@ -230,22 +237,23 @@ var GPPlan = (function () {
       var ls = document.getElementById('pLvlSel');
       if (ls) ls.onchange = function () { p.alt = null; p.lvl = ls.value; p.periods = [1]; var l = level(); if (l && l.term) p.term = +l.term - 1; var y = window.scrollY; draw(); window.scrollTo(0, y); };
       var dd = document.getElementById('pDay');
-      if (dd) dd.onchange = function () { p.day = dd.value; applyDate(); var y = window.scrollY; draw(); window.scrollTo(0, y); };
+      if (dd) dd.onchange = function () { p.day = dd.value; p.edit = false; applyDate(); var y = window.scrollY; draw(); window.scrollTo(0, y); };
       bind('pLvl', 'lvl'); bind('pLvlT', 'lvl_t'); bind('pTot', 'total', true, true); bind('pDate', 'date', false, true); bind('pNote', 'note');
       document.getElementById('pCopy').onclick = function () { copy(document.getElementById('pOut').value); };
-      GPAI.wireKeyCard('pk', function () { var y = window.scrollY; draw(); window.scrollTo(0, y); });
-      document.getElementById('pGen').onclick = generate;
+      var adv = document.getElementById('pAdv'); if (adv) adv.ontoggle = function () { p.adv = adv.open; save(p); };
+      document.getElementById('pGen').onclick = function () { if (!GPAI.hasKey()) { try { sessionStorage.setItem('gp.back', '#/plan'); } catch (e) { } location.hash = '#/connect'; return; } generate(); };
       document.getElementById('pReset').onclick = function () { if (!confirm('தெரிவுகளை மீளமைக்கவா?')) return; try { localStorage.removeItem(KEY); } catch (e) { } view(env); };
     }
     function generate() {
       var btn = document.getElementById('pGen'), res = document.getElementById('pRes');
-      if (!GPAI.hasKey()) { res.innerHTML = '<p class="pk-warn">முதலில் Gemini key ஐ இட்டு «சேமி» அழுத்துக.</p>'; return; }
+      if (!GPAI.hasKey()) { location.hash = '#/connect'; return; }
       if (!rules) { res.innerHTML = '<p class="pk-warn">விதிகள் இன்னும் ஏற்றப்படவில்லை – இணைய இணைப்புடன் சில வினாடிகளில் மீண்டும் அழுத்துக.</p>'; return; }
       var l = level(), cp = compOf(l), per = p.periods.slice().sort(function (a, b) { return a - b; }), pm = pmin();
       var lv = l || (p.lvl || p.lvl_t ? { lvl: p.lvl, lvl_t: p.lvl_t, unit: p.unit } : null);
       p.ver = (+p.ver || 0) + 1; save(p);
       btn.disabled = true;
       var say = function (t) { res.innerHTML = '<p class="pk-dates">⏳ ' + esc(t) + '</p>'; };
+      try { res.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
       say('பாடநூல் / ஆசிரியர் வழிகாட்டிப் பகுதிகளைத் தெரிகிறது…');
       var dmap = {}; dates().forEach(function (d) { dmap[d.n] = d; });
       GPAI.pack(env.lib, p.grade, p.subject).then(function (pk) {
