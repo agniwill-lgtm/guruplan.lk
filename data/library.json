@@ -736,6 +736,27 @@
    "grade": "09",
    "subject": "விஞ்ஞானம்",
    "title": "தரம் 09 விஞ்ஞானம் (ஆ.வ. 2018 · 157 பா.வே.)"
+  },
+  {
+   "id": "g07-sci",
+   "file": "data/schemes/g07-sci.json",
+   "grade": "07",
+   "subject": "விஞ்ஞானம்",
+   "title": "தரம் 07 விஞ்ஞானம் (ஆ.வ. 2016 · 156 பா.வே.)"
+  },
+  {
+   "id": "g10-sci",
+   "file": "data/schemes/g10-sci.json",
+   "grade": "10",
+   "subject": "விஞ்ஞானம்",
+   "title": "தரம் 10 விஞ்ஞானம் (ஆ.வ. 2015 · 165 பா.வே.)"
+  },
+  {
+   "id": "g11-sci",
+   "file": "data/schemes/g11-sci.json",
+   "grade": "11",
+   "subject": "விஞ்ஞானம்",
+   "title": "தரம் 11 விஞ்ஞானம் (ஆ.வ. 2016 · 164 பா.வே.)"
   }
  ],
  "packs": [
