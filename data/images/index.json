@@ -178,5 +178,25 @@
  "sci-root-adaptations": {
   "src": "data/images/sci-root-adaptations.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "geo-earth-rotation": {
+  "src": "data/images/geo-earth-rotation.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-circle-parts": {
+  "src": "data/images/mat-circle-parts.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-cube": {
+  "src": "data/images/mat-cube.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-price-tag": {
+  "src": "data/images/mat-price-tag.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-world-time": {
+  "src": "data/images/mat-world-time.svg",
+  "ai": "gemini-3.5-flash"
  }
 }
