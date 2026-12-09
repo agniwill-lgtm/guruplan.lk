@@ -608,6 +608,7 @@ def main():
                 continue
             save(n, best[0], best[2], mdl)
 
+    ai = None
     try:
         ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
         print('Model:', ai.model, ('(அடுத்து: %s)' % ', '.join(ai.models[1:4])) if len(ai.models) > 1 else '', '· ஒரே நேரத்தில்', a.workers)
@@ -618,6 +619,9 @@ def main():
                 except QuotaDay as e:
                     if not st['stop']: st['stop'] = '\nஇன்றைய Gemini வரம்பு (எல்லா model களிலும்) முடிந்தது – நாளை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'; log(out, quota=str(e)[:200])
                     STOP.set()
+                except Exception as e:  # one level's network / API failure must not stop the other levels
+                    print('\n   ✗ ஒரு மட்டம் தவிர்க்கப்பட்டது (%s) – அடுத்த ஓட்டத்தில் மீள முயலும்' % str(e)[:120]); log(out, err=str(e)[:300])
+                    with cnt: st['failed'] += 1
         if st['stop']: print(st['stop'])
     except KeyboardInterrupt:
         STOP.set(); print('\nநிறுத்தப்பட்டது – மீண்டும் ஓட்டினால் தொடரும்.')
@@ -625,7 +629,7 @@ def main():
         STOP.set()
         import traceback
         with open(os.path.join(out, '_error.txt'), 'w', encoding='utf-8') as f:
-            f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' · model ' + (ai.model if ai else '-') + '\n' + traceback.format_exc())
+            f.write(time.strftime('%Y-%m-%d %H:%M:%S') + ' · model ' + ((ai.model or '-') if ai else '-') + '\n' + traceback.format_exc())
         print('\nபிழை: %s\n(விபரம்: %s – Claude இடம் «done» என்க)' % (e, os.path.join(out, '_error.txt')))
     made, failed = st['made'], st['failed']
     quota = 'வரம்பு' in (st.get('stop') or '')
