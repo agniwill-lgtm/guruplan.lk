@@ -198,5 +198,53 @@
  "mat-world-time": {
   "src": "data/images/mat-world-time.svg",
   "ai": "gemini-3.5-flash"
+ },
+ "sci-seasons-experiment": {
+  "src": "data/images/sci-seasons-experiment.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-solar-eclipse": {
+  "src": "data/images/sci-solar-eclipse.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-spoiled-bread": {
+  "src": "data/images/sci-spoiled-bread.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-stem-cactus": {
+  "src": "data/images/sci-stem-cactus.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-string-vibration": {
+  "src": "data/images/sci-string-vibration.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-suspended-magnet": {
+  "src": "data/images/sci-suspended-magnet.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-test-tube-heating": {
+  "src": "data/images/sci-test-tube-heating.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-tuning-fork-water": {
+  "src": "data/images/sci-tuning-fork-water.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-tuning-forks": {
+  "src": "data/images/sci-tuning-forks.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-veena": {
+  "src": "data/images/sci-veena.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-xylophone": {
+  "src": "data/images/sci-xylophone.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "sci-zodiac-signs": {
+  "src": "data/images/sci-zodiac-signs.svg",
+  "ai": "gemini-3.8-flash"
  }
 }
