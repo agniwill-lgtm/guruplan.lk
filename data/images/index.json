@@ -246,5 +246,9 @@
  "sci-zodiac-signs": {
   "src": "data/images/sci-zodiac-signs.svg",
   "ai": "gemini-3.8-flash"
+ },
+ "mat-market": {
+  "src": "data/images/mat-market.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
