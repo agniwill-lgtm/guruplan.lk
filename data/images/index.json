@@ -250,5 +250,25 @@
  "mat-market": {
   "src": "data/images/mat-market.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "sci-cinema-hall": {
+  "src": "data/images/sci-cinema-hall.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-earthquake-safety": {
+  "src": "data/images/sci-earthquake-safety.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-electrodes-circuit": {
+  "src": "data/images/sci-electrodes-circuit.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-electrolytic-cell": {
+  "src": "data/images/sci-electrolytic-cell.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "sci-electroplating-setup": {
+  "src": "data/images/sci-electroplating-setup.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
