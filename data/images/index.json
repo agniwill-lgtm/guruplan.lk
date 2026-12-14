@@ -270,5 +270,45 @@
  "sci-electroplating-setup": {
   "src": "data/images/sci-electroplating-setup.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "mat-combined-solid": {
+  "src": "data/images/mat-combined-solid.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-cone-experiment": {
+  "src": "data/images/mat-cone-experiment.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-hemisphere": {
+  "src": "data/images/mat-hemisphere.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "mat-pyramid-pythagoras": {
+  "src": "data/images/mat-pyramid-pythagoras.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "sci-factory-smoke": {
+  "src": "data/images/sci-factory-smoke.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "sci-hydrometer": {
+  "src": "data/images/sci-hydrometer.svg",
+  "ai": "gemini-flash-latest"
+ },
+ "sci-inclined-plane-experiment": {
+  "src": "data/images/sci-inclined-plane-experiment.svg",
+  "ai": "gemini-flash-latest"
+ },
+ "sci-ion-lattice": {
+  "src": "data/images/sci-ion-lattice.svg",
+  "ai": "gemini-flash-latest"
+ },
+ "sci-lever-principle": {
+  "src": "data/images/sci-lever-principle.svg",
+  "ai": "gemini-flash-latest"
+ },
+ "sci-lotus-microstructure": {
+  "src": "data/images/sci-lotus-microstructure.svg",
+  "ai": "gemini-flash-latest"
  }
 }
