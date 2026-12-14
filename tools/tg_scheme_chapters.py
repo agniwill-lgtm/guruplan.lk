@@ -31,6 +31,47 @@ def clean(s):   # Symbol-font private-use characters → real maths signs
     return re.sub(r'[\uf000-\uf0ff]', '', s)
 
 
+def dedupe(s):
+    """bold text arrives 4–5 times over («1. சுற்றளவு1. சுற்றளவு…», «::::: 0404040404») → once; Bamini «ா்» → «ர்»."""
+    s = s.replace('ோ்', 'ேர்').replace('ா்', 'ர்')
+    s = re.sub(r'(\d\d)\1{2,}', r'\1', s)
+    s = re.sub(r'(:\s*)+:', ':', s)
+    for _ in range(2): s = re.sub(r'(.{4,120}?)\1{2,}', r'\1', s)
+    s = s.replace('ாி', 'ரி').replace('NNNN', ' ')
+    s = re.sub(r'(?<=[\u0B80-\u0BFF])H', 'ர்', s)                     # «தீHப்பாH» → «தீர்ப்பார்»
+    s = re.sub(r'கலைச்\s+சொற்கள்', 'கலைச்சொற்கள்', s)
+    s = re.sub(r'இற்குரிய\s+கற்ற(?:ல்|ற்)?\s*(?:பெறு)?பேறுகள்\s*:?', 'இற்குரிய கற்றற் பேறுகள் :', s)
+    s = re.sub(r'(?:பாடத்தை(?:த்)?\s*திட்டமிடுவதற்கான\s*(?:ஆலோசனைகள்|அறிவுறுத்தல்கள்)|பாட அபிவிருத்திக்கான அறிவுறுத்தல்கள்)\s*:?',
+               'பாடத்தைத் திட்டமிடுவதற்கான அறிவுறுத்தல்கள் :', s)
+    s = re.sub(r'பாட\s*விருத்தி\s*:', 'பாட அபிவிருத்தி :', s)
+    return re.sub(r'பாட\s*வேளை(?:கள்|களின்\s*எண்ணிக்கை)?\s*:', 'பாட வேளைகளின் எண்ணிக்கை :', s)
+
+
+def blocks_by_headings(txt, order):
+    """{chapter no: (text, first page, last page)} for TGs whose order table is an image (G10 2015):
+    a chapter starts at a line «NN. title» (or «NN title») followed within 6 lines by «தேர்ச்சி N» (the competency, not a level);
+    searched in teaching order, each after the previous one."""
+    L = txt.split('\n'); starts, pos = [], 0
+    comp = re.compile(r'(?:தேர்ச்சி|தோ்ச்சி)\s*[-–]?\s*0?\d+(?!\s*\.\d)(?!\s*மட்டம்)\s*(?:தேர்|தோ்|:)')
+    for o in order:
+        no = o[1]
+        for i in range(pos, len(L)):
+            if re.match(r'^\s*%d\s*\.?\s*[^\d\s.,]' % no, L[i]) and any(comp.search(y) for y in L[i + 1:i + 7]):
+                starts.append((no, i)); pos = i + 1; break
+        else: starts.append((no, None))
+    page_at, cur = [], 0
+    for x in L:
+        m = PAGE.search(x)
+        if m: cur = int(m.group(1))
+        page_at.append(cur)
+    got = [(no, i) for no, i in starts if i is not None]
+    out = {}
+    for k, (no, i) in enumerate(got):
+        j = got[k + 1][1] if k + 1 < len(got) else len(L)
+        out[no] = (flat(dedupe(PAGE.sub(' ', '\n'.join(L[i:j])))), page_at[i], page_at[j - 1])
+    return out
+
+
 def pages(txt):
     P = PAGE.split(txt)
     return {int(P[i]): P[i + 1] for i in range(1, len(P), 2)}
@@ -102,7 +143,7 @@ def chapter_blocks(pg, first_page, last_page):
 
 def parse_chapter(body):
     comp = re.search(r'தேர்ச்சி\s*[-–]?\s*0?(\d+)\s*:\s*(.*?)\s*தேர்ச்சி மட்டம்', body)
-    head = re.search(r'தேர்ச்சி மட்டம்\s*(.*?)\s*பாட\s*வேளைகளின்', body)
+    head = re.search(r'தேர்ச்சி மட்டம்\s*(.*?)\s*(?:பாட\s*வேளைகளின்|அறிமுகம்\s*:)', body)
     lv = []
     if head:  # «தேர்ச்சி மட்டம் 06.1 : … 06.2 : …» or one «தேர்ச்சி மட்டம்» per level
         hs = re.sub(r'தேர்ச்சி மட்டம்', ' ', head.group(1))
@@ -131,14 +172,20 @@ def main():
     ap.add_argument('tg'); ap.add_argument('out')
     ap.add_argument('--subject', required=True); ap.add_argument('--grade', required=True)
     ap.add_argument('--order-page', type=int, required=True, help='PDF page of the teaching-order table')
+    ap.add_argument('--order-json', help='order typed from the table image: [[term, no, title, [levels], periods], …] (then sections are found by headings)')
+    ap.add_argument('--printed-offset', type=int, default=0, help='PDF page − printed page (with --order-json)')
     ap.add_argument('--source', default='ஆசிரியர் வழிகாட்டி 2017 (தமிழ்)')
     a = ap.parse_args()
-    pg = pages(open(a.tg, encoding='utf-8').read())
-    order = order_table(pg, a.order_page)
-    if not order: sys.exit('கற்பித்தல் ஒழுங்கு அட்டவணை கிடைக்கவில்லை (பக். %d)' % a.order_page)
-    blocks = chapter_blocks(pg, a.order_page + 1, max(pg))
+    raw = open(a.tg, encoding='utf-8').read(); pg = pages(raw)
+    if a.order_json:
+        order = [tuple(x) for x in json.load(open(a.order_json, encoding='utf-8'))]
+        blocks = blocks_by_headings(raw, order); off = a.printed_offset
+    else:
+        order = order_table(pg, a.order_page)
+        if not order: sys.exit('கற்பித்தல் ஒழுங்கு அட்டவணை கிடைக்கவில்லை (பக். %d)' % a.order_page)
+        blocks = chapter_blocks(pg, a.order_page + 1, max(pg))
+        m = re.search(r'\d+', pg[a.order_page].strip()); off = a.order_page - int(m.group()) if m else 0   # PDF page − printed page
     levels, miss = [], []
-    m = re.search(r'\d+', pg[a.order_page].strip()); off = a.order_page - int(m.group()) if m else 0   # PDF page − printed page
     y = re.search(r'(19|20)\d\d', a.source); yr = ' (%s)' % y.group() if y else ''
     for term, no, title, lvls, per in order:
         b = blocks.get(no)
@@ -146,8 +193,10 @@ def main():
         if not b or not c['lo']: miss.append(no)
         lt = {x: t for x, t in c['levels']}
         got = [lt.get(x.lstrip('0'), '') for x in lvls]
+        if len(lvls) == 1 and not got[0] and len(c['levels']) == 1: got = [c['levels'][0][1]]   # TG misprint (G10 «பின்னங்கள்» = 14.1)
         lvl_t = (' '.join(t for t in got if t) if len(lvls) == 1 else ' '.join(x + ': ' + t for x, t in zip(lvls, got) if t)).strip() or title
         comp = c['comp'] or (lvls[0].split('.')[0] + '.0' if lvls else '')
+        if lvls and comp.split('.')[0] != lvls[0].split('.')[0]: comp = lvls[0].split('.')[0] + '.0'   # the order table wins over a misprint
         pp = 'ஆ.வ.%s பக். %d–%d' % (yr, b[1] - off, b[2] - off) if b else 'ஆ.வ. – பக்கம் சரிபார்க்க'
         levels.append({'comp': comp, 'comp_t': c['comp_t'], 'lvl': ' / '.join(lvls), 'lvl_t': lvl_t,
                        'unit': 'பாடம் %02d – %s' % (no, title), 'periods': per, 'term': term, 'assess': '; '.join(c['assess'][:2]),

@@ -144,7 +144,7 @@ def make_scheme(args, ai, sid, year):
     for _ in range(3):
         txt, _fr, mdl = ai.ask(scheme_prompt(grade, subject, year, pk))
         try:
-            j = json.loads(txt[txt.find('{'):txt.rfind('}') + 1]); lv = j.get('levels') or []
+            j = jloads(txt); lv = j.get('levels') or []
             if len(lv) < 3: raise ValueError('levels %d' % len(lv))
             break
         except (ValueError, KeyError) as e: print('   … scheme பிழை:', e)
@@ -310,12 +310,7 @@ class Gemini:
 
 # ---------- parse / fix / check (same rules as js/check.js) ----------
 def parse(txt):
-    txt = (txt or '').replace('﻿', '').strip()
-    m = re.search(r'```(?:json)?\s*([\s\S]*?)```', txt)
-    if m: txt = m.group(1)
-    a, b = txt.find('{'), txt.rfind('}')
-    if a < 0: raise ValueError('JSON கண்டுபிடிக்க முடியவில்லை')
-    j = json.loads(txt[a:b + 1])
+    j = jloads(txt)
     if isinstance(j, list): j = {'meta': {}, 'lessons': j}
     if 'lessons' not in j and 'steps' in j: j = {'meta': j.get('meta', {}), 'lessons': [j]}
     if not j.get('lessons'): raise ValueError('"lessons" இல்லை')
@@ -413,6 +408,46 @@ def save_json(path, d):
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f: json.dump(d, f, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
+
+
+_BADESC = re.compile(r'\\(?!["\\/bfnrtu])|\\u(?![0-9a-fA-F]{4})')
+
+
+# LaTeX commands whose first letter is also a JSON escape (\\f \\t \\b \\r \\n): a model that writes «\\frac» instead of «\\\\frac»
+# gives valid JSON with a form-feed + «rac» – the maths silently breaks. Double the backslash before parsing.
+_LATEX = re.compile(r'(?<!\\)\\(?=(?:frac|text[a-z]*|times|theta|tan|triangle[a-z]*|tau|top|to|beta|bar|binom|bmod|begin|boxed|big[a-z]*|'
+                    r'right[a-z]*|rho|rangle|neq|nu|not[a-z]*|nabla|forall)(?![A-Za-z]))')
+_MEND = [(re.compile('\x0c(?=rac|orall)'), '\\f'), (re.compile('\t(?=ext|imes|heta|an\\b|riangle|au\\b|op\\b|o\\b)'), '\\t'),
+         (re.compile('\x08(?=eta|ar\\b|inom|mod|egin|oxed|ig)'), '\\b'), (re.compile('\r(?=ight|ho\\b|angle)'), '\\r'),
+         (re.compile('\n(?=eq\\b|abla)'), '\\n')]
+
+
+def mend_latex(x):
+    """repair lessons made before jloads: control character + «rac» → «\\frac» etc. (in place for dict / list; returns strings)."""
+    if isinstance(x, str):
+        for r, v in _MEND: x = r.sub(v.replace('\\', '\\\\'), x)
+        return x
+    if isinstance(x, dict):
+        for k in x: x[k] = mend_latex(x[k])
+    elif isinstance(x, list):
+        for i, v in enumerate(x): x[i] = mend_latex(v)
+    return x
+
+
+def jloads(txt):
+    """first JSON object in a model reply. Tolerates ```fences```, text after the object («Extra data»)
+    and lone backslashes from LaTeX / paths («Invalid \\escape») – these used to cost a whole extra call."""
+    txt = (txt or '').replace('\ufeff', '').strip()
+    m = re.search(r'```(?:json)?\s*([\s\S]*?)```', txt)
+    if m: txt = m.group(1)
+    txt = _LATEX.sub(r'\\\\', txt)
+    a = min([i for i in (txt.find('{'), txt.find('[')) if i >= 0] or [-1])
+    if a < 0: raise ValueError('JSON கண்டுபிடிக்க முடியவில்லை')
+    dec = json.JSONDecoder()
+    try: return dec.raw_decode(txt, a)[0]
+    except ValueError as e:
+        if 'escape' not in str(e): raise
+    return dec.raw_decode(_BADESC.sub(r'\\\\', txt), a)[0]
 
 
 def load_json(path, default):
@@ -514,17 +549,21 @@ def main():
             if doc: save_json(fpath, doc)
         doc = doc or {'meta': meta, 'lessons': []}
         dlock = threading.Lock()
-        have = {int(L['n']) for L in doc['lessons']}
         N = int(l['periods'])
-        if len(have) >= N or STOP.is_set(): return
         outline = load_json(opath, None)
+        if outline and len(outline) != N:   # scheme changed (e.g. AI scheme → TG scheme): old plan no longer fits
+            say('   … %s: பழைய பாடவேளைத் திட்டம் (%d ≠ %d) – மீள' % (l['lvl'], len(outline), N))
+            outline = None; doc['lessons'] = []
+        doc['lessons'] = [x for x in doc['lessons'] if str(x.get('lvl', l['lvl'])) == str(l['lvl']) and 1 <= int(x['n']) <= N]
+        have = {int(L['n']) for L in doc['lessons']}
+        if len(have) >= N or STOP.is_set(): return
         if not outline:
             if STOP.is_set(): return
             say('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
             for _ in range(3):
                 try:
                     txt, _fr, mdl = ai.ask(outline_prompt(m0, l, comp, comp_t))
-                    o = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])['periods']
+                    o = jloads(txt)['periods']
                     if len(o) == N: outline = o; log(out, lvl=l['lvl'], outline_model=mdl); break
                     say('   … %s: %d பாடவேளைகள் வந்தன (தேவை %d) – மீள' % (l['lvl'], len(o), N))
                 except (ValueError, KeyError) as e: say('   … %s outline பிழை: %s' % (l['lvl'], e))

@@ -44,6 +44,7 @@ def copy_lessons(repo, lib):
             keep = []
             for L in d['lessons']:
                 G.mend_lo(L)    # SMART: unobservable verbs → observable
+                G.mend_latex(L)  # «\x0crac» → «\\frac» (lessons parsed before gen_library.jloads)
                 G.fix_total(L)  # worksheet total = sum of question marks (older generator output)
                 hard = [w for w in G.check(L, pm) if G.HARD.search(w)]
                 if hard: skipped.append('%s %s/%s: %s' % (sid, L.get('lvl'), L.get('n'), '; '.join(hard)))
@@ -77,6 +78,8 @@ def rebuild(repo):
             ls = d.get('lessons') or []
             if not ls: continue
             lvl = ls[0].get('lvl', '')
+            if order and lvl not in order:   # left over from an older scheme of this subject (e.g. AI → TG scheme)
+                print('   … %s/%s: மட்டம் «%s» இப்போதைய scheme இல் இல்லை – விடப்பட்டது' % (s['id'], os.path.basename(f), lvl)); continue
             ns = sorted(int(L.get('n') or 0) for L in ls)
             unit = ls[0].get('unit_name') or ls[0].get('lvl_t') or ''
             tot = per.get(lvl, len(ns))
