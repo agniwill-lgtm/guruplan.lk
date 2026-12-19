@@ -330,5 +330,25 @@
  "geo-earth-spheres": {
   "src": "data/images/geo-earth-spheres.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "geo-map-concept": {
+  "src": "data/images/geo-map-concept.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-north-arrows": {
+  "src": "data/images/geo-north-arrows.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-sial-sima": {
+  "src": "data/images/geo-sial-sima.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-soil-erosion": {
+  "src": "data/images/geo-soil-erosion.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-tectonic-plates": {
+  "src": "data/images/geo-tectonic-plates.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
