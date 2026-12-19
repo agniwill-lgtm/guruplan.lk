@@ -310,5 +310,25 @@
  "sci-lotus-microstructure": {
   "src": "data/images/sci-lotus-microstructure.svg",
   "ai": "gemini-flash-latest"
+ },
+ "geo-asteroid-belt": {
+  "src": "data/images/geo-asteroid-belt.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-atmosphere-layers": {
+  "src": "data/images/geo-atmosphere-layers.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-climate-zones": {
+  "src": "data/images/geo-climate-zones.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-earth-layers": {
+  "src": "data/images/geo-earth-layers.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-earth-spheres": {
+  "src": "data/images/geo-earth-spheres.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
