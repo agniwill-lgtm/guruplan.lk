@@ -163,7 +163,8 @@
       '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a></div></details>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
-    if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a>';
+    if (GPP.isOn(st)) GPP.homeCard({ st: st }, $('#tcard'));
+    else if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a><a class="tc-start p1start" href="#/p1/setup"><b>🧒 தரம் 1 வகுப்பாசிரியரா?</b><span>புதிய சீர்திருத்தம் – நேரசூசி, நாளாந்தத் திட்டம், பதிவேடு</span></a>';
   }
   /* 🔌 one place for everything the teacher connects: Gemini key, Google Drive */
   function connectView() {
@@ -442,7 +443,13 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
-    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
+    if (window.GPStore && !GPStore.ok && !window.__gpNsSeen && p[0] !== 'help') {   // saving blocked: say so once, before the questions
+      window.__gpNsSeen = true; pageSize('A4');
+      app.innerHTML = GPStore.help() + '<p style="text-align:center"><a class="btn" href="#/start">இப்போதைக்குத் தொடர்க →</a></p>';
+      return;
+    }
+    if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
+    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
       pageSize('A4');
       return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
     }

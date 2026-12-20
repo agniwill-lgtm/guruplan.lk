@@ -40,6 +40,9 @@ def copy_lessons(repo, lib):
             if os.path.basename(f).startswith('_'): continue
             d = load(f)
             if not d or not d.get('lessons'): continue
+            if (d.get('meta') or {}).get('format') == 'primary-guide':   # Grade 1 activity guides (gen_primary.py): no period rules
+                for L in d['lessons']: G.mend_latex(L)
+                dump(os.path.join(repo, 'data', 'lessons', sid, os.path.basename(f)), d); made += len(d['lessons']); continue
             pm = int((d.get('meta') or {}).get('period_min') or 40)
             keep = []
             for L in d['lessons']:

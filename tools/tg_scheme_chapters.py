@@ -40,7 +40,7 @@ def dedupe(s):
     s = s.replace('ாி', 'ரி').replace('NNNN', ' ')
     s = re.sub(r'(?<=[\u0B80-\u0BFF])H', 'ர்', s)                     # «தீHப்பாH» → «தீர்ப்பார்»
     s = re.sub(r'கலைச்\s+சொற்கள்', 'கலைச்சொற்கள்', s)
-    s = re.sub(r'இற்குரிய\s+கற்ற(?:ல்|ற்)?\s*(?:பெறு)?பேறுகள்\s*:?', 'இற்குரிய கற்றற் பேறுகள் :', s)
+    s = re.sub(r'(?:இற்குரிய|இற்கான|இன்\s*கீழுள்ள)\s+கற்ற(?:ல்|ற்)?\s*(?:பெறு)?பேறுகள்\s*:?', 'இற்குரிய கற்றற் பேறுகள் :', s)
     s = re.sub(r'(?:பாடத்தை(?:த்)?\s*திட்டமிடுவதற்கான\s*(?:ஆலோசனைகள்|அறிவுறுத்தல்கள்)|பாட அபிவிருத்திக்கான அறிவுறுத்தல்கள்)\s*:?',
                'பாடத்தைத் திட்டமிடுவதற்கான அறிவுறுத்தல்கள் :', s)
     s = re.sub(r'பாட\s*விருத்தி\s*:', 'பாட அபிவிருத்தி :', s)
@@ -56,7 +56,7 @@ def blocks_by_headings(txt, order):
     for o in order:
         no = o[1]
         for i in range(pos, len(L)):
-            if re.match(r'^\s*%d\s*\.?\s*[^\d\s.,]' % no, L[i]) and any(comp.search(y) for y in L[i + 1:i + 7]):
+            if re.match(r'^\s*0?%d\s*\.?\s*[^\d\s.,]' % no, L[i]) and any(comp.search(y) for y in L[i + 1:i + 7]):
                 starts.append((no, i)); pos = i + 1; break
         else: starts.append((no, None))
     page_at, cur = [], 0

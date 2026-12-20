@@ -300,6 +300,10 @@ var GPI18N = (function () {
   function set(l) {
     if (!/^(ta|en|si)$/.test(l) || l === lang) return;
     try { localStorage.setItem(KEY, l); } catch (e) { }
+    if (window.GPStore && !GPStore.ok) {   // nothing survives a reload here: change in place instead of looping back to the first screen
+      lang = l; if (lang !== 'ta') watch();
+      window.dispatchEvent(new HashChangeEvent('hashchange')); return;
+    }
     location.reload(); // simplest and safe: every screen is drawn again in the new language
   }
   function short() { return LANGS.filter(function (x) { return x[0] === lang; })[0][2]; }

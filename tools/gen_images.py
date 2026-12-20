@@ -31,7 +31,22 @@ def figs_in(obj, out):
             if k != 'meta': figs_in(v, out)
 
 
+def prompt_g1(figs):
+    """Grade 1: friendly flat colour pictures a 6-year-old recognises at once (the app prints them grey in B&W mode)."""
+    items = [{'id': f['id'], 'desc': f.get('desc', ''), 'labels': f.get('labels') or []} for f in figs]
+    return '\n'.join([
+        'You are an illustrator for Sri Lankan Grade 1 activity books (NIE). Draw each picture below as a simple, friendly, FLAT COLOUR SVG that a class teacher can show children or copy on the board.',
+        'Rules for every SVG:',
+        '- <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">; white background; bold clear outlines (stroke="#222", 2–3 px) with flat fills in bright, distinct colours; no gradients, no images, no scripts, no external links.',
+        '- Draw exactly what "desc" (Tamil) says: the right number of objects, their colours and positions; Sri Lankan setting and children (school uniform white) where people appear. Simple shapes, 20–90 elements.',
+        '- Must still read clearly when printed in grey (different colours must also differ in lightness).',
+        '- If "labels" are given, put each label in a small <text> (font-size 16, sans-serif) with a leader line. No other text, no title.',
+        'Answer with ONE JSON object only: {"<id>": "<svg …>…</svg>", …} – one entry for every id below.', '',
+        json.dumps(items, ensure_ascii=False, indent=1)])
+
+
 def prompt(figs):
+    if figs and all(f['id'].startswith('g1-') for f in figs): return prompt_g1(figs)
     items = [{'id': f['id'], 'desc': f.get('desc', ''), 'labels': f.get('labels') or [], 'subject_hint': f['id'].split('-')[0]} for f in figs]
     return '\n'.join([
         'You are an illustrator for Sri Lankan school textbooks (NIE). Draw each picture below as a clean, simple, accurate BLACK-AND-WHITE line-art SVG for printing on A4 lesson plans and worksheets.',
@@ -77,15 +92,16 @@ def main():
     try:
         with open(ip, encoding='utf-8') as h: index = json.load(h) or {}
     except (OSError, ValueError): index = {}
-    todo = [figs[k] for k in sorted(figs) if k not in index and re.match(r'^[a-z0-9][a-z0-9\-]{1,60}$', k)]
+    todo = [figs[k] for k in sorted(figs, key=lambda k: (not k.startswith('g1-'), k)) if k not in index and re.match(r'^[a-z0-9][a-z0-9\-]{1,69}$', k)]
     print('படங்கள்: பாடக்குறிப்புகளில் %d · ஏற்கனவே உள்ளவை %d · வரைய வேண்டியவை %d (இன்று %d வரை)' % (len(figs), len(index), len(todo), a.limit))
     todo = todo[:a.limit]
     if not todo: return 0
     key = G.key_of(a)
     ai = G.Gemini(key, [a.model] if a.model else G.pick_models(key), a.rpm)
     made = 0
-    for i in range(0, len(todo), a.per_call):
-        part = todo[i:i + a.per_call]
+    g1 = [f for f in todo if f['id'].startswith('g1-')]; rest = [f for f in todo if not f['id'].startswith('g1-')]
+    parts = [g1[i:i + a.per_call] for i in range(0, len(g1), a.per_call)] + [rest[i:i + a.per_call] for i in range(0, len(rest), a.per_call)]
+    for part in parts:
         try:
             txt, _, model = ai.ask(prompt(part), json_out=True)
         except G.QuotaDay:
