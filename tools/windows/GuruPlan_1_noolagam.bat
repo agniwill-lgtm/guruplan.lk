@@ -10,34 +10,49 @@ if exist "%REPO%\data\library.json" (
   git -C "%REPO%" pull -q --rebase --autostash >nul 2>nul
   set OPT=--repo "%REPO%"
 )
-rem tharam 1 (2027 seerthiruttham) - mudhanmai: seyarpaattu vazhikaatti + padangal
+rem ================================================================
+rem  Varisai (21.12.2026): aasiriyarukku mudhalil thevaiyaanavai mudhalil.
+rem  Paadam paadamaaga alla - ellaa paadangalum ore neratthil, vaaram vaaramaaga:
+rem  vaaram 1 (ellaa paadangalum) - vaaram 2 - ... - vaaram 13.
+rem  1) tharam 1 (2027 seerthiruttham) thavanai 1   2) matra vahuppukal thavanai 1
+rem  3) tharam 1 thavanai 2, 3   4) matra vahuppukal thavanai 2, 3
+rem ================================================================
 set G1=g01-tam g01-mat g01-era g01-isl g01-aes g01-eng g01-sin
-if defined OPT for %%S in (%G1%) do (
-  echo.
-  echo ===== %%S - tharam 1 =====
-  py gen_primary.py %%S %OPT% --out "%~dp0..\GuruPlan_library\%%S"
-  if errorlevel 3 goto done
-)
 set FIRST=g08-sci g08-mat g09-mat g09-sci
 set REST=g10-mat g11-mat g10-sci g11-sci g07-mat g07-sci g08-his g09-his g08-geo g09-geo g10-his g11-his g10-geo g11-geo g08-civ g09-civ g08-hpe g09-hpe g08-ict g09-ict g10-ict g11-ict g08-tam g09-tam g10-tam g11-tam g07-tam g08-sai g09-sai g10-sai g08-isl g09-isl g10-isl g11-isl g08-pts g09-pts g10-bac g11-bac g10-ent g11-ent g10-hec g11-hec g10-agr g11-agr g10-civ g07-hpe g07-ict g07-sai g07-isl g07-pts
-for %%S in (%FIRST%) do (
+set ALL=%FIRST% %REST%
+
+if defined OPT for %%W in (1 2 3 4 5 6 7 8 9 10 11 12 13) do for %%S in (%G1%) do (
   echo.
-  echo ===== %%S =====
-  py gen_library.py %%S %OPT% --out "%~dp0..\GuruPlan_library\%%S"
+  echo ===== tharam 1 - thavanai 1 - vaaram %%W - %%S =====
+  py gen_primary.py %%S %OPT% --term 1 --upto-week %%W --workers 3 --out "%~dp0..\GuruPlan_library\%%S"
   if errorlevel 3 goto done
 )
-rem mudhalaam thavanai - ellaa paadangalukkum mudhalil
-for %%S in (%REST%) do (
+rem tharam 1 padangal udane (paadakkurippugal naal varambai mudikkum munbe)
+if defined OPT (
   echo.
-  echo ===== %%S - thavanai 1 =====
-  py gen_library.py %%S %OPT% --term 1 --out "%~dp0..\GuruPlan_library\%%S"
+  echo ===== tharam 1 - padangal =====
+  py gen_images.py %OPT% --lib "%~dp0..\GuruPlan_library" --only g1- --limit 150
+)
+for %%W in (1 2 3 4 5 6 7 8 9 10 11 12 13) do for %%S in (%ALL%) do (
+  echo.
+  echo ===== thavanai 1 - vaaram %%W - %%S =====
+  py gen_library.py %%S %OPT% --term 1 --upto-week %%W --out "%~dp0..\GuruPlan_library\%%S"
   if errorlevel 3 goto done
 )
-for %%S in (%REST%) do (
-  echo.
-  echo ===== %%S =====
-  py gen_library.py %%S %OPT% --out "%~dp0..\GuruPlan_library\%%S"
-  if errorlevel 3 goto done
+for %%T in (2 3) do (
+  if defined OPT for %%W in (1 2 3 4 5 6 7 8 9 10 11 12 13) do for %%S in (%G1%) do (
+    echo.
+    echo ===== tharam 1 - thavanai %%T - vaaram %%W - %%S =====
+    py gen_primary.py %%S %OPT% --term %%T --upto-week %%W --workers 3 --out "%~dp0..\GuruPlan_library\%%S"
+    if errorlevel 3 goto done
+  )
+  for %%W in (1 2 3 4 5 6 7 8 9 10 11 12 13) do for %%S in (%ALL%) do (
+    echo.
+    echo ===== thavanai %%T - vaaram %%W - %%S =====
+    py gen_library.py %%S %OPT% --term %%T --upto-week %%W --out "%~dp0..\GuruPlan_library\%%S"
+    if errorlevel 3 goto done
+  )
 )
 :done
 echo.

@@ -433,5 +433,50 @@ var GPTT = (function () {
       Array.prototype.forEach.call(el.querySelectorAll('[data-hm]'), function (b) { b.onclick = function () { homeMode = b.dataset.hm; homeCard(env, el); }; });
     }).catch(function () { el.innerHTML = ''; });
   }
-  return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT, homeCard: homeCard };
+  /* ---------- ✨ in the background: lessons for the next 6 school days, with the teacher's own Gemini key ---------- */
+  var PF = { running: false, done: 0, total: 0, msg: '' }, PF_STOP = 'gp.auto.stop';
+  function pfSay(m) { PF.msg = m; try { window.dispatchEvent(new CustomEvent('gp-auto', { detail: PF })); } catch (e) { } }
+  function pfStopped() { try { return localStorage.getItem(PF_STOP) === TM.iso(today()); } catch (e) { return false; } }
+  function prefill(env, o) {
+    o = o || {};
+    var st = env.st;
+    if (PF.running || !window.GPAI || !GPAI.hasKey() || !(st.classes || []).length) return Promise.resolve(PF);
+    if (window.GPNews && !GPNews.on(st, 'auto')) return Promise.resolve(PF);
+    if (pfStopped() && !o.force) { pfSay('இன்றைய Gemini வரம்பு முடிந்தது – நாளை தொடரும்.'); return Promise.resolve(PF); }
+    PF.running = true;
+    return Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
+      var schemes = r[0], items = r[1], cache = {}, t0 = today(), days = [], seen = {}, miss = [], jobs = [], cur = null;
+      for (var k = 0; k < 45 && days.length < (o.days || 6); k++) { var d = addDays(t0, k), de = dayEntries(st, schemes, d, cache); if (!de.off && de.list.length) days.push(de); }
+      days.forEach(function (de) {
+        de.list.forEach(function (e) {
+          if (e.mark === 's' || e.mark === 'd' || !e.at) return;
+          var key = e.ci + '|' + e.at.l.lvl + '|' + e.at.n; if (seen[key]) return; seen[key] = 1;
+          if (!findLesson(items, e.c, e.at.l, e.at.n)) miss.push(e);
+        });
+      });
+      miss.forEach(function (x) {   // same class + level, consecutive periods → one request (≤ 3 lessons)
+        var dt = { n: x.at.n, date: TM.lk(x.s.date), day: TM.DAYS[x.s.date.getDay()] };
+        if (cur && cur.ci === x.ci && cur.l === x.at.l && cur.ns.length < 3 && x.at.n === cur.ns[cur.ns.length - 1] + 1) { cur.ns.push(x.at.n); cur.dates.push(dt); }
+        else jobs.push(cur = { c: x.c, ci: x.ci, ti: x.ti, l: x.at.l, cp: cpOf(schemes[x.ci], x.at.l), total: x.at.of, ns: [x.at.n], dates: [dt] });
+      });
+      jobs = jobs.slice(0, o.max || 12);
+      PF.done = 0; PF.total = miss.length;
+      if (!jobs.length) { pfSay(days.length ? 'அடுத்த ' + days.length + ' பாடசாலை நாட்களின் பாடக்குறிப்புகள் எல்லாம் தயார் ✓' : ''); PF.running = false; return PF; }
+      return new Promise(function (res) {
+        (function next(i) {
+          if (i >= jobs.length || (window.GPNews && !GPNews.on(env.st, 'auto'))) { PF.running = false; pfSay('✓ ' + PF.done + ' பாடக்குறிப்புகள் தயாராயின' + (PF.done < PF.total ? ' (மீதி அடுத்த முறை)' : '')); return res(PF); }
+          var j = jobs[i];
+          pfSay('⏳ ' + (PF.done + 1) + '/' + PF.total + ' · ' + TM.className(j.c) + ' · ' + j.l.lvl + ' பா.வே. ' + j.ns.join(', '));
+          GPPlan.quick(env, j, function () { }).then(function (d) { PF.done += (d.lessons || []).length; next(i + 1); }, function (er) {
+            var m = GPAI.errText(er);
+            if (/வரம்பு|quota/i.test(m)) { try { localStorage.setItem(PF_STOP, TM.iso(today())); } catch (e) { } PF.running = false; pfSay('இன்றைய Gemini வரம்பு முடிந்தது – ' + PF.done + ' தயார்; மீதி நாளை.'); return res(PF); }
+            if (/key|இணைய/i.test(m)) { PF.running = false; pfSay('✗ ' + m); return res(PF); }
+            next(i + 1);
+          });
+        })(0);
+      });
+    }).catch(function (e) { PF.running = false; pfSay(''); return PF; });
+  }
+  function prefillState() { return PF; }
+  return { editor: editor, day: day, week: week, bundle: bundle, ppd: ppd, summary: summary, syncTT: syncTT, homeCard: homeCard, prefill: prefill, prefillState: prefillState };
 })();

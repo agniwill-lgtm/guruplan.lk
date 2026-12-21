@@ -74,6 +74,7 @@ def main():
     ap.add_argument('--repo', required=True)
     ap.add_argument('--lib', help='GuruPlan_library folder (generator output) – its lessons are scanned too')
     ap.add_argument('--limit', type=int, default=60, help='pictures to draw in this run')
+    ap.add_argument('--only', help='draw only ids with this prefix (e.g. g1- for Grade 1)')
     ap.add_argument('--per-call', type=int, default=5)
     ap.add_argument('--rpm', type=float, default=8)
     ap.add_argument('--model')
@@ -92,7 +93,8 @@ def main():
     try:
         with open(ip, encoding='utf-8') as h: index = json.load(h) or {}
     except (OSError, ValueError): index = {}
-    todo = [figs[k] for k in sorted(figs, key=lambda k: (not k.startswith('g1-'), k)) if k not in index and re.match(r'^[a-z0-9][a-z0-9\-]{1,69}$', k)]
+    todo = [figs[k] for k in sorted(figs, key=lambda k: (not k.startswith('g1-'), k)) if k not in index and re.match(r'^[a-z0-9][a-z0-9\-]{1,69}$', k)
+            and (not a.only or k.startswith(a.only))]
     print('படங்கள்: பாடக்குறிப்புகளில் %d · ஏற்கனவே உள்ளவை %d · வரைய வேண்டியவை %d (இன்று %d வரை)' % (len(figs), len(index), len(todo), a.limit))
     todo = todo[:a.limit]
     if not todo: return 0

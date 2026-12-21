@@ -10,7 +10,7 @@
 5) with --push: git add / commit / push (Git for Windows must be installed and signed in once).
 Python 3.8+, standard library only.
 """
-import argparse, glob, json, os, re, shutil, subprocess, sys
+import argparse, glob, hashlib, json, os, re, shutil, subprocess, sys, urllib.parse, urllib.request
 
 for s in (sys.stdout, sys.stderr):
     try: s.reconfigure(encoding='utf-8')
@@ -59,6 +59,69 @@ def copy_lessons(repo, lib):
     return made, skipped
 
 
+def share_url(repo):
+    """shareUrl from js/config.js (the Apps Script inbox); '' when not set up."""
+    try:
+        with open(os.path.join(repo, 'js', 'config.js'), encoding='utf-8') as f: m = re.search(r"shareUrl:\s*'([^']*)'", f.read())
+        return m.group(1).strip() if m else ''
+    except OSError: return ''
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'GuruPlan-publish'})
+    with urllib.request.urlopen(req, timeout=60) as r: return json.loads(r.read().decode('utf-8'))
+
+
+def slug(s): return re.sub(r'[^0-9A-Za-z.]+', '-', str(s)).strip('-') or 'x'
+
+
+def import_shared(repo, lib):
+    """Teachers' lessons from the library inbox → data/lessons/<scheme>/v/<lvl>~<id>.json (versions of a period).
+       Same checks as our own lessons; the teacher's name and school are kept as credit. Returns (added, notes)."""
+    url = share_url(repo)
+    if not url: return 0, []
+    try: items = (get_json(url + ('&' if '?' in url else '?') + 'list=1') or {}).get('items') or []
+    except Exception as e: return 0, ['பகிர்வுப் பெட்டியை அடைய முடியவில்லை: %s' % str(e)[:120]]
+    libj = load(os.path.join(repo, 'data', 'library.json'), {}) or {}
+    cache = os.path.join(lib or os.path.join(repo, '..', 'GuruPlan_library'), '_shared'); os.makedirs(cache, exist_ok=True)
+    added, notes, live = 0, [], set()
+    for it in items:
+        sid_ = re.sub(r'[^\w-]', '', str(it.get('id') or ''))
+        if not sid_: continue
+        live.add(sid_)
+        cf = os.path.join(cache, sid_ + '.json')
+        pkg = load(cf)
+        if not pkg:
+            try: r = get_json(url + ('&' if '?' in url else '?') + 'id=' + urllib.parse.quote(sid_))
+            except Exception as e: notes.append('%s: %s' % (sid_, str(e)[:80])); continue
+            if not r.get('ok'): continue
+            pkg = r.get('pkg'); dump(cf, pkg)
+        d = (pkg or {}).get('data') or {}
+        m = d.get('meta') or {}
+        sch = [x for x in libj.get('schemes', []) if str(x.get('grade', '')).lstrip('0') == str(m.get('grade', '')).lstrip('0') and str(x.get('subject', '')).strip() == str(m.get('subject', '')).strip()]
+        if not sch: notes.append('%s: தரம் %s %s – scheme இல்லை' % (sid_, m.get('grade'), m.get('subject'))); continue
+        sc = load(os.path.join(repo, sch[0]['file']), {}) or {}
+        order = [l['lvl'] for l in sc.get('levels', [])]
+        pm = int(m.get('period_min') or 40)
+        by = {'name': str(pkg.get('teacher') or '')[:60], 'school': str(pkg.get('school') or '')[:80], 'district': str(pkg.get('district') or '')[:60], 'note': str(pkg.get('note') or '')[:200]}
+        groups = {}
+        for L in d.get('lessons') or []:
+            if not isinstance(L, dict) or str(L.get('lvl')) not in order: continue
+            G.mend_lo(L); G.mend_latex(L); G.fix_total(L)
+            hard = [w for w in G.check(L, pm) if G.HARD.search(w)]
+            if hard: notes.append('%s %s/%s: %s' % (sid_, L.get('lvl'), L.get('n'), '; '.join(hard)[:120])); continue
+            groups.setdefault(str(L['lvl']), []).append(L)
+        for lvl, ls in groups.items():
+            meta = dict(m); meta.update({'variant': True, 'by': by, 'shared_id': sid_, 'source': 'ஆசிரியர் பகிர்வு – ' + (by['name'] or 'பெயரில்லை')})
+            out = os.path.join(repo, 'data', 'lessons', sch[0]['id'], 'v', '%s~%s.json' % (slug(lvl), sid_[:12]))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            dump(out, {'meta': meta, 'lessons': ls}); added += len(ls)
+    # a share set to «no» later: its versions leave the library
+    for f in glob.glob(os.path.join(repo, 'data', 'lessons', '*', 'v', '*~*.json')):
+        if ((load(f, {}) or {}).get('meta') or {}).get('shared_id', '')[:12] not in {x[:12] for x in live}: os.remove(f)
+    return added, notes
+
+
 def copy_packs(repo, packs):
     n, dst = 0, os.path.join(repo, 'data', 'packs')
     os.makedirs(dst, exist_ok=True)
@@ -91,8 +154,18 @@ def rebuild(repo):
                 'title': '%s · %s (பா.வே. %s)' % (lvl, unit[:60], len(ns) if len(ns) >= tot else '%d/%d' % (len(ns), tot)),
                 'grade': s['grade'], 'subject': s['subject'], 'lvl': lvl, 'n': ns}))
         entries += [e for _, e in sorted(files, key=lambda x: x[0])]
+    # teachers' versions (பதிப்புகள்) come after all our own lessons, so the library's own stays the default
+    variants = []
+    for s in lib.get('schemes', []):
+        for f in sorted(glob.glob(os.path.join(repo, 'data', 'lessons', s['id'], 'v', '*.json'))):
+            d = load(f, {}) or {}
+            ls = d.get('lessons') or []
+            if not ls: continue
+            by = (d.get('meta') or {}).get('by') or {}
+            variants.append({'file': 'data/lessons/%s/v/%s' % (s['id'], os.path.basename(f)), 'title': '%s · 👩‍🏫 %s' % (ls[0].get('lvl', ''), by.get('name') or 'ஆசிரியர்'),
+                             'grade': s['grade'], 'subject': s['subject'], 'lvl': ls[0].get('lvl', ''), 'n': sorted(int(L.get('n') or 0) for L in ls), 'variant': True, 'by': by.get('name', '')})
     old = [e for e in lib.get('lessons', []) if not e.get('grade')]  # built-in samples without grade
-    lib['lessons'] = old + entries
+    lib['lessons'] = old + entries + variants
     pk = []
     for f in sorted(glob.glob(os.path.join(repo, 'data', 'packs', '*.json'))):
         d = load(f, {}) or {}
@@ -128,6 +201,8 @@ def main():
         r = git(a.repo, 'pull', '--rebase', '--autostash')
         if r.returncode: print('git pull error / பிழை:\n' + r.stderr[-800:])
     made, skipped = copy_lessons(a.repo, a.lib) if a.lib else (0, [])
+    nsh, shn = import_shared(a.repo, a.lib)
+    if nsh or shn: print('👩‍🏫 ஆசிரியர் பகிர்வுகள்: %d பதிப்புகள்' % nsh + ('' if not shn else '\n   ' + '\n   '.join(shn[:20])))
     npk = copy_packs(a.repo, a.packs) if a.packs and os.path.isdir(a.packs) else 0
     ne, nl, np_ = rebuild(a.repo)
     v = bump_sw(a.repo)

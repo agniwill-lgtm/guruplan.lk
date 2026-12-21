@@ -24,6 +24,7 @@ LIVE = 'https://agniwill-lgtm.github.io/guruplan.lk/'
 API = 'https://generativelanguage.googleapis.com/v1beta/'
 NEED = ['n', 'topic', 'comp', 'lvl', 'lo', 'act', 'meth', 'res', 'steps', 'eval', 'att']
 REFORM = {2026: [1], 2027: [1, 2, 6], 2028: [1, 2, 3, 6, 7], 2029: [1, 2, 3, 4, 6, 7, 8, 10]}
+TERM_WEEKS = 13   # teaching weeks a term (2027: 14 calendar weeks less sports meet / tests)
 TERM_NAMES = ['முதலாம் தவணை', 'இரண்டாம் தவணை', 'மூன்றாம் தவணை']
 
 for s in (sys.stdout, sys.stderr):
@@ -376,7 +377,8 @@ def check(L, pmin):
         if len(qs) < 3: w.append('பயிற்சித் தாள் சிறியது (%d வினாக்கள்)' % len(qs))
         if ws[0].get('total') and mk and int(ws[0]['total']) != mk: w.append('புள்ளிகள்: வினாக்கள் %d ≠ மொத்தம் %s' % (mk, ws[0]['total']))
     figs = len(re.findall(r'"fig":\s*\{', json.dumps(L, ensure_ascii=False)))
-    if figs > 3: w.append('படங்கள் %d (அதிகபட்சம் 3)' % figs)
+    if figs > 6: w.append('படங்கள் %d (அதிகபட்சம் 6)' % figs)
+    elif figs < 2: w.append('படங்கள் %d (குறைந்தது 3 வேண்டும்)' % figs)
     if re.search(r'<svg|<img|https?://', json.dumps(L, ensure_ascii=False), re.I): w.append('SVG / HTML / இணைப்பு உள்ளது (fig மட்டும் அனுமதி)')
     return w
 
@@ -490,6 +492,7 @@ def main():
     ap.add_argument('--per-call', type=int, default=4, help='lessons asked in one request (free tier counts requests); failures are re-asked one by one')
     ap.add_argument('--year', type=int, default=2027)
     ap.add_argument('--term', type=int, default=0, help='only competency levels of this term (1, 2, 3)')
+    ap.add_argument('--upto-week', type=int, default=0, help='only the periods taught in the first N weeks of each term (date order across subjects: run every scheme with 1, then 2, …)')
     ap.add_argument('--review', type=float, default=0.10, help='share of lessons sampled for teacher review')
     ap.add_argument('--key-file')
     ap.add_argument('--models', action='store_true', help='list models and exit')
@@ -519,8 +522,25 @@ def main():
     os.makedirs(os.path.join(out, '_outline'), exist_ok=True)
     only = [x.strip() for x in a.only.split(',')] if a.only else None
     todo = [l for l in levels if (not only or any(o == l['lvl'] or o in re.split(r'\s*/\s*', l['lvl']) for o in only)) and (not a.term or int(l.get('term') or 1) == a.term)]
+    cut = {}   # lvl → last period number needed by week --upto-week (periods run in scheme order through a term)
+    if a.upto_week:
+        for t in sorted({int(l.get('term') or 1) for l in levels}):
+            tl = [l for l in levels if int(l.get('term') or 1) == t]
+            allowed = -(-sum(int(l['periods']) for l in tl) * a.upto_week // TERM_WEEKS)
+            s0 = 0
+            for l in tl:
+                cut[l['lvl']] = max(0, min(int(l['periods']), allowed - s0)); s0 += int(l['periods'])
+        todo = [l for l in todo if cut.get(l['lvl'], 0) > 0]
+
+        def missing(l):
+            f = os.path.join(out, slug(l['lvl']) + '.json')
+            d = load_json(f, None) or (load_json(os.path.join(a.repo, 'data', 'lessons', a.scheme, slug(l['lvl']) + '.json'), None) if a.repo else None)
+            have = {int(x['n']) for x in (d or {}).get('lessons', []) if str(x.get('lvl', l['lvl'])) == str(l['lvl'])}
+            return any(n not in have for n in range(1, cut[l['lvl']] + 1))
+        if not (a.check or a.dry) and not any(missing(l) for l in todo):
+            print('%s · வாரம் %d வரை முடிந்தது' % (a.scheme, a.upto_week)); return 0
     pk = load_pack(a, a.scheme)
-    want = sum(int(l['periods']) for l in todo)
+    want = sum(cut.get(l['lvl'], int(l['periods'])) if a.upto_week else int(l['periods']) for l in todo)
     print('GuruPlan நூலகம் · %s · %d மட்டங்கள் · %d பாடவேளைகள் · %d நிமி → %s' % (a.scheme, len(todo), want, pmin, os.path.abspath(out)))
 
     if a.check:
@@ -556,7 +576,8 @@ def main():
             outline = None; doc['lessons'] = []
         doc['lessons'] = [x for x in doc['lessons'] if str(x.get('lvl', l['lvl'])) == str(l['lvl']) and 1 <= int(x['n']) <= N]
         have = {int(L['n']) for L in doc['lessons']}
-        if len(have) >= N or STOP.is_set(): return
+        upto = cut.get(l['lvl'], N) if a.upto_week else N
+        if all(n in have for n in range(1, upto + 1)) or STOP.is_set(): return
         if not outline:
             if STOP.is_set(): return
             say('▶ %s – பாடவேளைத் திட்டம் (%d)' % (l['lvl'], N))
@@ -593,7 +614,7 @@ def main():
                 if a.limit and st['made'] >= a.limit: st['stop'] = '--limit அடைந்தது.'; STOP.set(); return False
                 return min(k, a.limit - st['made']) if a.limit else k
 
-        todo_n = [n for n in range(1, N + 1) if n not in have]
+        todo_n = [n for n in range(1, upto + 1) if n not in have]
         retry = []
         K = max(1, a.per_call)
         i = 0

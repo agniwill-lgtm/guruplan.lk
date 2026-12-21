@@ -522,3 +522,78 @@ body.bw .p1c.y,body.bw .p1c.n{background:#fff;color:#000}
 .p1tg{margin-top:3mm}.p1tg summary{cursor:pointer;font-weight:700}
 body.bw .img-wrap img{filter:grayscale(1)}
 @media print{.p1tg:not([open]){display:none}}
+
+/* ---------- 🔔 புதியவை · 🧰 என் கருவிகள் · 🆕 புதுப்பிப்பு (22.12.2026) ---------- */
+.bell { position: relative; }
+.bell i { position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #d63a2f; color: #fff; font: 700 11px/17px sans-serif; font-style: normal; text-align: center; }
+.newscard { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); width: min(94vw, 460px); display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 1px solid #d8dee8; border-left: 5px solid #2f6fd6; border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18); padding: .75rem .85rem; z-index: 60; animation: ncIn .35s ease-out; }
+@keyframes ncIn { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+.nc-i { font-size: 1.7rem; line-height: 1; flex: 0 0 auto; }
+.nc-b { flex: 1; min-width: 0; }
+.nc-b b { display: block; font-size: .98rem; }
+.nc-b small { display: block; color: #555; margin: .15rem 0 .45rem; line-height: 1.35; }
+.nc-btns { display: flex; gap: .45rem; flex-wrap: wrap; }
+.nc-btns button, .nc-btns a { border: 0; border-radius: 9px; padding: .42rem .8rem; font: inherit; font-size: .88rem; cursor: pointer; text-decoration: none; }
+.nc-add { background: #1f8a4c; color: #fff; }
+.nc-go { background: #2f6fd6; color: #fff; }
+.nc-ok { background: #eef1f6; color: #333; }
+.updbar { position: fixed; top: 0; left: 0; right: 0; z-index: 70; border: 0; background: #1f8a4c; color: #fff; font: inherit; font-size: .98rem; padding: .7rem 1rem; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.autoline { margin: -.2rem 0 .5rem; font-size: .82rem; }
+.autoline a { color: #5a4a00; background: #fff7d6; border: 1px solid #f0dc8a; border-radius: 10px; display: block; padding: .35rem .6rem; text-decoration: none; }
+.nitem, .tool { display: flex; gap: .7rem; align-items: flex-start; }
+.nitem.new { border-left: 4px solid #2f6fd6; }
+.tool .tl-b { flex: 1; min-width: 0; }
+.tool.soon { opacity: .65; }
+.askbox { background: #f3f8ff; }
+.askbox .bigbtn { display: inline-block; text-decoration: none; margin-top: .3rem; }
+.tgl { flex: 0 0 auto; width: 52px; height: 30px; border-radius: 15px; border: 0; background: #c9ced8; position: relative; cursor: pointer; transition: background .2s; }
+.tgl i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .2s; }
+.tgl.on { background: #1f8a4c; }
+.tgl.on i { left: 25px; }
+@media print { .newscard, .updbar, .autoline { display: none !important; } }
+
+/* ---------- 📽 ஸ்லைடுகள் ---------- */
+body.sl-on { overflow: hidden; }
+.slides { position: fixed; inset: 0; z-index: 90; background: #10161f; display: flex; flex-direction: column; outline: none; }
+.sl-stage { position: relative; flex: 1; margin: auto; width: min(100vw, calc((100vh - 52px) * 16 / 9)); aspect-ratio: 16 / 9; max-height: calc(100vh - 52px); container-type: inline-size; }
+.sl { position: absolute; inset: 0; background: #fff; color: #1d2633; padding: 3cqw 4cqw; display: none; flex-direction: column; overflow: hidden; }
+.sl.on { display: flex; animation: slIn .25s ease-out; }
+@keyframes slIn { from { opacity: 0; transform: translateX(2%); } to { opacity: 1; transform: none; } }
+.sl h1 { font-size: 5cqw; line-height: 1.25; margin: 0 0 1cqw; }
+.sl h2 { font-size: 3.4cqw; margin: -3cqw -4cqw 2.2cqw; padding: 1.6cqw 4cqw; background: #1f3a5f; color: #fff; }
+.sl h2 small { font-size: 1.8cqw; opacity: .8; font-weight: 400; }
+.sl-center { margin: auto; text-align: center; }
+.sl-title, .sl-end, .sl-game { background: linear-gradient(135deg, #1f3a5f, #2f6fd6); color: #fff; }
+.sl-sub { font-size: 2.4cqw; opacity: .9; }
+.sl-big { font-size: 9cqw; margin-top: 1cqw; }
+.sl-row { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 3cqw; min-height: 0; align-items: center; }
+.sl-row.nofig { grid-template-columns: 1fr; }
+.sl-txt { font-size: 2.6cqw; line-height: 1.5; margin: 0; padding-left: 3cqw; align-self: start; }
+.sl-txt li { margin-bottom: 1.2cqw; }
+.sl-fig { height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.sl-fig .fig, .sl-fig figure { margin: 0; max-height: 100%; width: 100%; }
+.sl-fig svg, .sl-fig img { max-width: 100%; max-height: 38cqw; width: auto; height: auto; display: block; margin: auto; }
+.sl-fig .img-ph { min-height: 22cqw; font-size: 1.8cqw; }
+.sl-pic .sl-row { grid-template-columns: 1fr; }
+.sl-words { flex: 1; display: flex; flex-wrap: wrap; gap: 2cqw; align-content: center; justify-content: center; }
+.sl-words span { font-size: 4.6cqw; font-weight: 700; background: #fff3c4; border: .3cqw solid #f0c419; border-radius: 2cqw; padding: 1cqw 3cqw; }
+.sl-q { font-size: 3cqw; line-height: 1.45; margin: 0 0 2cqw; }
+.sl-opts { font-size: 2.6cqw; margin: 0 0 2cqw; }
+.sl-timer { font-size: 2.4cqw; border: 0; border-radius: 3cqw; padding: .8cqw 2.4cqw; background: #f0c419; color: #222; cursor: pointer; }
+.sl-timer.run { background: #2f6fd6; color: #fff; }
+.sl-timer.end { background: #d63a2f; color: #fff; }
+.sl-no { position: absolute; right: 2cqw; bottom: 1.2cqw; font-size: 1.4cqw; opacity: .55; }
+.sl-bar { height: 52px; display: flex; align-items: center; gap: .4rem; padding: 0 .6rem; background: #0b1017; }
+.sl-bar button { border: 0; border-radius: 9px; background: #243042; color: #fff; font: inherit; font-size: .95rem; padding: .45rem .8rem; cursor: pointer; }
+.sl-bar button[data-a="next"] { background: #2f6fd6; }
+.sl-sp { flex: 1; }
+.slides:fullscreen .sl-stage { width: min(100vw, calc((100vh - 52px) * 16 / 9)); }
+
+/* ---------- 🔀 பதிப்புகள் ---------- */
+.verbox { max-width: 210mm; margin: .6rem auto; background: #f6f8fc; border: 1px solid #d8dee8; border-radius: 12px; padding: .7rem .8rem; }
+.vercard { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #dfe4ec; border-radius: 10px; padding: .5rem .7rem; margin: .4rem 0; }
+.vercard.on { border-color: #2f6fd6; box-shadow: 0 0 0 2px rgba(47,111,214,.15); }
+.vercard span { display: block; font-size: .8rem; color: #2f6fd6; }
+.vercard span i { color: #1f8a4c; font-style: normal; }
+.vercard b { display: block; }
+.vercard small { color: #666; }

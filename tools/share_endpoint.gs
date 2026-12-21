@@ -10,8 +10,10 @@
  *
  * Each shared lesson file is saved in the admin's Drive folder «GuruPlan_shared/inbox» and one row is added to the sheet
  * «GuruPlan_shared_log» (time, teacher, school, district, grade, subject, levels, topics, note, file link, status = new).
- * Review: open the file, check it, set status to ok / no. Accepted files are added to the library (Claude / publish).
- * Nothing is published automatically.
+ * Status: «auto» = arrived with the teacher's consent and in the right format → the PC's publish run (publish.py) adds it to
+ * the library as a VERSION (பதிப்பு) of that period, credited to the teacher, after the same quality checks as our own lessons.
+ * To keep one out, set its status to «no»; «ok» = checked by hand.  Student data is never sent (the app sends lesson JSON only).
+ * Re-deploy after pasting a new version: Deploy → Manage deployments → ✎ → Version: New version → Deploy (the URL stays the same).
  */
 var ROOT = 'GuruPlan_shared', INBOX = 'inbox', LOG = 'GuruPlan_shared_log', MAX = 1500000;
 
@@ -24,7 +26,7 @@ function sheet_() {
   if (id) { try { ss = SpreadsheetApp.openById(id); } catch (e) { ss = null; } }
   if (!ss) {
     ss = SpreadsheetApp.create(LOG);
-    ss.getSheets()[0].appendRow(['received', 'teacher', 'school', 'district', 'grade', 'subject', 'levels', 'periods', 'topics', 'note', 'file', 'status']);
+    ss.getSheets()[0].appendRow(['received', 'teacher', 'school', 'district', 'grade', 'subject', 'levels', 'periods', 'topics', 'note', 'file', 'status', 'id']);
     DriveApp.getFileById(ss.getId()).moveTo(folderOf_(ROOT));
     props.setProperty('LOG_ID', ss.getId());
   }
@@ -47,7 +49,7 @@ function doPost(e) {
     var file = inbox.createFile(name, txt, 'application/json');
     sheet_().appendRow([new Date(), clean_(p.teacher), clean_(p.school), clean_(p.district), clean_(m.grade, 4), clean_(m.subject, 40),
       ls.map(function (L) { return clean_(L.lvl, 12); }).join(', '), ls.length, ls.map(function (L) { return clean_(L.topic_short || L.topic, 60); }).join(' | '),
-      clean_(p.note, 300), file.getUrl(), 'new']);
+      clean_(p.note, 300), file.getUrl(), 'auto', file.getId()]);
     return out_({ ok: true });
   } catch (err) {
     return out_({ ok: false, error: String(err).slice(0, 200) });
@@ -55,4 +57,24 @@ function doPost(e) {
     try { lock.releaseLock(); } catch (e) { }
   }
 }
-function doGet() { return out_({ ok: true, app: 'GuruPlan share inbox' }); }
+/* GET ?list=1 → lessons that may go to the library (status auto / ok);  GET ?id=<file id> → that shared file (only if listed) */
+function rows_() {
+  var v = sheet_().getDataRange().getValues(), out = [];
+  for (var i = 1; i < v.length; i++) {
+    var r = v[i], st = String(r[11] || '').toLowerCase(), id = String(r[12] || '');
+    if (!id) { var m = /\/d\/([\w-]+)/.exec(String(r[10] || '')) || /id=([\w-]+)/.exec(String(r[10] || '')); id = m ? m[1] : ''; }
+    if (id && (st === 'auto' || st === 'ok')) out.push({ id: id, t: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), teacher: r[1], school: r[2], district: r[3], grade: r[4], subject: r[5], levels: r[6], status: st });
+  }
+  return out;
+}
+function doGet(e) {
+  var q = (e && e.parameter) || {};
+  try {
+    if (q.list) return out_({ ok: true, items: rows_() });
+    if (q.id) {
+      if (!rows_().some(function (x) { return x.id === q.id; })) return out_({ ok: false, error: 'not listed' });
+      return out_({ ok: true, pkg: JSON.parse(DriveApp.getFileById(q.id).getBlob().getDataAsString('UTF-8')) });
+    }
+  } catch (err) { return out_({ ok: false, error: String(err).slice(0, 200) }); }
+  return out_({ ok: true, app: 'GuruPlan share inbox' });
+}

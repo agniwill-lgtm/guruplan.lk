@@ -14,7 +14,8 @@ Output <out>/<unit>.json = {"meta":{format:"primary-guide",…},"lessons":[{one 
 data/lessons/<scheme>/. Same key / models / quota handling as gen_library.py: exit 3 when today's free quota ends.
 Python 3.8+, standard library only.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, re, sys, threading
+from concurrent.futures import ThreadPoolExecutor
 
 for s in (sys.stdout, sys.stderr):
     try: s.reconfigure(encoding='utf-8')
@@ -114,6 +115,9 @@ def main():
     ap.add_argument('--repo', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--limit', type=int, default=0)
+    ap.add_argument('--term', type=int, default=0, help='only units of this term')
+    ap.add_argument('--upto-week', type=int, default=0, help='only units that start within the first N weeks of their term')
+    ap.add_argument('--workers', type=int, default=3, help='units made at the same time')
     ap.add_argument('--rpm', type=float, default=8)
     ap.add_argument('--model'); ap.add_argument('--key-file')
     ap.add_argument('--dry', action='store_true', help='print the first prompt, no AI')
@@ -124,22 +128,31 @@ def main():
     if not sch or (sch.get('meta') or {}).get('format') != 'primary': sys.exit('primary scheme இல்லை: ' + a.scheme)
     raw = G.load_json(os.path.join(sd, sch['meta'].get('raw') or (a.scheme + '.raw.json')), {}) or {}
     os.makedirs(a.out, exist_ok=True)
-    todo = []
+    todo, start = [], {}
+    for t in (1, 2, 3):   # minute at which each unit starts within its term
+        m = 0
+        for u in [x for x in sch['units'] if int(x['term']) == t]: start[(t, u['code'])] = m; m += int(u.get('minutes') or 60)
+    wk = int(sch['meta'].get('weekly_min') or 60)
     for u in sch['units']:
+        if a.term and int(u['term']) != a.term: continue
+        if a.upto_week and start[(int(u['term']), u['code'])] >= wk * a.upto_week: continue
         f = os.path.join(a.out, G.slug(u['code']) + '.json')
         pub = os.path.join(a.repo, 'data', 'lessons', a.scheme, G.slug(u['code']) + '.json')
         if os.path.exists(f) or os.path.exists(pub): continue
         todo.append((u, f))
-    print('%s: %d / %d அலகுகள் மீதி' % (a.scheme, len(todo), len(sch['units'])))
+    print('%s: %d அலகுகள் இம்முறை%s' % (a.scheme, len(todo), (' (தவணை %d, வாரம் %d வரை)' % (a.term, a.upto_week)) if a.upto_week else ''))
     if not todo: return 0
     if a.dry: print(prompt(sch['meta'], todo[0][0], raw.get(todo[0][0]['code'], ''), todo[0][0]['minutes'])); return 0
     ai = None
     if not a.mock:
         key = G.key_of(a)
         ai = G.Gemini(key, [a.model] if a.model else G.pick_models(key), a.rpm)
-    made = 0
-    for u, f in todo:
-        if a.limit and made >= a.limit: break
+    st = {'made': 0, 'quota': False}
+    lock = threading.Lock()
+
+    def one(u, f):
+        with lock:
+            if st['quota'] or (a.limit and st['made'] >= a.limit): return
         minutes = int(u.get('minutes') or 60)
         p = prompt(sch['meta'], u, raw.get(u['code'], ''), minutes)
         best, why = None, []
@@ -151,10 +164,13 @@ def main():
                 if ls and (best is None or len(why) < best[2]): best = (ls, mdl, len(why), list(why))
                 if ls and not why: break
             except G.QuotaDay as e:
-                print('நாளைய வரம்பு: %s – நாளை தொடரும்.' % e); return 3
+                with lock:
+                    if not st['quota']: print('இன்றைய வரம்பு: %s – நாளை தொடரும்.' % str(e)[:120])
+                    st['quota'] = True
+                G.STOP.set(); return
             except (ValueError, KeyError, RuntimeError) as e:
                 why = ['JSON / பதில் பிழை: %s' % str(e)[:120]]
-        if not best: print('  ✗ %s %s: %s' % (a.scheme, u['code'], '; '.join(why))); continue
+        if not best: print('  ✗ %s %s: %s' % (a.scheme, u['code'], '; '.join(why)), flush=True); return
         ls, mdl, _n, w = best
         for L in ls:
             L.update({'unit': u['code'], 'unit_name': u['title'], 'term': u['term']})
@@ -162,9 +178,15 @@ def main():
         G.save_json(f, {'meta': {'format': 'primary-guide', 'subject': sch['meta']['subject'], 'grade': '01', 'year': sch['meta'].get('year', '2027'),
                                  'medium': 'தமிழ்', 'unit': u['code'], 'source': sch['meta'].get('source', '') + ' · ' + u.get('pages', ''), 'model': mdl},
                         'lessons': ls})
-        made += 1
-        print('  ✓ %s %s – %d செயற்பாடுகள், %d படங்கள்%s' % (a.scheme, u['code'], len(ls), sum(1 for L in ls for s in L['steps'] if s.get('fig')), (' · ' + '; '.join(w)) if w else ''))
-    return 0
+        with lock: st['made'] += 1
+        print('  ✓ %s %s – %d செயற்பாடுகள், %d படங்கள்%s' % (a.scheme, u['code'], len(ls), sum(1 for L in ls for s in L['steps'] if s.get('fig')), (' · ' + '; '.join(w)) if w else ''), flush=True)
+
+    with ThreadPoolExecutor(max_workers=max(1, a.workers)) as ex:
+        for fu in [ex.submit(one, u, f) for u, f in todo]:
+            try: fu.result()
+            except Exception as e: print('  ✗ ஒரு அலகு தவிர்க்கப்பட்டது (%s) – அடுத்த ஓட்டத்தில் மீள' % str(e)[:120], flush=True)
+    print('%s: இம்முறை %d புதியவை' % (a.scheme, st['made']))
+    return 3 if st['quota'] else 0
 
 
 if __name__ == '__main__':

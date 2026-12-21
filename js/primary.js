@@ -232,7 +232,7 @@ var GPP = (function () {
     });
     function guideHtml(L) {
       var chips = function (t, arr) { return arr && arr.length ? '<p><b>' + t + ':</b> ' + arr.map(esc).join(' · ') + '</p>' : ''; };
-      return '<div class="p1guide"><h4>✏ ' + esc(L.title) + ' <small>(' + (L.min || '') + ' நிமி)</small></h4>' + (L.goal ? '<p>' + esc(L.goal) + '</p>' : '') +
+      return '<div class="p1guide"><h4>✏ ' + esc(L.title) + ' <small>(' + (L.min || '') + ' நிமி)</small>' + (window.GPSlides ? ' <button class="ib no-print p1sl" data-sl="' + esc(L.act || L.title || '') + '">📽 ஸ்லைடு</button>' : '') + '</h4>' + (L.goal ? '<p>' + esc(L.goal) + '</p>' : '') +
         chips('🧰 முன்னாயத்தம்', L.prep) + chips('📦 வளங்கள்', L.res) + chips('🔤 சொற்கள்', L.vocab) +
         '<table class="p1tab p1steps"><thead><tr><th>படி / நேரம்</th><th>ஆசிரியர்</th><th>மாணவர்</th><th>படம்</th></tr></thead><tbody>' +
         (L.steps || []).map(function (x) {
@@ -256,6 +256,9 @@ var GPP = (function () {
         '<p class="muted small">' + esc(sch.meta.source) + '. செயற்பாடுகள் கட்டாயமல்ல – வகுப்புக்கேற்ப மாற்றலாம்.</p>' +
         '<div class="p1raw">' + esc(part).replace(/\[பக். (\d+)\]/g, '<span class="p1pg">பக். $1</span>') + '</div></details></td></tr></tbody></table></div>';
       env.wireBar(); env.wirePrint();
+      Array.prototype.forEach.call(document.querySelectorAll('.p1sl'), function (btn, k) {
+        btn.onclick = function () { GPSlides.open({ toast: env.toast }, Object.assign({ format: 'primary-guide' }, g.meta || {}, { subject: SUBJ[s].n }), GL[k], {}); };
+      });
     }
   }
 

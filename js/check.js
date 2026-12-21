@@ -50,7 +50,7 @@ var GPCheck = (function () {
       var ws = (L.att || []).filter(function (a) { return a.type === 'ws'; })[0];
       if (!ws) w.push('பயிற்சித் தாள் இல்லை'); else if (!(ws.key || []).length) w.push('விடைக் குறிப்பு இல்லை');
       var figs = 0; JSON.stringify(L, function (k, v) { if (k === 'fig' && v) { figs++; if (v.type === 'diagram' && v.template === 'circuit' && (v.params && (v.params.items || []).indexOf('voltmeter') >= 0)) w.push('வோல்ற்றுமானி தொடர் சுற்றில் (தானாகத் திருத்தப்படும்)'); } return v; });
-      if (figs > 3) w.push('படங்கள் ' + figs + ' (அதிகபட்சம் 3)');
+      if (figs > 6) w.push('படங்கள் ' + figs + ' (அதிகபட்சம் 6)'); else if (figs < 2) w.push('படங்கள் ' + figs + ' (குறைந்தது 3 வேண்டும்)');
       return { n: L.n, topic: L.topic_short || L.topic || '', warn: w };
     });
   }
