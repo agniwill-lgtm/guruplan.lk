@@ -350,5 +350,25 @@
  "geo-tectonic-plates": {
   "src": "data/images/geo-tectonic-plates.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "g1-animal-race-on-table": {
+  "src": "data/images/g1-animal-race-on-table.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-announcement-details-chart": {
+  "src": "data/images/g1-announcement-details-chart.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-ant-story-telling": {
+  "src": "data/images/g1-ant-story-telling.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-arranging-cutout-shapes": {
+  "src": "data/images/g1-arranging-cutout-shapes.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-art-exhibition-scene": {
+  "src": "data/images/g1-art-exhibition-scene.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
