@@ -127,7 +127,8 @@ var GPHelp = (function () {
     var L = T[window.GPI18N ? GPI18N.lang() : 'ta'] || T.ta;
     var h = '<div class="help noi18n"><p class="help-intro">' + L.intro + '</p>' + L.sec.map(function (s, i) {
       return '<details class="help-sec"' + (i === 0 ? ' open' : '') + '><summary>' + s[0] + '</summary><ol>' + s[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol></details>';
-    }).join('') + '<p class="small muted">' + L.contact + '</p></div>';
+    }).join('') + '<a class="riesbox" href="https://edureformfact.moe.gov.lk/" target="_blank" rel="noopener"><span>🏛</span><div><b>சீர்திருத்தச் செய்தி உண்மையா?</b><small>கல்வி அமைச்சின் RIES தளத்தில் சரிபாருங்கள் – உறுதிப்படுத்தப்பட்ட பதிவுகளும் வினா அனுப்பும் வசதியும் · Is this reform news true? Check the Ministry\'s RIES portal</small></div></a>' +
+      '<p class="small muted">' + L.contact + '</p></div>';
     env.app.innerHTML = env.bar(L.title) + '<div class="help"><a href="#" class="bigbtn gem tourbtn" data-tour>' + (L.tour || '🧭 வழிகாட்டல் சுற்றுலா – படிப்படியாகக் காட்டு') + '</a></div>' + h;
     env.wireBar();
   }

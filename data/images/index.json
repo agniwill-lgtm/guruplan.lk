@@ -370,5 +370,485 @@
  "g1-art-exhibition-scene": {
   "src": "data/images/g1-art-exhibition-scene.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "g1-artificial-sound-objects": {
+  "src": "data/images/g1-artificial-sound-objects.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-balloon-color-game": {
+  "src": "data/images/g1-balloon-color-game.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-balls-large-and-small": {
+  "src": "data/images/g1-balls-large-and-small.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-banana-stem-flower-vase": {
+  "src": "data/images/g1-banana-stem-flower-vase.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-beads-threading-pattern": {
+  "src": "data/images/g1-beads-threading-pattern.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-birds-flying-different-direction": {
+  "src": "data/images/g1-birds-flying-different-direction.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-board-grid-number-one-arrow": {
+  "src": "data/images/g1-board-grid-number-one-arrow.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-books-aligned-one-misplaced": {
+  "src": "data/images/g1-books-aligned-one-misplaced.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-books-on-desks": {
+  "src": "data/images/g1-books-on-desks.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-boy-with-tin-drum": {
+  "src": "data/images/g1-boy-with-tin-drum.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-brushing-demo": {
+  "src": "data/images/g1-brushing-demo.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-butterfly-dots-on-board": {
+  "src": "data/images/g1-butterfly-dots-on-board.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-cards-with-pebbles-matching": {
+  "src": "data/images/g1-cards-with-pebbles-matching.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-cats-one-with-hat": {
+  "src": "data/images/g1-cats-one-with-hat.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-chalkboard-size-comparison": {
+  "src": "data/images/g1-chalkboard-size-comparison.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-molding-clay-ball": {
+  "src": "data/images/g1-child-molding-clay-ball.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-narrating-event": {
+  "src": "data/images/g1-child-narrating-event.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-praying-hands-raised": {
+  "src": "data/images/g1-child-praying-hands-raised.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-putting-paper-in-bin": {
+  "src": "data/images/g1-child-putting-paper-in-bin.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-reading-aloud-in-front-of-class": {
+  "src": "data/images/g1-child-reading-aloud-in-front-of-class.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-repeating-command": {
+  "src": "data/images/g1-child-repeating-command.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-showing-pencil-and-eraser": {
+  "src": "data/images/g1-child-showing-pencil-and-eraser.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-telling-story": {
+  "src": "data/images/g1-child-telling-story.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-tracing-letter-in-sand": {
+  "src": "data/images/g1-child-tracing-letter-in-sand.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-waking-up-raising-hands-dua": {
+  "src": "data/images/g1-child-waking-up-raising-hands-dua.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-watering-plant": {
+  "src": "data/images/g1-child-watering-plant.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-child-worshipping-elders-with-betel-leaves": {
+  "src": "data/images/g1-child-worshipping-elders-with-betel-leaves.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-children-acting-ant": {
+  "src": "data/images/g1-children-acting-ant.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-children-arranging-bottles": {
+  "src": "data/images/g1-children-arranging-bottles.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-children-arranging-letter-cards-word": {
+  "src": "data/images/g1-children-arranging-letter-cards-word.svg",
+  "ai": "gemini-3.6-flash"
+ },
+ "g1-children-circle-passing-stick-mage-nama": {
+  "src": "data/images/g1-children-circle-passing-stick-mage-nama.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-circle-sharing-feelings": {
+  "src": "data/images/g1-children-circle-sharing-feelings.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-circle-stick-throwing-game": {
+  "src": "data/images/g1-children-circle-stick-throwing-game.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-clapping-and-singing-together": {
+  "src": "data/images/g1-children-clapping-and-singing-together.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-clapping-listening-game": {
+  "src": "data/images/g1-children-clapping-listening-game.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-cleaning-arranging-classroom": {
+  "src": "data/images/g1-children-cleaning-arranging-classroom.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-collecting-leaves-stones": {
+  "src": "data/images/g1-children-collecting-leaves-stones.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-dancing-with-schoolbags": {
+  "src": "data/images/g1-children-dancing-with-schoolbags.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-drawing-story-scene": {
+  "src": "data/images/g1-children-drawing-story-scene.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-dusting-tables": {
+  "src": "data/images/g1-children-dusting-tables.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-facing-directions": {
+  "src": "data/images/g1-children-facing-directions.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-family-role-play": {
+  "src": "data/images/g1-children-family-role-play.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-focus-balancing-exercise": {
+  "src": "data/images/g1-children-focus-balancing-exercise.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-folk-dancing-in-circle": {
+  "src": "data/images/g1-children-folk-dancing-in-circle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-fruit-masks-roleplay": {
+  "src": "data/images/g1-children-fruit-masks-roleplay.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-greeting-in-pairs": {
+  "src": "data/images/g1-children-greeting-in-pairs.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-holding-hands-pair": {
+  "src": "data/images/g1-children-holding-hands-pair.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-holding-sri-lanka-flag": {
+  "src": "data/images/g1-children-holding-sri-lanka-flag.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-holding-virtue-cards": {
+  "src": "data/images/g1-children-holding-virtue-cards.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-in-clean-cultural-attire": {
+  "src": "data/images/g1-children-in-clean-cultural-attire.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-jumping": {
+  "src": "data/images/g1-children-jumping.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-making-aval-sweet-balls": {
+  "src": "data/images/g1-children-making-aval-sweet-balls.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-making-clay-paddy-field": {
+  "src": "data/images/g1-children-making-clay-paddy-field.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-miming-animals": {
+  "src": "data/images/g1-children-miming-animals.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-observing-nature-garden": {
+  "src": "data/images/g1-children-observing-nature-garden.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-picking-bits-of-paper": {
+  "src": "data/images/g1-children-picking-bits-of-paper.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-picking-counters-circle": {
+  "src": "data/images/g1-children-picking-counters-circle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-picking-items": {
+  "src": "data/images/g1-children-picking-items.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-playing-telephone-game": {
+  "src": "data/images/g1-children-playing-telephone-game.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-pretending-sleeping-waking-dua": {
+  "src": "data/images/g1-children-pretending-sleeping-waking-dua.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-raising-dhikr-cards-with-expressions": {
+  "src": "data/images/g1-children-raising-dhikr-cards-with-expressions.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-reciting-hadith-together": {
+  "src": "data/images/g1-children-reciting-hadith-together.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-role-tags": {
+  "src": "data/images/g1-children-role-tags.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-running-to-colored-cards-outdoors": {
+  "src": "data/images/g1-children-running-to-colored-cards-outdoors.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sharing-pet-stories": {
+  "src": "data/images/g1-children-sharing-pet-stories.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sharing-shapes-art": {
+  "src": "data/images/g1-children-sharing-shapes-art.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-showing-water-bottles": {
+  "src": "data/images/g1-children-showing-water-bottles.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-singing-circle": {
+  "src": "data/images/g1-children-singing-circle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-singing-kai-veesamma": {
+  "src": "data/images/g1-children-singing-kai-veesamma.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-singing-with-clapping": {
+  "src": "data/images/g1-children-singing-with-clapping.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-singing-with-teacher": {
+  "src": "data/images/g1-children-singing-with-teacher.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sitting-in-circle": {
+  "src": "data/images/g1-children-sitting-in-circle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sitting-neatly": {
+  "src": "data/images/g1-children-sitting-neatly.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sitting-quietly-breathing": {
+  "src": "data/images/g1-children-sitting-quietly-breathing.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-sitting-quietly-peaceful": {
+  "src": "data/images/g1-children-sitting-quietly-peaceful.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-spotting-lines-classroom": {
+  "src": "data/images/g1-children-spotting-lines-classroom.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-standing-hands-behind-barefoot": {
+  "src": "data/images/g1-children-standing-hands-behind-barefoot.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-tracing-air": {
+  "src": "data/images/g1-children-tracing-air.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-under-tree": {
+  "src": "data/images/g1-children-under-tree.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-visiting-mosque": {
+  "src": "data/images/g1-children-visiting-mosque.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-walking-mindfully-on-grass": {
+  "src": "data/images/g1-children-walking-mindfully-on-grass.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-wearing-flower-headbands": {
+  "src": "data/images/g1-children-wearing-flower-headbands.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-children-whispering-message": {
+  "src": "data/images/g1-children-whispering-message.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-circle-ball-pass-asking-name": {
+  "src": "data/images/g1-circle-ball-pass-asking-name.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-circles-on-line-one-below": {
+  "src": "data/images/g1-circles-on-line-one-below.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-classroom-furniture-items": {
+  "src": "data/images/g1-classroom-furniture-items.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-clay-balls-big-small-making": {
+  "src": "data/images/g1-clay-balls-big-small-making.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-clay-models-display": {
+  "src": "data/images/g1-clay-models-display.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-clay-play-equipment-model": {
+  "src": "data/images/g1-clay-play-equipment-model.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-clay-pot-milk-boiling-ritual": {
+  "src": "data/images/g1-clay-pot-milk-boiling-ritual.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-clean-vs-messy-classroom": {
+  "src": "data/images/g1-clean-vs-messy-classroom.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-cleaning-classroom-after-celebration": {
+  "src": "data/images/g1-cleaning-classroom-after-celebration.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-cleaning-dining-table": {
+  "src": "data/images/g1-cleaning-dining-table.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-cleaning-garden": {
+  "src": "data/images/g1-cleaning-garden.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-coconut-shell-experiment": {
+  "src": "data/images/g1-coconut-shell-experiment.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-collage-art": {
+  "src": "data/images/g1-collage-art.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-collage-gallery-walk": {
+  "src": "data/images/g1-collage-gallery-walk.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-collecting-leaves": {
+  "src": "data/images/g1-collecting-leaves.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-collecting-nature-items": {
+  "src": "data/images/g1-collecting-nature-items.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-comb-hiding-game": {
+  "src": "data/images/g1-comb-hiding-game.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-comparing-two-classrooms": {
+  "src": "data/images/g1-comparing-two-classrooms.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-connecting-with-sticks": {
+  "src": "data/images/g1-connecting-with-sticks.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-correct-pencil-grip": {
+  "src": "data/images/g1-correct-pencil-grip.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-counting-rod": {
+  "src": "data/images/g1-counting-rod.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-different-objects-book-pencil": {
+  "src": "data/images/g1-different-objects-book-pencil.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-displaying-drawings-on-board": {
+  "src": "data/images/g1-displaying-drawings-on-board.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-displaying-scratch-art": {
+  "src": "data/images/g1-displaying-scratch-art.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-drawing-simple-line-pictures": {
+  "src": "data/images/g1-drawing-simple-line-pictures.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-eco-decorations-raw-materials": {
+  "src": "data/images/g1-eco-decorations-raw-materials.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-equal-sets": {
+  "src": "data/images/g1-equal-sets.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-etching-base-preparation": {
+  "src": "data/images/g1-etching-base-preparation.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-exercise-books-extra-sticker": {
+  "src": "data/images/g1-exercise-books-extra-sticker.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-family-members-counting": {
+  "src": "data/images/g1-family-members-counting.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-family-race": {
+  "src": "data/images/g1-family-race.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-family-wall-chart": {
+  "src": "data/images/g1-family-wall-chart.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-fancy-dress-parade-waving-goodbye": {
+  "src": "data/images/g1-fancy-dress-parade-waving-goodbye.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-farmer-working-in-paddy-field": {
+  "src": "data/images/g1-farmer-working-in-paddy-field.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-finger-family-puppets": {
+  "src": "data/images/g1-finger-family-puppets.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-fingers-counting-one-to-five": {
+  "src": "data/images/g1-fingers-counting-one-to-five.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "g1-flannel-board-picture-and-number": {
+  "src": "data/images/g1-flannel-board-picture-and-number.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }

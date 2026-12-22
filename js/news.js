@@ -7,6 +7,7 @@ var GPNews = (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function get(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function ext(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 
   /* ---------- tools the teacher has switched on (st.tools) ---------- */
@@ -69,7 +70,7 @@ var GPNews = (function () {
       var el = document.createElement('div'); el.id = 'newsCard'; el.className = 'newscard';
       var tool = x.tool && !on(st, x.tool) && x.tool !== 'p1';
       el.innerHTML = '<span class="nc-i">' + esc(x.i || '🆕') + '</span><div class="nc-b"><b>புதிது: ' + esc(x.t) + '</b><small>' + esc(x.s) + '</small><div class="nc-btns">' +
-        (tool ? '<button class="nc-add">➕ சேர்</button>' : '') + (x.go ? '<a class="nc-go" href="' + esc(x.go) + '">பார்க்க →</a>' : '') + '<button class="nc-ok">சரி</button></div></div>';
+        (tool ? '<button class="nc-add">➕ சேர்</button>' : '') + (x.go ? '<a class="nc-go" href="' + esc(x.go) + '"' + ext(x.go) + '>பார்க்க →</a>' : '') + '<button class="nc-ok">சரி</button></div></div>';
       document.body.appendChild(el);
       function close() { markSeen([x.id]); el.remove(); var b2 = document.querySelector('.bell'); if (b2) b2.outerHTML = bell(st); }
       el.querySelector('.nc-ok').onclick = close;
@@ -87,7 +88,7 @@ var GPNews = (function () {
       var list = (items || []).filter(function (x) { return relevant(st, x); });
       document.getElementById('nlist').innerHTML = (list.length ? list.map(function (x) {
         return '<section class="nitem' + (u.indexOf(x.id) >= 0 ? ' new' : '') + '"><span class="nc-i">' + esc(x.i || '🆕') + '</span><div><b>' + esc(x.t) + '</b>' + (u.indexOf(x.id) >= 0 ? ' <span class="tag ok">புதிது</span>' : '') +
-          '<p class="small">' + esc(x.s) + '</p><p class="small muted">' + esc(x.d) + (x.go ? ' · <a href="' + esc(x.go) + '">பார்க்க →</a>' : '') + '</p></div></section>';
+          '<p class="small">' + esc(x.s) + '</p><p class="small muted">' + esc(x.d) + (x.go ? ' · <a href="' + esc(x.go) + '"' + ext(x.go) + '>பார்க்க →</a>' : '') + '</p></div></section>';
       }).join('') : '<p class="muted">இன்னும் எதுவுமில்லை.</p>') + askBox();
       markSeen(u);
     });
