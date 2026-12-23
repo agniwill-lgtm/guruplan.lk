@@ -154,6 +154,7 @@
       (GPP.isOn(st) ? (function () {   // Grade 1–2 class teacher (reform): their own tiles
         var t1 = GPTerm.iso(new Date()), tn = (function () { for (var k = 0; k < 3; k++) if (GPTerm.ranges(st.terms[k]).some(function (r) { return t1 <= GPTerm.iso(r[1]); })) return k + 1; return 1; })();
         return '<p class="tgh">🧒 வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
+          '<a class="tile t1 p1main" href="#/p1/lps"><span class="ti">📘</span><b>பாடக்குறிப்புகள்</b><small>ஒவ்வொரு பாடவேளைக்கும் · அச்சு / PDF</small></a>' +
           '<a class="tile t5" href="#/p1/tt"><span class="ti">🗓</span><b>நேரசூசி</b><small>அமைச்சின் மாதிரி · அச்சு</small></a>' +
           '<a class="tile t3" href="#/p1/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>அலகுகள் · மணிகள்</small></a>' +
           '<a class="tile t6" href="#/p1/bulk/' + tn + '"><span class="ti">📦</span><b>தவணை முழுவதும்</b><small>எல்லா நாட்களும் · PDF</small></a>' +
@@ -356,8 +357,18 @@
     var c = (st.classes || [])[ci];
     if (!c) { location.hash = '#/term'; return; }
     app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), '<a class="ib" href="#/bundle/term/' + ci + '/' + ti + '" title="இத் தவணையின் எல்லாப் பாடக்குறிப்புகளும் ஒரே PDF">📦 பாடக்குறிப்புகள்</a>' + printBtns()) + '<main id="doc" class="doc a3doc"></main>';
+    var LMc = null;
+    function lessonMap() { // lvl#n → lesson, for this class's grade + subject (the teacher's own first)
+      if (LMc) return Promise.resolve(LMc);
+      return allLessons().then(function (all) {
+        var m = {}, nk = function (v) { return String(v || '').replace(/\s+/g, ''); };
+        all.forEach(function (x) { if (+x.meta.grade !== +c.grade || x.meta.subject !== c.subject || !x.L) return; var k = nk(x.L.lvl) + '#' + x.L.n; if (!m[k]) m[k] = x.L; });
+        return (LMc = function (lvl, n) { return m[nk(lvl) + '#' + n] || null; });
+      }).catch(function () { return (LMc = function () { return null; }); });
+    }
     function draw() {
-      return schemeFor(c).then(function (sc) {
+      return Promise.all([schemeFor(c), lessonMap()]).then(function (rr) {
+        var sc = rr[0], LM = rr[1];
         var e = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
         var box = '';
         if (!sc) box = '<section class="pk aibox no-print"><h3><span class="pkno">✨</span>இப் பாடத்துக்குத் தவணைத் திட்டப் பொதி இன்னும் இல்லை</h3>' +
@@ -365,7 +376,8 @@
           (GPAI.hasKey() ? '<button class="bigbtn gem" id="aiSch">✨ தவணைத் திட்டத்தை உருவாக்கு</button>' : GPAI.keyCard('tk') + '<button class="bigbtn gem" id="aiSch" style="margin-top:.6rem">✨ தவணைத் திட்டத்தை உருவாக்கு</button>') +
           '<p class="small" id="aiSchMsg"></p></section>';
         else if (e && e.custom) box = '<p class="small muted no-print" style="margin:.3rem 0">✨ AI உருவாக்கிய பாடத்திட்டம் (' + esc((sc.meta || {}).made || '') + ') – ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க. <a href="#" id="aiSchDel">🔄 நீக்கி மீள உருவாக்கு</a></p>';
-        $('#doc').innerHTML = box + TM.plan(st, c, sc, +ti, !st.color);
+        $('#doc').innerHTML = box + TM.plan(st, c, sc, +ti, !st.color, LM);
+        typeset($('#doc'));
         GPAI.wireKeyCard('tk');
         var b = $('#aiSch'), m = $('#aiSchMsg');
         if (b) b.onclick = function () {
@@ -524,6 +536,9 @@
     if (!s.running && s.done && $('#tcard') && (location.hash === '' || location.hash === '#/' || location.hash === '#')) { st = TM.load(); if (!GPP.isOn(st)) GPTT.homeCard(ttEnv(), $('#tcard')); }
   });
   window.GPApp = { svgPng: svgPng, tex2plain: tex2plain, math: function (el) { return typeset(el); } };
+  /* ?review=1 : opened inside the admin proof-check panel – show the lesson itself; no setup, tour, news or background work */
+  var REVIEW = /[?&]review=1/.test(location.search);
+  if (REVIEW) document.documentElement.classList.add('review');
   function ttEnv() { return { app: app, st: st, lib: lib, addData: addData, bar: bar, wireBar: wireBar, toast: toast, schemeFor: schemeFor, allLessons: allLessons, pageSize: pageSize, typeset: typeset, wirePrint: wirePrint }; }
 
   /* ---------- router ---------- */
@@ -534,7 +549,7 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
-    if (window.GPStore && !GPStore.ok && !window.__gpNsSeen && p[0] !== 'help') {   // saving blocked: say so once, before the questions
+    if (!REVIEW && window.GPStore && !GPStore.ok && !window.__gpNsSeen && p[0] !== 'help') {   // saving blocked: say so once, before the questions
       window.__gpNsSeen = true; pageSize('A4');
       app.innerHTML = GPStore.help() + '<p style="text-align:center"><a class="btn" href="#/start">இப்போதைக்குத் தொடர்க →</a></p>';
       return;
@@ -544,7 +559,7 @@
       if (P1) { location.replace(P1); return; }
     }
     if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
-    if (p[0] === 'start' || p[0] === 'ct' || (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
+    if (!REVIEW && (p[0] === 'start' || p[0] === 'ct') || !REVIEW && (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
       pageSize('A4');
       return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } }, p[0] === 'ct' ? { from: 'grade' } : null);
     }
@@ -580,6 +595,6 @@
   });
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
   GPNews.watchUpdate();
-  setTimeout(function () { st = TM.load(); GPTT.prefill(ttEnv()); }, 6000);   // ✨ next school days, quietly, with the teacher's own key
+  if (!REVIEW) setTimeout(function () { st = TM.load(); GPTT.prefill(ttEnv()); }, 6000);   // ✨ next school days, quietly, with the teacher's own key
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { st = TM.load(); GPTT.prefill(ttEnv()); } });
 })();

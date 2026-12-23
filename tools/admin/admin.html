@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 "Noto Sans Tamil", "Nirmala UI", system-ui, sans-serif; color: #14213d; background: #eef1f6; }
+  header { background: #14213d; color: #fff; padding: .55rem .9rem; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
+  header b { font-size: 1.05rem; }
+  header small { opacity: .8; }
+  #wrap { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 48px); }
+  #side { overflow: auto; background: #fff; border-right: 1px solid #d8dee8; padding: .6rem; }
+  #main { display: flex; flex-direction: column; min-width: 0; }
+  #frame { flex: 1; border: 0; width: 100%; background: #fff; }
+  select, input, textarea, button { font: inherit; }
+  .f { display: flex; gap: .4rem; margin-bottom: .5rem; flex-wrap: wrap; }
+  .f select { flex: 1; min-width: 0; padding: .35rem; border: 1px solid #cfd6e2; border-radius: 8px; }
+  .item { display: flex; gap: .5rem; align-items: center; padding: .4rem .5rem; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .item:hover { background: #f3f6fb; }
+  .item.on { border-color: #2f6fd6; background: #eef4ff; }
+  .item i { font-style: normal; width: 1.4em; text-align: center; }
+  .item small { color: #666; display: block; }
+  .prog { font-size: .85rem; color: #444; margin: .3rem 0 .6rem; }
+  .prog b { color: #1f8a4c; }
+  #bar { display: flex; gap: .5rem; align-items: flex-start; padding: .5rem .7rem; background: #fff; border-top: 1px solid #d8dee8; flex-wrap: wrap; }
+  #bar textarea { flex: 1; min-width: 200px; height: 2.6rem; border: 1px solid #cfd6e2; border-radius: 8px; padding: .35rem .5rem; }
+  .b { border: 0; border-radius: 9px; padding: .55rem .9rem; cursor: pointer; color: #fff; font-weight: 600; }
+  .ok { background: #1f8a4c; } .fix { background: #d63a2f; } .nx { background: #5a6478; }
+  #msg { padding: 2rem; max-width: 560px; margin: 3rem auto; background: #fff; border-radius: 14px; }
+  .tag { font-size: .75rem; border-radius: 6px; padding: .05rem .35rem; background: #eef1f6; }
+  @media (max-width: 760px) { #wrap { grid-template-columns: 1fr; grid-template-rows: 38vh 1fr; } #side { border-right: 0; border-bottom: 1px solid #d8dee8; } }
+</style>
+</head>
+<body>
+<header><b>✔ GuruPlan – பாடக்குறிப்புச் சரிபார்ப்பு</b><small id="who">உள்நுழைவைச் சரிபார்க்கிறது…</small></header>
+<div id="wrap" hidden>
+  <div id="side">
+    <div class="f"><select id="fg"></select><select id="fs"></select></div>
+    <div class="f"><select id="fv"><option value="">எல்லாம்</option><option value="todo">சரிபார்க்காதவை</option><option value="fix">✗ திருத்த வேண்டியவை</option><option value="ok">✓ சரியானவை</option></select></div>
+    <div class="prog" id="prog"></div>
+    <div id="list"></div>
+  </div>
+  <div id="main">
+    <iframe id="frame" title="பாடக்குறிப்பு"></iframe>
+    <div id="bar">
+      <textarea id="note" placeholder="குறிப்பு: என்ன பிழை? (எ.கா. «படிமுறை 2 இல் நேரம் தவறு», «படம் பொருந்தவில்லை», «ஆ.வ. உடன் பொருந்தவில்லை»)"></textarea>
+      <button class="b ok" id="bOk">✓ சரி</button>
+      <button class="b fix" id="bFix">✗ திருத்து</button>
+      <button class="b nx" id="bNext">அடுத்தது →</button>
+    </div>
+  </div>
+</div>
+<div id="msg" hidden></div>
+<script>
+var S = { site: '', reviews: {}, items: [], cur: -1 };
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function fail(h) { $('wrap').hidden = true; var m = $('msg'); m.hidden = false; m.innerHTML = h; }
+
+google.script.run.withSuccessHandler(function (w) {
+  $('who').textContent = w.email ? '👤 ' + w.email : '';
+  if (!w.ok) return fail('<h2>🔒 அனுமதி இல்லை</h2><p>இந்தக் கணக்கு (<b>' + esc(w.email || 'தெரியவில்லை') + '</b>) சரிபார்ப்பாளர் பட்டியலில் இல்லை.</p><p class="small">நிர்வாகி «GuruPlan_review» Google Sheet ஐ உங்கள் Gmail உடன் (Editor) பகிர்ந்த பின் இப்பக்கத்தை மீளத் திறக்கவும்.</p>');
+  S.site = w.site; S.reviews = w.reviews || {};
+  load();
+}).withFailureHandler(function (e) { fail('<h2>பிழை</h2><p>' + esc(e.message || e) + '</p>'); }).whoami();
+
+function getJSON(p) { return fetch(S.site + p + (p.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }); }
+
+/* items: secondary library lessons (one per period) + Grade 1 activity guides */
+function load() {
+  getJSON('data/library.json').then(function (lib) {
+    var items = [];
+    (lib.lessons || []).forEach(function (e) {
+      if (!e.grade || e.variant) return;
+      (e.n || [0]).forEach(function (n, i) {
+        items.push({ kind: 'lp', grade: +e.grade, subject: e.subject, level: e.lvl || '', period: n || i + 1, file: e.file, key: 'lib:' + e.file + '~' + i, title: e.title || e.lvl });
+      });
+    });
+    var G1N = { tam: 'தமிழ்', mat: 'கணிதம்', era: 'அன்றாட வாழ்வின் சுற்றாடல் சார் செயற்பாடுகள்', isl: 'இஸ்லாம்', aes: 'அழகியல்', eng: 'ஆங்கிலம்', sin: 'இரண்டாம் தேசிய மொழி' };
+    var g1 = Object.keys(G1N).map(function (k) { return { id: 'g01-' + k, file: 'data/schemes/g01-' + k + '.json', subject: G1N[k] }; });   // Grade 1 schemes are not in library.json
+    return Promise.all(g1.map(function (s) { return getJSON(s.file).catch(function () { return null; }).then(function (sc) { return [s, sc]; }); })).then(function (rs) {
+      var SUB = { tam: 'tam', mat: 'mat', era: 'era', isl: 'rel', aes: 'aes', eng: 'eng', sin: 'sin' };
+      rs.forEach(function (x) {
+        var s = x[0], sc = x[1]; if (!sc) return;
+        var code = s.id.replace('g01-', ''), sub = SUB[code] || code;
+        (sc.units || []).filter(function (u) { return u.term === 1; }).forEach(function (u) {
+          (u.acts || []).forEach(function (a, i) {
+            items.push({ kind: 'p1', grade: 1, subject: s.subject, level: u.code, period: i + 1, file: 'data/lessons/' + s.id + '/' + String(u.code).replace(/[^0-9A-Za-z.]+/g, '-') + '.json', route: '#/p1/act/' + sub + '/' + encodeURIComponent(u.code) + '/' + i, title: (a.code ? a.code + ' ' : '') + (a.t || u.title || '') });
+          });
+        });
+      });
+      S.items = items; filters(); draw();
+    });
+  }).catch(function (e) { fail('<h2>நூலகத்தை ஏற்ற முடியவில்லை</h2><p>' + esc(e.message) + '</p>'); });
+}
+function rv(it) { return S.reviews[it.file + '~' + it.period]; }
+function filters() {
+  var gs = {}; S.items.forEach(function (it) { gs[it.grade] = 1; });
+  $('fg').innerHTML = Object.keys(gs).sort(function (a, b) { return a - b; }).map(function (g) { return '<option value="' + g + '">தரம் ' + g + '</option>'; }).join('');
+  $('fg').onchange = function () { subs(); draw(); }; $('fs').onchange = draw; $('fv').onchange = draw;
+  subs();
+}
+function subs() {
+  var g = +$('fg').value, ss = {}; S.items.forEach(function (it) { if (it.grade === g) ss[it.subject] = 1; });
+  $('fs').innerHTML = Object.keys(ss).sort().map(function (s) { return '<option>' + esc(s) + '</option>'; }).join('');
+}
+function shown() {
+  var g = +$('fg').value, s = $('fs').value, v = $('fv').value;
+  return S.items.filter(function (it) { if (it.grade !== g || it.subject !== s) return false; var r = rv(it); return !v || (v === 'todo' ? !r : r && r.v === v); });
+}
+function draw() {
+  var all = S.items.filter(function (it) { return it.grade === +$('fg').value && it.subject === $('fs').value; });
+  var ok = all.filter(function (it) { var r = rv(it); return r && r.v === 'ok'; }).length, fx = all.filter(function (it) { var r = rv(it); return r && r.v === 'fix'; }).length;
+  $('prog').innerHTML = all.length + ' · <b>✓ ' + ok + '</b> · <span style="color:#d63a2f">✗ ' + fx + '</span> · மீதம் ' + (all.length - ok - fx);
+  var list = shown();
+  $('list').innerHTML = list.map(function (it, k) {
+    var r = rv(it);
+    return '<div class="item" data-k="' + k + '"><i>' + (r ? (r.v === 'ok' ? '✓' : '✗') : '·') + '</i><div><b>' + esc(it.level) + ' · ' + (it.kind === 'p1' ? 'செயற்பாடு ' : 'பா.வே. ') + it.period + '</b><small>' + esc(it.title).slice(0, 70) + (r && r.note ? ' — ' + esc(r.note).slice(0, 40) : '') + '</small></div></div>';
+  }).join('') || '<p class="prog">இல்லை</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) { el.onclick = function () { open(+el.dataset.k); }; });
+  $('wrap').hidden = false;
+}
+function open(k) {
+  var list = shown(), it = list[k]; if (!it) return;
+  S.cur = k;
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) { el.classList.toggle('on', +el.dataset.k === k); });
+  $('frame').src = S.site + '?review=1' + (it.kind === 'p1' ? it.route : '#/lp/' + encodeURIComponent(it.key));
+  var r = rv(it); $('note').value = r && r.note ? r.note : '';
+}
+function save(v) {
+  var it = shown()[S.cur]; if (!it) return;
+  var note = $('note').value.trim();
+  if (v === 'fix' && !note) { $('note').focus(); $('note').placeholder = '✗ க்கு ஒரு வரி குறிப்பு வேண்டும் – என்ன திருத்த வேண்டும்?'; return; }
+  var r = { grade: it.grade, subject: it.subject, level: it.level, period: it.period, file: it.file, verdict: v, note: note };
+  google.script.run.withSuccessHandler(function (x) {
+    S.reviews[it.file + '~' + it.period] = { v: v, note: note, by: x.by };
+    var k = S.cur; draw(); open(Math.min(k + ($('fv').value === 'todo' ? 0 : 1), shown().length - 1));
+  }).withFailureHandler(function (e) { alert('சேமிக்க முடியவில்லை: ' + (e.message || e)); }).saveReview(r);
+}
+$('bOk').onclick = function () { save('ok'); };
+$('bFix').onclick = function () { save('fix'); };
+$('bNext').onclick = function () { open(S.cur + 1); };
+</script>
+</body>
+</html>

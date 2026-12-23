@@ -51,7 +51,7 @@ async def s_ai(b):
     """missing lesson → ✨ → stand-in Gemini answers with a real library lesson re-labelled → saved file → lesson page"""
     lib = json.load(open(REPO + '/data/lessons/g08-sci/1.1.json', encoding='utf-8'))
     st = dict(BASE, classes=[{"grade": "09", "div": "A", "subject": "சுகாதாரமும் உடற்கல்வியும்", "pmin": "auto", "tt": tt(1)}])
-    ctx, pg = await page(b, st, key=True, clock='2027-01-13T08:00:00')
+    ctx, pg = await page(b, st, key=True, clock='2027-01-05T08:00:00')
     calls = []
     async def gem(route):
         u = route.request.url

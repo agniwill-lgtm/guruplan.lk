@@ -8,6 +8,7 @@ For every persona: the home screen, every screen linked from it, and the persona
   WRONG  another grade's lessons shown (e.g. «தரம் 08» for a Grade 1 class teacher)
   EMPTY  a dead end: «வகுப்புகள் இல்லை» / «கிடைக்கவில்லை» on a screen this teacher was sent to
   JUNK   «undefined», «NaN», «[object Object]» in the text
+  WIDE   the page scrolls sideways on a phone (412 px)
   404    a data file the screen asked for and did not get (Grade 1 guides not yet made are listed once, not per screen)
 """
 import argparse, asyncio, json, re, sys
@@ -17,8 +18,8 @@ def tt(n): return {str(d): n for d in range(1, 6)}
 BASE = {"onboarded": True, "name": "சோதனை", "school": "அல்-ஹிலால் வித்தியாலயம்", "schoolType": "ta", "year": 2027, "terms": T27, "classes": []}
 PERSONAS = {
     'புதியவர்': (None, ['#/'], []),
-    'தரம் 1 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 1, "cls": "1 A", "rel": "isl", "eng": False}), ['#/p1/day/2027-01-13', '#/p1/tt', '#/p1/term', '#/p1/bulk/1', '#/p1/reg/tam/1', '#/p1/chk', '#/bulk'], ['01']),
-    'தரம் 2 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 2, "cls": "2 B", "rel": "isl", "eng": True}), ['#/p1/day/2027-01-13', '#/p1/tt', '#/p1/term'], ['02']),
+    'தரம் 1 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 1, "cls": "1 A", "rel": "isl", "eng": False}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/lps', '#/p1/bulk/1/lp', '#/p1/tt', '#/p1/term', '#/p1/bulk/1', '#/p1/reg/tam/1', '#/p1/chk', '#/bulk'], ['01']),
+    'தரம் 2 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 2, "cls": "2 B", "rel": "isl", "eng": True}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/tt', '#/p1/term'], ['02']),
     'தரம் 4 வகுப்பாசிரியர்': (dict(BASE, classes=[{"grade": "04", "div": "A", "subject": s, "pmin": "auto", "tt": tt(1), "ct": True} for s in ['தமிழ்', 'கணிதம்', 'சுற்றாடல் சார் செயற்பாடுகள்']]), ['#/today', '#/week/0', '#/term', '#/bulk'], ['04']),
     'தரம் 8 விஞ்ஞான ஆசிரியர்': (dict(BASE, classes=[{"grade": "08", "div": "A", "subject": "விஞ்ஞானம்", "pmin": "auto", "tt": tt(1)}]), ['#/today', '#/week/0', '#/term', '#/bulk', '#/bundle/term/0/0', '#/list/lp'], ['08']),
     'தரம் 11 கணித ஆசிரியர்': (dict(BASE, classes=[{"grade": "11", "div": "B", "subject": "கணிதம்", "pmin": "auto", "tt": {"1": 2, "2": 1, "3": 1, "4": 1, "5": 1}}]), ['#/today', '#/term', '#/bulk', '#/list/lp'], ['11']),
@@ -53,6 +54,8 @@ async def run(url):
                     if other and h not in ('#/plan', '#/settings', '#/start'): out.append('WRONG %s · %s · தரம் %s காட்டப்படுகிறது' % (name, h, ', '.join(other)))
                 if st and EMPTY.search(t): out.append('EMPTY %s · %s · «%s»' % (name, h, EMPTY.search(t).group(0)))
                 if JUNK.search(t): out.append('JUNK  %s · %s · «%s»' % (name, h, JUNK.search(t).group(0)))
+                sw = await pg.evaluate("document.documentElement.scrollWidth")
+                if sw > 420: out.append('WIDE  %s · %s · தொலைபேசியில் பக்கம் பக்கவாட்டில் நீள்கிறது (%dpx)' % (name, h, sw))
                 for u in bad:
                     if re.search(r'/data/(lessons|schemes)/g0\d-', u): missing.add(u.split('/data/')[1])
                     else: out.append('404   %s · %s · %s' % (name, h, u.split('/data/')[-1]))

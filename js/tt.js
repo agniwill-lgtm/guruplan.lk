@@ -63,7 +63,7 @@ var GPTT = (function () {
       A.all.forEach(function (s) {
         if (TM.iso(s.date) !== key) return;
         var e = { c: c, ci: ci, ti: ti, s: s, mark: s.mark };
-        if (s.mark !== 's') { e.idx = A.pos[s.key]; e.total = A.al.slots.length; e.need = A.al.need; e.at = at(A.al, e.idx); e.hasScheme = !!schemes[ci]; }
+        if (s.mark !== 's') { e.idx = A.pos[s.key]; e.total = A.al.slots.length; e.need = A.al.need; e.at = at(A.al, e.idx); e.ex = A.al.extra && A.al.extra[e.idx]; e.hasScheme = !!schemes[ci]; }
         out.push(e);
       });
     });
@@ -77,6 +77,7 @@ var GPTT = (function () {
   }
   function lessonText(e) {
     if (!e.hasScheme) return '<span class="muted">பாடத்திட்டம் (scheme) இணைக்கப்படவில்லை</span>';
+    if (!e.at && e.ex) return '<b>' + esc(e.ex.label) + '</b> <span class="muted">(' + e.ex.rows.map(function (r) { return esc(r.l.lvl); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 4).join(', ') + ')</span>';
     if (!e.at) return '<b>மீட்டல் / கணிப்பீடு</b> <span class="muted">(தவணைப் பாடங்கள் முடிந்தன)</span>';
     var l = e.at.l;
     return '<b>' + esc(l.lvl) + '</b> · பா.வே. ' + e.at.n + '/' + e.at.of + ' <span class="dy-t">' + esc(l.lvl_t || '') + '</span>';
@@ -178,7 +179,7 @@ var GPTT = (function () {
     loadSchemes(env).then(function (schemes) {
       var cache = {}, P = ppd(st), des = days.map(function (d) { return dayEntries(st, schemes, d, cache); });
       function cell(e) {
-        var txt = e.mark === 's' ? '⏭ தள்ளிவைப்பு' : !e.hasScheme ? '—' : e.at ? esc(e.at.l.lvl) + ' · ' + e.at.n + '/' + e.at.of : 'மீட்டல்';
+        var txt = e.mark === 's' ? '⏭ தள்ளிவைப்பு' : !e.hasScheme ? '—' : e.at ? esc(e.at.l.lvl) + ' · ' + e.at.n + '/' + e.at.of : e.ex ? esc(e.ex.label) : 'மீட்டல்';
         return '<a class="wc' + (e.mark ? ' m-' + e.mark : '') + '" style="--cc:' + col(st, e.c) + '" href="#/day/' + TM.iso(e.s.date) + '"><b>' + esc(short(e.c)) + ' ' + esc(subj(e.c)) + (e.mark === 'd' ? ' ✓' : '') + '</b><span>' + txt + '</span></a>';
       }
       var h = '<div class="wk-head"><h1>வாராந்தத் திட்டம் <small>(Weekly Plan)</small></h1><span>' + esc(st.name || '') + (st.school ? ' · ' + esc(st.school) : '') + '</span></div>' +
@@ -195,7 +196,7 @@ var GPTT = (function () {
       (st.classes || []).forEach(function (c, ci) {
         var es = []; des.forEach(function (de) { de.list.forEach(function (e) { if (e.ci === ci && e.mark !== 's') es.push(e); }); });
         if (!es.length) return;
-        var seen = [], txt = es.map(function (e) { var k = e.at ? e.at.l.lvl : 'மீட்டல்'; if (seen.indexOf(k) >= 0) return ''; seen.push(k); return e.at ? '<b>' + esc(e.at.l.lvl) + '</b> ' + esc(e.at.l.lvl_t || '') : 'மீட்டல் / கணிப்பீடு'; }).filter(Boolean).join('<br>');
+        var seen = [], txt = es.map(function (e) { var k = e.at ? e.at.l.lvl : e.ex ? e.ex.label : 'மீட்டல்'; if (seen.indexOf(k) >= 0) return ''; seen.push(k); return e.at ? '<b>' + esc(e.at.l.lvl) + '</b> ' + esc(e.at.l.lvl_t || '') : e.ex ? esc(e.ex.label) : 'மீட்டல் / கணிப்பீடு'; }).filter(Boolean).join('<br>');
         h += '<tr><td>' + esc(TM.className(c)) + '</td><td class="c">' + es.length + '</td><td>' + txt + '</td></tr>';
       });
       h += '</tbody></table><div class="sign tp-sign"><span>ஆசிரியர் ஒப்பம் : ………………………</span><span>பகுதித் தலைவர் : ………………………</span><span>அதிபர் : ………………………</span></div>';
@@ -411,7 +412,7 @@ var GPTT = (function () {
         if (!nList.length) h += '<p class="small muted">அடுத்த மூன்று வாரங்களில் பாடவேளைகள் இல்லை – <a href="#/tt">🗓 நேரசூசி</a></p>';
         else {
           h += '<div class="tc-rows">' + nList.map(function (e) {
-            var L = planOf(e), tag = e.mark === 's' ? '' : !e.at ? '<span class="tc-tag">மீட்டல்</span>' : L ? '<a class="tc-ok" href="#/lp/' + encodeURIComponent(L.key) + '">📘 ✓</a>' : '<span class="tc-miss">✨ இல்லை</span>';
+            var L = planOf(e), tag = e.mark === 's' ? '' : !e.at ? '<span class="tc-tag">' + (e.ex ? esc(e.ex.label) : 'மீட்டல்') + '</span>' : L ? '<a class="tc-ok" href="#/lp/' + encodeURIComponent(L.key) + '">📘 ✓</a>' : '<span class="tc-miss">✨ இல்லை</span>';
             return '<div class="tc-row" style="--cc:' + col(st, e.c) + '"><span class="tc-pp">' + (e.s.p || '•') + '</span><span class="tc-rc">' + esc(short(e.c)) + ' ' + esc(subj(e.c)) + '</span><span class="tc-rl">' + (e.at ? esc(e.at.l.lvl) + ' · ' + e.at.n + '/' + e.at.of : '') + '</span>' + tag + '</div>';
           }).join('') + '</div>';
           h += '<div class="tc-btns"><a class="sb ' + (nR.ok < nR.n ? 'make' : 'open') + '" href="#/day/' + TM.iso(nd) + '">' + (nR.ok < nR.n ? '✨ இல்லாதவற்றை உருவாக்கு / திற' : (isTomorrow ? '📋 நாளைய திட்டம் →' : '📋 அந்த நாளின் திட்டம் →')) + '</a></div>';

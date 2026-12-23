@@ -30,6 +30,7 @@ var GPP = (function () {
   function mins(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
   function subjAt(row, wd) { return Array.isArray(row[2]) ? row[2][wd - 1] : row[2]; }
   function dayRows(wd) { return MODEL.map(function (r) { return { from: r[0], to: r[1], len: mins(r[1]) - mins(r[0]), s: subjAt(r, wd) }; }); }
+  function blocks(wd) { var rows = []; dayRows(wd).forEach(function (r, k) { var pr = rows[rows.length - 1]; if (pr && pr.s === r.s) { pr.to = r.to; pr.len += r.len; } else rows.push(Object.assign({ k: k }, r)); }); return rows; }
   function weekly(s) { var m = 0; for (var d = 1; d <= 5; d++) dayRows(d).forEach(function (r) { if (r.s === s) m += r.len; }); return m; }
   function fileOf(s, p1) { var f = FILE[s]; f = typeof f === 'object' ? f[p1.rel] : f; return f ? f.replace(/^g01/, 'g0' + G) : f; }
 
@@ -58,6 +59,12 @@ var GPP = (function () {
     for (var i = 0; i < 3; i++) if (GPTerm.ranges(st.terms[i]).some(function (r) { return iso >= GPTerm.iso(r[0]) && iso <= GPTerm.iso(r[1]); })) return i;
     return -1;
   }
+  /* the first teaching day on or after iso (any term) – for «next school day» across holidays */
+  function nextTeach(st, iso, after) {
+    var best = null;
+    for (var k = 0; k < 3; k++) teachDays(st, k).forEach(function (d) { if ((after ? d > iso : d >= iso) && (!best || d < best)) best = d; });
+    return best;
+  }
   function teachDays(st, ti) {
     var hol = GPTerm.holidaySet(st), out = [];
     GPTerm.ranges(st.terms[ti]).forEach(function (r) {
@@ -71,7 +78,7 @@ var GPP = (function () {
   function wdOf(iso) { return GPTerm.parse(iso).getDay(); }
 
   /* where a subject is on a given day: minutes taught before it (skipped slots not counted) → unit + activity */
-  function position(st, p1, sch, s, iso, ti) {
+  function position(st, p1, sch, s, iso, ti, k0) {
     if (!sch) return null;
     var units = (sch.units || []).filter(function (u) { return +u.term === ti + 1; });
     if (!units.length) return { none: true };
@@ -81,6 +88,7 @@ var GPP = (function () {
       var first = -1;
       dayRows(wdOf(d)).forEach(function (r, k, a) { if (r.s !== s) { first = -1; return; } if (first < 0 || a[k - 1].s !== s) first = k; if (!(p1.skip || {})[d + '#' + first]) before += r.len; });
     });
+    if (k0 > 0) blocks(wdOf(iso)).forEach(function (b) { if (b.s === s && b.k < k0 && !(p1.skip || {})[iso + '#' + b.k]) before += b.len; });
     var acc = 0;
     for (var i = 0; i < units.length; i++) {
       var u = units[i], m = +u.minutes || 60;
@@ -143,16 +151,16 @@ var GPP = (function () {
     var wd = wdOf(iso), ti = termOf(st, iso), hol = GPTerm.holidaySet(st)[iso];
     var nav = function (n) { var d = GPTerm.parse(iso); do { d.setDate(d.getDate() + n); } while (d.getDay() === 0 || d.getDay() === 6); return GPTerm.iso(d); };
     var head = '<div class="p1nav no-print"><a class="ib" href="#/p1/day/' + nav(-1) + '">◀</a><b>' + DN[wd] + ' · ' + GPTerm.lk(GPTerm.parse(iso)) + '</b><a class="ib" href="#/p1/day/' + nav(1) + '">▶</a></div>' +
-      '<div class="p1tabs no-print"><a href="#/p1/tt">🗓 நேரசூசி</a><a href="#/p1/term">📅 தவணை</a><a href="#/p1/reg/tam/' + (ti >= 0 ? ti + 1 : 1) + '">✓ பதிவேடு</a><a href="#/p1/chk">☑ செக்லிஸ்ட்</a><a href="#/p1/setup">⚙</a></div>';
+      '<div class="p1tabs no-print"><a href="#/p1/lps/' + iso + '"><b>📘 இன்றைய பாடக்குறிப்புகள்</b></a><a href="#/p1/tt">🗓 நேரசூசி</a><a href="#/p1/term">📅 தவணை</a><a href="#/p1/reg/tam/' + (ti >= 0 ? ti + 1 : 1) + '">✓ பதிவேடு</a><a href="#/p1/chk">☑ செக்லிஸ்ட்</a><a href="#/p1/setup">⚙</a></div>';
     if (wd === 0 || wd === 6 || hol || ti < 0) {
-      env.app.innerHTML = env.bar('🧒 ' + esc(p1.cls)) + '<div class="p1">' + head + '<div class="p1free">' + (hol ? '🎉 ' + esc(hol) : ti < 0 ? '📅 தவணை நாள் அல்ல' : '🌤 வார இறுதி') + '<p><a class="p1go" href="#/p1/day/' + nav(1) + '">அடுத்த பாடசாலை நாள் →</a></p></div></div>';
+      env.app.innerHTML = env.bar('🧒 ' + esc(p1.cls)) + '<div class="p1">' + head + '<div class="p1free">' + (hol ? '🎉 ' + esc(hol) : ti < 0 ? '📅 தவணை நாள் அல்ல' : '🌤 வார இறுதி') + (function () { var nx = nextTeach(st, iso, true); return nx ? '<p><a class="p1go" href="#/p1/day/' + nx + '">அடுத்த பாடசாலை நாள்: ' + DN[wdOf(nx)] + ' ' + nx.split('-').reverse().join('.') + ' →</a></p>' : '<p class="muted">இந்த ஆண்டின் தவணைகள் முடிந்தன – ⚙ இல் அடுத்த ஆண்டைத் தெரிக.</p>'; })() + '</div></div>';
       env.wireBar(); return;
     }
     env.app.innerHTML = env.bar('🧒 ' + esc(p1.cls), env.printBtns()) + '<div class="p1">' + head + '<p class="muted small">ஏற்றுகிறது…</p></div>';
     env.wireBar(); env.wirePrint();
     all(env, p1).then(function (S) {
       var want = [];
-      dayRows(wd).forEach(function (r) { if (S[r.s]) { var ps = position(st, p1, S[r.s], r.s, iso, ti); if (ps && ps.u) want.push(guide(env, r.s, ps.u.code, p1)); } });
+      blocks(wd).forEach(function (r) { if (S[r.s]) { var ps = position(st, p1, S[r.s], r.s, iso, ti, r.k); if (ps && ps.u) want.push(guide(env, r.s, ps.u.code, p1)); } });
       return Promise.all(want).then(function () { return S; });
     }).then(function (S) {
       var sheet = sheetHtml(st, p1, iso, wd, ti, S);
@@ -162,12 +170,11 @@ var GPP = (function () {
     });
   }
   function sheetHtml(st, p1, iso, wd, ti, S) {
-    var rows = [], obs = [], body = '';
-    dayRows(wd).forEach(function (r, k) { var pr = rows[rows.length - 1]; if (pr && pr.s === r.s) { pr.to = r.to; pr.len += r.len; } else rows.push(Object.assign({ k: k }, r)); });
+    var rows = blocks(wd), obs = [], body = '';
     rows.forEach(function (r) {
       var info = SUBJ[r.s], key = iso + '#' + r.k, skipped = p1.skip[key];
       if (TEACH.indexOf(r.s) < 0) { body += '<tr class="p1x"><td class="p1t">' + r.from + '<br>' + r.to + '</td><td colspan="3">' + info.i + ' ' + info.n + (r.s === 'eng' ? ' – வேறு ஆசிரியர்' : '') + ' <small>(' + r.len + ' நிமி)</small></td></tr>'; return; }
-      var sch = S[r.s], pos = position(st, p1, sch, r.s, iso, ti), what, std = '';
+      var sch = S[r.s], pos = position(st, p1, sch, r.s, iso, ti, r.k), what, std = '';
       if (!sch) what = '<span class="muted">ஆசிரியர் வழிகாட்டி இன்னும் இல்லை – கிடைத்ததும் தானாகச் சேரும்.</span>';
       else if (pos.none) what = '<span class="muted">இந்தத் தவணைக்கான பகுதி ஆ.வ. இல் இல்லை.</span>';
       else if (pos.review) what = '🔁 <b>மீட்டல் / கணிப்பீடு</b> – இத்தவணை அலகுகள் முடிந்தன.';
@@ -177,6 +184,7 @@ var GPP = (function () {
         what = '<b>' + esc(u.code) + '. ' + esc(u.title) + '</b> <small class="muted">(' + (pos.ui + 1) + '/' + pos.of + ')</small>' +
           (L ? '<div class="p1act">✏ ' + esc(L.title) + (L.goal ? '<br><small>' + esc(L.goal) + '</small>' : '') + '</div>' :
             a ? '<div class="p1act">செயற்பாடு ' + esc(a.code) + (a.t ? ' – ' + esc(a.t) : '') + '</div>' : '') +
+          '<a class="p1lpb no-print" href="#/p1/lp/' + iso + '/' + r.k + '">📘 இந்தப் பாடவேளையின் பாடக்குறிப்பு →</a>' +
           '<div class="p1ref no-print"><a href="#/p1/act/' + r.s + '/' + encodeURIComponent(u.code) + '/' + (pos.ai >= 0 ? pos.ai : 0) + '">📖 செயற்பாட்டு விளக்கம் (ஆ.வ. ' + esc(a && a.p ? 'பக். ' + a.p : u.pages) + ')</a></div>' +
           (gfig ? '<div class="p1fig">' + figHtml(gfig, st) + '</div>' : '<div class="p1img">📌 <span>படம் / செயல்நூல் பக்கம் ஒட்டும் இடம்</span></div>');
         var ss = (u.standards || []).slice(0, 2);
@@ -190,7 +198,7 @@ var GPP = (function () {
     var sheet = '<table class="sheet p1sheet"><tbody><tr><td>' +
       '<div class="p1h"><div><b>' + esc(st.school || 'பாடசாலை') + '</b> · தரம் ' + esc(p1.cls) + '</div><div>' + DN[wd] + ' · ' + GPTerm.lk(GPTerm.parse(iso)) + ' · ' + GPTerm.TERM_NAMES[ti] + '</div></div>' +
       '<h3 class="p1title">நாளாந்தக் கற்றல் திட்டம்</h3>' +
-      '<table class="p1tab"><thead><tr><th>நேரம்</th><th>பாடம்</th><th>கற்றல் செயற்பாடு</th><th>அவதானிக்க வேண்டிய தர நியமம்</th></tr></thead><tbody>' + body + '</tbody></table>' +
+      '<table class="p1tab p1day"><thead><tr><th>நேரம்</th><th>பாடம்</th><th>கற்றல் செயற்பாடு</th><th>அவதானிக்க வேண்டிய தர நியமம்</th></tr></thead><tbody>' + body + '</tbody></table>' +
       '<div class="p1box"><b>☑ இன்றைக்கு</b><ul class="p1cl">' + ['செயல்நூல் பக்கங்களும் படங்களும் தயார்', 'தேவையான பொருள்கள் (சுற்றுப்புறப் பொருள்கள், அட்டைகள், நிறப் பென்சில்கள்)', 'அவதானித்தவற்றைப் பதிவேட்டில் ✓ / ◯ இடுக', 'வாசிப்பு நூல் – 10 நிமிடம்'].map(function (x, i) {
         var k = iso + '#' + i; return '<li><label><input type="checkbox" data-c="' + k + '"' + (p1.chk[k] ? ' checked' : '') + '> ' + x + '</label></li>'; }).join('') + '</ul></div>' +
       '<div class="p1box"><b>✍ பிரதிபலிப்பு</b> <small class="muted">என்ன நடந்தது · நன்றாக நடந்தது · சிரமம், ஏன் · மாணவர் அடைவு · அடுத்த முறை மாற்றம்</small>' +
@@ -273,6 +281,95 @@ var GPP = (function () {
         btn.onclick = function () { GPSlides.open({ toast: env.toast }, Object.assign({ format: 'primary-guide' }, g.meta || {}, { subject: SUBJ[s].n }), GL[k], {}); };
       });
     }
+  }
+
+  /* ---------- 📘 per-period lesson plan (பாடக்குறிப்பு) – one subject block of one day, one A4 ---------- */
+  function lpPart(L, pos, len) {
+    // which part of the activity's lesson falls in this period: activity time is spread evenly over the unit,
+    // the lesson's own minutes are mapped onto it, and only the steps that overlap this period are shown
+    var steps = L.steps || [], tot = steps.reduce(function (a, x) { return a + (+x.min || 0); }, 0) || +L.min || len;
+    var acts = (pos.u.acts || []).length || 1, span = pos.m / acts, inAct = Math.max(0, pos.off - Math.max(0, pos.ai) * span);
+    var parts = Math.max(1, Math.round(tot / len)), part = Math.min(parts - 1, Math.floor(inAct / span * parts));
+    if (parts === 1) return { steps: steps, part: 0, parts: 1, tot: tot };
+    var a = part * tot / parts, b = (part + 1) * tot / parts, acc = 0, out = [];
+    steps.forEach(function (x) { var m = +x.min || 0, mid = acc + m / 2; if (mid >= a && mid < b) out.push(x); acc += m; });
+    if (!out.length) out = steps.slice(Math.min(steps.length - 1, part), part + 1);
+    return { steps: out, part: part, parts: parts, tot: tot };
+  }
+  function lpHtml(st, p1, iso, ti, S, r) {
+    var info = SUBJ[r.s], sch = S[r.s], pos = position(st, p1, sch, r.s, iso, ti, r.k), wd = wdOf(iso);
+    var head = '<div class="p1h"><div><b>' + esc(st.school || 'பாடசாலை') + '</b> · தரம் ' + esc(p1.cls) + '</div><div>' + DN[wd] + ' · ' + GPTerm.lk(GPTerm.parse(iso)) + ' · ' + GPTerm.TERM_NAMES[ti] + '</div></div>' +
+      '<h3 class="p1title">பாடக்குறிப்பு – ' + esc(info.f || info.n) + '</h3>';
+    var meta = function (rows) { return '<table class="p1tab p1meta"><tbody>' + rows.filter(function (x) { return x[1]; }).map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>'; };
+    var when = r.from + ' – ' + r.to + ' (' + r.len + ' நிமிடம்)';
+    var sign = '<div class="sign"><span>வகுப்பாசிரியர் ஒப்பம் : ………………</span><span>பகுதித் தலைவர் : ………………</span><span>அதிபர் : ………………</span></div>';
+    var wrap = function (h) { return '<table class="sheet p1sheet p1lp"><tbody><tr><td>' + head + h + sign + '</td></tr></tbody></table>'; };
+    if (!sch || !pos || pos.none || pos.review) return wrap(meta([['பாடம்', esc(info.n)], ['நேரம்', when]]) +
+      '<p>' + (!sch ? 'ஆசிரியர் வழிகாட்டி இன்னும் இல்லை – கிடைத்ததும் தானாகச் சேரும்.' : pos && pos.review ? '🔁 <b>மீட்டல் / கணிப்பீடு</b> – இத்தவணை அலகுகள் முடிந்தன. முந்திய அலகுகளின் தர நியமங்களில் «தொலைவில்» உள்ள மாணவர்களுக்கு மீள் செயற்பாடு.' : 'இந்தத் தவணைக்கான பகுதி ஆ.வ. இல் இல்லை.') + '</p>' + lines(6));
+    var u = pos.u, a = pos.act, g = cache[fileOf(r.s, p1) + '/' + u.code], L = pickLesson(g, a, pos.ai);
+    var std = (u.standards || []).map(function (x) { return '<div><b>' + esc(x.id) + '</b> ' + esc(x.t) + '</div>'; }).join('') || (u.criteria || []).map(function (c) { return '<b>' + esc(c.id) + '</b>'; }).join(' · ');
+    var list = function (arr) { return (arr || []).map(esc).join(' · '); };
+    if (!L) return wrap(meta([['பாடம்', esc(info.n)], ['நேரம்', when], ['அலகு', esc(u.code) + '. ' + esc(u.title)], ['செயற்பாடு', a ? esc(a.code) + (a.t ? ' – ' + esc(a.t) : '') : ''], ['கற்றற்பேறு', esc(u.lo || '')], ['செயலாற்றுகைத் தர நியமங்கள்', std]]) +
+      '<p class="muted">விரிவான கற்றல்–கற்பித்தல் படிமுறைகள் தயாராகின்றன. அதுவரை ஆசிரியர் வழிகாட்டி (' + esc(a && a.p ? 'பக். ' + a.p : u.pages) + ') ஐப் பின்பற்றுக.</p>' +
+      '<p class="no-print"><a href="#/p1/act/' + r.s + '/' + encodeURIComponent(u.code) + '/' + Math.max(0, pos.ai) + '">📖 ஆசிரியர் வழிகாட்டி மூல உரை →</a></p>' +
+      '<p><b>கற்றல்–கற்பித்தற் செயன்முறை</b></p>' + lines(8));
+    var P = lpPart(L, pos, r.len), sum = P.steps.reduce(function (x, y) { return x + (+y.min || 0); }, 0) || 1;
+    var obs = [], hasObs = P.steps.some(function (x) { return (x.observe || []).length; }), hasFig = P.steps.some(function (x) { return x.fig; });
+    var body = P.steps.map(function (x) {
+      var m = Math.max(1, Math.round((+x.min || 0) * r.len / sum));
+      (x.observe || []).forEach(function (o) { obs.push(o); });
+      return '<tr><td><b>' + esc(x.label || '') + '</b><br><small>' + m + ' நிமி</small></td>' +
+        '<td>' + (x.t || []).map(esc).join('<br>') + '</td><td>' + (x.s || []).map(esc).join('<br>') + '</td>' +
+        (hasFig ? '<td class="p1sf">' + (x.fig ? figHtml(x.fig, st) : '') + '</td>' : '') +
+        (hasObs ? '<td class="p1ob">' + (x.observe || []).map(function (o) { return '<b>' + esc(o.id || '') + '</b> ' + esc(o.t || ''); }).join('<br>') + '</td>' : '') + '</tr>';
+    }).join('');
+    (L.observe || []).forEach(function (o) { obs.push(o); });
+    if (!obs.length) (u.standards || []).slice(0, 3).forEach(function (x) { obs.push({ id: x.id, t: x.t }); });
+    var key = iso + '#' + r.k, refl = p1.refl[key] || '';
+    return wrap(meta([
+        ['பாடம்', esc(info.n)], ['நேரம்', when],
+        ['அலகு', esc(u.code) + '. ' + esc(u.title) + ' <small class="muted">(' + (pos.ui + 1) + '/' + pos.of + ')</small>'],
+        ['செயற்பாடு', esc(L.title) + (P.parts > 1 ? ' <small>– பகுதி ' + (P.part + 1) + ' / ' + P.parts + '</small>' : '')],
+        ['கற்றற்பேறு', esc(L.goal || u.lo || '')], ['செயலாற்றுகைத் தர நியமங்கள்', std],
+        ['சொற்றொகுதி', list(L.vocab)], ['கற்றல் வளங்கள்', list(L.res)], ['முன்னாயத்தம்', list(L.prep)]]) +
+      '<p class="p1lph"><b>கற்றல்–கற்பித்தற் செயன்முறை</b></p>' +
+      '<table class="p1tab p1steps p1lps"><colgroup><col style="width:15%"><col><col>' + (hasFig ? '<col style="width:20%">' : '') + (hasObs ? '<col style="width:15%">' : '') + '</colgroup><thead><tr><th>படிமுறை / நேரம்</th><th>ஆசிரியர் செயற்பாடு</th><th>மாணவர் செயற்பாடு</th>' + (hasFig ? '<th>வளம் / படம்</th>' : '') + (hasObs ? '<th>கணிப்பீடு</th>' : '') + '</tr></thead><tbody>' + body + '</tbody></table>' +
+      '<div class="p1box"><b>👀 கணிப்பீடு</b> <small class="muted">அவதானித்து பதிவேட்டில் ✓ பாண்டித்தியம் / ◯ தொலைவில்</small><ul>' + obs.map(function (o) { return '<li><b>' + esc(o.id || '') + '</b> ' + esc(o.t || '') + (o.how ? ' <small class="muted">– ' + esc(o.how) + '</small>' : '') + '</li>'; }).join('') + '</ul></div>' +
+      (L.help ? '<p><b>🤝 தொலைவில் உள்ளோருக்கு:</b> ' + esc(L.help) + '</p>' : '') +
+      (L.home && P.part === P.parts - 1 ? '<p><b>🏠 வீட்டுச் செயற்பாடு:</b> ' + esc(L.home) + '</p>' : '') +
+      '<div class="p1box"><b>✍ பிரதிபலிப்பு</b><textarea class="no-print p1lpr" data-k="' + key + '" rows="3" placeholder="என்ன நடந்தது · மாணவர் அடைவு · அடுத்த முறை மாற்றம்">' + esc(refl) + '</textarea><div class="p1rp print-only">' + (esc(refl) || lines(3)) + '</div></div>');
+  }
+  function lines(n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="dl"></div>'; return h; }
+  function teachBlocks(iso) { return blocks(wdOf(iso)).filter(function (r) { return TEACH.indexOf(r.s) >= 0; }); }
+  function loadDay(env, st, p1, S, iso, ti) {
+    return Promise.all(teachBlocks(iso).map(function (r) { if (!S[r.s]) return null; var ps = position(st, p1, S[r.s], r.s, iso, ti, r.k); return ps && ps.u ? guide(env, r.s, ps.u.code, p1) : null; }));
+  }
+  function wireLp(st, p1) {
+    Array.prototype.forEach.call(document.querySelectorAll('.p1lpr'), function (ta) {
+      var t; ta.oninput = function () { clearTimeout(t); t = setTimeout(function () { if (ta.value) p1.refl[ta.dataset.k] = ta.value; else delete p1.refl[ta.dataset.k]; GPTerm.save(st); }, 500); };
+    });
+  }
+  // #/p1/lp/<iso>/<k>  one period   ·   #/p1/lps/<iso>  every period of the day
+  function lp(env, iso, k) {
+    var st = env.st, p1 = p1Of(st);
+    if (!p1.cls) { location.hash = '#/p1/setup'; return; }
+    iso = iso || nextTeach(st, GPTerm.iso(new Date()), false) || GPTerm.iso(new Date());
+    var ti = termOf(st, iso), bl = teachBlocks(iso), one = k != null && k !== '';
+    env.pageSize('A4');
+    if (ti < 0 || !bl.length) { location.hash = '#/p1/day/' + iso; return; }
+    var pick = one ? bl.filter(function (r) { return String(r.k) === String(k); }) : bl;
+    if (!pick.length) pick = bl.slice(0, 1);
+    var cur = one ? bl.indexOf(pick[0]) : -1;
+    var nav = '<div class="p1nav no-print"><a class="ib" href="#/p1/day/' + iso + '">◀ நாள் திட்டம்</a><b>' + DN[wdOf(iso)] + ' ' + iso.split('-').reverse().join('.') + '</b>' +
+      (one && bl[cur + 1] ? '<a class="ib" href="#/p1/lp/' + iso + '/' + bl[cur + 1].k + '">அடுத்த பாடம் ▶</a>' : '<span></span>') + '</div>' +
+      (one ? '<div class="p1tabs no-print">' + bl.map(function (r) { return '<a class="' + (r === pick[0] ? 'on' : '') + '" href="#/p1/lp/' + iso + '/' + r.k + '">' + r.from + ' ' + SUBJ[r.s].i + ' ' + SUBJ[r.s].n + '</a>'; }).join('') + '<a href="#/p1/lps/' + iso + '">📘 எல்லாம்</a></div>' : '');
+    env.app.innerHTML = env.bar('📘 ' + (one ? SUBJ[pick[0].s].n : 'இன்றைய பாடக்குறிப்புகள்'), env.printBtns()) + '<div class="p1">' + nav + '<p class="muted">ஏற்றப்படுகிறது…</p></div>';
+    env.wireBar(); env.wirePrint();
+    all(env, p1).then(function (S) { return loadDay(env, st, p1, S, iso, ti).then(function () { return S; }); }).then(function (S) {
+      env.app.innerHTML = env.bar('📘 ' + (one ? SUBJ[pick[0].s].n : 'இன்றைய பாடக்குறிப்புகள்'), env.printBtns()) + '<div class="p1">' + nav + pick.map(function (r) { return lpHtml(st, p1, iso, ti, S, r); }).join('') + '</div>';
+      env.wireBar(); env.wirePrint(); wireLp(st, p1);
+      Array.prototype.forEach.call(document.querySelectorAll('.p1sl'), function (b) { b.remove(); });
+    });
   }
 
   /* ---------- timetable (print, A4 landscape) ---------- */
@@ -379,17 +476,21 @@ var GPP = (function () {
       case 'term': return term(env);
       case 'reg': return reg(env, p[2], p[3]);
       case 'chk': return chk(env);
-      case 'bulk': return bulk(env, p[2]);
+      case 'bulk': return bulk(env, p[2], p[3]);
+      case 'lp': return lp(env, p[2], p[3]);
+      case 'lps': return lp(env, p[2]);
       default: return day(env);
     }
   }
   /* ---------- 📦 a whole term: every teaching day's A4, one after another – print / save as PDF in one go ---------- */
-  function bulk(env, t) {
+  function bulk(env, t, mode) {
     var st = env.st, p1 = p1Of(st), ti = Math.max(0, Math.min(2, (+t || 1) - 1));
+    mode = mode === 'day' || mode === 'lp' ? mode : 'all';
     if (!p1.cls) { location.hash = '#/p1/setup'; return; }
     env.pageSize('A4');
     var days = teachDays(st, ti);
-    var tabs = '<div class="p1tabs no-print">' + [0, 1, 2].map(function (k) { return '<a class="' + (k === ti ? 'on' : '') + '" href="#/p1/bulk/' + (k + 1) + '">' + GPTerm.TERM_NAMES[k] + '</a>'; }).join('') + '</div>';
+    var tabs = '<div class="p1tabs no-print">' + [0, 1, 2].map(function (k) { return '<a class="' + (k === ti ? 'on' : '') + '" href="#/p1/bulk/' + (k + 1) + '/' + mode + '">' + GPTerm.TERM_NAMES[k] + '</a>'; }).join('') + '</div>' +
+      '<div class="p1tabs no-print">' + [['all', '📘 பாடக்குறிப்புகள் + நாள் திட்டம்'], ['lp', '📘 பாடக்குறிப்புகள் மட்டும்'], ['day', '🗒 நாள் திட்டம் மட்டும்']].map(function (x) { return '<a class="' + (x[0] === mode ? 'on' : '') + '" href="#/p1/bulk/' + (ti + 1) + '/' + x[0] + '">' + x[1] + '</a>'; }).join('') + '</div>';
     env.app.innerHTML = env.bar('📦 ' + GPTerm.TERM_NAMES[ti] + ' – எல்லா நாட்களும்', env.printBtns()) + '<div class="p1">' + tabs +
       '<p class="muted small no-print" id="pbst">' + (days.length ? days.length + ' நாட்கள் ஏற்றப்படுகின்றன…' : 'இந்தத் தவணைக்குத் திகதிகள் இல்லை – ⚙ அமைப்புகளில் தவணைத் திகதிகளை இடுக.') + '</p><div id="pbdoc"></div></div>';
     env.wireBar(); env.wirePrint();
@@ -397,25 +498,35 @@ var GPP = (function () {
     all(env, p1).then(function (S) {
       var want = {};
       days.forEach(function (iso) {
-        dayRows(wdOf(iso)).forEach(function (r) {
-          if (!S[r.s] || TEACH.indexOf(r.s) < 0) return;
-          var ps = position(st, p1, S[r.s], r.s, iso, ti); if (ps && ps.u) want[r.s + '|' + ps.u.code] = guide(env, r.s, ps.u.code, p1);
+        teachBlocks(iso).forEach(function (r) {
+          if (!S[r.s]) return;
+          var ps = position(st, p1, S[r.s], r.s, iso, ti, r.k); if (ps && ps.u) want[r.s + '|' + ps.u.code] = guide(env, r.s, ps.u.code, p1);
         });
       });
       return Promise.all(Object.keys(want).map(function (k) { return want[k]; })).then(function () { return S; });
     }).then(function (S) {
       var box = document.getElementById('pbdoc'); if (!box) return;
-      box.innerHTML = days.map(function (iso) { return sheetHtml(st, p1, iso, wdOf(iso), ti, S); }).join('');
+      var pages = 0;
+      box.innerHTML = days.map(function (iso) {
+        var h = mode !== 'lp' ? (pages++, sheetHtml(st, p1, iso, wdOf(iso), ti, S)) : '';
+        if (mode !== 'day') h += teachBlocks(iso).map(function (r) { pages++; return lpHtml(st, p1, iso, ti, S, r); }).join('');
+        return h;
+      }).join('');
       Array.prototype.forEach.call(box.querySelectorAll('.no-print, textarea, button, input'), function (x) { x.remove(); });
       var n = document.getElementById('pbst');
-      if (n) n.innerHTML = '✓ ' + days.length + ' நாட்கள் · ' + esc(GPTerm.termText(st.terms[ti])) + ' — <b>🖨 அச்சிடு</b> அல்லது <b>📄 PDF</b> (ஒரு கோப்பாக)';
+      if (n) n.innerHTML = '✓ ' + days.length + ' நாட்கள் · ' + pages + ' A4 பக்கங்கள் · ' + esc(GPTerm.termText(st.terms[ti])) + ' — <b>🖨 அச்சிடு</b> அல்லது <b>📄 PDF</b> (ஒரு கோப்பாக)';
     });
   }
   /* the home card: what is next today */
   function homeCard(env, el) {
     var st = env.st, p1 = p1Of(st), iso = GPTerm.iso(new Date()), wd = new Date().getDay(), now = new Date().getHours() * 60 + new Date().getMinutes();
     var nxt = wd >= 1 && wd <= 5 ? dayRows(wd).filter(function (r) { return TEACH.indexOf(r.s) >= 0 && mins(r.to) > now; })[0] : null;
-    el.innerHTML = '<a class="tc-start" href="#/p1/day/' + iso + '"><b>🧒 தரம் ' + esc(p1.cls) + ' – இன்றைய கற்றல் திட்டம்</b><span>' + (nxt ? 'அடுத்து ' + nxt.from + ' · ' + SUBJ[nxt.s].n : 'நாளைய திட்டத்தைப் பார்க்க தொடுக') + '</span></a>';
+    var go = nextTeach(st, iso, false), isToday = go === iso, after = isToday && !nxt ? nextTeach(st, iso, true) : null;
+    var when = function (d) { return DN[wdOf(d)] + ' ' + d.split('-').reverse().join('.'); };
+    var to = after || go || iso;
+    var nb = isToday && nxt ? teachBlocks(iso).filter(function (b) { return b.s === nxt.s && mins(b.from) <= mins(nxt.from) && mins(b.to) >= mins(nxt.to); })[0] : null;
+    el.innerHTML = '<a class="tc-start" href="' + (nb ? '#/p1/lp/' + iso + '/' + nb.k : '#/p1/day/' + to) + '"><b>🧒 தரம் ' + esc(p1.cls) + ' – ' + (isToday && nxt ? 'இன்றைய கற்றல் திட்டம்' : 'அடுத்த கற்றல் திட்டம்') + '</b><span>' +
+      (isToday && nxt ? 'அடுத்து ' + nxt.from + ' · ' + SUBJ[nxt.s].n + ' – பாடக்குறிப்பு' : go ? when(to) + (to !== iso ? ' (பாடசாலை தொடங்கும் / அடுத்த நாள்)' : '') + ' – தொடுக' : 'தவணைத் திகதிகளை ⚙ இல் இடுக') + '</span></a>';
   }
   return { view: view, homeCard: homeCard, isOn: function (st) { return !!(st.p1 && st.p1.cls); }, MODEL: MODEL, weekly: weekly };
 })();

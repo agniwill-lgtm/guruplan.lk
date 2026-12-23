@@ -37,7 +37,7 @@ var GPStart = (function () {
     function frame(q, body, opts) {
       opts = opts || {};
       var n = steps.indexOf(steps[i]), pct = Math.round(n / (steps.length - 1) * 100);
-      env.app.innerHTML = '<div class="ob"><div class="ob-top"><img src="img/logo.svg" alt=""><b class="wm">Guru<span>Plan</span></b><span class="ob-n">' + (n + 1) + ' / ' + steps.length + '</span></div>' +
+      env.app.innerHTML = '<div class="ob"><div class="ob-top"><img src="img/logo.svg" alt=""><b class="wm">Guru<span>Plan</span></b><span class="ob-n">' + (steps[i] === 'confirm' ? '✓ இறுதி' : 'படி ' + (n + 1)) + '</span></div>' +
         '<div class="ob-bar"><i style="width:' + pct + '%"></i></div>' +
         '<h2 class="ob-q">' + q + '</h2>' + (opts.sub ? '<p class="ob-sub">' + opts.sub + '</p>' : '') + '<div class="ob-body">' + body + '</div>' +
         '<div class="ob-nav">' + (i > 0 ? '<button class="bigbtn back" id="obBack">← பின்</button>' : '') +
