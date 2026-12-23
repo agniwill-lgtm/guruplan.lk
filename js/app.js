@@ -151,7 +151,17 @@
       '<div class="cnchips"><a href="#/connect" class="' + (GPAI.hasKey() ? 'ok' : 'warn') + '">' + (GPAI.hasKey() ? '✨ AI ✓' : '✨ AI இணை') + '</a>' +
       '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
       '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
-      '<p class="tgh">📚 பாடக்குறிப்புகள்</p><div class="tiles">' +
+      (GPP.isOn(st) ? (function () {   // Grade 1–2 class teacher (reform): their own tiles
+        var t1 = GPTerm.iso(new Date()), tn = (function () { for (var k = 0; k < 3; k++) if (GPTerm.ranges(st.terms[k]).some(function (r) { return t1 <= GPTerm.iso(r[1]); })) return k + 1; return 1; })();
+        return '<p class="tgh">🧒 வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
+          '<a class="tile t5" href="#/p1/tt"><span class="ti">🗓</span><b>நேரசூசி</b><small>அமைச்சின் மாதிரி · அச்சு</small></a>' +
+          '<a class="tile t3" href="#/p1/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>அலகுகள் · மணிகள்</small></a>' +
+          '<a class="tile t6" href="#/p1/bulk/' + tn + '"><span class="ti">📦</span><b>தவணை முழுவதும்</b><small>எல்லா நாட்களும் · PDF</small></a>' +
+          '<a class="tile t1" href="#/p1/reg/tam/' + tn + '"><span class="ti">✓</span><b>பதிவேடு</b><small>நியதி மதிப்பீடு</small></a>' +
+          '<a class="tile t2" href="#/p1/chk"><span class="ti">☑</span><b>செக்லிஸ்ட்</b><small>நாள் · ஆண்டு</small></a>' +
+          '<a class="tile t4" href="#/p1/setup"><span class="ti">⚙</span><b>வகுப்பு அமைப்பு</b><small>மாணவர் · சமயம்</small></a></div>';
+      })() : '') +
+      (GPP.isOn(st) && !has ? '' : '<p class="tgh">📚 பாடக்குறிப்புகள்</p><div class="tiles">' +
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>நூலகம் · அச்சு / PDF</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடையுடன்</small></a>' +
       '<a class="tile t4 wide" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>வகுப்பு + திகதி → ஒரு தொடுகை · AI</small></a>' +
@@ -159,7 +169,8 @@
       '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>✓ / ⏭</small></a>' +
       '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · தானாக</small></a>' +
-      '</div><details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
+      '<a class="tile t4 wide" href="#/bulk"><span class="ti">📦</span><b>தவணைப் பாடக்குறிப்புகள் – மொத்தமாக</b><small>ஒரு வகுப்பு · ஒரு தவணை · ஒரே PDF / Word</small></a>' +
+      '</div>') + '<details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பைத் திற</label>' +
       '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a><a href="#/tools">🧰 என் கருவிகள்</a><a href="#/news">🔔 புதியவை</a></div></details>' +
@@ -205,10 +216,11 @@
           '<small>' + esc(L.unit_name || '') + (x.mine ? ' · 📁 ' + esc(x.file) : ' · நூலகம்') + '</small></a>' + (x.mine ? '<button class="del" data-f="' + x.fid + '" title="நீக்கு">✕</button>' : '') + '</div>';
       }
       // only the teacher's own grades/subjects up front; the built-in samples (Grade 8 Science) go in a folded section
-      var has = (st.classes || []).length, mineCls = function (x) { return classesFor(x.meta).length > 0; };
+      var has = (st.classes || []).length || GPP.isOn(st), mineCls = function (x) { return classesFor(x.meta).length > 0; };
       var top = items.filter(function (x) { return x.mine || !has || mineCls(x); }), rest = items.filter(function (x) { return top.indexOf(x) < 0; });
       var h = top.map(card).join('');
-      if (!top.length) h = '<div class="card off"><b>உங்கள் வகுப்புகளுக்கு (' + esc((st.classes || []).map(TM.className).join(', ')) + ') இன்னும் பாடக்குறிப்புகள் இல்லை.</b>' +
+      if (!top.length && GPP.isOn(st) && !(st.classes || []).length) h = '<div class="card off"><b>🧒 தரம் ' + esc(st.p1.cls) + ' – உங்கள் நாளாந்தக் கற்றல் திட்டங்கள் முகப்பில் உள்ளன.</b><small><a href="#/p1">இன்றைய திட்டம் →</a> · <a href="#/p1/bulk/1">📦 தவணை முழுவதும் →</a></small></div>';
+      else if (!top.length) h = '<div class="card off"><b>உங்கள் வகுப்புகளுக்கு (' + esc((st.classes || []).map(TM.className).join(', ')) + ') இன்னும் பாடக்குறிப்புகள் இல்லை.</b>' +
         '<small>«✨ புதிய பாடக்குறிப்பு» மூலம் உருவாக்கி, Gemini பதிலை 📋 ஒட்டுக. நூலகம் படிப்படியாகச் சேர்க்கப்படும்.</small></div><a class="bigbtn" href="#/plan" style="text-decoration:none;text-align:center">✨ புதிய பாடக்குறிப்பு உருவாக்கு</a>';
       if (rest.length) h += '<details class="samples"><summary>மாதிரிப் பாடக்குறிப்புகள் (' + rest.length + ') – app எப்படி இருக்கும் எனப் பார்க்க மட்டும்</summary>' + rest.map(card).join('') + '</details>';
       $('#list').innerHTML = h;
@@ -276,6 +288,19 @@
       if ($('#slBtn')) $('#slBtn').onclick = function () { GPSlides.open({ toast: toast }, meta, L, lastCtx || {}); };
       if ($('#keyBtn')) $('#keyBtn').onclick = function (e) { withKey = !withKey; e.target.textContent = '🔑 விடை: ' + (withKey ? 'உண்டு' : 'இல்லை'); draw(); };
     });
+  }
+  /* 📦 one place for «everything at once»: each class × term → one PDF / Word (#/bundle/term/<ci>/<ti>), this week, Grade 1–2 term */
+  function bulkView() {
+    var cls = st.classes || [];
+    app.innerHTML = bar('📦 பாடக்குறிப்புகள் – மொத்தமாக') + '<div class="settings">' +
+      '<p class="small muted">ஒரு வகுப்பின் ஒரு தவணைப் பாடக்குறிப்புகள் எல்லாம் ஒரே ஆவணமாக – 🖨 அச்சிடு / 📄 PDF / Word. இல்லாதவற்றை ✨ AI உடன் ஒரே தொடுகையில் உருவாக்கலாம்.</p>' +
+      (GPP.isOn(st) ? '<section><h3>🧒 தரம் ' + esc(st.p1.cls) + ' – நாளாந்தக் கற்றல் திட்டங்கள்</h3><div class="row">' + [1, 2, 3].map(function (t) { return '<a class="bigbtn" href="#/p1/bulk/' + t + '">' + TM.TERM_NAMES[t - 1] + '</a>'; }).join('') + '</div></section>' : '') +
+      cls.map(function (c, ci) {
+        return '<section><h3>📘 ' + esc(TM.className(c)) + '</h3><div class="row">' + [0, 1, 2].map(function (t) { return '<a class="bigbtn" href="#/bundle/term/' + ci + '/' + t + '">' + TM.TERM_NAMES[t] + '</a>'; }).join('') + '</div></section>';
+      }).join('') +
+      (cls.length ? '<section><h3>🗓 இந்த வாரம் – எல்லா வகுப்புகளும்</h3><div class="row"><a class="bigbtn" href="#/bundle/week/0">இந்த வாரம்</a><a class="bigbtn" href="#/bundle/week/1">அடுத்த வாரம்</a></div></section>' : '') +
+      (!cls.length && !GPP.isOn(st) ? '<p>வகுப்புகள் இல்லை. <a href="#/start">🧭 ஆரம்ப அமைப்பு →</a></p>' : '') + '</div>';
+    wireBar();
   }
   /* 🔀 பதிப்புகள்: the same period made other ways – library, mine (✨), other teachers' shared versions (👩‍🏫) */
   function verLabel(x) {
@@ -438,7 +463,7 @@
     }
     app.innerHTML = bar('அமைப்புகள்') + '<div class="settings">' +
       '<section><h3>ஆசிரியர்</h3><div class="row"><label class="grow">பெயர்<input id="sName" value="' + esc(st.name) + '"></label><label class="grow">பாடசாலை<input id="sSchool" value="' + esc(st.school) + '"></label><label>ஆண்டு<input id="sYear" type="number" value="' + esc(st.year) + '" style="width:6em"></label></div></section>' +
-      '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">2027 முதல் (சுற்றறிக்கை 32/2026) தரம் 5 – உயர்தரம்: 40 நிமிடம், நாளுக்கு 8 பாடவேளை. பாடசாலை வேறு நேரம் பின்பற்றினால் வகுப்புக்கு மாற்றலாம்.</p><a class="btn" href="#/tt" style="text-decoration:none;display:inline-block;margin-bottom:.5rem">🗓 நேரசூசி அட்டவணை (கிழமை × பாடவேளை)</a><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
+      '<section><h3>வகுப்புகளும் நேரசூசியும்</h3><p class="small">2027 முதல் (சுற்றறிக்கை 32/2026) தரம் 6 – உயர்தரம்: 40 நிமிடம், நாளுக்கு 8 பாடவேளை. பாடசாலை வேறு நேரம் பின்பற்றினால் வகுப்புக்கு மாற்றலாம்.</p><a class="btn" href="#/tt" style="text-decoration:none;display:inline-block;margin-bottom:.5rem">🗓 நேரசூசி அட்டவணை (கிழமை × பாடவேளை)</a><div id="clsList">' + (st.classes || []).map(cls).join('') + '</div><button class="btn" id="addCls">➕ வகுப்பைச் சேர்</button></section>' +
       '<section><h3>தவணைத் திகதிகள் ' + esc(st.year) + '</h3><div class="row"><label>பாடசாலை வகை<select id="sType">' + [['ta', 'தமிழ்ப் பாடசாலை'], ['mu', 'முஸ்லிம் பாடசாலை'], ['si', 'சிங்களப் பாடசாலை']].map(function (o) { return '<option value="' + o[0] + '"' + (st.schoolType === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
         '<button class="btn" id="sCal">📅 அரசாங்கக் கலண்டரை ஏற்று (' + esc(st.year) + ')</button></div>' +
         (st.calSource && +st.calYear === +st.year ? '<p class="small muted">✓ ' + esc(st.calSource) + ' · ' + (st.calHolidays || []).length + ' அரச விடுமுறைகள்</p>' : '') +
@@ -514,6 +539,10 @@
       app.innerHTML = GPStore.help() + '<p style="text-align:center"><a class="btn" href="#/start">இப்போதைக்குத் தொடர்க →</a></p>';
       return;
     }
+    if (GPP.isOn(st) && !(st.classes || []).length) {   // Grade 1–2 class teacher only: the subject-teacher screens point to their own
+      var P1 = { today: '#/p1', week: '#/p1', tt: '#/p1/tt', term: '#/p1/term' }[p[0]];
+      if (P1) { location.replace(P1); return; }
+    }
     if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
     if (p[0] === 'start' || p[0] === 'ct' || (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
       pageSize('A4');
@@ -530,6 +559,7 @@
       case 'day': pageSize('A4'); return GPTT.day(ttEnv(), p[1]);
       case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
+      case 'bulk': pageSize('A4'); return bulkView();
       case 'help': pageSize('A4'); return GPHelp.view({ app: app, bar: bar, wireBar: wireBar });
       case 'backup': pageSize('A4'); return GPDrive.view({ app: app, bar: bar, wireBar: wireBar });
       case 'share': return shareView(decodeURIComponent(p[1] || ''));

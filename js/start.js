@@ -11,7 +11,8 @@ var GPStart = (function () {
      reform steps (GPP); Grades 3–5 stay on the current curriculum – every subject is added at once, English left to its own teacher */
   var RELS = [['isl', 'இஸ்லாம்'], ['sai', 'சைவம்'], ['chr', 'கிறிஸ்தவம்'], ['cat', 'கத்தோலிக்கம்'], ['bud', 'பௌத்தம்']];
   var PRIM = [['தமிழ்', 8], ['கணிதம்', 7], ['சுற்றாடல் சார் செயற்பாடுகள்', 7], ['சமயம்', 3], ['இரண்டாம் மொழி (சிங்களம்)', 2], ['ஆங்கிலம்', 4, 'off']];
-  function reform(g, y) { g = +g; return (g === 1 && +y >= 2026) || (g === 2 && +y >= 2027); }
+  var REFORM_FROM = { 1: 2026, 2: 2027, 3: 2028, 4: 2029, 5: 2030 };   // the reform reaches one more primary grade each year
+  function reform(g, y) { return !!REFORM_FROM[+g] && +y >= REFORM_FROM[+g]; }
   function run(env, opt) {
     opt = opt || {};
     var TM = GPTerm, st = env.st;

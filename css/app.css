@@ -611,3 +611,6 @@ body.sl-on { overflow: hidden; }
 .psr .psn .stp { width: 34px; height: 34px; border-radius: 9px; border: 1px solid #cfd6e2; background: #f3f6fb; font-size: 1.1rem; cursor: pointer; }
 .psr .psn b { min-width: 1.6em; text-align: center; font-size: 1.05rem; }
 .psr.off .psn { opacity: .35; }
+/* print: nothing wider than the page – long words and wide tables wrap instead of making Chrome shrink the whole page */
+@media print { .sheet, .sheet table { max-width: 100% !important; } .sheet td, .sheet th { overflow-wrap: anywhere; word-break: break-word; } .sheet img, .sheet svg { max-width: 100%; height: auto; } }
+@media print { .p1tab th:first-child, .p1tab td.p1t { word-break: normal; overflow-wrap: normal; } }

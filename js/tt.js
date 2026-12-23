@@ -321,7 +321,7 @@ var GPTT = (function () {
         '<section><h3>நாளுக்குப் பாடவேளைகள்</h3><div class="ppdrow">' + [1, 2, 3, 4, 5].map(function (d) {
           return '<div class="ppdd"><b>' + TM.DAYS[d] + '</b><div><button class="stp" data-pd="' + d + '" data-x="-1">−</button><span>' + ppd(st, d) + '</span><button class="stp" data-pd="' + d + '" data-x="1">+</button></div></div>';
         }).join('') + '</div><div class="row"><button class="btn" data-pp="std">எல்லா நாளும் 8</button><button class="btn" data-pp="mu">முஸ்லிம் பாடசாலை (வெள்ளி 4)</button></div>' +
-        '<p class="small muted">சுற்றறிக்கை 32/2026 (2027): தரம் 5 – உயர்தரம் நாளுக்கு 8 பாடவேளைகள் × 40 நிமிடம். முஸ்லிம் பாடசாலைகளில் வெள்ளி 4 பாடவேளைகள்; செவ்வாய் – வியாழன் நேரம் நீண்டால் உங்கள் பாடசாலை நேரசூசிப்படி + அழுத்துக.</p>' +
+        '<p class="small muted">சுற்றறிக்கை 32/2026 (2027): தரம் 6 – உயர்தரம் நாளுக்கு 8 பாடவேளைகள் × 40 நிமிடம். முஸ்லிம் பாடசாலைகளில் வெள்ளி 4 பாடவேளைகள்; செவ்வாய் – வியாழன் நேரம் நீண்டால் உங்கள் பாடசாலை நேரசூசிப்படி + அழுத்துக.</p>' +
         '<div class="row"><a class="btn" href="#/today" style="text-decoration:none">📆 இன்றைய திரை →</a><button class="btn" id="clr">🧹 முழுவதும் அழி</button></div></section></div>';
       env.app.querySelector('#ttb').innerHTML = h;
       Array.prototype.forEach.call(env.app.querySelectorAll('[data-b]'), function (b) { b.onclick = function () { brush = b.dataset.b || null; draw(); }; });
