@@ -20,7 +20,8 @@ var GPP = (function () {
     ['9:50', '10:05', ['mat', 'rel', 'rel', 'rel', 'rel']], ['10:05', '10:15', 'eng'], ['10:15', '10:25', 'brk'],
     ['10:25', '11:05', 'era'], ['11:05', '11:30', ['era', 'era', 'era', 'aes', 'aes']], ['11:30', '11:45', ['rel', 'sin', 'sin', 'co', 'co']]
   ];
-  var TEACH = ['tam', 'mat', 'era', 'rel', 'eng', 'sin', 'aes'];        // subjects with a TG scheme
+  var TEACH_ALL = ['tam', 'mat', 'era', 'rel', 'eng', 'sin', 'aes'];    // subjects with a TG scheme
+  var TEACH = TEACH_ALL.slice(), G = 1;                                  // this teacher's: English may be another teacher's; grade 1 or 2 (reform)
   var FILE = { tam: 'g01-tam', mat: 'g01-mat', era: 'g01-era', eng: 'g01-eng', sin: 'g01-sin', aes: 'g01-aes', rel: { isl: 'g01-isl' } };
   var DN = ['ஞாயிறு', 'திங்கள்', 'செவ்வாய்', 'புதன்', 'வியாழன்', 'வெள்ளி', 'சனி'];
   var cache = {};
@@ -30,7 +31,7 @@ var GPP = (function () {
   function subjAt(row, wd) { return Array.isArray(row[2]) ? row[2][wd - 1] : row[2]; }
   function dayRows(wd) { return MODEL.map(function (r) { return { from: r[0], to: r[1], len: mins(r[1]) - mins(r[0]), s: subjAt(r, wd) }; }); }
   function weekly(s) { var m = 0; for (var d = 1; d <= 5; d++) dayRows(d).forEach(function (r) { if (r.s === s) m += r.len; }); return m; }
-  function fileOf(s, p1) { var f = FILE[s]; return typeof f === 'object' ? f[p1.rel] : f; }
+  function fileOf(s, p1) { var f = FILE[s]; f = typeof f === 'object' ? f[p1.rel] : f; return f ? f.replace(/^g01/, 'g0' + G) : f; }
 
   function scheme(env, s, p1) {
     var f = fileOf(s, p1); if (!f) return Promise.resolve(null);
@@ -93,27 +94,35 @@ var GPP = (function () {
   }
 
   /* ---------- settings ---------- */
-  function p1Of(st) { st.p1 = st.p1 || {}; var p = st.p1; p.students = p.students || []; p.reg = p.reg || {}; p.chk = p.chk || {}; p.refl = p.refl || {}; p.skip = p.skip || {}; return p; }
+  function p1Of(st) {
+    st.p1 = st.p1 || {}; var p = st.p1;
+    G = +p.grade === 2 ? 2 : 1;
+    TEACH = TEACH_ALL.filter(function (x) { return !(x === 'eng' && p.eng === false); }); p.students = p.students || []; p.reg = p.reg || {}; p.chk = p.chk || {}; p.refl = p.refl || {}; p.skip = p.skip || {}; return p;
+  }
 
   function setup(env) {
     var st = env.st, p1 = p1Of(st);
     env.pageSize('A4');
-    env.app.innerHTML = env.bar('🧒 தரம் 1 – வகுப்பாசிரியர்') + '<div class="p1 p1setup">' +
+    env.app.innerHTML = env.bar('🧒 தரம் ' + G + ' – வகுப்பாசிரியர்') + '<div class="p1 p1setup">' +
       '<p class="p1lead">புதிய சீர்திருத்தம் (2026/27) – ஒரே ஆசிரியர், எல்லாப் பாடங்களும். நேரசூசி அமைச்சின் மாதிரிப்படி தானாக அமையும்.</p>' +
       '<label class="p1f"><b>பாடசாலையின் பெயர்</b><input id="psch" value="' + esc(st.school || '') + '" placeholder="உதா: அல்-அஸ்ஹர் வித்தியாலயம்"></label>' +
-      '<label class="p1f"><b>வகுப்பு</b><input id="pcls" value="' + esc(p1.cls || '1 A') + '"></label>' +
+      '<div class="p1f"><b>தரம்</b><div class="p1chips">' + [1, 2].map(function (g) { return '<button type="button" class="chip big' + (G === g ? ' on' : '') + '" data-gr="' + g + '">தரம் ' + g + '</button>'; }).join('') + '</div><small class="muted">தரம் 2 இன் புதிய பாடத்திட்ட ஆவணங்கள் NIE இல் வெளியானதும் தானாகச் சேரும்.</small></div>' +
+      '<label class="p1f"><b>வகுப்பு</b><input id="pcls" value="' + esc(p1.cls || G + ' A') + '"></label>' +
+      '<div class="p1f"><b>ஆங்கிலம் யார் கற்பிப்பது?</b><div class="p1chips">' + [['me', 'நானே'], ['other', 'வேறு ஆசிரியர்']].map(function (x) { return '<button type="button" class="chip big' + ((p1.eng === false ? 'other' : 'me') === x[0] ? ' on' : '') + '" data-en="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="p1f"><b>பாடசாலை வகை</b><div class="p1chips">' + [['st', 'தமிழ் / சிங்களம்'], ['mu', 'முஸ்லிம்']].map(function (x) { return '<button type="button" class="chip big' + ((st.schoolType || 'st') === x[0] || (st.schoolType === 'ta' && x[0] === 'st') ? ' on' : '') + '" data-ty="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<div class="p1f"><b>சமயம் (உங்கள் வகுப்பு)</b><div class="p1chips">' + Object.keys(RELS).map(function (k) { return '<button type="button" class="chip big' + ((p1.rel || 'isl') === k ? ' on' : '') + '" data-rel="' + k + '">' + RELS[k] + '</button>'; }).join('') + '</div>' +
       '<small class="muted">இப்போது இஸ்லாம் ஆ.வ. மட்டும் உள்ளது; மற்றவை NIE இல் கிடைத்ததும் தானாகச் சேரும்.</small></div>' +
       '<label class="p1f"><b>மாணவர் பெயர்கள்</b> <small class="muted">(ஒரு வரிக்கு ஒருவர் · இந்த phone இல் மட்டும் · பின்னரும் இடலாம்)</small><textarea id="pstu" rows="6">' + esc(p1.students.join('\n')) + '</textarea></label>' +
       '<button class="p1go" id="psave">✓ சரி – இன்றைய திட்டம்</button></div>';
-    var ty = st.schoolType === 'mu' ? 'mu' : 'st', rel = p1.rel || 'isl';
+    var ty = st.schoolType === 'mu' ? 'mu' : 'st', rel = p1.rel || 'isl', gr = G, en = p1.eng === false ? 'other' : 'me';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-gr]'), function (b) { b.onclick = function () { gr = +b.dataset.gr; Array.prototype.forEach.call(document.querySelectorAll('[data-gr]'), function (x) { x.classList.toggle('on', x === b); }); var c = document.getElementById('pcls'); if (/^[12]\s/.test(c.value)) c.value = gr + c.value.slice(1); }; });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (b) { b.onclick = function () { en = b.dataset.en; Array.prototype.forEach.call(document.querySelectorAll('[data-en]'), function (x) { x.classList.toggle('on', x === b); }); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ty]'), function (b) { b.onclick = function () { ty = b.dataset.ty; Array.prototype.forEach.call(document.querySelectorAll('[data-ty]'), function (x) { x.classList.toggle('on', x === b); }); }; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-rel]'), function (b) { b.onclick = function () { rel = b.dataset.rel; Array.prototype.forEach.call(document.querySelectorAll('[data-rel]'), function (x) { x.classList.toggle('on', x === b); }); }; });
     env.wireBar();
     document.getElementById('psave').onclick = function () {
       st.school = document.getElementById('psch').value.trim();
-      p1.cls = document.getElementById('pcls').value.trim() || '1 A'; p1.rel = rel;
+      p1.cls = document.getElementById('pcls').value.trim() || gr + ' A'; p1.rel = rel; p1.grade = gr; p1.eng = en !== 'other';
       p1.students = document.getElementById('pstu').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
       var now = new Date(), y = now.getMonth() >= 10 ? now.getFullYear() + 1 : now.getFullYear();   // from November: plan next year
       if (!st.year || +st.year < y) { st.year = y; st.terms = [{ start: '', end: '' }, { start: '', end: '' }, { start: '', end: '' }]; }
@@ -150,7 +159,7 @@ var GPP = (function () {
       dayRows(wd).forEach(function (r, k) { var pr = rows[rows.length - 1]; if (pr && pr.s === r.s) { pr.to = r.to; pr.len += r.len; } else rows.push(Object.assign({ k: k }, r)); });
       rows.forEach(function (r) {
         var info = SUBJ[r.s], key = iso + '#' + r.k, skipped = p1.skip[key];
-        if (TEACH.indexOf(r.s) < 0) { body += '<tr class="p1x"><td class="p1t">' + r.from + '<br>' + r.to + '</td><td colspan="3">' + info.i + ' ' + info.n + ' <small>(' + r.len + ' நிமி)</small></td></tr>'; return; }
+        if (TEACH.indexOf(r.s) < 0) { body += '<tr class="p1x"><td class="p1t">' + r.from + '<br>' + r.to + '</td><td colspan="3">' + info.i + ' ' + info.n + (r.s === 'eng' ? ' – வேறு ஆசிரியர்' : '') + ' <small>(' + r.len + ' நிமி)</small></td></tr>'; return; }
         var sch = S[r.s], pos = position(st, p1, sch, r.s, iso, ti), what, std = '';
         if (!sch) what = '<span class="muted">ஆசிரியர் வழிகாட்டி இன்னும் இல்லை – கிடைத்ததும் தானாகச் சேரும்.</span>';
         else if (pos.none) what = '<span class="muted">இந்தத் தவணைக்கான பகுதி ஆ.வ. இல் இல்லை.</span>';
@@ -274,9 +283,9 @@ var GPP = (function () {
     }).join('');
     var wk = ['tam', 'eng', 'sin', 'mat', 'rel', 'era', 'aes', 'hpe', 'co', 'asm', 'meal', 'brk'].map(function (s) {
       var m = weekly(s); return '<tr><td>' + (SUBJ[s].f || SUBJ[s].n) + '</td><td>' + Math.floor(m / 60) + ' மணி ' + (m % 60 ? m % 60 + ' நிமி' : '') + '</td></tr>'; }).join('');
-    env.app.innerHTML = env.bar('🗓 நேரசூசி – ' + esc(p1.cls || 'தரம் 1'), env.printBtns()) + '<div class="p1"><table class="sheet a4l"><tbody><tr><td>' +
+    env.app.innerHTML = env.bar('🗓 நேரசூசி – ' + esc(p1.cls || 'தரம் ' + G), env.printBtns()) + '<div class="p1"><table class="sheet a4l"><tbody><tr><td>' +
       '<div class="p1h"><b>' + esc(st.school || '') + '</b><span>தரம் ' + esc(p1.cls || '1') + ' · ' + (st.year || 2027) + '</span></div>' +
-      '<h3 class="p1title">நேர அட்டவணை – தரம் 1 (புதிய கல்வி மறுசீரமைப்பு)</h3>' +
+      '<h3 class="p1title">நேர அட்டவணை – தரம் ' + G + ' (புதிய கல்வி மறுசீரமைப்பு)</h3>' +
       '<div class="p1ttw"><table class="p1tab p1tt"><thead><tr><th>இருந்து</th><th>வரை</th><th>நிமி</th>' + DN.slice(1, 6).map(function (d) { return '<th>' + d + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
       '<table class="p1tab p1wk"><thead><tr><th>பாடம்</th><th>வாரத்துக்கு</th></tr></thead><tbody>' + wk + '</tbody></table></div>' +
       '<p class="small muted">அமைச்சின் ED/09/12/06/14 (28.10.2026) சுற்றறிக்கையை அடிப்படையாகக் கொண்ட மாதிரி. பாட நேர ஒதுக்கீடு மாறாத வகையில் வகுப்பாசிரியர் மாற்றலாம்.</p>' +
@@ -344,7 +353,7 @@ var GPP = (function () {
     'ஆண்டு தொடக்கம்': ['மாணவர் பெயர்ப் பட்டியல் (⚙ இல்)', 'வகுப்பறை மூலைகள் – வாசிப்பு, கணிதம், இயற்கை, கலை', 'செயல்நூல்கள் (எழுத்தை அறிவோம் 1–4, வாசிப்பு நூல், கணித செயற்பாட்டு நூல்) பெறப்பட்டன', 'நேரசூசி வகுப்பறையில் காட்சிப்படுத்தப்பட்டது', 'பெற்றோர் சந்திப்பு – புதிய கலைத்திட்டம், கணிப்பீட்டு முறை விளக்கம்', 'மாணவர் விபரக்கோவை (பிறப்புச் சான்றிதழ், சுகாதாரம்)', 'முதல் இரு வாரம் – பாடசாலைக்குப் பழக்கப்படுத்தும் செயற்பாடுகள்'],
     'ஒவ்வொரு வாரமும்': ['அடுத்த வாரச் செயற்பாடுகளுக்கான பொருள்கள் சேகரிப்பு', 'பதிவேட்டில் இவ்வார அவதானிப்புகள் இடப்பட்டன', 'பாண்டித்தியத்திற்குத் தொலைவில் உள்ள மாணவருக்கு மாற்றுச் செயற்பாடு', 'பிரதிபலிப்புக் குறிப்புகள் எழுதப்பட்டன'],
     'தவணை இறுதி': ['எல்லாத் தர நியமங்களுக்கும் பதிவேடு நிரப்பப்பட்டது', 'பெற்றோருக்கான முன்னேற்ற அறிக்கை (விவரணம்)', 'பிரதிபலிப்புத் தொகுப்பு', 'அடுத்த தவணை செயல்நூல்கள் / வளங்கள் தயார்'],
-    'அடுத்த ஆண்டுக்கு': ['தரம் 2 இற்குச் செல்லும் மாணவர் கணிப்பீட்டுச் சுருக்கம்', 'தரம் 2 வகுப்பாசிரியருக்குப் பதிவேட்டைக் கையளித்தல்', 'புதிய ஆ.வ. / செயல்நூல்கள் (தரம் 1 இற்கு) கோரிக்கை']
+    'அடுத்த ஆண்டுக்கு': ['அடுத்த தரத்துக்குச் செல்லும் மாணவர் கணிப்பீட்டுச் சுருக்கம்', 'தரம் 2 வகுப்பாசிரியருக்குப் பதிவேட்டைக் கையளித்தல்', 'புதிய ஆ.வ. / செயல்நூல்கள் (தரம் 1 இற்கு) கோரிக்கை']
   };
   function chk(env) {
     var st = env.st, p1 = p1Of(st), y = st.year || 2027;

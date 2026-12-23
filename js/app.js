@@ -168,7 +168,7 @@
     autoLine(GPTT.prefillState());
     GPNews.card({ st: st, getJSON: getJSON, toast: toast });
     if (GPP.isOn(st)) GPP.homeCard({ st: st }, $('#tcard'));
-    else if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a><a class="tc-start p1start" href="#/p1/setup"><b>🧒 தரம் 1 வகுப்பாசிரியரா?</b><span>புதிய சீர்திருத்தம் – நேரசூசி, நாளாந்தத் திட்டம், பதிவேடு</span></a>';
+    else if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a><a class="tc-start p1start" href="#/ct"><b>🧒 வகுப்பாசிரியரா? (தரம் 1–5)</b><span>எல்லாப் பாடங்களும் தானாக · தரம் 1, 2 புதிய சீர்திருத்தம்</span></a>';
   }
   /* 🔌 one place for everything the teacher connects: Gemini key, Google Drive */
   function connectView() {
@@ -515,9 +515,9 @@
       return;
     }
     if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
-    if (p[0] === 'start' || (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
+    if (p[0] === 'start' || p[0] === 'ct' || (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
       pageSize('A4');
-      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } });
+      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } }, p[0] === 'ct' ? { from: 'grade' } : null);
     }
     switch (p[0]) {
       case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');

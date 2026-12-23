@@ -75,6 +75,43 @@ def ries_watch(repo, wdir, today):
     return 'RIES உறுதிப்படுத்தல்கள்: %d பதிவுகள், %d புதியவை%s' % (len(recs), len(new), ' → app «🔔 புதியவை» இல்' if new and repo else '')
 
 
+def is_fresh(t):
+    """2027 material: a year 2026–2029 in the name, or «new» with no older year. NIE calls the 2015 books «(NEW)(2015)»."""
+    if re.search(r'202[6-9]', t): return True
+    if re.search(r'\b(19\d\d|20[01]\d|202[0-5])\b', t): return False
+    return bool(re.search(r'\bnew\b|புதிய|නව', t, re.I))
+
+
+def tidy_old(lib, wdir):
+    """22.12 first run took NIE's «(NEW)(2015)» books for 2027 ones: move such files out of «Grade N 2027» into _watch\\old."""
+    import shutil
+    nf = os.path.join(wdir, 'NEW.txt')
+    try:
+        with open(nf, encoding='utf-8') as f: lines = [x.rstrip('\n') for x in f if x.strip()]
+    except OSError: return 0
+    keep, moved = [], 0
+    for ln in lines:
+        parts = ln.split(' · ')
+        path = parts[-1] if len(parts) >= 4 else ''
+        label = ' · '.join(parts[2:-1]) if len(parts) >= 4 else ln
+        if path and not is_fresh(label):
+            if os.path.exists(path):
+                dst = os.path.join(wdir, 'old', os.path.basename(path)); os.makedirs(os.path.dirname(dst), exist_ok=True)
+                try: shutil.move(path, dst); moved += 1
+                except OSError: keep.append(ln); continue
+                d = os.path.dirname(path)
+                while os.path.basename(d) and not os.listdir(d) and os.path.normcase(os.path.abspath(d)) != os.path.normcase(os.path.abspath(lib)):
+                    os.rmdir(d); d = os.path.dirname(d)
+            continue
+        keep.append(ln)
+    with open(nf, 'w', encoding='utf-8') as f: f.write('\n'.join(keep) + ('\n' if keep else ''))
+    seen = load(os.path.join(wdir, 'seen.json'), {})
+    for k, v in seen.items():
+        if not is_fresh(v.get('label', '') + ' ' + k): v['baseline'] = True
+    dump(os.path.join(wdir, 'seen.json'), seen)
+    return moved
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     ap = argparse.ArgumentParser()
@@ -88,6 +125,8 @@ def main():
     wdir = os.path.join(a.lib, '_watch')
     seenp, statep = os.path.join(wdir, 'seen.json'), os.path.join(wdir, 'state.json')
     state = load(statep, {})
+    nold = tidy_old(a.lib, wdir)
+    if nold: print('தரம் 2/6 தேடல்: «(NEW)(2015)» என்ற பழைய நூல்கள் %d «2027» folder இலிருந்து _watch\\old க்கு நகர்த்தப்பட்டன.' % nold)
     if state.get('last') == today and not a.force:
         print('தரம் %s 2027 தேடல்: இன்று ஏற்கனவே பார்க்கப்பட்டது (%s).' % ('/'.join(a.grades), state.get('msg', ''))); return 0
     rmsg = ries_watch(a.repo, wdir, today); print(rmsg)
@@ -120,7 +159,7 @@ def main():
         m = re.search(r'Grade (\d+)', str(dest))
         g = m.group(1) if m else ''
         if g not in grades: continue
-        fresh = bool(re.search(r'202[6-9]|new|புதிய|නව', label + ' ' + url, re.I))
+        fresh = is_fresh(label + ' ' + url)
         seen[url] = {'first': today, 'label': label, 'grade': g, 'baseline': first and not fresh}
         if first and not fresh: continue
         new.append((url, dest, label, g))
