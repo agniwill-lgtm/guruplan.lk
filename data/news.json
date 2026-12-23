@@ -1,31 +1,39 @@
 {
-  "items": [
-    {
-      "id": "2026-12-22-slides",
-      "d": "2026-12-22",
-      "i": "📽",
-      "t": "பாடத்துக்கான ஸ்லைடுகள்",
-      "s": "ஒவ்வொரு பாடக்குறிப்பிலும் «📽 ஸ்லைடு» – வகுப்பில் காட்டலாம், PowerPoint ஆகப் பதிவிறக்கலாம்.",
-      "go": "#/list/lp",
-      "tool": "slides"
-    },
-    {
-      "id": "2026-12-22-auto",
-      "d": "2026-12-22",
-      "i": "✨",
-      "t": "அடுத்த நாட்களின் பாடக்குறிப்புகள் தானாக",
-      "s": "உங்கள் நேரசூசிக்கு ஏற்ப, அடுத்த 6 பாடசாலை நாட்களின் பாடக்குறிப்புகள் பின்னணியில் தயாராகும்.",
-      "go": "#/tools",
-      "tool": "auto"
-    },
-    {
-      "id": "2026-12-21-g1",
-      "d": "2026-12-21",
-      "i": "🧒",
-      "t": "தரம் 1 வகுப்பாசிரியர் (2027 சீர்திருத்தம்)",
-      "s": "ஒரு நாள் ஒரு A4 · அரசின் மாதிரி நேரசூசி · நியதி மதிப்பீட்டுப் பதிவேடு · checklist.",
-      "go": "#/p1/setup",
-      "tool": "p1"
-    }
-  ]
+ "items": [
+  {
+   "id": "ries-EFC-2026-000008",
+   "d": "2026-11-12",
+   "i": "🏛",
+   "t": "கல்வி அமைச்சு உறுதிப்படுத்தல்: ✔ உண்மை",
+   "s": "Under the new education reforms, in which years will the G.C.E. Ordinary Level and Advanced Level examinations be held for the first time, a – The new education reforms are proposed to be introduced to Grade 10 in the year 2029, and the first batch of students is scheduled to sit for the G.C.E. Ordinary Level examination in the year 2030. Th",
+   "go": "https://edureformfact.moe.gov.lk/facts/under-the-new-education-reforms-in-which-years-will-the-gce-ordinary-level-and-advanced-level-examinations-be-held-for-the-first-time-and-wh"
+  },
+  {
+   "id": "2026-12-22-slides",
+   "d": "2026-12-22",
+   "i": "📽",
+   "t": "பாடத்துக்கான ஸ்லைடுகள்",
+   "s": "ஒவ்வொரு பாடக்குறிப்பிலும் «📽 ஸ்லைடு» – வகுப்பில் காட்டலாம், PowerPoint ஆகப் பதிவிறக்கலாம்.",
+   "go": "#/list/lp",
+   "tool": "slides"
+  },
+  {
+   "id": "2026-12-22-auto",
+   "d": "2026-12-22",
+   "i": "✨",
+   "t": "அடுத்த நாட்களின் பாடக்குறிப்புகள் தானாக",
+   "s": "உங்கள் நேரசூசிக்கு ஏற்ப, அடுத்த 6 பாடசாலை நாட்களின் பாடக்குறிப்புகள் பின்னணியில் தயாராகும்.",
+   "go": "#/tools",
+   "tool": "auto"
+  },
+  {
+   "id": "2026-12-21-g1",
+   "d": "2026-12-21",
+   "i": "🧒",
+   "t": "தரம் 1 வகுப்பாசிரியர் (2027 சீர்திருத்தம்)",
+   "s": "ஒரு நாள் ஒரு A4 · அரசின் மாதிரி நேரசூசி · நியதி மதிப்பீட்டுப் பதிவேடு · checklist.",
+   "go": "#/p1/setup",
+   "tool": "p1"
+  }
+ ]
 }
