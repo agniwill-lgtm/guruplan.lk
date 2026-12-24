@@ -1474,5 +1474,125 @@
  "g1-yogurt-story": {
   "src": "data/images/g1-yogurt-story.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "g1-child-balancing-on-beam": {
+  "src": "data/images/g1-child-balancing-on-beam.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-correct-pencil-grip": {
+  "src": "data/images/g1-child-correct-pencil-grip.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-cutting-paper-line": {
+  "src": "data/images/g1-child-cutting-paper-line.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-drawing-clean-classroom": {
+  "src": "data/images/g1-child-drawing-clean-classroom.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-drawing-family": {
+  "src": "data/images/g1-child-drawing-family.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-drawing-pattern": {
+  "src": "data/images/g1-child-drawing-pattern.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-drawing-vegetables": {
+  "src": "data/images/g1-child-drawing-vegetables.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-eating-without-wasting": {
+  "src": "data/images/g1-child-eating-without-wasting.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-helping-friend-up": {
+  "src": "data/images/g1-child-helping-friend-up.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-child-making-bed-habit": {
+  "src": "data/images/g1-child-making-bed-habit.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-looking-at-roots": {
+  "src": "data/images/g1-looking-at-roots.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-looking-at-sky-clouds-sun": {
+  "src": "data/images/g1-looking-at-sky-clouds-sun.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-making-clay-tree": {
+  "src": "data/images/g1-making-clay-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-man-feeding-thirsty-dog": {
+  "src": "data/images/g1-man-feeding-thirsty-dog.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-matching-cups-spoons": {
+  "src": "data/images/g1-matching-cups-spoons.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-planting-activity-school": {
+  "src": "data/images/g1-planting-activity-school.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-planting-sapling": {
+  "src": "data/images/g1-planting-sapling.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-play-house-activity": {
+  "src": "data/images/g1-play-house-activity.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-pointing-more": {
+  "src": "data/images/g1-pointing-more.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "g1-principal-office-view": {
+  "src": "data/images/g1-principal-office-view.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "civ-family-meeting": {
+  "src": "data/images/civ-family-meeting.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-mining-pit": {
+  "src": "data/images/geo-mining-pit.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-wind-turbine": {
+  "src": "data/images/geo-wind-turbine.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-environment-pollution": {
+  "src": "data/images/hea-environment-pollution.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-school-health-promotion": {
+  "src": "data/images/hea-school-health-promotion.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-ancient-pot": {
+  "src": "data/images/his-ancient-pot.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-bisso-kottuwa": {
+  "src": "data/images/his-bisso-kottuwa.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-inscription": {
+  "src": "data/images/his-inscription.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-iron-furnace": {
+  "src": "data/images/his-iron-furnace.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-megalithic-burial": {
+  "src": "data/images/his-megalithic-burial.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }

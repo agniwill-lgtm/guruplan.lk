@@ -77,7 +77,13 @@
     if (p) p.onclick = function () { doPrint(); };
     if (d) d.onclick = function () { toast('அச்சுப் பெட்டியில் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக'); setTimeout(doPrint, 700); };
   }
-  function doPrint() { typeset().then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () { window.print(); }); }
+  /* a long document (a whole term) has hundreds of pictures: print only when they are all here (at most 25 s) */
+  function picsReady() {
+    var im = Array.prototype.filter.call(document.images, function (i) { return !i.complete; }); if (!im.length) return Promise.resolve();
+    toast('படங்கள் ஏற்றப்படுகின்றன… (' + im.length + ')');
+    return Promise.race([Promise.all(im.map(function (i) { return new Promise(function (ok) { i.addEventListener('load', ok); i.addEventListener('error', ok); }); })), new Promise(function (ok) { setTimeout(ok, 25000); })]);
+  }
+  function doPrint() { typeset().then(picsReady).then(function () { return document.fonts ? document.fonts.ready : null; }).then(function () { window.print(); }); }
   var mjLoading = null;
   function typeset(el) {
     var doc = el && el.nodeType ? el : $('#doc'); if (!doc || doc.textContent.indexOf('$') < 0) return Promise.resolve();

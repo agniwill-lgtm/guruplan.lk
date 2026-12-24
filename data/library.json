@@ -2808,6 +2808,116 @@
     2,
     3
    ]
+  },
+  {
+   "file": "data/lessons/g09-hpe/1.1.json",
+   "title": "1.1 · ஆரோக்கியமான சமூகத்தை உருவாக்குவோம் (பா.வே. 2/4)",
+   "grade": "09",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "data/lessons/g09-civ/9.1.1.json",
+   "title": "9.1.1 · சமூகப் பாதுகாப்பு (பா.வே. 2/4)",
+   "grade": "09",
+   "subject": "குடியியல் கல்வி",
+   "lvl": "9.1.1",
+   "n": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "data/lessons/g08-hpe/2.1.json",
+   "title": "2.1 · சுயகௌரவத்தைப் பேணுவோம் (பா.வே. 3/4)",
+   "grade": "08",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "lvl": "2.1",
+   "n": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "data/lessons/g08-ict/1.1.json",
+   "title": "1.1 · எண் முறைமைகள் (பா.வே. 1/3)",
+   "grade": "08",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "lvl": "1.1",
+   "n": [
+    1
+   ]
+  },
+  {
+   "file": "data/lessons/g08-ict/3.1.json",
+   "title": "3.1 · சொல்முறை வழிப்படுத்தல் - அறிமுகமும் அடிப்படைத் தொகுப்பும் (பா.வே. 1/5)",
+   "grade": "08",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "lvl": "3.1",
+   "n": [
+    1
+   ]
+  },
+  {
+   "file": "data/lessons/g10-ict/1.1.json",
+   "title": "1.1 · 1. தகவல் உலகத்தில் கணினியின் இடம் (பா.வே. 3)",
+   "grade": "10",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "data/lessons/g11-ict/10.1.json",
+   "title": "10.1 · பிரச்சினைகளைத் தீர்ப்பதற்குச் செய்நிரல்களை எழுதுதல் (பா.வே. 2)",
+   "grade": "11",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "lvl": "10.1",
+   "n": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "data/lessons/g08-tam/2.1.json",
+   "title": "2.1 · வியாபாரியின் கோபம் / இரண்டு தம்பிகள் (நாட்டுப்புறக் கதைகள்) (பா.வே. 3/8)",
+   "grade": "08",
+   "subject": "தமிழ்",
+   "lvl": "2.1",
+   "n": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "data/lessons/g09-tam/3.1.json",
+   "title": "3.1 · நல்லெண்ணங்களைத் தேர்ந்தெடுங்கள் (பா.வே. 2/4)",
+   "grade": "09",
+   "subject": "தமிழ்",
+   "lvl": "3.1",
+   "n": [
+    1,
+    2
+   ]
+  },
+  {
+   "file": "data/lessons/g11-tam/5.1.json",
+   "title": "5.1 · திருக்குறள் (பேதைமை) (பா.வே. 1/5)",
+   "grade": "11",
+   "subject": "தமிழ்",
+   "lvl": "5.1",
+   "n": [
+    1
+   ]
   }
  ],
  "schemes": [
@@ -2950,9 +3060,126 @@
    "grade": "09",
    "subject": "சுகாதாரமும் உடற்கல்வியும்",
    "title": "தரம் 09 சுகாதாரமும் உடற்கல்வியும் (AI · 82 பா.வே.)"
+  },
+  {
+   "id": "g09-civ",
+   "file": "data/schemes/g09-civ.json",
+   "grade": "09",
+   "subject": "குடியியல் கல்வி",
+   "title": "தரம் 09 குடியியல் கல்வி (AI · 79 பா.வே.)"
+  },
+  {
+   "id": "g08-hpe",
+   "file": "data/schemes/g08-hpe.json",
+   "grade": "08",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "title": "தரம் 08 சுகாதாரமும் உடற்கல்வியும் (AI · 90 பா.வே.)"
+  },
+  {
+   "id": "g08-ict",
+   "file": "data/schemes/g08-ict.json",
+   "grade": "08",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "title": "தரம் 08 தகவல் தொடர்பாடல் தொழினுட்பம் (AI · 30 பா.வே.)"
+  },
+  {
+   "id": "g10-ict",
+   "file": "data/schemes/g10-ict.json",
+   "grade": "10",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "title": "தரம் 10 தகவல் தொடர்பாடல் தொழினுட்பம் (AI · 86 பா.வே.)"
+  },
+  {
+   "id": "g11-ict",
+   "file": "data/schemes/g11-ict.json",
+   "grade": "11",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "title": "தரம் 11 தகவல் தொடர்பாடல் தொழினுட்பம் (AI · 63 பா.வே.)"
+  },
+  {
+   "id": "g08-tam",
+   "file": "data/schemes/g08-tam.json",
+   "grade": "08",
+   "subject": "தமிழ்",
+   "title": "தரம் 08 தமிழ் (AI · 96 பா.வே.)"
+  },
+  {
+   "id": "g09-tam",
+   "file": "data/schemes/g09-tam.json",
+   "grade": "09",
+   "subject": "தமிழ்",
+   "title": "தரம் 09 தமிழ் (AI · 46 பா.வே.)"
+  },
+  {
+   "id": "g10-tam",
+   "file": "data/schemes/g10-tam.json",
+   "grade": "10",
+   "subject": "தமிழ்",
+   "title": "தரம் 10 தமிழ் (AI · 126 பா.வே.)"
+  },
+  {
+   "id": "g11-tam",
+   "file": "data/schemes/g11-tam.json",
+   "grade": "11",
+   "subject": "தமிழ்",
+   "title": "தரம் 11 தமிழ் (AI · 25 பா.வே.)"
   }
  ],
  "packs": [
+  {
+   "file": "data/packs/g03-mat.json",
+   "grade": "03",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 226559
+  },
+  {
+   "file": "data/packs/g03-sai.json",
+   "grade": "03",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 90210
+  },
+  {
+   "file": "data/packs/g04-mat.json",
+   "grade": "04",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 288877
+  },
+  {
+   "file": "data/packs/g05-mat.json",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 26
+  },
+  {
+   "file": "data/packs/g05-sai.json",
+   "grade": "05",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 0
+  },
+  {
+   "file": "data/packs/g05-tam.json",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 0
+  },
   {
    "file": "data/packs/g07-art.json",
    "grade": "07",
@@ -3933,6 +4160,505 @@
     "tg"
    ],
    "chars": 357177
+  },
+  {
+   "file": "data/packs/g12-acc.json",
+   "grade": "12",
+   "subject": "கணக்கீடு",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 72477
+  },
+  {
+   "file": "data/packs/g12-agr.json",
+   "grade": "12",
+   "subject": "விவசாய விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 361945
+  },
+  {
+   "file": "data/packs/g12-art.json",
+   "grade": "12",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 549866
+  },
+  {
+   "file": "data/packs/g12-bha.json",
+   "grade": "12",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 71538
+  },
+  {
+   "file": "data/packs/g12-bio.json",
+   "grade": "12",
+   "subject": "உயிரியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 253257
+  },
+  {
+   "file": "data/packs/g12-bss.json",
+   "grade": "12",
+   "subject": "வணிகப் புள்ளிவிபரவியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 506730
+  },
+  {
+   "file": "data/packs/g12-bst.json",
+   "grade": "12",
+   "subject": "உயிர் முறைமைகள் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 468496
+  },
+  {
+   "file": "data/packs/g12-bus.json",
+   "grade": "12",
+   "subject": "வணிகக் கல்வி",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 546342
+  },
+  {
+   "file": "data/packs/g12-che.json",
+   "grade": "12",
+   "subject": "இரசாயனவியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 207637
+  },
+  {
+   "file": "data/packs/g12-chn.json",
+   "grade": "12",
+   "subject": "கிறிஸ்தவ நாகரிகம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 402435
+  },
+  {
+   "file": "data/packs/g12-cmt.json",
+   "grade": "12",
+   "subject": "இணைந்த கணிதம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 205333
+  },
+  {
+   "file": "data/packs/g12-dra.json",
+   "grade": "12",
+   "subject": "நாடகமும் அரங்கியலும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 401097
+  },
+  {
+   "file": "data/packs/g12-eco.json",
+   "grade": "12",
+   "subject": "பொருளியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 413578
+  },
+  {
+   "file": "data/packs/g12-egt.json",
+   "grade": "12",
+   "subject": "பொறியியல் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 436733
+  },
+  {
+   "file": "data/packs/g12-geo.json",
+   "grade": "12",
+   "subject": "புவியியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 375177
+  },
+  {
+   "file": "data/packs/g12-hin.json",
+   "grade": "12",
+   "subject": "இந்து நாகரிகம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 296713
+  },
+  {
+   "file": "data/packs/g12-his.json",
+   "grade": "12",
+   "subject": "வரலாறு",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 673677
+  },
+  {
+   "file": "data/packs/g12-ict.json",
+   "grade": "12",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 446296
+  },
+  {
+   "file": "data/packs/g12-isn.json",
+   "grade": "12",
+   "subject": "இஸ்லாமிய நாகரிகம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 397032
+  },
+  {
+   "file": "data/packs/g12-log.json",
+   "grade": "12",
+   "subject": "அளவையியலும் விஞ்ஞானமுறையும்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 233963
+  },
+  {
+   "file": "data/packs/g12-mat.json",
+   "grade": "12",
+   "subject": "கணிதம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 152096
+  },
+  {
+   "file": "data/packs/g12-med.json",
+   "grade": "12",
+   "subject": "தொடர்பாடலும் ஊடகக் கற்கையும்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 264262
+  },
+  {
+   "file": "data/packs/g12-mus.json",
+   "grade": "12",
+   "subject": "சங்கீதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 320737
+  },
+  {
+   "file": "data/packs/g12-phy.json",
+   "grade": "12",
+   "subject": "பௌதிகவியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 188044
+  },
+  {
+   "file": "data/packs/g12-pol.json",
+   "grade": "12",
+   "subject": "அரசியல் விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 352874
+  },
+  {
+   "file": "data/packs/g12-sci.json",
+   "grade": "12",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 343479
+  },
+  {
+   "file": "data/packs/g12-sft.json",
+   "grade": "12",
+   "subject": "தொழினுட்பத்துக்கான விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 269390
+  },
+  {
+   "file": "data/packs/g13-acc.json",
+   "grade": "13",
+   "subject": "கணக்கீடு",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 284623
+  },
+  {
+   "file": "data/packs/g13-agr.json",
+   "grade": "13",
+   "subject": "விவசாய விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 525354
+  },
+  {
+   "file": "data/packs/g13-art.json",
+   "grade": "13",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 243446
+  },
+  {
+   "file": "data/packs/g13-bha.json",
+   "grade": "13",
+   "subject": "நடனம் – பரதநாட்டியம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 85427
+  },
+  {
+   "file": "data/packs/g13-bio.json",
+   "grade": "13",
+   "subject": "உயிரியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 107192
+  },
+  {
+   "file": "data/packs/g13-bst.json",
+   "grade": "13",
+   "subject": "உயிர் முறைமைகள் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 482688
+  },
+  {
+   "file": "data/packs/g13-bus.json",
+   "grade": "13",
+   "subject": "வணிகக் கல்வி",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 1288
+  },
+  {
+   "file": "data/packs/g13-che.json",
+   "grade": "13",
+   "subject": "இரசாயனவியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 435062
+  },
+  {
+   "file": "data/packs/g13-chn.json",
+   "grade": "13",
+   "subject": "கிறிஸ்தவ நாகரிகம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 421227
+  },
+  {
+   "file": "data/packs/g13-cmt.json",
+   "grade": "13",
+   "subject": "இணைந்த கணிதம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 176202
+  },
+  {
+   "file": "data/packs/g13-eco.json",
+   "grade": "13",
+   "subject": "பொருளியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 360512
+  },
+  {
+   "file": "data/packs/g13-egt.json",
+   "grade": "13",
+   "subject": "பொறியியல் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 369083
+  },
+  {
+   "file": "data/packs/g13-geo.json",
+   "grade": "13",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 296170
+  },
+  {
+   "file": "data/packs/g13-hin.json",
+   "grade": "13",
+   "subject": "இந்து நாகரிகம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 229577
+  },
+  {
+   "file": "data/packs/g13-his.json",
+   "grade": "13",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 526351
+  },
+  {
+   "file": "data/packs/g13-ict.json",
+   "grade": "13",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 261207
+  },
+  {
+   "file": "data/packs/g13-isn.json",
+   "grade": "13",
+   "subject": "இஸ்லாமிய நாகரிகம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 421126
+  },
+  {
+   "file": "data/packs/g13-log.json",
+   "grade": "13",
+   "subject": "அளவையியலும் விஞ்ஞானமுறையும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 213281
+  },
+  {
+   "file": "data/packs/g13-mat.json",
+   "grade": "13",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 93173
+  },
+  {
+   "file": "data/packs/g13-med.json",
+   "grade": "13",
+   "subject": "தொடர்பாடலும் ஊடகக் கற்கையும்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 249250
+  },
+  {
+   "file": "data/packs/g13-mus.json",
+   "grade": "13",
+   "subject": "சங்கீதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 307553
+  },
+  {
+   "file": "data/packs/g13-phy.json",
+   "grade": "13",
+   "subject": "பௌதிகவியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 90186
+  },
+  {
+   "file": "data/packs/g13-pol.json",
+   "grade": "13",
+   "subject": "அரசியல் விஞ்ஞானம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 347061
+  },
+  {
+   "file": "data/packs/g13-sft.json",
+   "grade": "13",
+   "subject": "தொழினுட்பத்துக்கான விஞ்ஞானம்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 292721
+  },
+  {
+   "file": "data/packs/g13-tam.json",
+   "grade": "13",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 151727
   }
  ]
 }

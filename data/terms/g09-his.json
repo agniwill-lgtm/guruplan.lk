@@ -1,0 +1,166 @@
+{
+ "meta": {
+  "scheme": "g09-his",
+  "grade": "09",
+  "subject": "வரலாறு",
+  "made": "2026-12-24",
+  "model": "gemini-3.6-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "ஒல்லாந்தக் கிழக்கு இந்தியக் கம்பனி",
+    "Dutch East India Company"
+   ],
+   [
+    "தோம்போ பதிவேடு",
+    "Thombo register"
+   ],
+   [
+    "ஏகபோக உரிமை",
+    "Monopoly right"
+   ],
+   [
+    "ரோமானிய ஒல்லாந்தச் சட்டம்",
+    "Roman-Dutch Law"
+   ],
+   [
+    "தேசவாசம்",
+    "Disavani"
+   ]
+  ],
+  "2.1": [
+   [
+    "அமியன்ஸ் உடன்படிக்கை",
+    "Treaty of Amiens"
+   ],
+   [
+    "கண்டி ஒப்பந்தம்",
+    "Kandyan Convention"
+   ],
+   [
+    "இரட்டை ஆட்சி முறைமை",
+    "Dual System of Government"
+   ],
+   [
+    "கண்டி சுதந்திரப் போராட்டம்",
+    "Kandyan Freedom Struggle"
+   ],
+   [
+    "ஆளுநர் ஆட்சி",
+    "Governor's Rule"
+   ]
+  ],
+  "2.2": [
+   [
+    "கோல்புறூக் - கேமரன் சீர்திருத்தங்கள்",
+    "Colebrooke-Cameron Reforms"
+   ],
+   [
+    "தோட்டப் பயிர்ச்செய்கை",
+    "Plantation Agriculture"
+   ],
+   [
+    "தரிசு நிலக் கட்டளைச் சட்டம்",
+    "Waste Lands Ordinance"
+   ],
+   [
+    "ஏற்றுமதிப் பொருளாதாரம்",
+    "Export Economy"
+   ],
+   [
+    "வீதி வரி",
+    "Road Tax"
+   ]
+  ],
+  "3.1": [
+   [
+    "சமய மறுமலர்ச்சி",
+    "Religious Revival"
+   ],
+   [
+    "பானதுறை வாதம்",
+    "Panadura Debate"
+   ],
+   [
+    "பரமவிஞ்ஞான சபை",
+    "Theosophical Society"
+   ],
+   [
+    "தேசிய விழிப்புணர்வு",
+    "National Awakening"
+   ],
+   [
+    "சுதேசியப் பத்திரிகைகள்",
+    "Indigenous Newspapers"
+   ]
+  ],
+  "4.1": [
+   [
+    "சிப்பாய்க் கலகம்",
+    "Sepoy Mutiny"
+   ],
+   [
+    "இந்திய தேசிய காங்கிரஸ்",
+    "Indian National Congress"
+   ],
+   [
+    "சுதேசி இயக்கம்",
+    "Swadeshi Movement"
+   ],
+   [
+    "சட்ட மறுப்பு இயக்கம்",
+    "Civil Disobedience Movement"
+   ],
+   [
+    "சத்தியாக்கிரகம்",
+    "Satyagraha"
+   ]
+  ],
+  "5.1": [
+   [
+    "டொனமூர் அரசியலமைப்பு",
+    "Donoughmore Constitution"
+   ],
+   [
+    "சர்வஜன வாக்குரிமை",
+    "Universal Adult Franchise"
+   ],
+   [
+    "நிறைவேற்றுக் குழு முறைமை",
+    "Executive Committee System"
+   ],
+   [
+    "சோல்பரி அரசியலமைப்பு",
+    "Soulbury Constitution"
+   ],
+   [
+    "இலங்கை தேசிய காங்கிரஸ்",
+    "Ceylon National Congress"
+   ]
+  ],
+  "6.1": [
+   [
+    "குடியரசு அரசியலமைப்பு",
+    "Republican Constitution"
+   ],
+   [
+    "இறக்குமதிப் பதிலீட்டுப் பொருளாதாரம்",
+    "Import Substitution Economy"
+   ],
+   [
+    "மகாவலி அபிவிருத்தித் திட்டம்",
+    "Mahaweli Development Scheme"
+   ],
+   [
+    "திறந்த பொருளாதாரம்",
+    "Open Economy"
+   ],
+   [
+    "கூட்டுறவு இயக்கம்",
+    "Cooperative Movement"
+   ]
+  ]
+ }
+}

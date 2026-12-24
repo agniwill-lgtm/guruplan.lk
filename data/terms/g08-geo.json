@@ -1,0 +1,192 @@
+{
+ "meta": {
+  "scheme": "g08-geo",
+  "grade": "08",
+  "subject": "புவியியல்",
+  "made": "2026-12-24",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "8.1.1": [
+   [
+    "ஞாயிற்றுத் தொகுதி",
+    "Solar system"
+   ],
+   [
+    "துணைக்கோள்",
+    "Satellite"
+   ],
+   [
+    "சிறுகோள்கள்",
+    "Asteroids"
+   ],
+   [
+    "வால்வெள்ளி",
+    "Comet"
+   ],
+   [
+    "சுற்றுப்பாதை",
+    "Orbit"
+   ],
+   [
+    "சுழற்சி",
+    "Rotation"
+   ]
+  ],
+  "8.1.2": [
+   [
+    "புவிமையக் கொள்கை",
+    "Geocentric theory"
+   ],
+   [
+    "சூரியமையக் கொள்கை",
+    "Heliocentric theory"
+   ],
+   [
+    "வானியல்",
+    "Astronomy"
+   ],
+   [
+    "விண்வெளி ஆய்வு",
+    "Space exploration"
+   ],
+   [
+    "செயற்கைக்கோள்",
+    "Artificial satellite"
+   ]
+  ],
+  "8.2.1": [
+   [
+    "உயிர்க்கோளம்",
+    "Biosphere"
+   ],
+   [
+    "வளிமண்டலம்",
+    "Atmosphere"
+   ],
+   [
+    "நீர்க்கோளம்",
+    "Hydrosphere"
+   ],
+   [
+    "பாறைக்கோளம்",
+    "Lithosphere"
+   ],
+   [
+    "ஓசோன் படலம்",
+    "Ozone layer"
+   ]
+  ],
+  "8.3.1": [
+   [
+    "அகலக்கோடு",
+    "Latitude"
+   ],
+   [
+    "நெட்டாங்கு",
+    "Longitude"
+   ],
+   [
+    "தீபகற்பம்",
+    "Peninsula"
+   ],
+   [
+    "தீவுக்கூட்டம்",
+    "Archipelago"
+   ],
+   [
+    "நில எல்லை",
+    "Land boundary"
+   ]
+  ],
+  "8.3.2": [
+   [
+    "மடிப்பு மலைகள்",
+    "Fold mountains"
+   ],
+   [
+    "பீடபூமி",
+    "Plateau"
+   ],
+   [
+    "வண்டல் சமவெளி",
+    "Alluvial plain"
+   ],
+   [
+    "ஆற்றுப்படுகை",
+    "River basin"
+   ],
+   [
+    "மணல்பாங்கு நிலம்",
+    "Desert / Arid land"
+   ]
+  ],
+  "8.4.1": [
+   [
+    "இடவிளக்கவியல் படம்",
+    "Topographical map"
+   ],
+   [
+    "அளவிடை",
+    "Scale"
+   ],
+   [
+    "மரபுக்குறியீடு",
+    "Conventional symbol"
+   ],
+   [
+    "படவிளக்கம்",
+    "Legend / Key"
+   ],
+   [
+    "வலைப்பின்னல் கோடுகள்",
+    "Grid lines"
+   ]
+  ],
+  "8.4.2": [
+   [
+    "சமவுயரக் கோடு",
+    "Contour line"
+   ],
+   [
+    "வடிகாலமைப்பு",
+    "Drainage pattern"
+   ],
+   [
+    "இயற்கைத் தாவரம்",
+    "Natural vegetation"
+   ],
+   [
+    "மலைத்தொடர்",
+    "Mountain range"
+   ],
+   [
+    "செங்குத்துச் சரிவு",
+    "Steep slope"
+   ]
+  ],
+  "8.4.3": [
+   [
+    "பண்பாட்டம்சங்கள்",
+    "Cultural features"
+   ],
+   [
+    "குடியேற்றம்",
+    "Settlement"
+   ],
+   [
+    "போக்குவரத்து வலைப்பின்னல்",
+    "Transport network"
+   ],
+   [
+    "நீர்த்தேக்கம்",
+    "Reservoir / Tank"
+   ],
+   [
+    "பயிர்ச்செய்கை நிலம்",
+    "Cultivated land"
+   ]
+  ]
+ }
+}

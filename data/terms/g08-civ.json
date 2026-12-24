@@ -1,0 +1,628 @@
+{
+ "meta": {
+  "scheme": "g08-civ",
+  "grade": "08",
+  "subject": "குடியியல் கல்வி",
+  "made": "2026-12-24",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "8.1.1": [
+   [
+    "பொதுச் சேவைகள்",
+    "Public services"
+   ],
+   [
+    "அத்தியாவசிய சேவைகள்",
+    "Essential services"
+   ],
+   [
+    "நலன்புரிச் சேவைகள்",
+    "Welfare services"
+   ],
+   [
+    "பொதுப் பயன்பாடுகள்",
+    "Public utilities"
+   ],
+   [
+    "வாழ்க்கைத் தரம்",
+    "Standard of living"
+   ]
+  ],
+  "8.1.2": [
+   [
+    "அரசாங்கத் திணைக்களங்கள்",
+    "Government departments"
+   ],
+   [
+    "நியதிச்சட்டச் சபைகள்",
+    "Statutory boards"
+   ],
+   [
+    "கூட்டுத்தாபனங்கள்",
+    "Corporations"
+   ],
+   [
+    "உள்ளூராட்சி மன்றங்கள்",
+    "Local government authorities"
+   ],
+   [
+    "பிரதேச செயலகம்",
+    "Divisional Secretariat"
+   ]
+  ],
+  "8.1.3": [
+   [
+    "வெளிப்படைத்தன்மை",
+    "Transparency"
+   ],
+   [
+    "பொறுப்புக்கூறல்",
+    "Accountability"
+   ],
+   [
+    "செயல்திறன்",
+    "Efficiency"
+   ],
+   [
+    "வினைத்திறன்",
+    "Effectiveness"
+   ],
+   [
+    "தரமான சேவை",
+    "Quality service"
+   ]
+  ],
+  "8.1.4": [
+   [
+    "பொதுச் சொத்துக்கள்",
+    "Public property"
+   ],
+   [
+    "நுகர்வோர் உரிமைகள்",
+    "Consumer rights"
+   ],
+   [
+    "பிரசா உரிமை",
+    "Citizenship"
+   ],
+   [
+    "பொது நலம்",
+    "Public welfare"
+   ],
+   [
+    "சேவைக் கட்டணம்",
+    "Service charges"
+   ]
+  ],
+  "8.2.1": [
+   [
+    "சனநாயகப் பண்புகள்",
+    "Democratic qualities"
+   ],
+   [
+    "சமத்துவம்",
+    "Equality"
+   ],
+   [
+    "பரஸ்பர மரியாதை",
+    "Mutual respect"
+   ],
+   [
+    "பகிர்ந்தளிக்கப்பட்ட தலைமைத்துவம்",
+    "Shared leadership"
+   ],
+   [
+    "கருத்துச் சுதந்திரம்",
+    "Freedom of expression"
+   ]
+  ],
+  "8.2.2": [
+   [
+    "சிறுவர் உரிமைகள் சமவாய்ப்பு",
+    "Convention on the Rights of the Child"
+   ],
+   [
+    "உயிர்வாழும் உரிமை",
+    "Right to survival"
+   ],
+   [
+    "அபிவிருத்திக்கான உரிமை",
+    "Right to development"
+   ],
+   [
+    "பாதுகாப்புக்கான உரிமை",
+    "Right to protection"
+   ],
+   [
+    "பங்கேற்பதற்கான உரிமை",
+    "Right to participation"
+   ]
+  ],
+  "8.2.3": [
+   [
+    "மனவெழுச்சி",
+    "Emotion"
+   ],
+   [
+    "சுய கட்டுப்பாடு",
+    "Self-control"
+   ],
+   [
+    "மனவழுத்தம்",
+    "Stress"
+   ],
+   [
+    "உடனனுபூதி",
+    "Empathy"
+   ],
+   [
+    "கோப முகாமைத்துவம்",
+    "Anger management"
+   ]
+  ],
+  "8.2.4": [
+   [
+    "தலைமைத்துவப் பண்புகள்",
+    "Leadership qualities"
+   ],
+   [
+    "சனநாயகத் தலைமைத்துவம்",
+    "Democratic leadership"
+   ],
+   [
+    "தன்னதிகாரத் தலைமைத்துவம்",
+    "Autocratic leadership"
+   ],
+   [
+    "தலையிடாத் தலைமைத்துவம்",
+    "Laissez-faire leadership"
+   ],
+   [
+    "முன்மாதிரி",
+    "Role model"
+   ]
+  ],
+  "8.2.5": [
+   [
+    "சகிப்புத்தன்மை",
+    "Tolerance"
+   ],
+   [
+    "சட்டத்தின் ஆட்சி",
+    "Rule of law"
+   ],
+   [
+    "சமூக நீதி",
+    "Social justice"
+   ],
+   [
+    "பன்மைத்துவம்",
+    "Pluralism"
+   ],
+   [
+    "இணக்கப்பாடு",
+    "Consensus"
+   ]
+  ],
+  "8.3.1": [
+   [
+    "பல்பண்பாட்டுவாதம்",
+    "Multiculturalism"
+   ],
+   [
+    "பண்பாட்டுப் பல்வகைமை",
+    "Cultural diversity"
+   ],
+   [
+    "உப பண்பாடு",
+    "Subculture"
+   ],
+   [
+    "பண்பாட்டு மரபுகள்",
+    "Cultural traditions"
+   ],
+   [
+    "இனப்பல்லினத்தன்மை",
+    "Multi-ethnicity"
+   ]
+  ],
+  "8.3.2": [
+   [
+    "சகவாழ்வு",
+    "Coexistence"
+   ],
+   [
+    "ஐக்கியம்",
+    "Unity"
+   ],
+   [
+    "நல்லிணக்கம்",
+    "Reconciliation"
+   ],
+   [
+    "கலாசாரப் பரிமாற்றம்",
+    "Cultural exchange"
+   ],
+   [
+    "சமூகப் பிணைப்பு",
+    "Social cohesion"
+   ]
+  ],
+  "8.3.3": [
+   [
+    "சுய பண்பாட்டுத் தனித்துவம்",
+    "Cultural identity"
+   ],
+   [
+    "தேசிய ஒருமைப்பாடு",
+    "National integration"
+   ],
+   [
+    "பேண்தகு சமாதானம்",
+    "Sustainable peace"
+   ],
+   [
+    "தேசிய அடையாளம்",
+    "National identity"
+   ],
+   [
+    "முரண்பாடு தவிர்த்தல்",
+    "Conflict resolution"
+   ]
+  ],
+  "8.4.1": [
+   [
+    "இயற்கை அனர்த்தங்கள்",
+    "Natural disasters"
+   ],
+   [
+    "மனிதனால் தூண்டப்பட்ட அனர்த்தங்கள்",
+    "Man-made disasters"
+   ],
+   [
+    "பாதிப்புறும் தன்மை",
+    "Vulnerability"
+   ],
+   [
+    "இடர்க்காரணி",
+    "Hazard"
+   ],
+   [
+    "தணிப்பு நடவடிக்கை",
+    "Mitigation measures"
+   ]
+  ],
+  "8.4.2": [
+   [
+    "அனர்த்த முகாமைத்துவம்",
+    "Disaster management"
+   ],
+   [
+    "முன்னெச்சரிக்கை முறைமை",
+    "Early warning system"
+   ],
+   [
+    "தயார்ப்படுத்தல்",
+    "Preparedness"
+   ],
+   [
+    "மீட்புப்பணி",
+    "Relief and rescue operation"
+   ],
+   [
+    "புனர்வாழ்வு",
+    "Rehabilitation"
+   ]
+  ],
+  "8.4.3": [
+   [
+    "வீதிப் பாதுகாப்பு",
+    "Road safety"
+   ],
+   [
+    "வீதி சைகைகள்",
+    "Road signs"
+   ],
+   [
+    "பாதசாரி கடவை",
+    "Pedestrian crossing"
+   ],
+   [
+    "போக்குவரத்து சமிக்ஞைகள்",
+    "Traffic signals"
+   ],
+   [
+    "வீதி ஒழுங்குமுறை",
+    "Road discipline"
+   ]
+  ],
+  "8.4.4": [
+   [
+    "இரசாயனப் பதார்த்தங்கள்",
+    "Chemical substances"
+   ],
+   [
+    "கிருமிநாசினிகள்",
+    "Pesticides"
+   ],
+   [
+    "நச்சுத்தன்மை",
+    "Toxicity"
+   ],
+   [
+    "பாதுகாப்பு உபகரணங்கள்",
+    "Protective equipment"
+   ],
+   [
+    "சுற்றாடல் மாசடைவு",
+    "Environmental pollution"
+   ]
+  ],
+  "8.4.5": [
+   [
+    "பேண்தகு அபிவிருத்தி",
+    "Sustainable development"
+   ],
+   [
+    "தாக்குப்பிடிக்கத்தக்க தன்மை",
+    "Resilience"
+   ],
+   [
+    "வளப் பாதுகாப்பு",
+    "Conservation of resources"
+   ],
+   [
+    "சுற்றாடல் நேயப் பழக்கவழக்கங்கள்",
+    "Eco-friendly practices"
+   ],
+   [
+    "கார்பன் சுவடு",
+    "Carbon footprint"
+   ]
+  ],
+  "8.5.1": [
+   [
+    "பிரச்சினை அடையாளம் காணல்",
+    "Problem identification"
+   ],
+   [
+    "அறைகூவல்கள்",
+    "Challenges"
+   ],
+   [
+    "சமூகப் பிரச்சினைகள்",
+    "Social problems"
+   ],
+   [
+    "காரண-காரியத் தொடர்பு",
+    "Cause and effect relationship"
+   ],
+   [
+    "தகவல் திரட்டல்",
+    "Information gathering"
+   ]
+  ],
+  "8.5.2": [
+   [
+    "தீர்மானமெடுத்தல்",
+    "Decision making"
+   ],
+   [
+    "பிரச்சினை தீர்த்தல் உத்திகள்",
+    "Problem-solving techniques"
+   ],
+   [
+    "ஆக்கபூர்வ சிந்தனை",
+    "Creative thinking"
+   ],
+   [
+    "விமர்சன சிந்தனை",
+    "Critical thinking"
+   ],
+   [
+    "மாற்று வழிகள்",
+    "Alternatives"
+   ]
+  ],
+  "8.6.1": [
+   [
+    "வேலையுலகு",
+    "World of work"
+   ],
+   [
+    "தொழில் பல்வகைமை",
+    "Occupational diversity"
+   ],
+   [
+    "முதன்மைத் துறை",
+    "Primary sector"
+   ],
+   [
+    "இரண்டாம் நிலைத்துறை",
+    "Secondary sector"
+   ],
+   [
+    "மூன்றாம் நிலைத்துறை",
+    "Tertiary sector"
+   ]
+  ],
+  "8.6.2": [
+   [
+    "உழைப்பின் மகிமை",
+    "Dignity of labour"
+   ],
+   [
+    "உடலுழைப்பு",
+    "Manual labour"
+   ],
+   [
+    "அறிவுழைப்பு",
+    "Intellectual labour"
+   ],
+   [
+    "தொழில் திருப்தி",
+    "Job satisfaction"
+   ],
+   [
+    "தொழில்சார் கௌரவம்",
+    "Occupational prestige"
+   ]
+  ],
+  "8.6.3": [
+   [
+    "சமூகப் பங்களிப்பு",
+    "Social contribution"
+   ],
+   [
+    "பொருளாதார வளர்ச்சி",
+    "Economic growth"
+   ],
+   [
+    "தொழில்சார் பரஸ்பர தங்கியிருத்தல்",
+    "Interdependence of occupations"
+   ],
+   [
+    "சமூக நலன்புரி",
+    "Social welfare"
+   ],
+   [
+    "உற்பத்தித்திறன்",
+    "Productivity"
+   ]
+  ],
+  "8.6.4": [
+   [
+    "பயிற்சி பெற்ற உழைப்பு",
+    "Skilled labour"
+   ],
+   [
+    "தொழில்நுட்பப் பயிற்சி",
+    "Technical training"
+   ],
+   [
+    "தொழிற்கல்வி",
+    "Vocational education"
+   ],
+   [
+    "மனிதவள அபிவிருத்தி",
+    "Human resource development"
+   ],
+   [
+    "திறன் விருத்தி",
+    "Skill development"
+   ]
+  ],
+  "8.6.5": [
+   [
+    "நேர்மை",
+    "Integrity"
+   ],
+   [
+    "காலந்தவறாமை",
+    "Punctuality"
+   ],
+   [
+    "அர்ப்பணிப்பு",
+    "Dedication"
+   ],
+   [
+    "தொழில்சார் ஒழுக்கநெறி",
+    "Work ethics"
+   ],
+   [
+    "குழுப்பணி",
+    "Teamwork"
+   ]
+  ],
+  "8.6.6": [
+   [
+    "நிறுவன இலக்குகள்",
+    "Organizational goals"
+   ],
+   [
+    "விசுவாசம்",
+    "Loyalty"
+   ],
+   [
+    "நெகிழ்வுத்தன்மை",
+    "Flexibility"
+   ],
+   [
+    "தொழில் பாதுகாப்பு",
+    "Workplace safety"
+   ],
+   [
+    "பணிச்சூழல்",
+    "Work environment"
+   ]
+  ],
+  "8.6.7": [
+   [
+    "தொழிலாளர் உரிமைகள்",
+    "Labour rights"
+   ],
+   [
+    "நியாயமான ஊதியம்",
+    "Fair wage"
+   ],
+   [
+    "தொழிற்சங்கங்கள்",
+    "Trade unions"
+   ],
+   [
+    "தொழில்சார் பொறுப்புக்கூறல்",
+    "Occupational accountability"
+   ],
+   [
+    "சேவை நிபந்தனைகள்",
+    "Service conditions"
+   ]
+  ],
+  "8.6.8": [
+   [
+    "வாடிக்கையாளர் திருப்தி",
+    "Customer satisfaction"
+   ],
+   [
+    "நற்பெயர்",
+    "Goodwill"
+   ],
+   [
+    "தொடர்பாடல் திறன்",
+    "Communication skills"
+   ],
+   [
+    "வாடிக்கையாளர் சேவை",
+    "Customer service"
+   ],
+   [
+    "பின்னூட்டல்",
+    "Feedback"
+   ]
+  ],
+  "8.6.9": [
+   [
+    "வருமான வழிகள்",
+    "Sources of income"
+   ],
+   [
+    "வாழ்க்கைக் கோலம்",
+    "Lifestyle"
+   ],
+   [
+    "சேமிப்புப் பழக்கம்",
+    "Savings habit"
+   ],
+   [
+    "திட்டமிட்ட வரவுசெலவு",
+    "Planned budgeting"
+   ],
+   [
+    "நிதி முகாமைத்துவம்",
+    "Financial management"
+   ]
+  ]
+ }
+}

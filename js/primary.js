@@ -198,7 +198,7 @@ var GPP = (function () {
           '<a class="p1lpb no-print" href="#/p1/lp/' + iso + '/' + r.k + '">📘 இந்தப் பாடவேளையின் பாடக்குறிப்பு →</a>' +
           '<div class="p1ref no-print"><a href="#/p1/act/' + r.s + '/' + encodeURIComponent(u.code) + '/' + Math.max(0, pos.ai) + '">📖 செயற்பாட்டு விளக்கம் (ஆ.வ. ' + esc(a && a.p ? 'பக். ' + a.p : u.pages) + ')</a></div>' +
           (gfig ? '<div class="p1fig">' + figHtml(gfig, st) + '</div>' : '<div class="p1img">📌 <span>படம் / செயல்நூல் பக்கம் ஒட்டும் இடம்</span></div>');
-        var ss = (u.standards || []).slice(0, 2);
+        var ss = (L && (L.observe || []).length ? L.observe : u.standards || []).slice(0, 2);
         std = ss.map(function (x) { return '<div><b>' + esc(x.id) + '</b> ' + esc(x.t) + '</div>'; }).join('') || (u.criteria || []).slice(0, 2).map(function (c) { return '<div><b>' + esc(c.id) + '</b></div>'; }).join('');
         if (ss.length) obs.push({ s: r.s, t: ti + 1 });
       }
@@ -315,7 +315,8 @@ var GPP = (function () {
     if (!sch || !pos || pos.none || pos.review) return wrap(meta([['பாடம்', esc(info.n)], ['நேரம்', when]]) +
       '<p>' + (!sch ? 'ஆசிரியர் வழிகாட்டி இன்னும் இல்லை – கிடைத்ததும் தானாகச் சேரும்.' : pos && pos.review ? '🔁 <b>மீட்டல் / கணிப்பீடு</b> – இத்தவணை அலகுகள் முடிந்தன. முந்திய அலகுகளின் தர நியமங்களில் «தொலைவில்» உள்ள மாணவர்களுக்கு மீள் செயற்பாடு.' : 'இந்தத் தவணைக்கான பகுதி ஆ.வ. இல் இல்லை.') + '</p>' + lines(6));
     var u = pos.u, a = pos.act, g = cache[fileOf(r.s, p1) + '/' + u.code], q = locate(g, pos, r.len, r.s), L = q.L;
-    var std = (u.standards || []).map(function (x) { return '<div><b>' + esc(x.id) + '</b> ' + esc(x.t) + '</div>'; }).join('') || (u.criteria || []).map(function (c) { return '<b>' + esc(c.id) + '</b>'; }).join(' · ');
+    var own = L && (L.observe || []).length ? L.observe : (u.standards || []);   // the lesson's own standards; the unit's list only while there is no lesson
+    var std = own.map(function (x) { return '<div><b>' + esc(x.id) + '</b> ' + esc(x.t) + '</div>'; }).join('') || (u.criteria || []).map(function (c) { return '<b>' + esc(c.id) + '</b>'; }).join(' · ');
     var list = function (arr) { return (arr || []).map(esc).join(' · '); };
     if (!L) return wrap(meta([['பாடம்', esc(info.n)], ['நேரம்', when], ['அலகு', esc(u.code) + '. ' + esc(u.title)], ['செயற்பாடு', a ? esc(a.code) + (a.t ? ' – ' + esc(a.t) : '') : ''], ['கற்றற்பேறு', esc(u.lo || '')], ['செயலாற்றுகைத் தர நியமங்கள்', std]]) +
       '<p class="muted">விரிவான கற்றல்–கற்பித்தல் படிமுறைகள் தயாராகின்றன. அதுவரை ஆசிரியர் வழிகாட்டி (' + esc(a && a.p ? 'பக். ' + a.p : u.pages) + ') ஐப் பின்பற்றுக.</p>' +
@@ -471,7 +472,7 @@ var GPP = (function () {
         if (!u) mid = '<td>முந்திய அலகுகளில் கற்றவற்றை மீட்டு, தமது அடைவை வெளிக்காட்டுவர்.</td><td>«தொலைவில்» உள்ள தர நியமங்கள்</td><td>' + tag + '<br><b>மீட்டல் / கணிப்பீடு</b></td><td class="c">' + e.r.len + '</td><td>முந்திய செயற்பாட்டுப் பொருள்கள்; செயல்நூல்</td><td>மீள் செயற்பாடு · விளையாட்டு</td><td>அவதானிப்பு – பதிவேடு</td>';
         else {
           var L = e.q.L, a = e.pos.act, ob = L ? (L.observe || []).slice(0, 3) : [], std = ob.length ? ob : (u.standards || []).slice(0, 3);
-          var fig = L && e.d === 1 ? (L.steps || []).map(function (x) { return x.fig; }).filter(function (f) { return f && window.GPFig && (!GPFig.hasArt || f.type !== 'image' || GPFig.hasArt(f)); })[0] : null;
+          var figs = L ? (L.steps || []).map(function (x) { return x.fig; }).filter(function (f) { return f && window.GPFig && (f.type !== 'image' || GPFig.hasArt(f)); }) : [], fig = figs.length ? figs[(e.d - 1) % figs.length] : null;   // another picture of the lesson each day
           var part = L ? lpPart(e.q) : null, rep = e.q.rep;
           mid = '<td>' + esc(L ? L.goal || '' : u.lo || '') + '</td><td>' + std.map(function (x) { return '<div><b>' + esc(x.id || '') + '</b> ' + esc(clip(x.t, 130)) + '</div>'; }).join('') + '</td>' +
             '<td>' + tag + '<br><b>' + esc(L ? L.title : a ? 'செயற்பாடு ' + a.code + (a.t ? ' – ' + a.t : '') : u.title) + '</b>' + (e.of > 1 ? '<div class="sc-act">நாள் ' + e.d + ' / ' + e.of + (rep ? ' – மீள்பயிற்சி / விரிவாக்கம்' : '') + '</div>' : '') + (L ? '' : '<div class="sc-act muted">பாடக்குறிப்பு தயாராகிறது</div>') + (fig ? '<div class="sc-fig">' + figHtml(fig, st) + '</div>' : '') + '</td>' +

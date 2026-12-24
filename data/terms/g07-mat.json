@@ -1,0 +1,736 @@
+{
+ "meta": {
+  "scheme": "g07-mat",
+  "grade": "07",
+  "subject": "கணிதம்",
+  "made": "2026-12-24",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "25.1": [
+   [
+    "இருபுடைச் சமச்சீர்",
+    "Bilateral symmetry"
+   ],
+   [
+    "சமச்சீர் அச்சு",
+    "Axis of symmetry"
+   ],
+   [
+    "சமச்சீரான தளவுரு",
+    "Symmetrical plane figure"
+   ],
+   [
+    "மேற்பொருந்துதல்",
+    "Coinciding / Superposition"
+   ],
+   [
+    "சமச்சீரற்ற உரு",
+    "Asymmetrical figure"
+   ]
+  ],
+  "30.1": [
+   [
+    "தொடை",
+    "Set"
+   ],
+   [
+    "மூலகங்கள்",
+    "Elements"
+   ],
+   [
+    "சங்கிலி அடைப்பு",
+    "Curly brackets"
+   ],
+   [
+    "வெண் வரிப்படம்",
+    "Venn diagram"
+   ],
+   [
+    "நிரற்படுத்தல் முறை",
+    "Listing method"
+   ]
+  ],
+  "1.1": [
+   [
+    "செய்கை ஒழுங்கு",
+    "Order of operations"
+   ],
+   [
+    "எண் கோவை",
+    "Numerical expression"
+   ],
+   [
+    "அடைப்பு",
+    "Brackets"
+   ],
+   [
+    "வகுத்தல்",
+    "Division"
+   ],
+   [
+    "BODMAS விதி",
+    "BODMAS rule"
+   ]
+  ],
+  "1.3": [
+   [
+    "முதன்மை எண்",
+    "Prime number"
+   ],
+   [
+    "பகு எண்",
+    "Composite number"
+   ],
+   [
+    "முதன்மைக்காரணி",
+    "Prime factor"
+   ],
+   [
+    "பொது மடங்குகளில் சிறியது (பொ.ம.சி)",
+    "Least Common Multiple (LCM)"
+   ],
+   [
+    "பொதுக் காரணிகளில் பெரியது (பொ.கா.பெ)",
+    "Highest Common Factor (HCF)"
+   ]
+  ],
+  "1.4": [
+   [
+    "வகுபடுதன்மை",
+    "Divisibility"
+   ],
+   [
+    "வகுபடுதன்மை விதிகள்",
+    "Divisibility rules"
+   ],
+   [
+    "இலக்கங்களின் கூட்டுத்தொகை",
+    "Digital sum"
+   ],
+   [
+    "மீதி",
+    "Remainder"
+   ],
+   [
+    "ஒன்றின் இடம்",
+    "Units place"
+   ]
+  ],
+  "6.1": [
+   [
+    "அடி",
+    "Base"
+   ],
+   [
+    "சுட்டி",
+    "Index / Exponent"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "சுட்டிக் குறிப்பீடு",
+    "Index notation"
+   ],
+   [
+    "விரித்த வடிவம்",
+    "Expanded form"
+   ]
+  ],
+  "12.1": [
+   [
+    "நியம நேரம்",
+    "Standard time"
+   ],
+   [
+    "24 மணித்தியாலக் கடிகாரம்",
+    "24-hour clock"
+   ],
+   [
+    "முற்பகல் (மு.ப.)",
+    "Ante meridiem (a.m.)"
+   ],
+   [
+    "பிற்பகல் (பி.ப.)",
+    "Post meridiem (p.m.)"
+   ],
+   [
+    "கால இடைவெளி",
+    "Time interval"
+   ]
+  ],
+  "27.1": [
+   [
+    "சமாந்தரக் கோடுகள்",
+    "Parallel lines"
+   ],
+   [
+    "குறுக்கோடி",
+    "Transversal"
+   ],
+   [
+    "ஒத்த கோணங்கள்",
+    "Corresponding angles"
+   ],
+   [
+    "ஒன்றுவிட்ட கோணங்கள்",
+    "Alternate angles"
+   ],
+   [
+    "நேயக் கோணங்கள்",
+    "Allied angles"
+   ]
+  ],
+  "1.2": [
+   [
+    "நேர் எண்கள்",
+    "Positive numbers"
+   ],
+   [
+    "மறை எண்கள்",
+    "Negative numbers"
+   ],
+   [
+    "எண் கோடு",
+    "Number line"
+   ],
+   [
+    "திசை கொண்ட எண்கள்",
+    "Directed numbers"
+   ],
+   [
+    "கூட்டல் நேர்மாறு",
+    "Additive inverse"
+   ]
+  ],
+  "21.1": [
+   [
+    "பாகைமானம்",
+    "Protractor"
+   ],
+   [
+    "கூர்ங்கோணம்",
+    "Acute angle"
+   ],
+   [
+    "விரிகோணம்",
+    "Obtuse angle"
+   ],
+   [
+    "செங்கோணம்",
+    "Right angle"
+   ],
+   [
+    "நேர்கோணம்",
+    "Straight angle"
+   ],
+   [
+    "பின்வளை கோணம்",
+    "Reflex angle"
+   ]
+  ],
+  "3.1": [
+   [
+    "பகுதி எண்",
+    "Denominator"
+   ],
+   [
+    "தொகுதி எண்",
+    "Numerator"
+   ],
+   [
+    "சமவலுப் பின்னம்",
+    "Equivalent fraction"
+   ],
+   [
+    "முறைமைப் பின்னம்",
+    "Proper fraction"
+   ],
+   [
+    "முறைமையிலாப் பின்னம்",
+    "Improper fraction"
+   ],
+   [
+    "கலப்பு எண்",
+    "Mixed number"
+   ]
+  ],
+  "3.2": [
+   [
+    "தசமப் புள்ளி",
+    "Decimal point"
+   ],
+   [
+    "பத்தில் ஒன்றின் இடம்",
+    "Tenths place"
+   ],
+   [
+    "நூறில் ஒன்றின் இடம்",
+    "Hundredths place"
+   ],
+   [
+    "ஆயிரத்தில் ஒன்றின் இடம்",
+    "Thousandths place"
+   ],
+   [
+    "இடப்பெறுமானம்",
+    "Place value"
+   ]
+  ],
+  "14.1": [
+   [
+    "மாறி / தெரியாக்கணியம்",
+    "Variable / Unknown"
+   ],
+   [
+    "மாறிலி",
+    "Constant"
+   ],
+   [
+    "அட்சரகணிதக் கோவை",
+    "Algebraic expression"
+   ],
+   [
+    "உறுப்பு",
+    "Term"
+   ],
+   [
+    "குணகம்",
+    "Coefficient"
+   ]
+  ],
+  "14.2": [
+   [
+    "நிகர்த்த உறுப்புகள்",
+    "Like terms"
+   ],
+   [
+    "நிகரா உறுப்புகள்",
+    "Unlike terms"
+   ],
+   [
+    "சுருக்குதல்",
+    "Simplification"
+   ],
+   [
+    "பிரதியிடல்",
+    "Substitution"
+   ],
+   [
+    "கோவையின் பெறுமானம்",
+    "Value of an expression"
+   ]
+  ],
+  "9.1": [
+   [
+    "மில்லிகிராம்",
+    "Milligram"
+   ],
+   [
+    "கிராம்",
+    "Gram"
+   ],
+   [
+    "கிலோகிராம்",
+    "Kilogram"
+   ],
+   [
+    "மெட்ரிக் தொன்",
+    "Metric ton"
+   ],
+   [
+    "திணிவு",
+    "Mass"
+   ]
+  ],
+  "23.1": [
+   [
+    "சமபக்க முக்கோணி",
+    "Equilateral triangle"
+   ],
+   [
+    "இருசமபக்க முக்கோணி",
+    "Isosceles triangle"
+   ],
+   [
+    "அசமபக்க முக்கோணி",
+    "Scalene triangle"
+   ],
+   [
+    "செங்கோண முக்கோணி",
+    "Right-angled triangle"
+   ],
+   [
+    "கூர்ங்கோண முக்கோணி",
+    "Acute-angled triangle"
+   ]
+  ],
+  "23.2": [
+   [
+    "பல்கோணி",
+    "Polygon"
+   ],
+   [
+    "ஒழுங்கான பல்கோணி",
+    "Regular polygon"
+   ],
+   [
+    "நாற்பக்கல்",
+    "Quadrilateral"
+   ],
+   [
+    "ஐங்கோணி",
+    "Pentagon"
+   ],
+   [
+    "அறுகோணி",
+    "Hexagon"
+   ],
+   [
+    "உச்சி",
+    "Vertex"
+   ]
+  ],
+  "17.1": [
+   [
+    "எளிய சமன்பாடு",
+    "Simple equation"
+   ],
+   [
+    "இடப்பக்கம்",
+    "Left Hand Side (LHS)"
+   ],
+   [
+    "வலப்பக்கம்",
+    "Right Hand Side (RHS)"
+   ],
+   [
+    "சமன்பாட்டின் தீர்வு",
+    "Solution of an equation"
+   ],
+   [
+    "சமன்பாட்டைத் தீர்த்தல்",
+    "Solving an equation"
+   ]
+  ],
+  "7.1": [
+   [
+    "மில்லிமீற்றர்",
+    "Millimetre"
+   ],
+   [
+    "சென்ரிமீற்றர்",
+    "Centimetre"
+   ],
+   [
+    "மீற்றர்",
+    "Metre"
+   ],
+   [
+    "கிலோமீற்றர்",
+    "Kilometre"
+   ],
+   [
+    "மதிப்பிடல்",
+    "Estimation"
+   ]
+  ],
+  "7.2": [
+   [
+    "சுற்றளவு",
+    "Perimeter"
+   ],
+   [
+    "சூத்திரம்",
+    "Formula"
+   ],
+   [
+    "எல்லை",
+    "Boundary"
+   ],
+   [
+    "செவ்வகத்தின் சுற்றளவு",
+    "Perimeter of a rectangle"
+   ],
+   [
+    "சதுரத்தின் சுற்றளவு",
+    "Perimeter of a square"
+   ]
+  ],
+  "8.1": [
+   [
+    "பரப்பளவு",
+    "Area"
+   ],
+   [
+    "சதுர சென்ரிமீற்றர்",
+    "Square centimetre"
+   ],
+   [
+    "சதுர மீற்றர்",
+    "Square metre"
+   ],
+   [
+    "செவ்வகத்தின் பரப்பளவு",
+    "Area of a rectangle"
+   ],
+   [
+    "சதுரத்தின் பரப்பளவு",
+    "Area of a square"
+   ]
+  ],
+  "10.1": [
+   [
+    "கனவளவு",
+    "Volume"
+   ],
+   [
+    "சதுரமுகி",
+    "Cube"
+   ],
+   [
+    "கனவுரு",
+    "Cuboid"
+   ],
+   [
+    "கன சென்ரிமீற்றர்",
+    "Cubic centimetre"
+   ],
+   [
+    "விளிம்பு",
+    "Edge"
+   ],
+   [
+    "முகம்",
+    "Face"
+   ]
+  ],
+  "11.1": [
+   [
+    "கொள்ளளவு",
+    "Capacity"
+   ],
+   [
+    "லீற்றர்",
+    "Litre"
+   ],
+   [
+    "மில்லிலீற்றர்",
+    "Millilitre"
+   ],
+   [
+    "அளக்கும் உருளை",
+    "Measuring cylinder"
+   ],
+   [
+    "திரவ அளவீடு",
+    "Liquid measurement"
+   ]
+  ],
+  "4.1": [
+   [
+    "விகிதம்",
+    "Ratio"
+   ],
+   [
+    "எளிய வடிவம்",
+    "Simplest form"
+   ],
+   [
+    "சமவலு விகிதம்",
+    "Equivalent ratio"
+   ],
+   [
+    "பங்கீடு",
+    "Sharing / Partition"
+   ],
+   [
+    "விகிதக் குறிப்பீடு",
+    "Ratio notation"
+   ]
+  ],
+  "5.1": [
+   [
+    "சதவீதம்",
+    "Percentage"
+   ],
+   [
+    "சதவீதக் குறியீடு",
+    "Percentage symbol"
+   ],
+   [
+    "நூற்றுவீதம்",
+    "Percentage"
+   ],
+   [
+    "பின்னத்தை சதவீதமாக்கல்",
+    "Converting fractions to percentages"
+   ],
+   [
+    "சதவீதத்தைப் பின்னமாக்கல்",
+    "Converting percentages to fractions"
+   ]
+  ],
+  "20.1": [
+   [
+    "தெக்காட்டின் தளம்",
+    "Cartesian plane"
+   ],
+   [
+    "x-அச்சு",
+    "x-axis"
+   ],
+   [
+    "y-அச்சு",
+    "y-axis"
+   ],
+   [
+    "ஆள்கூற்றுச் சோடி",
+    "Coordinates / Ordered pair"
+   ],
+   [
+    "உற்பத்தி",
+    "Origin"
+   ]
+  ],
+  "24.1": [
+   [
+    "கவராயம்",
+    "Pair of compasses"
+   ],
+   [
+    "நேர்விளிம்பு",
+    "Straight edge"
+   ],
+   [
+    "கோட்டுத்துண்டம்",
+    "Line segment"
+   ],
+   [
+    "அமைப்பு",
+    "Construction"
+   ],
+   [
+    "சமநீளக் கோட்டுத்துண்டங்கள்",
+    "Equal line segments"
+   ]
+  ],
+  "22.1": [
+   [
+    "சதுரக் கூம்பகம்",
+    "Square pyramid"
+   ],
+   [
+    "சமச்சீர்த் தளம்",
+    "Plane of symmetry"
+   ],
+   [
+    "உச்சி",
+    "Apex / Vertex"
+   ],
+   [
+    "அடிமுகம்",
+    "Base face"
+   ],
+   [
+    "சரிவு முகம்",
+    "Slanted face"
+   ]
+  ],
+  "28.1": [
+   [
+    "சலாகை வரைபு",
+    "Bar graph"
+   ],
+   [
+    "கிடை அச்சு",
+    "Horizontal axis"
+   ],
+   [
+    "நிலைக்குத்து அச்சு",
+    "Vertical axis"
+   ],
+   [
+    "அளவிடை",
+    "Scale"
+   ],
+   [
+    "தரவு விளக்கம்",
+    "Data interpretation"
+   ]
+  ],
+  "13.1": [
+   [
+    "அளவிடைப் படம்",
+    "Scale drawing"
+   ],
+   [
+    "அளவிடை",
+    "Scale"
+   ],
+   [
+    "உண்மை நீளம்",
+    "Actual length"
+   ],
+   [
+    "வரைபட நீளம்",
+    "Drawing length"
+   ],
+   [
+    "அளவிடைக் குறிப்பீடு",
+    "Scale notation"
+   ]
+  ],
+  "26.1": [
+   [
+    "தெசலாக்கம்",
+    "Tessellation"
+   ],
+   [
+    "ஒழுங்கான தெசலாக்கம்",
+    "Regular tessellation"
+   ],
+   [
+    "அரை ஒழுங்கான தெசலாக்கம்",
+    "Semi-regular tessellation"
+   ],
+   [
+    "தளம் நிரப்புதல்",
+    "Tiling"
+   ],
+   [
+    "உச்சிப் புள்ளி",
+    "Vertex point"
+   ]
+  ],
+  "31.2": [
+   [
+    "சமவாய்ப்புப் பரிசோதனை",
+    "Random experiment"
+   ],
+   [
+    "பேறுகள்",
+    "Outcomes"
+   ],
+   [
+    "சமநேர்தகவுப் பேறுகள்",
+    "Equally likely outcomes"
+   ],
+   [
+    "நிகழ்ச்சி",
+    "Event"
+   ],
+   [
+    "நிச்சயமான நிகழ்ச்சி",
+    "Certain event"
+   ],
+   [
+    "முடியாத நிகழ்ச்சி",
+    "Impossible event"
+   ]
+  ]
+ }
+}
