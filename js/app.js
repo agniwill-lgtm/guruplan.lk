@@ -156,7 +156,7 @@
         return '<p class="tgh">🧒 வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
           '<a class="tile t1 p1main" href="#/p1/lps"><span class="ti">📘</span><b>பாடக்குறிப்புகள்</b><small>ஒவ்வொரு பாடவேளைக்கும் · அச்சு / PDF</small></a>' +
           '<a class="tile t5" href="#/p1/tt"><span class="ti">🗓</span><b>நேரசூசி</b><small>அமைச்சின் மாதிரி · அச்சு</small></a>' +
-          '<a class="tile t3" href="#/p1/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>அலகுகள் · மணிகள்</small></a>' +
+          '<a class="tile t3" href="#/p1/term"><span class="ti">📅</span><b>தவணைக் குறிப்பு (Scheme)</b><small>ஒவ்வொரு பாடத்துக்கும் · A3 · PDF</small></a>' +
           '<a class="tile t6" href="#/p1/bulk/' + tn + '"><span class="ti">📦</span><b>தவணை முழுவதும்</b><small>எல்லா நாட்களும் · PDF</small></a>' +
           '<a class="tile t1" href="#/p1/reg/tam/' + tn + '"><span class="ti">✓</span><b>பதிவேடு</b><small>நியதி மதிப்பீடு</small></a>' +
           '<a class="tile t2" href="#/p1/chk"><span class="ti">☑</span><b>செக்லிஸ்ட்</b><small>நாள் · ஆண்டு</small></a>' +

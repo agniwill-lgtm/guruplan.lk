@@ -319,5 +319,5 @@ var GPTerm = (function () {
     return out;
   }
   return { isReform: isReform, autoMin: autoMin, load: load, save: save, classPmin: classPmin, perWeek: perWeek, className: className,
-    slots: slots, allocate: allocate, gridOn: gridOn, inGrid: inGrid, normalize: normalize, holidaySet: holidaySet, iso: iso, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, atDate: atDate, plan: plan, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
+    slots: slots, allocate: allocate, gridOn: gridOn, inGrid: inGrid, normalize: normalize, holidaySet: holidaySet, iso: iso, ranges: ranges, termText: termText, applyCalendar: applyCalendar, SCHOOL_TYPES: SCHOOL_TYPES, lessonSlot: lessonSlot, atDate: atDate, plan: plan, SIGN4: SIGN4, termIndex: termIndex, TERM_NAMES: TERM_NAMES, DAYS: DAYS, parse: parse, lk: lk };
 })();

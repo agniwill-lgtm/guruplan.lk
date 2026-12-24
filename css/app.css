@@ -704,3 +704,7 @@ html.review .splash, html.review #splash, html.review #newsCard, html.review .up
 @media (max-width: 480px) { .homer { gap: .25rem; } .homer .ib { padding: .45rem .5rem; } }
 
 .hid{opacity:.06;font-size:9px;text-decoration:none;filter:grayscale(1);margin-left:.3rem}.hid:hover,.hid:focus{opacity:.35}
+
+/* Grade 1–2 scheme: at most 5 rows a page, so larger type than the secondary one */
+.sc1 .sc-wt td{font-size:8.1pt;line-height:1.2}.sc1 .sc-wt th{font-size:8.6pt}.sc1 .sc-ct,.sc1 .sc-act{font-size:7.8pt}.sc1 .sc-tag{font-size:8pt}
+.sc1 .sc-dist td,.sc1 .sc-lv td{font-size:9pt;padding:.7mm 1mm}.sc1 .sc-dist th{word-break:normal;overflow-wrap:normal}.sc1 .sc-map td.sc-m{font-size:7.6pt;line-height:1.25;padding:.8mm}.sc1 .sc-p,.sc1 .sc-ul{font-size:9.6pt}.sc1 .sc-bars{font-size:8.4pt;line-height:1.35}

@@ -18,8 +18,8 @@ def tt(n): return {str(d): n for d in range(1, 6)}
 BASE = {"onboarded": True, "name": "சோதனை", "school": "அல்-ஹிலால் வித்தியாலயம்", "schoolType": "ta", "year": 2027, "terms": T27, "classes": []}
 PERSONAS = {
     'புதியவர்': (None, ['#/'], []),
-    'தரம் 1 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 1, "cls": "1 A", "rel": "isl", "eng": False}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/lps', '#/p1/bulk/1/lp', '#/p1/tt', '#/p1/term', '#/p1/bulk/1', '#/p1/reg/tam/1', '#/p1/chk', '#/bulk'], ['01']),
-    'தரம் 2 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 2, "cls": "2 B", "rel": "isl", "eng": True}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/tt', '#/p1/term'], ['02']),
+    'தரம் 1 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 1, "cls": "1 A", "rel": "isl", "eng": False}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/lps', '#/p1/bulk/1/lp', '#/p1/tt', '#/p1/term', '#/p1/term/eng/1', '#/p1/bulk/1', '#/p1/reg/tam/1', '#/p1/chk', '#/bulk'], ['01']),
+    'தரம் 2 வகுப்பாசிரியர்': (dict(BASE, p1={"grade": 2, "cls": "2 B", "rel": "isl", "eng": True}), ['#/p1/day/2027-01-13', '#/p1/lps/2027-01-13', '#/p1/tt', '#/p1/term', '#/p1/term/eng/1'], ['02']),
     'தரம் 4 வகுப்பாசிரியர்': (dict(BASE, classes=[{"grade": "04", "div": "A", "subject": s, "pmin": "auto", "tt": tt(1), "ct": True} for s in ['தமிழ்', 'கணிதம்', 'சுற்றாடல் சார் செயற்பாடுகள்']]), ['#/today', '#/week/0', '#/term', '#/bulk'], ['04']),
     'தரம் 8 விஞ்ஞான ஆசிரியர்': (dict(BASE, classes=[{"grade": "08", "div": "A", "subject": "விஞ்ஞானம்", "pmin": "auto", "tt": tt(1)}]), ['#/today', '#/week/0', '#/term', '#/bulk', '#/bundle/term/0/0', '#/list/lp'], ['08']),
     'தரம் 11 கணித ஆசிரியர்': (dict(BASE, classes=[{"grade": "11", "div": "B", "subject": "கணிதம்", "pmin": "auto", "tt": {"1": 2, "2": 1, "3": 1, "4": 1, "5": 1}}]), ['#/today', '#/term', '#/bulk', '#/list/lp'], ['11']),
