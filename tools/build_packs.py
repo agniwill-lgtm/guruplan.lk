@@ -28,7 +28,20 @@ SUBJ = {
     'Business and Accounting': ('bac', 'வணிகமும் கணக்கீட்டுக் கல்வியும்'), 'Entrepreneurship': ('ent', 'தொழில்முனைவுக் கல்வி'),
     'Economics': ('hec', 'மனைப் பொருளியல்'), 'Agriculture': ('agr', 'விவசாயமும் உணவுத் தொழினுட்பமும்'),
     'Communication and Media': ('med', 'தொடர்பாடலும் ஊடகக் கற்கையும்'), 'Literature': ('lit', 'தமிழ் இலக்கிய நயம்'),
+    'Religion - Buddhism': ('bud', 'பௌத்தம்'), 'Home Economics': ('hec', 'மனைப் பொருளியல்'),
+    # primary (grades 3–5, current curriculum)
+    'ERA': ('env', 'சுற்றாடல் சார்ந்த செயற்பாடுகள்'),
+    # Advanced Level (grades 12–13) – names as in js/subjects.js
+    'Combined Mathematics': ('cmt', 'இணைந்த கணிதம்'), 'Physics': ('phy', 'பௌதிகவியல்'), 'Chemistry': ('che', 'இரசாயனவியல்'),
+    'Biology': ('bio', 'உயிரியல்'), 'Accounting': ('acc', 'கணக்கீடு'), 'Business Studies': ('bus', 'வணிகக் கல்வி'),
+    'Business Statistics': ('bss', 'வணிகப் புள்ளிவிபரவியல்'), 'Political Science': ('pol', 'அரசியல் விஞ்ஞானம்'),
+    'Logic and Scientific Method': ('log', 'அளவையியலும் விஞ்ஞானமுறையும்'), 'Engineering Technology': ('egt', 'பொறியியல் தொழினுட்பம்'),
+    'Bio Systems Technology': ('bst', 'உயிர் முறைமைகள் தொழினுட்பம்'), 'Science for Technology': ('sft', 'தொழினுட்பத்துக்கான விஞ்ஞானம்'),
+    'General English': ('gen', 'பொது ஆங்கிலம்'),
 }
+# the same folder means another subject at Advanced Level
+SUBJ_AL = {'Economics': ('eco', 'பொருளியல்'), 'Agriculture': ('agr', 'விவசாய விஞ்ஞானம்'), 'Religion - Islam': ('isn', 'இஸ்லாமிய நாகரிகம்'),
+           'Religion - Saivism': ('hin', 'இந்து நாகரிகம்'), 'Religion - Christianity': ('chn', 'கிறிஸ்தவ நாகரிகம்')}
 KIND = {'Teachers Guide': 'tg', 'Textbook': 'tb', 'Syllabus': 'sy'}
 # files that sit in the wrong subject folder, or are another subject's book (matched on the file name)
 SKIP_NAME = re.compile(r'Design|Electronic|Construction|Aquatic|Arabic|Caranatic|Oriental|Western|syllabus only|Workbook', re.I)
@@ -104,12 +117,12 @@ def build(text_root, out_dir, grades):
                         t = tech_of(base)          # technology-stream TGs / textbooks filed elsewhere
                         if t: got.setdefault(t, {}).setdefault(kind, []).append(f)
                         continue
-                    if folder not in SUBJ or SKIP_NAME.search(base): continue
+                    if (folder not in SUBJ and not (g >= 12 and folder in SUBJ_AL)) or SKIP_NAME.search(base): continue
                     if folder == 'Tamil' and kind == 'tb' and 'Tamil' not in base: continue
                     if folder == 'Literature' and kind == 'tb' and 'Tamil' not in base: continue
                     got.setdefault(folder, {}).setdefault(kind, []).append(f)
         for folder in sorted(got):
-            sid, sname = SUBJ[folder]
+            sid, sname = (SUBJ_AL.get(folder) if g >= 12 else None) or SUBJ[folder]
             pack = {'meta': {'grade': '%02d' % g, 'subject': sname, 'kinds': [], 'sources': [], 'chars': 0}, 'chunks': []}
             for kind in ('tg', 'tb', 'sy'):
                 files = got[folder].get(kind, [])

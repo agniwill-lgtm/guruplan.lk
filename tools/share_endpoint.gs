@@ -13,6 +13,11 @@
  * Status: «auto» = arrived with the teacher's consent and in the right format → the PC's publish run (publish.py) adds it to
  * the library as a VERSION (பதிப்பு) of that period, credited to the teacher, after the same quality checks as our own lessons.
  * To keep one out, set its status to «no»; «ok» = checked by hand.  Student data is never sent (the app sends lesson JSON only).
+ * Also receives (same URL, from every app):
+ *   kind «ping»     – once a day per device: random device id, grades, subjects, role, app version → sheet «users» (one row per device).
+ *                     No name, school or student data. Teachers can turn it off in ⚙.
+ *   kind «feedback» – a teacher's suggestion / bug / lesson correction → sheet «feedback» (status new / seen / done).
+ *   The admin panel (tools/admin) reads these two sheets: put this spreadsheet's ID («GuruPlan_shared_log») in its STATS_ID.
  * Re-deploy after pasting a new version: Deploy → Manage deployments → ✎ → Version: New version → Deploy (the URL stays the same).
  */
 var ROOT = 'GuruPlan_shared', INBOX = 'inbox', LOG = 'GuruPlan_shared_log', MAX = 1500000;
@@ -32,6 +37,28 @@ function sheet_() {
   }
   return ss.getSheets()[0];
 }
+function tab_(name, head) {
+  var ss = sheet_().getParent(), sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); }
+  return sh;
+}
+function safe_(s, n) { var v = clean_(s, n); return /^[=+\-@]/.test(v) ? "'" + v : v; }
+function ping_(p) {
+  var id = clean_(p.id, 40); if (!/^[a-z0-9]{6,40}$/.test(id)) return out_({ ok: false, error: 'id' });
+  var sh = tab_('users', ['id', 'first', 'last', 'days', 'grades', 'subjects', 'role', 'ver', 'lang']);
+  var now = new Date(), g = (p.grades || []).slice(0, 12).map(Number).join(','), sb = (p.subjects || []).slice(0, 12).map(function (x) { return clean_(x, 40); }).join(' | ');
+  var hit = sh.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext();
+  if (hit) { var r = hit.getRow(), d = +sh.getRange(r, 4).getValue() || 0; sh.getRange(r, 3, 1, 7).setValues([[now, d + 1, g, safe_(sb, 400), clean_(p.role, 6), clean_(p.ver, 20), clean_(p.lang, 4)]]); }
+  else sh.appendRow([id, now, now, 1, g, safe_(sb, 400), clean_(p.role, 6), clean_(p.ver, 20), clean_(p.lang, 4)]);
+  return out_({ ok: true });
+}
+function feedback_(p) {
+  var t = clean_(p.text, 3000); if (t.length < 5) return out_({ ok: false, error: 'empty' });
+  tab_('feedback', ['time', 'device', 'category', 'text', 'name', 'contact', 'grades', 'subjects', 'screen', 'ver', 'status', 'reply'])
+    .appendRow([new Date(), clean_(p.id, 40), clean_(p.cat, 10), safe_(t, 3000), safe_(p.name, 80), safe_(p.contact, 80), (p.grades || []).slice(0, 12).map(Number).join(','),
+      safe_((p.subjects || []).slice(0, 12).join(' | '), 400), clean_(p.from, 80), clean_(p.ver, 20), 'new', '']);
+  return out_({ ok: true });
+}
 function clean_(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').slice(0, n || 120); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
@@ -41,6 +68,7 @@ function doPost(e) {
     var txt = e && e.postData && e.postData.contents || '';
     if (!txt || txt.length > MAX) return out_({ ok: false, error: 'size' });
     var p = JSON.parse(txt);
+    if (p.app === 'GuruPlan' && (p.kind === 'ping' || p.kind === 'feedback')) { lock.waitLock(20000); return p.kind === 'ping' ? ping_(p) : feedback_(p); }
     if (p.app !== 'GuruPlan' || p.kind !== 'share' || !p.consent || !p.data || !(p.data.lessons || []).length) return out_({ ok: false, error: 'format' });
     var m = p.data.meta || {}, ls = p.data.lessons;
     lock.waitLock(20000);

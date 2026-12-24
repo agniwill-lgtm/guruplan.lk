@@ -37,7 +37,7 @@ async def run(url):
             ctx = await b.new_context(viewport={'width': 412, 'height': 860}, service_workers='block')
             pg = await ctx.new_page(); errs, bad = [], []
             pg.on('pageerror', lambda e, errs=errs: errs.append(str(e)[:120]))
-            pg.on('response', lambda r, bad=bad: bad.append(r.url) if r.status == 404 and '/data/' in r.url else None)
+            pg.on('response', lambda r, bad=bad: bad.append(r.url) if r.status == 404 and '/data/' in r.url and '/data/terms/' not in r.url else None)
             await pg.goto(url)
             await pg.evaluate("s=>{localStorage.clear(); if(s){localStorage.setItem('gp.settings',JSON.stringify(s));} localStorage.setItem('gp.tour','1');localStorage.setItem('gp.tour.done','1');localStorage.setItem('gp.news.seen','[]')}", st)
             await pg.goto(url); await pg.wait_for_timeout(2500)

@@ -147,7 +147,7 @@
     var has = st.classes && st.classes.length;
     // one screen, no scrolling on a phone: brand bar · today card · 6 tiles (2 × 3) · small links
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
-      '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
+      '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/feedback" aria-label="கருத்து / யோசனை" title="கருத்து / யோசனை">💬</a><a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
       '<div class="cnchips"><a href="#/connect" class="' + (GPAI.hasKey() ? 'ok' : 'warn') + '">' + (GPAI.hasKey() ? '✨ AI ✓' : '✨ AI இணை') + '</a>' +
       '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
       '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
@@ -352,6 +352,42 @@
     }).join('') : '<p class="muted">வகுப்புகள் இல்லை. <a href="#/settings">அமைப்புகளில் சேர்க்க →</a></p>') + '</div>';
     wireBar();
   }
+
+  /* ---------- #/all/<grade>/<subject>[/<term>] – every library lesson of one grade + subject, in scheme order: view / print / PDF (admin bulk) ---------- */
+  function allView(g, sub, t) {
+    pageSize('A4'); sub = decodeURIComponent(sub || ''); t = +t || 0;
+    var what = 'lp', withKey = false;
+    var e = (lib.schemes || []).filter(function (x) { return +x.grade === +g && x.subject === sub; })[0];
+    app.innerHTML = bar('📚 தரம் ' + esc(g) + ' ' + esc(sub), printBtns()) + '<div class="pick no-print" style="padding-bottom:0"><section class="pk"><div class="row">' +
+      '<label>தவணை<select id="alT">' + ['எல்லாத் தவணைகளும்', 'முதலாம் தவணை', 'இரண்டாம் தவணை', 'மூன்றாம் தவணை'].map(function (x, i) { return '<option value="' + i + '"' + (i === t ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
+      '<label>எவை<select id="alW"><option value="lp">📘 பாடக்குறிப்புகள்</option><option value="ws">📝 பயிற்சித் தாள்கள்</option><option value="both">இரண்டும்</option></select></label>' +
+      '<button class="ib" id="alK" style="background:#5b6780">🔑 விடை: இல்லை</button></div><p class="small" id="alMsg">ஏற்றப்படுகிறது…</p></section></div><main id="doc" class="doc"></main>';
+    wireBar(); wirePrint();
+    var files = (lib.lessons || []).filter(function (x) { return +x.grade === +g && String(x.subject).trim() === sub; });
+    Promise.all([e ? getJSON(e.file).catch(function () { return null; }) : Promise.resolve(null)].concat(files.map(function (x) { return getJSON(x.file).catch(function () { return null; }); }))).then(function (r) {
+      var sc = r[0], order = {}, termOf = {};
+      ((sc && sc.levels) || []).forEach(function (l, i) { var k = String(l.lvl).replace(/\s+/g, ''); order[k] = i; termOf[k] = +l.term || 0; });
+      var items = [];
+      r.slice(1).forEach(function (d) { if (d) (d.lessons || []).forEach(function (L) { var k = String(L.lvl || '').replace(/\s+/g, ''); items.push({ meta: d.meta || {}, L: L, o: k in order ? order[k] : 999, t: termOf[k] || 0 }); }); });
+      items.sort(function (a, b) { return a.o - b.o || (+a.L.n || 0) - (+b.L.n || 0); });
+      function draw() {
+        var list = items.filter(function (x) { return !t || x.t === t; }), h = '';
+        list.forEach(function (x) {
+          var ctx = { bw: !st.color, teacher: '', school: '', cls: String(g), pmin: +x.meta.period_min || 40, date: '', day: '' };
+          if (what !== 'ws') h += GPRender.lesson(x.meta, x.L, ctx);
+          if (what !== 'lp') h += GPRender.worksheets(x.meta, x.L, ctx, withKey);
+        });
+        $('#doc').innerHTML = h || '<p class="muted" style="padding:1rem">இல்லை.</p>';
+        var need = sc ? (sc.levels || []).filter(function (l) { return !t || +l.term === t; }).reduce(function (a, l) { return a + (+l.periods || 0); }, 0) : 0;
+        $('#alMsg').innerHTML = '<b>' + list.length + '</b> பாடக்குறிப்புகள்' + (need ? ' / scheme இல் ' + need + ' பாடவேளைகள்' + (list.length >= need ? ' ✓ முழுமை' : ' – இன்னும் ' + (need - list.length)) : '') + ' · <b>🖨 அச்சிடு</b> / <b>📄 PDF</b> = ஒரே கோப்பாக';
+        return typeset();
+      }
+      $('#alT').onchange = function () { t = +this.value; draw(); };
+      $('#alW').onchange = function () { what = this.value; draw(); };
+      $('#alK').onclick = function () { withKey = !withKey; this.textContent = '🔑 விடை: ' + (withKey ? 'உண்டு' : 'இல்லை'); draw(); };
+      draw();
+    });
+  }
   function termView(ci, ti) {
     pageSize('A3 landscape');
     var c = (st.classes || [])[ci];
@@ -367,8 +403,10 @@
       }).catch(function () { return (LMc = function () { return null; }); });
     }
     function draw() {
-      return Promise.all([schemeFor(c), lessonMap()]).then(function (rr) {
-        var sc = rr[0], LM = rr[1];
+      var e0 = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
+      var terms = e0 && !e0.custom ? getJSON('data/terms/' + e0.id + '.json').then(function (d) { return (d && d.terms) || null; }, function () { return null; }) : Promise.resolve(null);
+      return Promise.all([schemeFor(c), lessonMap(), terms]).then(function (rr) {
+        var sc = rr[0], LM = rr[1]; LM.terms = rr[2] || {};
         var e = (lib.schemes || []).filter(function (s) { return c.scheme ? s.id === c.scheme : (+s.grade === +c.grade && s.subject === c.subject); })[0];
         var box = '';
         if (!sc) box = '<section class="pk aibox no-print"><h3><span class="pkno">✨</span>இப் பாடத்துக்குத் தவணைத் திட்டப் பொதி இன்னும் இல்லை</h3>' +
@@ -486,10 +524,12 @@
       '<section><h3>🔌 இணைப்புகள்</h3><p class="small">✨ AI (Gemini): <b>' + (GPAI.hasKey() ? '✓ இணைக்கப்பட்டது' : 'இல்லை') + '</b> · ☁ Google Drive: <b>' + (GPDrive.connected() ? '✓ இணைக்கப்பட்டது' : 'இல்லை') + '</b></p><a class="btn" href="#/connect" style="text-decoration:none;display:inline-block">🔌 இணைப்புகளை அமை →</a></section>' +
       '<section><h3>💾 Backup / மீள ஏற்று</h3><p class="small">' + (GPDrive.connected() ? '☁ Google Drive உடன் இணைக்கப்பட்டுள்ளது – தானாக backup ஆகிறது.' : 'உங்கள் தரவு இந்தத் தொலைபேசியில் மட்டும் உள்ளது. தொலைபேசி மாறினால் இழக்காமலிருக்க backup செய்க.') + '</p><a class="btn" href="#/backup" style="text-decoration:none;display:inline-block">💾 Backup / ☁ Google Drive →</a></section>' +
       '<section><h3>ஆரம்ப அமைப்பு</h3><a class="btn" href="#" data-tour style="text-decoration:none;display:inline-block;margin:0 .4rem .4rem 0">🧭 வழிகாட்டல் சுற்றுலா</a><a class="btn" href="#/start" style="text-decoration:none;display:inline-block">🧭 கேள்வி-கேள்வியாக மீண்டும் அமை</a></section>' +
+      '<section><h3>💬 கருத்தும் பயன்பாட்டு எண்ணிக்கையும்</h3><p><a class="bigbtn" href="#/feedback">💬 கருத்து / யோசனை அனுப்பு</a></p>' +
+        '<label class="chk"><input type="checkbox" id="sStats"' + (st.stats === false ? '' : ' checked') + '> 📊 அநாமதேயப் பயன்பாட்டு எண்ணிக்கை – நாளுக்கு ஒருமுறை: தரம், பாடம் மட்டும் (பெயர், பாடசாலை, மாணவர் விபரம் அனுப்பப்படா)</label></section>' +
       '<section><h3>🌐 இடைமுக மொழி</h3>' + GPI18N.picker() + '<p class="small muted">பொத்தான்கள், செய்திகள் இந்த மொழியில் வரும்; பாடக்குறிப்புகள் தமிழ்மொழிமூலமாகவே இருக்கும்.</p></section>' +
       '<section><h3>காட்சி</h3><label class="chk"><input type="checkbox" id="sColor"' + (st.color ? ' checked' : '') + '> வண்ண அச்சு (இல்லையெனின் கறுப்பு-வெள்ளை)</label></section>' +
       '<datalist id="subjL">' + SUBJECTS.map(function (s) { return '<option value="' + s + '">'; }).join('') + '</datalist>' +
-      '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.</p></div>';
+      '<p class="small muted">எல்லா அமைப்புகளும் இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படுகின்றன.<a class="hid" id="admLock" href="' + esc((window.GPConfig && GPConfig.adminUrl) || '#/settings') + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">🔒</a></p></div>';
     wireBar();
     function commit(redraw) { TM.save(st); if (redraw) settings(); }
     GPAI.wireKeyCard('sk', function () { settings(); });
@@ -508,6 +548,8 @@
     app.querySelectorAll('[data-del]').forEach(function (b) { b.onclick = function () { if (confirm('இந்த வகுப்பை நீக்கவா?')) { st.classes.splice(+b.dataset.del, 1); commit(true); } }; });
     app.querySelectorAll('[data-term]').forEach(function (el) { el.onchange = function () { var x = st.terms[+el.dataset.term]; x[el.dataset.k] = el.value; delete x.ranges; delete x.auto; commit(); }; });
     $('#sType').onchange = function (e) { st.schoolType = e.target.value; commit(); };
+    if ($('#admLock') && !(window.GPConfig && GPConfig.adminUrl)) $('#admLock').onclick = function (e) { e.preventDefault(); toast('admin link இன்னும் config.js இல் இல்லை'); };
+    if ($('#sStats')) $('#sStats').onchange = function (e) { st.stats = e.target.checked ? undefined : false; commit(); };
     $('#sCal').onclick = function () {
       getJSON('data/calendar/' + st.year + '.json').then(function (c) { if (TM.applyCalendar(st, c, st.schoolType === 'mu' ? 'mu' : 'st')) { commit(true); toast('கலண்டர் ஏற்றப்பட்டது ✓'); } }, function () { toast(st.year + ' கலண்டர் இன்னும் app இல் இல்லை'); });
     };
@@ -566,6 +608,7 @@
     switch (p[0]) {
       case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');
       case 'lp': case 'ws': return lessonView(p[0], p.slice(1).join('/'));
+      case 'all': return allView(p[1], p[2], p[3]);
       case 'term': return p[1] != null ? termView(+p[1], +(p[2] || 0)) : termList();
       case 'settings': return settings();
       case 'connect': pageSize('A4'); return connectView();
@@ -575,6 +618,7 @@
       case 'week': return GPTT.week(ttEnv(), p[1]);
       case 'bundle': return GPTT.bundle(ttEnv(), p[1], p[2], p[3]);
       case 'bulk': pageSize('A4'); return bulkView();
+      case 'feedback': pageSize('A4'); return GPFeedback.view({ app: app, st: st, bar: bar, wireBar: wireBar });
       case 'help': pageSize('A4'); return GPHelp.view({ app: app, bar: bar, wireBar: wireBar });
       case 'backup': pageSize('A4'); return GPDrive.view({ app: app, bar: bar, wireBar: wireBar });
       case 'share': return shareView(decodeURIComponent(p[1] || ''));
@@ -595,6 +639,7 @@
   });
   if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
   GPNews.watchUpdate();
+  setTimeout(function () { try { GPFeedback.ping(TM.load()); } catch (e) { } }, 4000);   // 📊 anonymous daily count (⚙ to turn off)
   if (!REVIEW) setTimeout(function () { st = TM.load(); GPTT.prefill(ttEnv()); }, 6000);   // ✨ next school days, quietly, with the teacher's own key
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { st = TM.load(); GPTT.prefill(ttEnv()); } });
 })();

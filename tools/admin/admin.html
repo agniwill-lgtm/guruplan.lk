@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <style>
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font: 15px/1.45 "Noto Sans Tamil", "Nirmala UI", system-ui, sans-serif; color: #14213d; background: #eef1f6; }
   header { background: #14213d; color: #fff; padding: .55rem .9rem; display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; }
   header b { font-size: 1.05rem; }
@@ -29,11 +30,31 @@
   .ok { background: #1f8a4c; } .fix { background: #d63a2f; } .nx { background: #5a6478; }
   #msg { padding: 2rem; max-width: 560px; margin: 3rem auto; background: #fff; border-radius: 14px; }
   .tag { font-size: .75rem; border-radius: 6px; padding: .05rem .35rem; background: #eef1f6; }
+  .tabs { display: flex; gap: .3rem; margin-left: auto; }
+  .tabs button { background: #2a3a5e; color: #fff; border: 0; border-radius: 8px; padding: .35rem .7rem; cursor: pointer; }
+  .tabs button.on { background: #fff; color: #14213d; font-weight: 700; }
+  .pane { padding: .8rem; overflow: auto; height: calc(100vh - 48px); }
+  .cards { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .8rem; }
+  .card { background: #fff; border-radius: 12px; padding: .6rem .9rem; min-width: 120px; box-shadow: 0 1px 3px #0001; }
+  .card b { display: block; font-size: 1.5rem; } .card small { color: #555; }
+  table.g { border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; margin-bottom: 1rem; }
+  table.g th, table.g td { border: 1px solid #dde3ec; padding: .35rem .5rem; font-size: .85rem; text-align: center; }
+  table.g th { background: #f1f4f9; } table.g td.go { cursor: pointer; } table.g td.go:hover { background: #eef4ff; }
+  table.g td small { display: block; color: #666; } table.g td.full { background: #e3f6ea; } table.g td.part { background: #fff6d6; } table.g td.none { background: #fde7e5; }
+  table.g td { position: relative; } table.g td a.dl { position: absolute; top: 2px; right: 4px; text-decoration: none; font-size: .9rem; } .bars div { display: grid; grid-template-columns: 210px 1fr 40px; gap: .5rem; align-items: center; font-size: .85rem; margin: .15rem 0; }
+  .bars i { display: block; height: .7rem; background: #2f6fd6; border-radius: 4px; }
+  .fbi { background: #fff; border-radius: 12px; padding: .6rem .8rem; margin-bottom: .5rem; box-shadow: 0 1px 3px #0001; }
+  .fbi.new { border-left: 5px solid #d63a2f; } .fbi.seen { border-left: 5px solid #e3a008; } .fbi.done { border-left: 5px solid #1f8a4c; opacity: .75; }
+  .fbi p { margin: .3rem 0; white-space: pre-wrap; } .fbi small { color: #555; } .fbi input { width: 60%; padding: .3rem; border: 1px solid #cfd6e2; border-radius: 6px; }
+  .fbi button { border: 0; border-radius: 7px; padding: .3rem .6rem; margin-left: .3rem; cursor: pointer; }
   @media (max-width: 760px) { #wrap { grid-template-columns: 1fr; grid-template-rows: 38vh 1fr; } #side { border-right: 0; border-bottom: 1px solid #d8dee8; } }
 </style>
 </head>
 <body>
-<header><b>✔ GuruPlan – பாடக்குறிப்புச் சரிபார்ப்பு</b><small id="who">உள்நுழைவைச் சரிபார்க்கிறது…</small></header>
+<header><b>✔ GuruPlan – நிர்வாகம்</b><small id="who">உள்நுழைவைச் சரிபார்க்கிறது…</small>
+  <div class="tabs" id="tabs" hidden><button data-t="ov" class="on">📊 கண்ணோட்டம்</button><button data-t="rv">✔ சரிபார்ப்பு</button><button data-t="fb">💬 கருத்துகள் <span id="fbn"></span></button></div></header>
+<div id="ov" class="pane" hidden></div>
+<div id="fb" class="pane" hidden></div>
 <div id="wrap" hidden>
   <div id="side">
     <div class="f"><select id="fg"></select><select id="fs"></select></div>
@@ -62,7 +83,8 @@ google.script.run.withSuccessHandler(function (w) {
   $('who').textContent = w.email ? '👤 ' + w.email : '';
   if (!w.ok) return fail('<h2>🔒 அனுமதி இல்லை</h2><p>இந்தக் கணக்கு (<b>' + esc(w.email || 'தெரியவில்லை') + '</b>) சரிபார்ப்பாளர் பட்டியலில் இல்லை.</p><p class="small">நிர்வாகி «GuruPlan_review» Google Sheet ஐ உங்கள் Gmail உடன் (Editor) பகிர்ந்த பின் இப்பக்கத்தை மீளத் திறக்கவும்.</p>');
   S.site = w.site; S.reviews = w.reviews || {};
-  load();
+  $('tabs').hidden = false; tab('ov');
+  load(); loadStats();
 }).withFailureHandler(function (e) { fail('<h2>பிழை</h2><p>' + esc(e.message || e) + '</p>'); }).whoami();
 
 function getJSON(p) { return fetch(S.site + p + (p.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now()).then(function (r) { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }); }
@@ -90,7 +112,17 @@ function load() {
           });
         });
       });
-      S.items = items; filters(); draw();
+      S.items = items; filters(); draw(); overview();
+      // completeness: each scheme's periods per term vs lessons made; Grade 1: which unit guides exist
+      S.need = {};
+      var schemeJobs = (lib.schemes || []).map(function (e) { return getJSON(e.file).then(function (sc) {
+        var k = +e.grade + '|' + e.subject, lt = {}, need = [0, 0, 0];
+        (sc.levels || []).forEach(function (l) { var t = +l.term || 1; need[t - 1] += +l.periods || 0; lt[String(l.lvl).replace(/\s+/g, '')] = t; });
+        S.need[k] = { need: need, lt: lt, sid: e.id };
+      }).catch(function () { }); });
+      var g1Jobs = {}; items.forEach(function (it) { if (it.kind === 'p1' && !g1Jobs[it.file]) g1Jobs[it.file] = fetch(S.site + it.file, { method: 'HEAD' }).then(function (r) { return r.ok; }, function () { return false; }); });
+      var gf = Object.keys(g1Jobs);
+      Promise.all(schemeJobs.concat(gf.map(function (f) { return g1Jobs[f].then(function (ok) { S.g1made = S.g1made || {}; S.g1made[f] = ok; }); }))).then(overview);
     });
   }).catch(function (e) { fail('<h2>நூலகத்தை ஏற்ற முடியவில்லை</h2><p>' + esc(e.message) + '</p>'); });
 }
@@ -119,7 +151,7 @@ function draw() {
     return '<div class="item" data-k="' + k + '"><i>' + (r ? (r.v === 'ok' ? '✓' : '✗') : '·') + '</i><div><b>' + esc(it.level) + ' · ' + (it.kind === 'p1' ? 'செயற்பாடு ' : 'பா.வே. ') + it.period + '</b><small>' + esc(it.title).slice(0, 70) + (r && r.note ? ' — ' + esc(r.note).slice(0, 40) : '') + '</small></div></div>';
   }).join('') || '<p class="prog">இல்லை</p>';
   Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) { el.onclick = function () { open(+el.dataset.k); }; });
-  $('wrap').hidden = false;
+  $('wrap').hidden = S.tab !== 'rv';
 }
 function open(k) {
   var list = shown(), it = list[k]; if (!it) return;
@@ -141,6 +173,100 @@ function save(v) {
 $('bOk').onclick = function () { save('ok'); };
 $('bFix').onclick = function () { save('fix'); };
 $('bNext').onclick = function () { open(S.cur + 1); };
+
+/* ---------- tabs ---------- */
+function tab(t) {
+  S.tab = t; $('ov').hidden = t !== 'ov'; $('fb').hidden = t !== 'fb'; $('wrap').hidden = t !== 'rv';
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.dataset.t === t); });
+}
+Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.onclick = function () { tab(b.dataset.t); }; });
+/* ---------- 📊 overview: every grade × subject at a glance (lessons, checked ✓ / ✗) + users ---------- */
+function overview() {
+  var gs = {}, ss = {}, cell = {};
+  S.items.forEach(function (it) {
+    gs[it.grade] = 1; ss[it.subject] = 1; var k = it.grade + '|' + it.subject, c = cell[k] = cell[k] || { n: 0, ok: 0, fix: 0 }, r = rv(it);
+    c.n++; if (r && r.v === 'ok') c.ok++; if (r && r.v === 'fix') c.fix++;
+  });
+  var G = Object.keys(gs).map(Number).sort(function (a, b) { return a - b; }), SB = Object.keys(ss).sort();
+  var tot = S.items.length, ok = 0, fx = 0; Object.keys(cell).forEach(function (k) { ok += cell[k].ok; fx += cell[k].fix; });
+  S.ovHtml = '<h3>📚 பாடக்குறிப்புகள் – தரம் × பாடம்</h3><div class="cards"><div class="card"><b>' + tot + '</b><small>பாடக்குறிப்புகள் (பாடவேளைகள்)</small></div><div class="card"><b>' + ok + '</b><small>✓ சரி</small></div><div class="card"><b>' + fx + '</b><small>✗ திருத்த வேண்டியவை</small></div><div class="card"><b>' + (tot - ok - fx) + '</b><small>சரிபார்க்காதவை</small></div></div>' +
+    '<div style="overflow:auto"><table class="g"><thead><tr><th>பாடம்</th>' + G.map(function (g) { return '<th>தரம் ' + g + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    SB.map(function (s) { return '<tr><th style="text-align:left">' + esc(s) + '</th>' + G.map(function (g) { var c = cell[g + '|' + s]; if (!c) return '<td></td>'; var st = status(g, s);
+      return '<td class="go ' + st.cls + '" data-g="' + g + '" data-s="' + esc(s) + '"><b>' + c.n + '</b>' + st.html + '<small>சரிபார்ப்பு ✓ ' + c.ok + ' · ✗ ' + c.fix + '</small>' +
+        (g > 1 ? '<a class="dl" target="_blank" href="' + esc(S.site + '?review=1#/all/' + g + '/' + encodeURIComponent(s)) + '" title="எல்லாம் பார்க்க / PDF">📥</a>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</tbody></table></div><p class="small">ஒரு கட்டத்தைத் தொட்டால் «✔ சரிபார்ப்பு» இல் திறக்கும் · 📥 = அந்தத் தரம் / பாடத்தின் எல்லாப் பாடக்குறிப்புகளும் புதிய tab இல் (தவணை தெரிந்து 🖨 / 📄 PDF – ஒரே கோப்பாக) · த1 / த2 / த3 = உருவானவை / scheme இல் தேவையானவை.</p>' + todoList(G, SB);
+  drawOv();
+}
+
+/* made / needed per term for one grade + subject */
+function status(g, s) {
+  var its = S.items.filter(function (it) { return it.grade === g && it.subject === s; });
+  if (g === 1) {
+    var made = S.g1made || {}, units = {}, ok = 0, n = 0;
+    its.forEach(function (it) { if (!(it.file in units)) { units[it.file] = made[it.file]; } });
+    Object.keys(units).forEach(function (f) { n++; if (units[f]) ok++; });
+    var known = Object.keys(made).length > 0;
+    return { cls: !known ? '' : ok >= n ? 'full' : ok ? 'part' : 'none', html: known ? '<small>த1 அலகுகள்: ' + ok + '/' + n + (ok >= n ? ' ✓' : '') + '</small>' : '' };
+  }
+  var nd = (S.need || {})[g + '|' + s]; if (!nd) return { cls: '', html: '<small>scheme: AI / தெரியவில்லை</small>' };
+  var have = [0, 0, 0]; its.forEach(function (it) { var t = nd.lt[String(it.level).replace(/\s+/g, '')]; if (t) have[t - 1]++; });
+  var full = 0, parts = nd.need.map(function (n, i) { if (!n) return ''; if (have[i] >= n) full++; return 'த' + (i + 1) + ' ' + Math.min(have[i], n) + '/' + n + (have[i] >= n ? '✓' : ''); }).filter(Boolean);
+  var terms = nd.need.filter(Boolean).length;
+  return { cls: full === terms ? 'full' : have.some(Boolean) ? 'part' : 'none', html: '<small>' + parts.join(' · ') + '</small>', have: have, need: nd.need };
+}
+/* what is still to be made, most needed first */
+function todoList(G, SB) {
+  var rows = [];
+  G.forEach(function (g) { SB.forEach(function (s) { if (g === 1) return; var st = status(g, s); if (!st.need) return; var miss = st.need.map(function (n, i) { return Math.max(0, n - st.have[i]); }); var m = miss.reduce(function (a, b) { return a + b; }, 0); if (m) rows.push({ g: g, s: s, miss: miss, m: m }); }); });
+  if (!rows.length) return '';
+  rows.sort(function (a, b) { return a.miss[0] - b.miss[0] ? b.miss[0] - a.miss[0] : b.m - a.m; });
+  return '<h3>⏳ இன்னும் உருவாக வேண்டியவை <small>(generator தானாக – தவணை 1 முதலில்)</small></h3><table class="g"><thead><tr><th>தரம்</th><th>பாடம்</th><th>தவணை 1</th><th>தவணை 2</th><th>தவணை 3</th><th>மொத்தம்</th></tr></thead><tbody>' +
+    rows.map(function (r) { return '<tr><td>' + r.g + '</td><td style="text-align:left">' + esc(r.s) + '</td>' + r.miss.map(function (x) { return '<td>' + (x || '✓') + '</td>'; }).join('') + '<td><b>' + r.m + '</b></td></tr>'; }).join('') + '</tbody></table>';
+}
+function drawOv() {
+  $('ov').innerHTML = (S.stHtml || '<p class="small">📊 பயனர் எண்ணிக்கை ஏற்றப்படுகிறது…</p>') + (S.ovHtml || '');
+  Array.prototype.forEach.call(document.querySelectorAll('#ov td.go'), function (td) {
+    td.onclick = function (ev) { if (ev.target.closest('a')) return; $('fg').value = td.dataset.g; subs(); $('fs').value = td.dataset.s; $('fv').value = ''; draw(); tab('rv'); };
+  });
+}
+function bars(o, n) {
+  var ks = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; }).slice(0, n || 20), mx = ks.length ? o[ks[0]] : 1;
+  return '<div class="bars">' + ks.map(function (k) { return '<div><span>' + esc(k) + '</span><i style="width:' + Math.max(3, Math.round(o[k] / mx * 100)) + '%"></i><b>' + o[k] + '</b></div>'; }).join('') + '</div>';
+}
+var ROLE = { ct: 'வகுப்பாசிரியர் (தரம் 1–2, புதிய முறை)', ct35: 'வகுப்பாசிரியர் (தரம் 3–5)', sub: 'பாட ஆசிரியர்' };
+function loadStats() {
+  google.script.run.withSuccessHandler(function (r) {
+    if (!r || !r.ok) { S.stHtml = '<div class="card" style="margin-bottom:.8rem">📊 பயனர் / 💬 கருத்துத் தரவு இல்லை: ' + esc((r && r.error) || '') + '</div>'; drawOv(); $('fb').innerHTML = S.stHtml; return; }
+    var rl = {}; Object.keys(r.role).forEach(function (k) { rl[ROLE[k] || k] = r.role[k]; });
+    var gr = {}; Object.keys(r.grade).forEach(function (k) { gr['தரம் ' + k] = r.grade[k]; });
+    S.stHtml = '<h3>👥 பயனர்கள் <small>(சாதனங்கள் – அநாமதேயம்)</small></h3><div class="cards">' +
+      [[r.total, 'மொத்தம்'], [r.d1, 'இன்று'], [r.d7, 'கடந்த 7 நாள்'], [r.d30, 'கடந்த 30 நாள்'], [r.newWeek, 'இவ்வாரம் புதியவை']].map(function (x) { return '<div class="card"><b>' + x[0] + '</b><small>' + x[1] + '</small></div>'; }).join('') + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem"><div><h4>தரம் வாரியாக (30 நாள்)</h4>' + bars(gr) + '</div><div><h4>பாடம் வாரியாக</h4>' + bars(r.subject, 25) + '</div><div><h4>ஆசிரியர் வகை</h4>' + bars(rl) + '<h4>App பதிப்பு</h4>' + bars(r.ver, 6) + '</div></div>';
+    S.fb = r.feedback || []; drawOv(); drawFb();
+  }).withFailureHandler(function (e) { S.stHtml = '<p class="small">📊 ஏற்ற முடியவில்லை: ' + esc(e.message || e) + '</p>'; drawOv(); }).stats();
+}
+/* ---------- 💬 teachers' feedback ---------- */
+var CAT = { idea: '💡 யோசனை', bug: '🐞 பிழை', lesson: '📘 பாடக்குறிப்பு', other: '💬 மற்றவை' }, STS = { new: 'புதியது', seen: 'பார்த்தது', done: 'செய்யப்பட்டது' };
+function drawFb() {
+  var f = S.fbf || 'open', list = (S.fb || []).filter(function (x) { return f === 'all' || (f === 'open' ? x.status !== 'done' : x.status === f); });
+  var nNew = (S.fb || []).filter(function (x) { return x.status === 'new'; }).length; $('fbn').textContent = nNew ? '(' + nNew + ')' : '';
+  $('fb').innerHTML = '<div class="f" style="max-width:420px"><select id="fbf">' + [['open', 'திறந்தவை'], ['new', 'புதியவை'], ['seen', 'பார்த்தவை'], ['done', 'செய்யப்பட்டவை'], ['all', 'எல்லாம்']].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === f ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select><button class="b nx" id="fbR">↻</button></div>' +
+    (list.length ? list.map(function (x) {
+      return '<div class="fbi ' + esc(x.status) + '"><small>' + esc(String(x.t).slice(0, 16).replace('T', ' ')) + ' · <b>' + esc(CAT[x.cat] || x.cat) + '</b> · ' + esc(STS[x.status] || x.status) + (x.grades ? ' · தரம் ' + esc(x.grades) : '') + (x.subjects ? ' · ' + esc(x.subjects) : '') + (x.screen ? ' · திரை ' + esc(x.screen) : '') + '</small>' +
+        '<p>' + esc(x.text) + '</p><small>' + (x.name ? '👤 ' + esc(x.name) : 'பெயர் இல்லை') + (x.contact ? ' · 📞 ' + esc(x.contact) : '') + '</small>' +
+        '<div style="margin-top:.35rem"><input placeholder="குறிப்பு / பதில் (உள்ளக)" value="' + esc(x.reply) + '" data-r="' + x.row + '">' +
+        '<button data-row="' + x.row + '" data-s="seen" style="background:#ffe9b3">👁 பார்த்தது</button><button data-row="' + x.row + '" data-s="done" style="background:#c9f0d6">✓ செய்யப்பட்டது</button></div></div>';
+    }).join('') : '<p class="small">இங்கே எதுவும் இல்லை.</p>');
+  $('fbf').onchange = function () { S.fbf = this.value; drawFb(); };
+  $('fbR').onclick = loadStats;
+  Array.prototype.forEach.call(document.querySelectorAll('#fb button[data-row]'), function (b) {
+    b.onclick = function () {
+      var row = b.dataset.row, inp = document.querySelector('#fb input[data-r="' + row + '"]'); b.disabled = true;
+      google.script.run.withSuccessHandler(function () { (S.fb || []).forEach(function (x) { if (String(x.row) === row) { x.status = b.dataset.s; x.reply = inp.value; } }); drawFb(); })
+        .withFailureHandler(function (e) { b.disabled = false; alert('சேமிக்க முடியவில்லை: ' + (e.message || e)); }).setFeedback(row, b.dataset.s, inp.value);
+    };
+  });
+}
 </script>
 </body>
 </html>

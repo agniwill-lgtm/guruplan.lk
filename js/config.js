@@ -10,6 +10,7 @@
 var GPConfig = {
   googleClientId: '280571371449-5nj0ttg6si8jop9n2as2e6tdvg8q2213.apps.googleusercontent.com',
   msClientId: '',
-  shareUrl: '',
+  shareUrl: 'https://script.google.com/macros/s/AKfycbylKwU9Y3-0LfcpTYicKfCmluJE3lHUa5VEfvI9-G2ii6mEJqgz-SORtrUbKNVYrLAk/exec',
+  adminUrl: 'https://script.google.com/macros/s/AKfycbxKPslhT5lXqQzilqHzMOpTm30EpWWRXcQwJS2uXoQrES6utQzKNcqjEEtO_UAaEg4d/exec',     // tools/admin Apps Script /exec link (Google login; only emails the review Sheet is shared with)
   contact: '075 064 7358'
 };

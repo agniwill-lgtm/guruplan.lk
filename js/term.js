@@ -203,54 +203,64 @@ var GPTerm = (function () {
     sl.slice(al.used).forEach(function (s, k) { P.push({ s: s, idx: al.used + k, r: al.rows[al.rows.length - 1] || null, x: { t: 'R', label: 'தவணை மீட்டல்', rows: al.rows.slice() } }); });
     var weeks = [], wk = {}; P.forEach(function (p) { if (!wk[p.s.week]) { wk[p.s.week] = []; weeks.push(p.s.week); } wk[p.s.week].push(p); });
     var W = weeks.length, pages = 1 + W, pno = function (i) { return pad(i + 1); };
+    var compT = {}; (scheme.levels || []).forEach(function (l) { if (l.comp_t && !compT[l.comp]) compT[l.comp] = l.comp_t; });
+    var tagL = function (i) { return '<span class="sc-tag">' + LEVELS[i][0] + '</span> '; };
+    var figOf = function (L) { var f = (L.steps || []).map(function (x) { return x.fig; }).filter(function (f) { return f && f.type !== 'image'; })[0]; return f && window.GPFig ? '<div class="sc-fig">' + GPFig.render(f, { bw: true }) + '</div>' : ''; };
     var unitsRange = function (rows) { var u = rows.map(unitNo).filter(Boolean); return u.length ? 'அலகு ' + (u[0] === u[u.length - 1] ? u[0] : u[0] + ' – ' + u[u.length - 1]) : rows.map(function (r) { return r.lvl; }).join(', '); };
     // ---------- page 1 ----------
     var nL = al.need, nX = { P: 0, A: 0, R: 0 }; P.forEach(function (p) { if (p.x) nX[p.x.t]++; });
     var h = '<div class="sc-top"><img class="lp-logo" src="img/logo.svg" alt=""><div><h1 class="sc-h1">தவணைக் குறிப்பு <small>(Scheme of Lessons)</small></h1>' +
       '<div class="lp-sub">' + esc(title) + ' · ' + sl.length + ' பாடவேளைகள் (' + W + ' வாரங்கள்)</div>' +
       '<div class="lp-sub">காலப்பகுதி : ' + termText(t) + ' · பாடவேளை ஒன்றின் காலம் : ' + pm + ' நிமிடங்கள் · வாரம் ' + pw + ' பாடவேளைகள்</div></div></div>';
-    h += '<div class="sc-2col"><div>';
+    // unit shading for the map / chart (grayscale patterns, one per unit)
+    var uIdx = {}; al.rows.forEach(function (r, i) { uIdx[r.l.lvl] = i % 8; });
+    var shade = function (p) { return p.x && p.x.t !== 'P' ? 'ux' : 'u' + (p.r ? uIdx[p.r.l.lvl] : 0); };
+    h += '<div class="sc-3col"><div>';
     h += '<table class="kv sc-kv"><tr><td class="k">ஆசிரியரின் பெயர்</td><td>' + esc(st.name || '') + '</td></tr><tr><td class="k">பாடசாலைப் பெயரும் முகவரியும்</td><td>' + esc(st.school || '') + '</td></tr>' +
       '<tr><td class="k">பாடமும் வகுப்பும்</td><td>' + esc(subj) + ' – தரம் ' + esc(gr) + (c.div ? ' ' + esc(c.div) : '') + '</td></tr>' +
       '<tr><td class="k">பாடவேளைப் பகிர்வு</td><td>கிடைப்பவை ' + sl.length + ' = பாடங்கள் ' + nL + (nX.P ? ' + பயிற்சி ' + nX.P : '') + (nX.A ? ' + தொகுத்தறி மதிப்பீடு ' + nX.A : '') + (nX.R ? ' + மீட்டல் / தவணைப் பரீட்சை ' + nX.R : '') + (al.need > sl.length ? ' <b class="bad">(' + (al.need - sl.length) + ' பாடவேளைகள் குறைவு)</b>' : '') + '</td></tr></table>';
-    h += '<p class="sc-p"><b>தவணைக் குறிப்பின் நோக்கு :</b> இத்தவணைக் குறிப்பு, தேசிய கல்வி நிறுவகத்தின் தரம் ' + esc(+gr || gr) + ' ' + esc(subj) + ' பாடத்திட்டம், ஆசிரியர் வழிகாட்டி, பாடநூல் ஆகியவற்றில் தரப்பட்டுள்ள தேர்ச்சிகள், தேர்ச்சி மட்டங்கள், கற்றற் பேறுகள் என்பவற்றை அடிப்படையாகக் கொண்டு, ' +
+    h += '<h3 class="tp-h3">தவணைக் குறிப்பின் நோக்கு</h3><p class="sc-p">இத்தவணைக் குறிப்பு, தேசிய கல்வி நிறுவகத்தின் தரம் ' + esc(+gr || gr) + ' ' + esc(subj) + ' பாடத்திட்டம், ஆசிரியர் வழிகாட்டி, பாடநூல், பாடசாலை வருடாந்தத் திட்டமிடல் ஆகியவற்றில் தரப்பட்டுள்ள தேர்ச்சிகள், தேர்ச்சி மட்டங்கள், கற்றற் பேறுகள் என்பவற்றை அடிப்படையாகக் கொண்டு, ' +
       esc(TERM_NAMES[ti]) + 'யின் ' + sl.length + ' பாடவேளைகளுக்கென (' + termText(t) + ') ஒழுங்கமைக்கப்பட்டுள்ளது. ஒவ்வொரு பாடவேளையும் அறிவு, திறன், மனப்பாங்கு ஆகிய மூன்று களங்களையும் ஒன்றிணைத்து, மாணவர் மையச் செயற்பாட்டு முறைகள், தொடர் கணிப்பீடு, தொகுத்தறி மதிப்பீடு ஆகியவற்றுடன் திட்டமிடப்பட்டுள்ளது.</p>';
-    h += '<table class="tp sc-lv"><thead><tr><th colspan="2">செயல்திறன் தரநிலை மட்டங்கள்</th></tr></thead><tbody>' + LEVELS.map(function (x) { return '<tr><td><b>' + x[0] + '</b></td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
-    h += '<p class="sc-p"><b>ஆதார ஆவணங்கள் :</b> ' + esc((scheme.meta || {}).source || 'ஆசிரியர் வழிகாட்டி') + ' · ' + esc(subj) + ' – பாடநூல், தரம் ' + esc(+gr || gr) + ', கல்வி வெளியீட்டுத் திணைக்களம் · பாடசாலை வருடாந்தத் திட்டமிடல் ' + esc(st.year) + '.</p>';
-    // week × day map
-    var maxD = 0; weeks.forEach(function (w) { maxD = Math.max(maxD, wk[w].length); });
-    h += '<h3 class="tp-h3">பாடவேளை வரைபடம் (வாரம் × பாடவேளை) <small>– இல. · அலகு · திகதி</small></h3><table class="tp sc-map"><thead><tr><th>வாரம்</th>' + (function () { var s = ''; for (var d = 1; d <= maxD; d++) s += '<th>' + d + '</th>'; return s; })() + '</tr></thead><tbody>' +
-      weeks.map(function (w) { return '<tr><th>' + pad(w) + '</th>' + wk[w].map(function (p) { return '<td class="sc-m' + (p.x ? ' ' + p.x.t : '') + '"><b>' + pno(p.idx) + '</b> ' + (p.x ? (p.x.t === 'A' ? 'மதிப்பீடு' : p.x.t === 'P' ? 'பயிற்சி ' + esc(unitNo(p.r.l)) : 'மீட்டல்') : 'அலகு ' + esc(unitNo(p.r.l) || p.r.l.lvl)) + ' <small>' + lk(p.s.date).slice(0, 5) + '</small></td>'; }).join('') + (function () { var s = ''; for (var d = wk[w].length; d < maxD; d++) s += '<td></td>'; return s; })() + '</tr>'; }).join('') + '</tbody></table>';
+    h += '<table class="tp sc-lv"><thead><tr><th colspan="2">செயல்திறன் தரநிலை மட்டங்கள்</th></tr></thead><tbody>' + LEVELS.map(function (x) { return '<tr><td><span class="sc-tag">' + x[0] + '</span></td><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
+    h += '<h3 class="tp-h3">ஆதார ஆவணங்கள்</h3><ul class="sc-ul"><li>' + esc((scheme.meta || {}).source || 'ஆசிரியர் வழிகாட்டி') + ', தேசிய கல்வி நிறுவகம்.</li><li>' + esc(subj) + ' – பாடநூல், தரம் ' + esc(+gr || gr) + ', கல்வி வெளியீட்டுத் திணைக்களம்.</li><li>தரம் ' + esc(+gr || gr) + ' ' + esc(subj) + ' – வருடாந்தத் திட்டமிடல் ' + esc(st.year) + '.</li></ul>';
+    var asm = P.filter(function (p) { return p.x && p.x.t !== 'P'; });
+    if (asm.length) h += '<h3 class="tp-h3">மதிப்பீட்டு அட்டவணை</h3><table class="tp sc-as"><thead><tr><th>பா.வே.</th><th>திகதி</th><th>அலகு</th><th>மதிப்பீட்டுக் கருவி</th></tr></thead><tbody>' + asm.map(function (p) {
+      return '<tr><td class="c">' + pno(p.idx) + '</td><td class="c">' + lk(p.s.date) + '</td><td>' + esc(unitsRange(p.x.rows.map(function (r) { return r.l; }))) + '</td><td>' + (p.x.t === 'A' ? 'எழுத்து மதிப்பீடு (பல்தேர்வு, குறுவிடை, கட்டமைப்பு) + பின்னூட்டல்' : esc(p.x.label)) + '</td></tr>'; }).join('') + '</tbody></table>';
+    h += '<p class="small">சுருக்கங்கள்: ஆ.வ. – ஆசிரியர் வழிகாட்டி · பா.வே. – பாடவேளை · வா. – வாரம் · பக். – பக்கம்</p>';
     h += '</div><div>';
-    // unit / period distribution
-    var dist = [], lastA = -1;
-    al.rows.forEach(function (r) { dist.push({ r: r }); });
-    var distRows = '', i0;
-    P.forEach(function (p, k) { if (p.x && p.x.t !== 'P' && (k === 0 || !P[k - 1].x || P[k - 1].x.t !== p.x.t || p.x.t === 'A')) distRows += ''; });
-    var seq = []; // units and the assessment / revision periods in order
+    // unit / period distribution + bar chart + approaches
+    var seq = [];
     al.rows.forEach(function (r) { seq.push({ r: r, a: r.start, b: r.start + r.periods + (r.plus || 0) - 1 }); });
     P.forEach(function (p) { if (p.x && p.x.t !== 'P') seq.push({ x: p.x, a: p.idx, b: p.idx }); });
     seq.sort(function (a, b) { return a.a - b.a; });
     var wOf = function (idx) { var s = P[idx] && P[idx].s; return s ? s.week : ''; };
     var wTxt = function (a, b) { var x = pad(wOf(a)), y = pad(wOf(b)); return x === y ? x : x + ' – ' + y; };
-    var tot = 0, lastComp = null;
-    distRows = seq.map(function (q) {
+    var tot = 0, lastComp = null, maxN = 1;
+    seq.forEach(function (q) { maxN = Math.max(maxN, q.b - q.a + 1); });
+    var distRows = seq.map(function (q) {
       if (q.x) { tot += 1; return '<tr class="sc-x"><td class="c">–</td><td colspan="3">' + esc(q.x.label) + (q.x.t === 'A' ? ' (' + esc(unitsRange(q.x.rows.map(function (r) { return r.l; }))) + ')' : '') + '</td><td class="c">01</td><td class="c">' + pno(q.a) + '</td><td class="c">' + pad(wOf(q.a)) + '</td><td>–</td></tr>'; }
       var l = q.r.l, n = q.b - q.a + 1; tot += n;
       var cc = l.comp !== lastComp ? esc(l.comp) : '〃'; lastComp = l.comp;
       return '<tr' + (q.r.short ? ' class="short"' : '') + '><td class="c">' + esc(unitNo(l) || '') + '</td><td>' + esc(unitName(l)) + '</td><td class="c">' + cc + '</td><td class="c">' + esc(l.lvl) + '</td><td class="c">' + pad(n) + (q.r.plus ? '<small> (' + q.r.periods + '+' + q.r.plus + ')</small>' : '') + '</td>' +
         '<td class="c">' + pno(q.a) + ' – ' + pno(Math.min(q.b, sl.length - 1)) + '</td><td class="c">' + wTxt(q.a, Math.min(q.b, sl.length - 1)) + '</td><td>' + esc(((l.tg || {}).pages || '').replace(/^ஆ\.வ\.\s*/, 'ஆ.வ. ')) + '</td></tr>';
     }).join('');
-    h += '<h3 class="tp-h3">பாட அலகுகளும் பாடவேளைப் பகிர்வும்</h3><table class="tp sc-dist"><thead><tr><th>அலகு</th><th>பாட அலகு</th><th>தேர்ச்சி</th><th>தேர்ச்சி மட்டம்</th><th>பா.வே.</th><th>பா.வே. இல.</th><th>வாரம்</th><th>ஆ.வ. / பாடநூல் பக்.</th></tr></thead><tbody>' + distRows +
+    h += '<h3 class="tp-h3">பாட அலகுகளும் பாடவேளைப் பகிர்வும்</h3><table class="tp sc-dist"><thead><tr><th>அலகு</th><th>பாட அலகு</th><th>தேர்ச்சி</th><th>தேர்ச்சி மட்டம்</th><th>பா.வே.</th><th>பா.வே. இல.</th><th>வாரம்</th><th>ஆ.வ. பக்.</th></tr></thead><tbody>' + distRows +
       '<tr class="sc-tot"><td></td><td><b>மொத்தம்</b></td><td></td><td></td><td class="c"><b>' + pad(tot) + '</b></td><td class="c">01 – ' + pno(P.length - 1) + '</td><td class="c">' + pad(weeks[0]) + ' – ' + pad(weeks[W - 1]) + '</td><td></td></tr></tbody></table>' +
-      '<p class="small muted">(n+m) = ஆசிரியர் வழிகாட்டியின் பாடவேளைகள் + பயிற்சி / பிரசினம் தீர்த்தல் பாடவேளைகள் (தவணையின் மேலதிகப் பாடவேளைகள் அலகுகளுக்குப் பகிரப்பட்டன).</p>';
-    var asm = P.filter(function (p) { return p.x && p.x.t !== 'P'; });
-    if (asm.length) h += '<table class="tp sc-as"><thead><tr><th>பா.வே.</th><th>திகதி</th><th>அலகு</th><th>மதிப்பீட்டுக் கருவி</th></tr></thead><tbody>' + asm.map(function (p) {
-      return '<tr><td class="c">' + pno(p.idx) + '</td><td class="c">' + lk(p.s.date) + '</td><td>' + esc(unitsRange(p.x.rows.map(function (r) { return r.l; }))) + '</td><td>' + (p.x.t === 'A' ? 'எழுத்து மதிப்பீடு (பல்தேர்வு, குறுவிடை, கட்டமைப்பு) + பின்னூட்டல்' : esc(p.x.label)) + '</td></tr>'; }).join('') + '</tbody></table>';
-    h += '</div></div>';
+      '<p class="small muted">(n+m) = ஆசிரியர் வழிகாட்டியின் பாடவேளைகள் + பயிற்சி / பிரசினம் தீர்த்தல் பாடவேளைகள்.</p>';
+    h += '<h3 class="tp-h3">பாடவேளைப் பகிர்வு வரைபு</h3><div class="sc-bars">' + seq.map(function (q) {
+      var n = q.b - q.a + 1, lab = q.x ? (q.x.t === 'A' ? 'மதிப்பீடு (' + unitsRange(q.x.rows.map(function (r) { return r.l; })) + ')' : q.x.label) : (unitNo(q.r.l) ? unitNo(q.r.l) + '. ' : '') + unitName(q.r.l);
+      return '<div class="sc-bar"><span>' + esc(lab) + '</span><i class="' + (q.x ? 'ux' : 'u' + uIdx[q.r.l.lvl]) + '" style="width:' + Math.max(4, Math.round(n / maxN * 100)) + '%"></i><b>' + n + '</b></div>'; }).join('') +
+      '<div class="sc-bar sc-bart">மொத்தம் = ' + P.length + ' பாடவேளைகள் (' + W + ' வாரங்கள்)</div></div>';
+    h += '</div><div>';
+    // week × day map
+    var maxD = 0; weeks.forEach(function (w) { maxD = Math.max(maxD, wk[w].length); });
+    h += '<h3 class="tp-h3">பாடவேளை வரைபடம் (வாரம் × நாள்)</h3><table class="tp sc-map"><thead><tr><th></th>' + (function () { var s = ''; for (var d = 1; d <= maxD; d++) s += '<th>நாள் ' + d + '</th>'; return s; })() + '</tr></thead><tbody>' +
+      weeks.map(function (w) { return '<tr><th>வாரம் ' + pad(w) + '</th>' + wk[w].map(function (p) { return '<td class="sc-m ' + shade(p) + '"><b>பா.வே. ' + pno(p.idx) + '</b><span>' + (p.x ? (p.x.t === 'A' ? 'மதிப்பீடு' : p.x.t === 'P' ? 'பயிற்சி · அ.' + esc(unitNo(p.r.l)) : 'மீட்டல்') : 'அலகு ' + esc(unitNo(p.r.l) || p.r.l.lvl)) + '</span><small>' + lk(p.s.date) + '</small></td>'; }).join('') + (function () { var s = ''; for (var d = wk[w].length; d < maxD; d++) s += '<td></td>'; return s; })() + '</tr>'; }).join('') + '</tbody></table>';
+    h += '<div class="sc-leg">' + al.rows.map(function (r) { return '<span><i class="u' + uIdx[r.l.lvl] + '"></i>அலகு ' + esc(unitNo(r.l) || r.l.lvl) + '</span>'; }).join('') + '<span><i class="ux"></i>மதிப்பீடு / மீட்டல்</span></div>';
     var rsT = ranges(t), hol = (st.holidays || []).concat(st.calHolidays || []).filter(function (x) { var d = parse(x.from); return d && d.getDay() % 6 && rsT.some(function (r) { return d >= r[0] && d <= r[1]; }); }).sort(function (a, b) { return parse(a.from) - parse(b.from); });
     if (hol.length) h += '<p class="small"><b>விடுமுறைகள்:</b> ' + hol.map(function (x) { return esc(x.name || '') + ' (' + lk(parse(x.from)) + ')'; }).join('; ') + '</p>';
-    h += '<p class="small">சுருக்கங்கள்: ஆ.வ. – ஆசிரியர் வழிகாட்டி · பா.வே. – பாடவேளை · வா. – வாரம் · பக். – பக்கம்</p>' + SIGN4;
+    h += '<h3 class="tp-h3">திட்டமிடலில் பின்பற்றிய அணுகுமுறைகள்</h3><ul class="sc-ul sc-ul2">' + ['ஆ.வ. மாதிரிச் செயற்பாடுகள் (செயற்பாட்டு முறை, விளையாட்டு, விரிவுரை – கலந்துரையாடல்)', 'குழு / சோடி / தனியாள் செயற்பாடுகளின் சமநிலை; வேறுபடுத்திய கற்பித்தல், குறைதீர் – விருத்திச் செயற்பாடுகள்', 'கண்டறிதல் முறை, பிரசினம் தீர்த்தல்; தொடர் கணிப்பீடு (அவதானிப்புப் பட்டியல், வெளியேறும் அட்டை); பல்லூடகம், e-தக்சலாவ'].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += SIGN4.replace('sc-sign', 'sc-sign sc-sign2') + '</div></div>';
     var out = sheet(h, 1, pages);
     // ---------- week pages ----------
     weeks.forEach(function (w, wi) {
@@ -261,41 +271,44 @@ var GPTerm = (function () {
         '<table class="kv sc-wkv"><tr><td class="k">பாடம்</td><td>' + esc(subj) + '</td><td class="k">தரம்</td><td>' + esc(gr) + (c.div ? ' ' + esc(c.div) : '') + '</td><td class="k">ஆண்டு / தவணை</td><td>' + esc(st.year) + ' · ' + pad(ti + 1) + '</td>' +
         '<td class="k">பாடவேளைகள்</td><td>' + pad(ps.length) + ' (பா.வே. ' + pno(a.idx) + ' – ' + pno(b.idx) + ')</td><td class="k">காலம்</td><td>' + lk(a.s.date) + ' – ' + lk(b.s.date) + '</td></tr>' +
         '<tr><td class="k">பாட அலகு(கள்)</td><td colspan="9">' + us.map(esc).join(' · ') + '</td></tr></table>' + prog + '</div>';
-      g += '<table class="tp sc-wt"><colgroup><col style="width:4.2%"><col style="width:4.8%"><col style="width:20%"><col style="width:9.5%"><col style="width:17.5%"><col style="width:3%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:5%"><col style="width:3.8%"><col style="width:2.6%"><col style="width:2.6%"></colgroup>' +
+      g += '<table class="tp sc-wt"><colgroup><col style="width:6%"><col style="width:6%"><col style="width:18.5%"><col style="width:9%"><col style="width:16.5%"><col style="width:3%"><col style="width:9%"><col style="width:9%"><col style="width:9%"><col style="width:5%"><col style="width:3.8%"><col style="width:2.6%"><col style="width:2.6%"></colgroup>' +
         '<thead><tr><th>தேர்ச்சி</th><th>தேர்ச்சி மட்டம்</th><th>கற்றற் பேறு<br><small>(அறிவு, திறன், மனப்பாங்கு)</small></th><th>செயல்திறன் தரநிலை</th><th>பாடம் / தலைப்பு / செயற்பாடு</th><th>பா.வே.</th><th>கற்றல் – கற்பித்தல் வளங்கள்</th><th>முறைகளும் நுட்பங்களும்</th><th>கணிப்பீடும் மதிப்பீடும்</th><th>கற்பிக்க உத்தேசித்த திகதி</th><th>கற்பித்த திகதி</th><th>வேறு</th><th>ஒப்பம்</th></tr></thead><tbody>';
       var lastLvl = null;
       ps.forEach(function (p, k) {
         var r = p.r, l = r ? r.l : {}, L = p.L, x = p.x;
-        if (r && !x && (p.n === 1 || k === 0 && lastLvl !== l.lvl) && p.n === 1) g += '<tr class="sc-uh"><td colspan="13"><b>' + esc(l.unit || l.lvl_t || l.lvl) + '</b> · தேர்ச்சி ' + esc(l.comp) + ' · தேர்ச்சி மட்டம் ' + esc(l.lvl) + ' · ஒதுக்கிய பாடவேளைகள்: ' + pad(r.periods + (r.plus || 0)) + (r.plus ? ' (' + r.periods + ' பாடம் + ' + r.plus + ' பயிற்சி)' : '') + (((l.tg || {}).pages) ? ' · ' + esc(l.tg.pages) : '') + '</td></tr>';
+        if (r && (!x || x.t === 'P') && ((!x && p.n === 1) || k === 0)) g += '<tr class="sc-uh"><td colspan="13"><b>' + esc(l.unit || l.lvl_t || l.lvl) + (k === 0 && !(p.n === 1 && !x) ? ' (தொடர்ச்சி)' : '') + '</b> · தேர்ச்சி ' + esc(l.comp) + ' · தேர்ச்சி மட்டம் ' + esc(l.lvl) + ' · ஒதுக்கிய பாடவேளைகள்: ' + pad(r.periods + (r.plus || 0)) + (r.plus ? ' (' + r.periods + ' பாடம் + ' + r.plus + ' பயிற்சி)' : '') + (((l.tg || {}).pages) ? ' · ' + esc(l.tg.pages) : '') + ((LM.terms || {})[l.lvl] ? ' · <b>கலைச்சொற்கள்:</b> ' + LM.terms[l.lvl].map(function (q) { return esc(q[0]) + ' – ' + esc(q[1]); }).join(' · ') : '') + '</td></tr>';
         var lo, lev, topic, res, meth, ev;
         if (x && x.t !== 'P') {
           lo = '<li>கற்ற எண்ணக்கருக்களை மீட்டு, தமது அடைவை மதிப்பிடுவர்.</li><li>பல்வேறு வடிவ வினாக்களுக்குச் சுயமாக விடையளிப்பர்.</li><li>பின்னூட்டலை ஏற்று, குறைகளைத் திருத்திக்கொள்வதில் ஆர்வம் காட்டுவர்.</li>';
-          lev = '<b>எல்லா நிலைகளும்</b>'; topic = '<b>' + esc(x.label) + '</b><br>' + esc(unitsRange(x.rows.map(function (q) { return q.l; })));
+          lev = tagL(2) + 'கற்றவற்றைப் பிரயோகித்து, தரப்பட்ட நேரத்தினுள் படிமுறைகளுடன் விடையளிப்பர்.'; topic = '<span class="sc-tag">பா.வே. ' + pno(p.idx) + '</span> <b>' + esc(x.label) + '</b><br>' + esc(unitsRange(x.rows.map(function (q) { return q.l; })));
           res = x.t === 'A' ? 'மதிப்பீட்டுத் தாள்; புள்ளியிடல் திட்டம்; பின்னூட்டல் அட்டை' : 'மீட்டல் வினாத்தொகுதி; முந்திய பயிற்சித் தாள்கள்';
           meth = 'தனியாள் எழுத்துப் பணி; திருத்தி விளக்குதல்; குறைதீர் கற்பித்தல்.'; ev = x.t === 'A' ? 'எழுத்து மதிப்பீடு (பல்தேர்வு, குறுவிடை, கட்டமைப்பு) + பின்னூட்டல்' : esc(x.label);
         } else if (x) {
           lo = '<li>' + esc(unitName(l)) + ' அலகில் கற்ற எண்ணக்கருக்களை நினைவுகூர்வர்.</li><li>அவற்றைப் பல்வகைப் பிரசினங்களுக்குப் படிமுறையாகப் பிரயோகிப்பர்.</li><li>சக மாணவருடன் தீர்வுகளைப் பகிர்ந்து, சுய திருத்தத்தில் ஈடுபடுவர்.</li>';
-          lev = '<b>' + LEVELS[x.n === x.of ? 2 : 1][0] + '</b>'; topic = '<b>பயிற்சி / பிரசினம் தீர்த்தல்</b><br>' + esc(unitName(l)) + ' – பாடநூல் பயிற்சிகள், மேலதிகப் பிரசினங்கள்';
+          lev = tagL(x.n === x.of ? 2 : 1) + 'கற்ற எண்ணக்கருக்களைப் பல்வகைப் பிரசினங்களுக்குப் பிரயோகிப்பர்.'; topic = '<span class="sc-tag">பா.வே. ' + pno(p.idx) + '</span> <b>பயிற்சி / பிரசினம் தீர்த்தல்</b><br>' + esc(unitName(l)) + ' – பாடநூல் பயிற்சிகள், மேலதிகப் பிரசினங்கள்';
           res = 'பாடநூல் பயிற்சிகள்; பயிற்சித் தாள்; விடைத் திட்டம்'; meth = 'தனியாள் / சோடிப் பயிற்சி; குறைதீர் மற்றும் விருத்திச் செயற்பாடுகள்.'; ev = 'பயிற்சித் தாள் – சுய / சக மதிப்பீடு';
         } else if (L) {
           var los = (L.lo || []).slice(0, 3), tag = los.length === 3 ? ['அ', 'தி', 'ம'] : [];
           lo = los.map(function (q, j) { return '<li>' + (tag[j] ? '<b>' + tag[j] + ':</b> ' : '') + esc(q) + '</li>'; }).join('');
-          var lv = levelOf(p.n, p.of); lev = '<b>' + LEVELS[lv][0] + '</b>' + ((L.crit || [])[0] ? '<br>' + esc(L.crit[0]) : '');
-          topic = '<b>பா.வே. ' + pad(p.n) + '</b> · ' + esc(L.topic || L.topic_short || '') + (L.act ? '<div class="sc-act">' + esc(L.act.length > 150 ? L.act.slice(0, 148) + '…' : L.act) + '</div>' : '');
+          var lv = levelOf(p.n, p.of); lev = tagL(lv) + ((L.crit || [])[0] ? esc(L.crit[0]) : '');
+          topic = '<span class="sc-tag">பா.வே. ' + pno(p.idx) + '</span><br><b>' + esc(unitNo(l) ? unitNo(l) + '.' + p.n + ' ' : '') + esc(L.topic_short || L.topic || '') + '</b>' + (L.topic && L.topic_short && L.topic !== L.topic_short ? '<div class="sc-act">' + esc(L.topic.length > 110 ? L.topic.slice(0, 108) + '…' : L.topic) + '</div>' : (L.act ? '<div class="sc-act">' + esc(L.act.length > 110 ? L.act.slice(0, 108) + '…' : L.act) + '</div>' : '')) + figOf(L);
           res = (L.res || []).map(esc).join('; '); meth = richText(L.meth || ''); ev = esc((L.eval || {}).what || (L.crit || []).join('; '));
         } else {
           lo = ((l.tg || {}).lo || []).slice(0, 3).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('');
-          lev = '<b>' + LEVELS[levelOf(p.n, p.of)][0] + '</b>'; topic = '<b>பா.வே. ' + pad(p.n) + ' / ' + pad(r.periods) + '</b> · ' + esc(unitName(l)) + '<div class="sc-act muted">பாடக்குறிப்பு தயாராகிறது</div>';
+          lev = tagL(levelOf(p.n, p.of)); topic = '<span class="sc-tag">பா.வே. ' + pno(p.idx) + '</span><br><b>' + pad(p.n) + ' / ' + pad(r.periods) + '</b> · ' + esc(unitName(l)) + '<div class="sc-act muted">பாடக்குறிப்பு தயாராகிறது</div>';
           res = 'பாடநூல்; பயிற்சித் தாள்'; meth = '—'; ev = esc((l.assess || '').split(';')[0]);
         }
         var cells = '';
-        if (lastLvl !== (x ? '#' + p.idx : l.lvl)) {
-          var span = 1; for (var j = k + 1; j < ps.length && !ps[j].x && !x && ps[j].r === r && !(ps[j].n === 1); j++) span++;
-          if (x) span = 1;
-          cells = '<td rowspan="' + span + '" class="c"><b>' + esc(x && x.t !== 'P' ? '–' : l.comp || '') + '</b></td><td rowspan="' + span + '" class="c"><b>' + esc(x && x.t !== 'P' ? '–' : l.lvl || '') + '</b></td>';
-          lastLvl = x ? '#' + p.idx : l.lvl;
+        var key = x && x.t !== 'P' ? '#' + p.idx : l.lvl;
+        if (lastLvl !== key || (!x && p.n === 1)) {
+          var span = 1, same = function (q) { return q.r === r && (!q.x || q.x.t === 'P') && !(q.n === 1 && !q.x); };
+          if (!(x && x.t !== 'P')) for (var j = k + 1; j < ps.length && same(ps[j]); j++) span++;
+          if (x && x.t !== 'P') {
+            var rs2 = x.rows, cs = rs2.map(function (q) { return q.l.comp; }).filter(function (v, i, a) { return a.indexOf(v) === i; }), vs = rs2.map(function (q) { return q.l.lvl; });
+            cells = '<td><b>' + esc(cs.join(', ')) + '</b></td><td><b>' + esc(vs.join(', ')) + '</b></td>';
+          } else cells = '<td rowspan="' + span + '"><b>' + esc(l.comp || '') + '</b><div class="sc-ct">' + esc(compT[l.comp] || '') + '</div></td><td rowspan="' + span + '"><b>' + esc(l.lvl || '') + '</b><div class="sc-ct">' + esc(l.lvl_t || '') + '</div></td>';
+          lastLvl = x && x.t !== 'P' ? '#' + p.idx : l.lvl;
         }
-        if (x && x.t === 'P') lastLvl = '#' + p.idx;
         g += '<tr class="' + (x ? 'sc-x ' + x.t : '') + '">' + cells + '<td><ul class="sc-lo">' + lo + '</ul></td><td>' + lev + '</td><td>' + topic + '</td><td class="c">01</td><td>' + res + '</td><td>' + meth + '</td><td>' + ev + '</td>' +
           '<td class="c">' + lk(p.s.date) + '<br><small>' + esc(p.s.day) + '</small></td><td class="c">' + (p.s.mark === 'd' ? '✓' : '') + '</td><td></td><td></td></tr>';
       });
