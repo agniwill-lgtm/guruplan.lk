@@ -1,0 +1,694 @@
+{
+ "meta": {
+  "scheme": "g10-mat",
+  "grade": "10",
+  "subject": "கணிதம்",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "7.1": [
+   [
+    "ஆரைச்சிறை",
+    "Sector"
+   ],
+   [
+    "வில்லின் நீளம்",
+    "Arc length"
+   ],
+   [
+    "மையக்கோணம்",
+    "Angle subtended at the centre"
+   ],
+   [
+    "கூட்டுத்தளவுரு",
+    "Composite plane figure"
+   ],
+   [
+    "சுற்றளவு",
+    "Perimeter"
+   ]
+  ],
+  "1.1": [
+   [
+    "வர்க்கமூலம்",
+    "Square root"
+   ],
+   [
+    "நிறைவர்க்க எண்",
+    "Perfect square number"
+   ],
+   [
+    "வகுத்தல் முறை",
+    "Division method"
+   ],
+   [
+    "அணுகல் முறை",
+    "Approximation method"
+   ],
+   [
+    "முதன்மைக்காரணி",
+    "Prime factor"
+   ]
+  ],
+  "3.1": [
+   [
+    "முறைமைப் பின்னம்",
+    "Proper fraction"
+   ],
+   [
+    "முறாப் பின்னம்",
+    "Improper fraction"
+   ],
+   [
+    "கலப்புப் பின்னம்",
+    "Mixed number"
+   ],
+   [
+    "பகுதி எண்",
+    "Denominator"
+   ],
+   [
+    "தலைகீழ்",
+    "Reciprocal"
+   ]
+  ],
+  "14.1": [
+   [
+    "ஈருறுப்புக் கோவை",
+    "Binomial expression"
+   ],
+   [
+    "நிறைவர்க்கம்",
+    "Perfect square"
+   ],
+   [
+    "விரிவு",
+    "Expansion"
+   ],
+   [
+    "குணகம்",
+    "Coefficient"
+   ],
+   [
+    "ஈருறுப்பு வர்க்கம்",
+    "Square of a binomial"
+   ]
+  ],
+  "23.3": [
+   [
+    "ஒருங்கிசைவு",
+    "Congruence"
+   ],
+   [
+    "பக்கம்-கோணம்-பக்கம் (ப.கோ.ப)",
+    "Side-Angle-Side (SAS)"
+   ],
+   [
+    "கோணம்-கோணம்-பக்கம் (கோ.கோ.ப)",
+    "Angle-Angle-Side (AAS)"
+   ],
+   [
+    "பக்கம்-பக்கம்-பக்கம் (ப.ப.ப)",
+    "Side-Side-Side (SSS)"
+   ],
+   [
+    "செம்பக்கம்-பக்கம் (செ.ப)",
+    "Hypotenuse-Side (RHS)"
+   ]
+  ],
+  "8.1": [
+   [
+    "ஆரைச்சிறையின் பரப்பளவு",
+    "Area of a sector"
+   ],
+   [
+    "கூட்டுத்தளவுரு",
+    "Composite plane figure"
+   ],
+   [
+    "பரிதி",
+    "Circumference"
+   ],
+   [
+    "மையக்கோணம்",
+    "Angle subtended at the centre"
+   ],
+   [
+    "அரைவட்டம்",
+    "Semicircle"
+   ]
+  ],
+  "15.1": [
+   [
+    "இருபடி மூவுறுப்புக் கோவை",
+    "Quadratic trinomial"
+   ],
+   [
+    "வர்க்க வித்தியாசம்",
+    "Difference of two squares"
+   ],
+   [
+    "காரணிகள்",
+    "Factors"
+   ],
+   [
+    "நடு உறுப்பு",
+    "Middle term"
+   ],
+   [
+    "பொதுக் காரணி",
+    "Common factor"
+   ]
+  ],
+  "23.1 / 23.2 / 23.4 / 23.5": [
+   [
+    "அகக்கோணம்",
+    "Interior angle"
+   ],
+   [
+    "புறக்கோணம்",
+    "Exterior angle"
+   ],
+   [
+    "அகத்தெதிர்க்கோணம்",
+    "Interior opposite angle"
+   ],
+   [
+    "இருசமபக்க முக்கோணி",
+    "Isosceles triangle"
+   ],
+   [
+    "சமபக்க முக்கோணி",
+    "Equilateral triangle"
+   ]
+  ],
+  "4.1": [
+   [
+    "நேர்மாறு விகிதசமன்",
+    "Inverse proportion"
+   ],
+   [
+    "மனித நாட்கள்",
+    "Man-days"
+   ],
+   [
+    "மனித மணித்தியாலங்கள்",
+    "Man-hours"
+   ],
+   [
+    "விகிதசம மாறிலி",
+    "Constant of proportionality"
+   ],
+   [
+    "விகிதம்",
+    "Ratio"
+   ]
+  ],
+  "28.2": [
+   [
+    "செவ்வக வரைபு (ஹிஸ்ரோகிராம்)",
+    "Histogram"
+   ],
+   [
+    "மீடிறன் பல்கோணி",
+    "Frequency polygon"
+   ],
+   [
+    "வகுப்பு ஆயிடை",
+    "Class interval"
+   ],
+   [
+    "ஆயிடை நடுப்பெறுமானம்",
+    "Mid-value of class interval"
+   ],
+   [
+    "மீடிறன் அடர்த்தி",
+    "Frequency density"
+   ]
+  ],
+  "16.1": [
+   [
+    "பொது மடங்குகளுள் சிறியது (பொ.ம.சி.)",
+    "Lowest Common Multiple (LCM)"
+   ],
+   [
+    "முதன்மைக்காரணிகள்",
+    "Prime factors"
+   ],
+   [
+    "அட்சரகணிதக் கோவை",
+    "Algebraic expression"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "பொதுக் காரணி",
+    "Common factor"
+   ]
+  ],
+  "16.2": [
+   [
+    "அட்சரகணிதப் பின்னம்",
+    "Algebraic fraction"
+   ],
+   [
+    "பொதுப் பகுதி எண்",
+    "Common denominator"
+   ],
+   [
+    "எளிய வடிவம்",
+    "Simplest form"
+   ],
+   [
+    "சுருக்குதல்",
+    "Simplification"
+   ],
+   [
+    "தொகுதி எண்",
+    "Numerator"
+   ]
+  ],
+  "5.1 / 5.2": [
+   [
+    "மதிப்பீட்டு வரி",
+    "Assessment tax / Rates"
+   ],
+   [
+    "கூட்டு வட்டி",
+    "Compound interest"
+   ],
+   [
+    "சுங்கத் தீர்வை",
+    "Customs duty"
+   ],
+   [
+    "திறைசேரி உண்டியல்",
+    "Treasury bills"
+   ],
+   [
+    "வருமான வரி",
+    "Income tax"
+   ]
+  ],
+  "17.1 / 17.2 / 17.3": [
+   [
+    "ஒருங்கமை சமன்பாடுகள்",
+    "Simultaneous equations"
+   ],
+   [
+    "ஏகபரிமாண சமன்பாடுகள்",
+    "Linear equations"
+   ],
+   [
+    "நீக்கல் முறை",
+    "Elimination method"
+   ],
+   [
+    "பிரதியிடல் முறை",
+    "Substitution method"
+   ],
+   [
+    "தீர்வு",
+    "Solution"
+   ]
+  ],
+  "23.6 / 23.7": [
+   [
+    "இணைகரம்",
+    "Parallelogram"
+   ],
+   [
+    "மூலைவிட்டம்",
+    "Diagonal"
+   ],
+   [
+    "எதிர்ப் பக்கங்கள்",
+    "Opposite sides"
+   ],
+   [
+    "எதிர்க் கோணங்கள்",
+    "Opposite angles"
+   ],
+   [
+    "இருசமகூறிடுதல்",
+    "Bisecting"
+   ]
+  ],
+  "23.8 / 23.9 / 23.10": [
+   [
+    "நாற்பக்கல்",
+    "Quadrilateral"
+   ],
+   [
+    "சாய்சதுரம்",
+    "Rhombus"
+   ],
+   [
+    "செவ்வகம்",
+    "Rectangle"
+   ],
+   [
+    "சதுரம்",
+    "Square"
+   ],
+   [
+    "செங்குத்து இருசமகூறாக்கி",
+    "Perpendicular bisector"
+   ]
+  ],
+  "30.1 / 30.2": [
+   [
+    "தொடைக்குறிப்பீட்டு முறை",
+    "Set builder notation"
+   ],
+   [
+    "வெண்வரிப்படம்",
+    "Venn diagram"
+   ],
+   [
+    "அகிலத் தொடை",
+    "Universal set"
+   ],
+   [
+    "தொடையின் நிரப்பி",
+    "Complement of a set"
+   ],
+   [
+    "தொடை இடைவெட்டு",
+    "Intersection of sets"
+   ]
+  ],
+  "6.1 / 6.2": [
+   [
+    "சுட்டி வடிவம்",
+    "Index form"
+   ],
+   [
+    "மடக்கை வடிவம்",
+    "Logarithmic form"
+   ],
+   [
+    "அடி",
+    "Base"
+   ],
+   [
+    "பெருக்கல் விதி",
+    "Product rule of logarithms"
+   ],
+   [
+    "வகுத்தல் விதி",
+    "Quotient rule of logarithms"
+   ]
+  ],
+  "6.3 / 6.4": [
+   [
+    "சிறப்பியல்பு",
+    "Characteristic"
+   ],
+   [
+    "பதின்மக்கூறு",
+    "Mantissa"
+   ],
+   [
+    "எதிர்மடக்கை",
+    "Antilogarithm"
+   ],
+   [
+    "விஞ்ஞானக் குறியீடு",
+    "Scientific notation"
+   ],
+   [
+    "மடக்கை அட்டவணை",
+    "Logarithm table"
+   ]
+  ],
+  "20.1 / 20.2 / 20.3": [
+   [
+    "படித்திறன்",
+    "Gradient"
+   ],
+   [
+    "வெட்டுத்துண்டு",
+    "Intercept"
+   ],
+   [
+    "சமச்சீர் அச்சு",
+    "Axis of symmetry"
+   ],
+   [
+    "திரும்பல் புள்ளி",
+    "Turning point"
+   ],
+   [
+    "இழிவுப் பெறுமானம் / உச்சப் பெறுமானம்",
+    "Minimum value / Maximum value"
+   ]
+  ],
+  "12.1": [
+   [
+    "சீரான கதி",
+    "Uniform speed"
+   ],
+   [
+    "சராசரிக் கதி",
+    "Average speed"
+   ],
+   [
+    "தூரம் – கால வரைபு",
+    "Distance-time graph"
+   ],
+   [
+    "படித்திறன்",
+    "Gradient"
+   ],
+   [
+    "இடப்பெயர்ச்சி",
+    "Displacement"
+   ]
+  ],
+  "19.1": [
+   [
+    "சூத்திரம்",
+    "Formula"
+   ],
+   [
+    "எழுவாயாக்கல்",
+    "Making the subject"
+   ],
+   [
+    "பிரதியிடல்",
+    "Substitution"
+   ],
+   [
+    "மாறி",
+    "Variable"
+   ],
+   [
+    "மாறிலி",
+    "Constant"
+   ]
+  ],
+  "2.1 / 2.2": [
+   [
+    "கூட்டல் விருத்தி",
+    "Arithmetic Progression"
+   ],
+   [
+    "முதலாம் உறுப்பு",
+    "First term"
+   ],
+   [
+    "பொது வித்தியாசம்",
+    "Common difference"
+   ],
+   [
+    "பொது உறுப்பு ($n$ ஆம் உறுப்பு)",
+    "General term ($n$-th term)"
+   ],
+   [
+    "தொடர்",
+    "Series"
+   ]
+  ],
+  "18.1": [
+   [
+    "சமனிலி",
+    "Inequality"
+   ],
+   [
+    "எண் கோடு",
+    "Number line"
+   ],
+   [
+    "முழு எண் தீர்வுகள்",
+    "Integral solutions"
+   ],
+   [
+    "சமனிலிக் குறியீடுகள்",
+    "Inequality signs"
+   ],
+   [
+    "ஏகபரிமாணச் சமனிலி",
+    "Linear inequality"
+   ]
+  ],
+  "28.1 / 29.1": [
+   [
+    "திரள் மீடிறன்",
+    "Cumulative frequency"
+   ],
+   [
+    "திரள் மீடிறன் வலைவரை (ஓயீவ்)",
+    "Cumulative frequency curve (Ogive)"
+   ],
+   [
+    "இடைஞ்சதுரவீச்சு",
+    "Interquartile range"
+   ],
+   [
+    "முதலாம் காலணை (கீழ்க் காலணை)",
+    "First quartile (Lower quartile)"
+   ],
+   [
+    "மூன்றாம் காலணை (மேற்காலணை)",
+    "Third quartile (Upper quartile)"
+   ]
+  ],
+  "24.1 / 24.2": [
+   [
+    "நாண்",
+    "Chord"
+   ],
+   [
+    "வட்ட மையம்",
+    "Centre of the circle"
+   ],
+   [
+    "செங்குத்து இருசமகூறாக்கி",
+    "Perpendicular bisector"
+   ],
+   [
+    "மையத்திலிருந்து செங்குத்துத் தூரம்",
+    "Perpendicular distance from the centre"
+   ],
+   [
+    "சம நாண்கள்",
+    "Equal chords"
+   ]
+  ],
+  "27.1 / 27.2 / 27.3": [
+   [
+    "ஒழுக்கு",
+    "Locus"
+   ],
+   [
+    "செங்குத்து இருசமகூறாக்கி",
+    "Perpendicular bisector"
+   ],
+   [
+    "கோண இருசமகூறாக்கி",
+    "Angle bisector"
+   ],
+   [
+    "சமாந்தரக் கோடுகள் அமைத்தல்",
+    "Construction of parallel lines"
+   ],
+   [
+    "பரிமாண வில்லை",
+    "Pair of compasses"
+   ]
+  ],
+  "8.2 / 8.3 / 10.1 / 10.2": [
+   [
+    "திண்ம உருளை",
+    "Solid cylinder"
+   ],
+   [
+    "வளைமேற்பரப்பளவு",
+    "Curved surface area"
+   ],
+   [
+    "அரியம்",
+    "Prism"
+   ],
+   [
+    "குறுக்குவெட்டுப் பரப்பளவு",
+    "Cross-sectional area"
+   ],
+   [
+    "கனவளவு",
+    "Volume"
+   ]
+  ],
+  "31.1 / 31.2": [
+   [
+    "மாதிரி வெளி",
+    "Sample space"
+   ],
+   [
+    "சமநேர்தகவுப் பேறுகள்",
+    "Equally likely outcomes"
+   ],
+   [
+    "நெய்யரி",
+    "Grid"
+   ],
+   [
+    "மரவரிப்படம்",
+    "Tree diagram"
+   ],
+   [
+    "சாரா நிகழ்ச்சிகள்",
+    "Independent events"
+   ]
+  ],
+  "24.3 / 24.4": [
+   [
+    "வட்டநாற்பக்கல்",
+    "Cyclic quadrilateral"
+   ],
+   [
+    "அரைவட்டக் கோணம்",
+    "Angle in a semicircle"
+   ],
+   [
+    "ஒரே துண்டக் கோணங்கள்",
+    "Angles in the same segment"
+   ],
+   [
+    "மையக்கோணம்",
+    "Angle subtended at the centre"
+   ],
+   [
+    "பரிதிக்கோணம்",
+    "Angle subtended at the circumference"
+   ]
+  ],
+  "13.1": [
+   [
+    "அளவிடைப் படம்",
+    "Scale diagram"
+   ],
+   [
+    "ஏற்றக்கோணம்",
+    "Angle of elevation"
+   ],
+   [
+    "இறக்கக்கோணம்",
+    "Angle of depression"
+   ],
+   [
+    "திசைகோள்",
+    "Bearing"
+   ],
+   [
+    "கிடைமட்டம்",
+    "Horizontal level"
+   ]
+  ]
+ }
+}

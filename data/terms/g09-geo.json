@@ -3,9 +3,124 @@
   "scheme": "g09-geo",
   "grade": "09",
   "subject": "புவியியல்",
-  "made": "2026-12-24",
-  "model": "gemini-3.6-flash",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "9.1": [
+   [
+    "பாமிர் முடிச்சு",
+    "Pamir Knot"
+   ],
+   [
+    "உள்நாட்டு வடிகால்",
+    "Inland drainage"
+   ],
+   [
+    "பருவப்பெயர்ச்சிக் காற்று",
+    "Monsoon wind"
+   ],
+   [
+    "வண்டல் சமவெளி",
+    "Alluvial plain"
+   ],
+   [
+    "சனத்தொகை அடர்த்தி",
+    "Population density"
+   ]
+  ],
+  "9.2": [
+   [
+    "தரைத்தோற்றப் படிகள்",
+    "Peneplains"
+   ],
+   [
+    "கதிரியல் வடிகால் அமைப்பு",
+    "Radial drainage pattern"
+   ],
+   [
+    "நீரேந்து பிரதேசம்",
+    "Catchment area"
+   ],
+   [
+    "களப்பு",
+    "Lagoon"
+   ],
+   [
+    "மணற்குன்று",
+    "Sand dune"
+   ]
+  ],
+  "9.3": [
+   [
+    "வெளிசார் மாற்றம்",
+    "Spatial change"
+   ],
+   [
+    "உட்கட்டமைப்பு வசதிகள்",
+    "Infrastructure facilities"
+   ],
+   [
+    "நகரமயமாக்கம்",
+    "Urbanization"
+   ],
+   [
+    "நிலப்பயன்பாட்டுப் பாங்கு",
+    "Land use pattern"
+   ],
+   [
+    "வலய அபிவிருத்தி",
+    "Regional development"
+   ]
+  ],
+  "9.4": [
+   [
+    "சூழற்றொகுதி",
+    "Ecosystem"
+   ],
+   [
+    "உயிர்ப்பல்வகைமை",
+    "Biodiversity"
+   ],
+   [
+    "சூழல் சமநிலை",
+    "Ecological balance"
+   ],
+   [
+    "நிலையான அபிவிருத்தி",
+    "Sustainable development"
+   ],
+   [
+    "பசுமை இல்ல விளைவு",
+    "Greenhouse effect"
+   ]
+  ],
+  "9.5": [
+   [
+    "இடவிளக்கவியல் தேசப்படம்",
+    "Topographical map"
+   ],
+   [
+    "சமவுயரக் கோடு",
+    "Contour line"
+   ],
+   [
+    "சமவுயர இடைவெளி",
+    "Contour interval"
+   ],
+   [
+    "குறித்த புள்ளி உயரம்",
+    "Spot height"
+   ],
+   [
+    "திரிகோணகணித நிலையம்",
+    "Trigonometrical station"
+   ],
+   [
+    "மரபுசார் குறியீடுகள்",
+    "Conventional symbols"
+   ]
+  ]
+ }
 }

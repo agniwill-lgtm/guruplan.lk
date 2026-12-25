@@ -1,0 +1,328 @@
+{
+ "meta": {
+  "scheme": "g08-tam",
+  "grade": "08",
+  "subject": "தமிழ்",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "2.1": [
+   [
+    "நாட்டுப்புறக் கதை",
+    "Folktale"
+   ],
+   [
+    "வாய்மொழி இலக்கியம்",
+    "Oral literature"
+   ],
+   [
+    "கதைக்கரு",
+    "Theme / Plot"
+   ],
+   [
+    "நீதிபோதனை",
+    "Moral instruction"
+   ],
+   [
+    "கதைமாந்தர்",
+    "Characters"
+   ]
+  ],
+  "4.1": [
+   [
+    "உயிரெழுத்து",
+    "Vowel"
+   ],
+   [
+    "மெய்யெழுத்து",
+    "Consonant"
+   ],
+   [
+    "ஆய்த எழுத்து",
+    "Secondary letter / Ayutha letter"
+   ],
+   [
+    "கிரந்த எழுத்து",
+    "Grantha letter"
+   ],
+   [
+    "முதலெழுத்து",
+    "Primary letter"
+   ],
+   [
+    "சார்பெழுத்து",
+    "Dependent letter"
+   ]
+  ],
+  "6.1": [
+   [
+    "ஒத்த கருத்துச் சொல்",
+    "Synonym"
+   ],
+   [
+    "சொல்வளம்",
+    "Vocabulary"
+   ],
+   [
+    "கருத்து வேறுபாடு",
+    "Nuance / Semantic shade"
+   ],
+   [
+    "பொருள் விளக்கம்",
+    "Semantic interpretation"
+   ],
+   [
+    "இணைமொழி",
+    "Paired words"
+   ]
+  ],
+  "5.1": [
+   [
+    "ஓசை நயம்",
+    "Euphony / Rhythmic harmony"
+   ],
+   [
+    "மோனை",
+    "Alliteration"
+   ],
+   [
+    "எதுகை",
+    "Rhyme"
+   ],
+   [
+    "சந்தம்",
+    "Rhythm / Metre"
+   ],
+   [
+    "பாடுபொருள்",
+    "Subject matter / Theme"
+   ]
+  ],
+  "4.2": [
+   [
+    "பொருட்பெயர்",
+    "Substantive noun"
+   ],
+   [
+    "இடப்பெயர்",
+    "Noun of place"
+   ],
+   [
+    "காலப்பெயர்",
+    "Noun of time"
+   ],
+   [
+    "சினைப்பெயர்",
+    "Part noun / Organ noun"
+   ],
+   [
+    "பண்புப்பெயர்",
+    "Qualitative noun / Abstract noun"
+   ],
+   [
+    "தொழிற்பெயர்",
+    "Verbal noun"
+   ]
+  ],
+  "4.3": [
+   [
+    "மயங்கொலி",
+    "Confusable sound / Homophone"
+   ],
+   [
+    "ஒலிப்பு வேறுபாடு",
+    "Phonetic distinction"
+   ],
+   [
+    "வல்லின றகரம்",
+    "Alveolar trill 'ṟa'"
+   ],
+   [
+    "இடையின ரகரம்",
+    "Alveolar flap 'ra'"
+   ],
+   [
+    "பொருள் மயக்கம்",
+    "Semantic ambiguity"
+   ]
+  ],
+  "5.2": [
+   [
+    "பாத்திரப் படைப்பு",
+    "Characterisation"
+   ],
+   [
+    "காப்பியம்",
+    "Epic"
+   ],
+   [
+    "பாத்திரப் பண்பு",
+    "Character trait"
+   ],
+   [
+    "இலக்கிய நயம்",
+    "Literary appreciation"
+   ],
+   [
+    "காவிய மாந்தர்",
+    "Epic characters"
+   ]
+  ],
+  "2.2": [
+   [
+    "வலசை போதல்",
+    "Migration"
+   ],
+   [
+    "வாழிடம்",
+    "Habitat"
+   ],
+   [
+    "சூழலியல்",
+    "Ecology"
+   ],
+   [
+    "உள்ளூர் இனம்",
+    "Endemic species"
+   ],
+   [
+    "இயற்கைச் சமநிலை",
+    "Ecological balance"
+   ]
+  ],
+  "5.3": [
+   [
+    "வாழ்க்கை வரலாறு",
+    "Biography"
+   ],
+   [
+    "இஸ்லாமியத் தமிழ் இலக்கியம்",
+    "Islamic Tamil Literature"
+   ],
+   [
+    "இலக்கியப் பங்களிப்பு",
+    "Literary contribution"
+   ],
+   [
+    "ஆய்வுப் பணி",
+    "Research work"
+   ],
+   [
+    "கல்வியியலாளர்",
+    "Educationist"
+   ]
+  ],
+  "4.4": [
+   [
+    "பெயர்த்தொடர்",
+    "Noun phrase"
+   ],
+   [
+    "வினைத்தொடர்",
+    "Verb phrase"
+   ],
+   [
+    "எழுவாய்",
+    "Subject"
+   ],
+   [
+    "பயனிலை",
+    "Predicate"
+   ],
+   [
+    "செயப்படுபொருள்",
+    "Object"
+   ]
+  ],
+  "4.5": [
+   [
+    "ஒலி மரபு",
+    "Onomatopoeic convention"
+   ],
+   [
+    "கூட்டப் பெயர்",
+    "Collective noun"
+   ],
+   [
+    "மரபுத்தொடர்",
+    "Conventional idiom"
+   ],
+   [
+    "இளமைப் பெயர்",
+    "Juvenile noun"
+   ],
+   [
+    "வழக்கு",
+    "Conventional usage"
+   ]
+  ],
+  "2.3": [
+   [
+    "உயிர்ப்பல்வகைமை",
+    "Biodiversity"
+   ],
+   [
+    "சூழல்தொகுதி",
+    "Ecosystem"
+   ],
+   [
+    "சூழல் பாதுகாப்பு",
+    "Environmental conservation"
+   ],
+   [
+    "உணவு வலை",
+    "Food web"
+   ],
+   [
+    "அழிவுறும் இனம்",
+    "Endangered species"
+   ]
+  ],
+  "4.6": [
+   [
+    "உருவக அணி",
+    "Metaphor"
+   ],
+   [
+    "உவமானம்",
+    "Upamana / Vehicle"
+   ],
+   [
+    "உவமேயம்",
+    "Upameya / Tenor"
+   ],
+   [
+    "அணி இலக்கணம்",
+    "Figures of speech / Rhetoric"
+   ],
+   [
+    "வேற்றுமை இன்மை",
+    "Non-difference / Identification"
+   ]
+  ],
+  "5.4": [
+   [
+    "நாடகப் பிரதி",
+    "Drama script"
+   ],
+   [
+    "உரையாடல்",
+    "Dialogue"
+   ],
+   [
+    "பாத்திரமேற்பு",
+    "Role enactment"
+   ],
+   [
+    "காட்சி அமைப்பு",
+    "Scene setting"
+   ],
+   [
+    "மெய்ப்பாடு",
+    "Dramatic emotion / Expression"
+   ]
+  ]
+ }
+}

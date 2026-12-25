@@ -1,0 +1,11 @@
+{
+ "meta": {
+  "scheme": "g08-hpe",
+  "grade": "08",
+  "subject": "சுகாதாரமும் உடற்கல்வியும்",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {}
+}

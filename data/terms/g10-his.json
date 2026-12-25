@@ -1,0 +1,456 @@
+{
+ "meta": {
+  "scheme": "g10-his",
+  "grade": "10",
+  "subject": "வரலாறு",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "தொல்பொருளியல் மூலாதாரங்கள்",
+    "Archaeological sources"
+   ],
+   [
+    "இலக்கிய மூலாதாரங்கள்",
+    "Literary sources"
+   ],
+   [
+    "சாசனவியல் / கல்வெட்டுக்கள்",
+    "Epigraphy / Inscriptions"
+   ],
+   [
+    "நாணயவியல்",
+    "Numismatics"
+   ],
+   [
+    "முதனிலை மூலாதாரங்கள்",
+    "Primary sources"
+   ]
+  ],
+  "1.2": [
+   [
+    "வரலாற்றுப் பிரக்ஞை",
+    "Historical consciousness"
+   ],
+   [
+    "தேசிய ஒருமைப்பாடு",
+    "National integration"
+   ],
+   [
+    "பண்பாட்டு மரபுரிமை",
+    "Cultural heritage"
+   ],
+   [
+    "காலவரிசை",
+    "Chronology"
+   ],
+   [
+    "அடையாளம்",
+    "Identity"
+   ]
+  ],
+  "2.1": [
+   [
+    "வரலாற்றுக்கு முற்பட்ட காலம்",
+    "Prehistoric period"
+   ],
+   [
+    "முன் வரலாற்று காலம்",
+    "Proto-historic period"
+   ],
+   [
+    "இடைக்கற்காலம்",
+    "Mesolithic period"
+   ],
+   [
+    "நுண்கற்காலக் கருவிகள்",
+    "Microlithic tools"
+   ],
+   [
+    "பலாங்கொடை மனிதன்",
+    "Balangoda Man"
+   ],
+   [
+    "இரத்தினக்கல் படிவ அடுக்கு (இல்லம)",
+    "Illama (Gem gravel bed)"
+   ]
+  ],
+  "2.2": [
+   [
+    "பெருங்கற்காலப் பண்பாடு",
+    "Megalithic culture"
+   ],
+   [
+    "ஈமத்தாழி",
+    "Burial urn / Cist burial"
+   ],
+   [
+    "கறுப்பு - சிவப்பு மட்பாண்டங்கள்",
+    "Black and Red Ware (BRW)"
+   ],
+   [
+    "ஆரம்ப இரும்புக்காலம்",
+    "Early Iron Age"
+   ],
+   [
+    "கிராமியக் குளங்கள்",
+    "Village tanks"
+   ]
+  ],
+  "3.1": [
+   [
+    "காமணி / காமிணீ",
+    "Gamani"
+   ],
+   [
+    "பரமுக / பருமுக",
+    "Parumaka"
+   ],
+   [
+    "ஆய / அய",
+    "Aya"
+   ],
+   [
+    "அரசியல் மையப்படுத்தல்",
+    "Centralization of political authority"
+   ],
+   [
+    "மகாசம்முத வாதம்",
+    "Mahasammata theory"
+   ]
+  ],
+  "4.1": [
+   [
+    "தசரத சபை",
+    "King's Council / State Council"
+   ],
+   [
+    "கெவிபுத / கெவிசென",
+    "Geviputa (Farmer community)"
+   ],
+   [
+    "பண்டாகாரிக",
+    "Bhandagarika (Treasurer)"
+   ],
+   [
+    "போஜியபதி",
+    "Bhojakapati (Land revenue collector)"
+   ],
+   [
+    "தகபதி",
+    "Dakhapati (Water-tax controller)"
+   ]
+  ],
+  "4.2": [
+   [
+    "கம (கிராமம்)",
+    "Gama (Village community)"
+   ],
+   [
+    "தர்மவிஜய முறைமை",
+    "Dhammavijaya policy"
+   ],
+   [
+    "கிராம சபை",
+    "Village assembly / Sabha"
+   ],
+   [
+    "குலக் கட்டமைப்பு",
+    "Caste structure"
+   ],
+   [
+    "சுயதேவைப் பொருளாதாரம்",
+    "Subsistence economy"
+   ]
+  ],
+  "5.1": [
+   [
+    "குமிழித்தூம்பு",
+    "Bisokotuwa (Cistern sluice)"
+   ],
+   [
+    "அலைதாங்கி",
+    "Ralapanawa (Wave breaker)"
+   ],
+   [
+    "கலிங்கு",
+    "Kalingu (Spillway)"
+   ],
+   [
+    "காற்றூது உலை",
+    "Wind-blown iron smelting furnace"
+   ],
+   [
+    "நிலமட்டக் குறியீடு (தெமிட்ட)",
+    "Themitta (Surveying instrument)"
+   ]
+  ],
+  "5.2": [
+   [
+    "மருத்துவத் தோணி",
+    "Medicine trough (Beheth oruwa)"
+   ],
+   [
+    "சுதேச வைத்திய முறைமை",
+    "Indigenous medical system"
+   ],
+   [
+    "வஜ்ஜிரலேபனம் (சுண்ணாம்புக் காரை)",
+    "Vajralepana (Plastering technology)"
+   ],
+   [
+    "சத்திரசிகிச்சைக் கருவிகள்",
+    "Surgical instruments"
+   ],
+   [
+    "சுவரோவியத் தொழினுட்பம்",
+    "Mural painting technology"
+   ]
+  ],
+  "6.1": [
+   [
+    "நீர்ப்பாசன நாகரிகம்",
+    "Hydraulic civilization"
+   ],
+   [
+    "கூட்டுழைப்பு முறைமை (கையக / அத்தம)",
+    "Attam / Kaiya (Mutual labour system)"
+   ],
+   [
+    "சூழல் சமநிலை",
+    "Ecological balance"
+   ],
+   [
+    "பாரம்பரிய விவசாய வழக்காறுகள்",
+    "Traditional agricultural practices"
+   ],
+   [
+    "நிலைபேறான அபிவிருத்தி",
+    "Sustainable development"
+   ]
+  ],
+  "7.1": [
+   [
+    "தென்மேற்கு நோக்கிய ஆட்சி மாற்றீடு",
+    "Shift of political authority to the Southwest"
+   ],
+   [
+    "காலிங்க மாகோனின் ஆக்கிரமிப்பு",
+    "Kalinga Magha's invasion"
+   ],
+   [
+    "நீர்ப்பாசனக் கட்டமைப்பு சீர்குலைவு",
+    "Breakdown of the irrigation network"
+   ],
+   [
+    "மலேரியா தொற்றுநோய்",
+    "Malaria epidemic"
+   ],
+   [
+    "உலர் வலய நாகரிக வீழ்ச்சி",
+    "Collapse of dry zone civilization"
+   ]
+  ],
+  "7.2": [
+   [
+    "கிரிதுர்க்கம் (மலை அரண்)",
+    "Giri-durga (Rock fortress)"
+   ],
+   [
+    "தம்பதெனியா இராசதானி",
+    "Dambadeniya kingdom"
+   ],
+   [
+    "யாப்பகூவ",
+    "Yapahuwa"
+   ],
+   [
+    "புனித தந்ததாது பாதுகாப்பு",
+    "Custodianship of the Sacred Tooth Relic"
+   ],
+   [
+    "குருநாகல் இராசதானி",
+    "Kurunegala kingdom"
+   ]
+  ],
+  "7.3": [
+   [
+    "வர்த்தகப் பொருளாதாரம்",
+    "Commercial / Trade economy"
+   ],
+   [
+    "கறுவா வர்த்தகம்",
+    "Cinnamon trade"
+   ],
+   [
+    "துறைமுகப் பட்டினங்கள்",
+    "Port cities"
+   ],
+   [
+    "நாணயப் பயன்பாடு",
+    "Monetary transactions / Use of coins"
+   ],
+   [
+    "மட்பாண்ட மற்றும் உலோகக் கைவினை",
+    "Pottery and metal craftsmanship"
+   ]
+  ],
+  "7.4": [
+   [
+    "சந்தேச காவியங்கள் (தூது இலக்கியங்கள்)",
+    "Sandesha Kavyas (Message poems)"
+   ],
+   [
+    "இரண்டாம் நகரமயமாக்கம்",
+    "Second urbanization"
+   ],
+   [
+    "கோட்டே காலம்",
+    "Kotte period"
+   ],
+   [
+    "பன்னிரண்டு ஜாதகப் பொத்த",
+    "Sinhala Jataka Potha"
+   ],
+   [
+    "பிரிவேனா கல்வி",
+    "Pirivena education"
+   ]
+  ],
+  "8.1": [
+   [
+    "செங்கடகல",
+    "Senkadagala"
+   ],
+   [
+    "கந்த உடரட்ட",
+    "Kanda Uda Rata (Hill country)"
+   ],
+   [
+    "முதலாம் விமலதர்மசூரியன்",
+    "Wimaladharmasuriya I"
+   ],
+   [
+    "இயற்கை அரண்",
+    "Natural defences"
+   ],
+   [
+    "சேனாசம்மத விக்கிரமபாகு",
+    "Senasammata Vikramabahu"
+   ]
+  ],
+  "8.2": [
+   [
+    "மகா அதிகாரங்கள்",
+    "Maha Adigars"
+   ],
+   [
+    "திசாவா / திசாவார்ப்பதி",
+    "Dissawa"
+   ],
+   [
+    "ரட்டே மஹத்மய",
+    "Rate Mahatmaya"
+   ],
+   [
+    "ராஜகாரிய முறை",
+    "Rajakariya system"
+   ],
+   [
+    "பத்தே முறைமை",
+    "Badde system (Departmental administration)"
+   ]
+  ],
+  "8.3": [
+   [
+    "ஸ்ரீ தலதா மாளிகை",
+    "Sri Dalada Maligawa (Temple of the Tooth)"
+   ],
+   [
+    "எசல பெரஹெர",
+    "Esala Perahera"
+   ],
+   [
+    "பரவேணி நிலம்",
+    "Paraveni land"
+   ],
+   [
+    "கண்டி நடனம்",
+    "Kandyan dance"
+   ],
+   [
+    "சமூகப் படிநிலை",
+    "Social stratification / hierarchy"
+   ]
+  ],
+  "9.1": [
+   [
+    "மறுமலர்ச்சி",
+    "Renaissance"
+   ],
+   [
+    "மனிதநேயம்",
+    "Humanism"
+   ],
+   [
+    "கான்ஸ்டாண்டிநோபிள் வீழ்ச்சி",
+    "Fall of Constantinople"
+   ],
+   [
+    "புவியியல் கண்டுபிடிப்புகள்",
+    "Geographical discoveries"
+   ],
+   [
+    "அச்சு இயந்திரம்",
+    "Printing press"
+   ]
+  ],
+  "9.2": [
+   [
+    "கடல்சார் வர்த்தகப் போட்டி",
+    "Maritime trade rivalry"
+   ],
+   [
+    "வணிக முதலாளித்துவம்",
+    "Commercial capitalism"
+   ],
+   [
+    "புதிய கடல்வழிகள்",
+    "New sea routes"
+   ],
+   [
+    "மதப் பரப்பல் நடவடிக்கைகள்",
+    "Missionary activities"
+   ],
+   [
+    "காலனித்துவம்",
+    "Colonialism"
+   ]
+  ],
+  "10.1": [
+   [
+    "தொம்போ ஆவணம்",
+    "Thombo register"
+   ],
+   [
+    "கேப்டன் மேஜர்",
+    "Captain-Major"
+   ],
+   [
+    "ஒல்லாந்தக் கிழக்கிந்தியக் கம்பனி (VOC)",
+    "Dutch East India Company (VOC)"
+   ],
+   [
+    "அரண்களும் கோட்டைகளும்",
+    "Forts and fortifications"
+   ],
+   [
+    "உரோம-ஒல்லாந்தச் சட்டம்",
+    "Roman-Dutch Law"
+   ]
+  ]
+ }
+}

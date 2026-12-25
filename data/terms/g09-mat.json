@@ -3,8 +3,8 @@
   "scheme": "g09-mat",
   "grade": "09",
   "subject": "கணிதம்",
-  "made": "2026-12-24",
-  "model": "gemini-3.6-flash",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
  "terms": {}

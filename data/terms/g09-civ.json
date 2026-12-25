@@ -1,0 +1,782 @@
+{
+ "meta": {
+  "scheme": "g09-civ",
+  "grade": "09",
+  "subject": "குடியியல் கல்வி",
+  "made": "2026-12-25",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "9.1.1": [
+   [
+    "சமூகப் பாதுகாப்பு",
+    "Social security"
+   ],
+   [
+    "சமூக நலன்புரி",
+    "Social welfare"
+   ],
+   [
+    "சமூகப் பிணைப்பு",
+    "Social cohesion"
+   ],
+   [
+    "விழுமியங்கள்",
+    "Values"
+   ],
+   [
+    "பொறுப்புக்கூறல்",
+    "Accountability"
+   ]
+  ],
+  "9.1.2": [
+   [
+    "சமூகப் பாதுகாப்பு வலையமைப்பு",
+    "Social safety net"
+   ],
+   [
+    "அரச சார்பற்ற நிறுவனங்கள்",
+    "Non-Governmental Organizations"
+   ],
+   [
+    "சமூக சேவைகள் திணைக்களம்",
+    "Department of Social Services"
+   ],
+   [
+    "சமூகப் பங்களிப்பு",
+    "Community participation"
+   ],
+   [
+    "முதியோர் இல்லங்கள்",
+    "Elders' homes"
+   ]
+  ],
+  "9.2.1": [
+   [
+    "சமகால மாற்றங்கள்",
+    "Contemporary changes"
+   ],
+   [
+    "தகவல் தொடர்பாடல் தொழினுட்பம்",
+    "Information and Communication Technology"
+   ],
+   [
+    "அறிவார்ந்த சமூகம்",
+    "Knowledge-based society"
+   ],
+   [
+    "சமூகமயமாதல்",
+    "Socialization"
+   ],
+   [
+    "நிலையான அபிவிருத்தி",
+    "Sustainable development"
+   ]
+  ],
+  "9.2.2": [
+   [
+    "திறந்த பொருளாதாரம்",
+    "Open economy"
+   ],
+   [
+    "உலகமயமாதல்",
+    "Globalization"
+   ],
+   [
+    "பணவீக்கம்",
+    "Inflation"
+   ],
+   [
+    "நுகர்வோர் கலாசாரம்",
+    "Consumer culture"
+   ],
+   [
+    "பொருளாதார இசைவாக்கம்",
+    "Economic adaptation"
+   ]
+  ],
+  "9.2.3": [
+   [
+    "தொழிற்சந்தை",
+    "Labour market"
+   ],
+   [
+    "மென் திறன்கள்",
+    "Soft skills"
+   ],
+   [
+    "சுயதொழில்",
+    "Self-employment"
+   ],
+   [
+    "தொழில் முனைவுத்திறன்",
+    "Entrepreneurship"
+   ],
+   [
+    "புதிய தொழில் போக்குகள்",
+    "New employment trends"
+   ]
+  ],
+  "9.2.4": [
+   [
+    "சகவாழ்வு",
+    "Co-existence"
+   ],
+   [
+    "சகிப்புத்தன்மை",
+    "Tolerance"
+   ],
+   [
+    "பன்முகத்தன்மை",
+    "Diversity"
+   ],
+   [
+    "பல்லின சமூகம்",
+    "Multi-ethnic society"
+   ],
+   [
+    "பரஸ்பர புரிந்துணர்வு",
+    "Mutual understanding"
+   ]
+  ],
+  "9.2.5": [
+   [
+    "கூட்டுறவு இயக்கம்",
+    "Cooperative movement"
+   ],
+   [
+    "கூட்டுறவுச் சங்கங்கள்",
+    "Cooperative societies"
+   ],
+   [
+    "பரஸ்பர உதவி",
+    "Mutual aid"
+   ],
+   [
+    "இலாபப் பகிர்வு",
+    "Profit sharing"
+   ],
+   [
+    "கூட்டுப் பொறுப்பு",
+    "Collective responsibility"
+   ]
+  ],
+  "9.2.6": [
+   [
+    "சுதேசத்துவம்",
+    "Indigeneity"
+   ],
+   [
+    "அகிலக் கிராமம்",
+    "Global village"
+   ],
+   [
+    "தேசிய அடையாளம்",
+    "National identity"
+   ],
+   [
+    "பண்பாட்டு ஆக்கிரமிப்பு",
+    "Cultural invasion"
+   ],
+   [
+    "மரபுசார் அறிவு",
+    "Traditional knowledge"
+   ]
+  ],
+  "9.3.1": [
+   [
+    "சனநாயகம்",
+    "Democracy"
+   ],
+   [
+    "மக்களாட்சி",
+    "Rule of the people"
+   ],
+   [
+    "பிரதிநிதித்துவ சனநாயகம்",
+    "Representative democracy"
+   ],
+   [
+    "சட்டத்தின் ஆட்சி",
+    "Rule of law"
+   ],
+   [
+    "அதிகாரப் பகிர்வு",
+    "Separation of powers"
+   ]
+  ],
+  "9.3.2": [
+   [
+    "அடிப்படை உரிமைகள்",
+    "Fundamental rights"
+   ],
+   [
+    "மனித உரிமைகள்",
+    "Human rights"
+   ],
+   [
+    "பிரசாவுரிமை",
+    "Citizenship"
+   ],
+   [
+    "சிவில் உரிமைகள்",
+    "Civil rights"
+   ],
+   [
+    "பிரசைக் கடமைகள்",
+    "Civic duties"
+   ]
+  ],
+  "9.3.3": [
+   [
+    "அரசியற் கட்சிகள்",
+    "Political parties"
+   ],
+   [
+    "கட்சி முறைமை",
+    "Party system"
+   ],
+   [
+    "தேர்தல் விஞ்ஞாபனம்",
+    "Election manifesto"
+   ],
+   [
+    "ஆளுங்கட்சி",
+    "Ruling party"
+   ],
+   [
+    "எதிர்க்கட்சி",
+    "Opposition party"
+   ]
+  ],
+  "9.3.4": [
+   [
+    "சர்வஜன வாக்குரிமை",
+    "Universal franchise"
+   ],
+   [
+    "இரகசிய வாக்கெடுப்பு",
+    "Secret ballot"
+   ],
+   [
+    "தேர்தல் ஆணைக்குழு",
+    "Election Commission"
+   ],
+   [
+    "வாக்காளர் இடாப்பு",
+    "Electoral register"
+   ],
+   [
+    "விகிதாசாரப் பிரதிநிதித்துவம்",
+    "Proportional representation"
+   ]
+  ],
+  "9.3.5": [
+   [
+    "உறுதிப்பாடு",
+    "Assertiveness"
+   ],
+   [
+    "ஆக்கிரமிப்பு நடத்தை",
+    "Aggressive behaviour"
+   ],
+   [
+    "செயலற்ற நடத்தை",
+    "Passive behaviour"
+   ],
+   [
+    "சுயமதிப்பு",
+    "Self-esteem"
+   ],
+   [
+    "நேர்முகத் தொடர்பாடல்",
+    "Direct communication"
+   ]
+  ],
+  "9.3.6": [
+   [
+    "நாட்டைக் கட்டியெழுப்புதல்",
+    "Nation building"
+   ],
+   [
+    "தேசிய ஒருமைப்பாடு",
+    "National integration"
+   ],
+   [
+    "தேசப்பற்று",
+    "Patriotism"
+   ],
+   [
+    "பொது நலம்",
+    "Common good"
+   ],
+   [
+    "அர்ப்பணிப்பு",
+    "Dedication"
+   ]
+  ],
+  "9.4.1": [
+   [
+    "உள்ளூராட்சி நிறுவனங்கள்",
+    "Local government institutions"
+   ],
+   [
+    "மாநகர சபை",
+    "Municipal Council"
+   ],
+   [
+    "நகர சபை",
+    "Urban Council"
+   ],
+   [
+    "பிரதேச சபை",
+    "Pradeshiya Sabha"
+   ],
+   [
+    "வட்டார முறைமை",
+    "Ward system"
+   ]
+  ],
+  "9.4.2": [
+   [
+    "பொதுச் சுகாதாரம்",
+    "Public health"
+   ],
+   [
+    "திண்மக்கழிவு முகாமைத்துவம்",
+    "Solid waste management"
+   ],
+   [
+    "பொதுப் பயன்பாட்டுச் சேவைகள்",
+    "Public utility services"
+   ],
+   [
+    "சுற்றாடல் பாதுகாப்பு",
+    "Environmental protection"
+   ],
+   [
+    "தெரு விளக்கு பராமரிப்பு",
+    "Street lighting maintenance"
+   ]
+  ],
+  "9.4.3": [
+   [
+    "மதிப்பீட்டு வரி",
+    "Assessment tax"
+   ],
+   [
+    "தொழில் வரி",
+    "Trade tax"
+   ],
+   [
+    "உரிமக் கட்டணம்",
+    "Licence fees"
+   ],
+   [
+    "துணை விதிகள்",
+    "By-laws"
+   ],
+   [
+    "பொதுச் சொத்துப் பாதுகாப்பு",
+    "Protection of public property"
+   ]
+  ],
+  "9.4.4": [
+   [
+    "வினைத்திறன்",
+    "Efficiency"
+   ],
+   [
+    "வெளிப்படைத்தன்மை",
+    "Transparency"
+   ],
+   [
+    "பொறுப்புக்கூறல்",
+    "Accountability"
+   ],
+   [
+    "குறைதீர் பொறிமுறை",
+    "Grievance redressal mechanism"
+   ],
+   [
+    "உற்பத்தித்திறன்",
+    "Productivity"
+   ]
+  ],
+  "9.4.5": [
+   [
+    "தேசிய அபிவிருத்தி",
+    "National development"
+   ],
+   [
+    "அடிமட்டத் திட்டமிடல்",
+    "Grassroots planning"
+   ],
+   [
+    "பிரதேச உட்கட்டமைப்பு",
+    "Regional infrastructure"
+   ],
+   [
+    "சமூக வலுவூட்டல்",
+    "Community empowerment"
+   ],
+   [
+    "வளப் பயன்பாடு",
+    "Resource utilization"
+   ]
+  ],
+  "9.5.1": [
+   [
+    "முரண்பாடு",
+    "Conflict"
+   ],
+   [
+    "தனியாளிடை முரண்பாடு",
+    "Interpersonal conflict"
+   ],
+   [
+    "அக முரண்பாடு",
+    "Intra-personal conflict"
+   ],
+   [
+    "முரண்பாட்டின் மூலங்கள்",
+    "Sources of conflict"
+   ],
+   [
+    "முரண்பாட்டின் படிநிலைகள்",
+    "Stages of conflict"
+   ]
+  ],
+  "9.5.2": [
+   [
+    "மத்தியஸ்தம்",
+    "Mediation"
+   ],
+   [
+    "பேச்சுவார்த்தை",
+    "Negotiation"
+   ],
+   [
+    "இணக்கப்பாடு",
+    "Consensus"
+   ],
+   [
+    "நடுவர் தீர்ப்பு",
+    "Arbitration"
+   ],
+   [
+    "சமரசம்",
+    "Compromise"
+   ]
+  ],
+  "9.5.3": [
+   [
+    "வெற்றி-வெற்றி அணுகுமுறை",
+    "Win-Win approach"
+   ],
+   [
+    "சமாதான சகவாழ்வு",
+    "Peaceful co-existence"
+   ],
+   [
+    "நல்லிணக்கம்",
+    "Reconciliation"
+   ],
+   [
+    "முரண்பாட்டு முகாமைத்துவம்",
+    "Conflict management"
+   ],
+   [
+    "ஆக்கபூர்வ தீர்வு",
+    "Constructive resolution"
+   ]
+  ],
+  "9.6.1": [
+   [
+    "சுய தகவல் கோவை",
+    "Portfolio"
+   ],
+   [
+    "சான்றாதாரம்",
+    "Evidence"
+   ],
+   [
+    "சுய மதிப்பீடு",
+    "Self-evaluation"
+   ],
+   [
+    "தனிநபர் அடைவுகள்",
+    "Personal achievements"
+   ],
+   [
+    "திறன் ஆவணப்படுத்தல்",
+    "Skill documentation"
+   ]
+  ],
+  "9.6.2": [
+   [
+    "வாண்மை",
+    "Profession"
+   ],
+   [
+    "தொழில்",
+    "Occupation"
+   ],
+   [
+    "வாண்மை ஒழுக்கக்கோவை",
+    "Professional code of ethics"
+   ],
+   [
+    "தொழில்சார் கௌரவம்",
+    "Dignity of labour"
+   ],
+   [
+    "சேவைத் துறை",
+    "Service sector"
+   ]
+  ],
+  "9.6.3": [
+   [
+    "தொழில் வழிகாட்டல்",
+    "Career guidance"
+   ],
+   [
+    "தொழிற்கல்வி",
+    "Vocational education"
+   ],
+   [
+    "தொழில்சார் பயிற்சி",
+    "Vocational training"
+   ],
+   [
+    "தேசிய தொழில் தகைமை",
+    "National Vocational Qualification"
+   ],
+   [
+    "அணுகுவழிகள்",
+    "Pathways"
+   ]
+  ],
+  "9.6.4": [
+   [
+    "கல்வித் தகைமைகள்",
+    "Educational qualifications"
+   ],
+   [
+    "வாண்மைத் தகைமைகள்",
+    "Professional qualifications"
+   ],
+   [
+    "தொழில் அனுபவம்",
+    "Work experience"
+   ],
+   [
+    "திறமை அறிக்கை",
+    "Competency certificate"
+   ],
+   [
+    "திறன் விருத்தி",
+    "Skill development"
+   ]
+  ],
+  "9.6.5": [
+   [
+    "சுயவிவரக் கோவை",
+    "Bio-data"
+   ],
+   [
+    "வாழ்க்கைக் குறிப்பு",
+    "Curriculum Vitae"
+   ],
+   [
+    "தகுதிகாண் நபர்கள்",
+    "Referees"
+   ],
+   [
+    "தனிப்பட்ட விபரங்கள்",
+    "Personal details"
+   ],
+   [
+    "புறப்பாடச் செயற்பாடுகள்",
+    "Co-curricular activities"
+   ]
+  ],
+  "9.6.6": [
+   [
+    "விண்ணப்பப் படிவம்",
+    "Application form"
+   ],
+   [
+    "விண்ணப்பதாரர்",
+    "Applicant"
+   ],
+   [
+    "பூரணப்படுத்துதல்",
+    "Filling / Completion"
+   ],
+   [
+    "உறுதிப்படுத்தல்",
+    "Attestation"
+   ],
+   [
+    "விண்ணப்ப முடிவுத் திகதி",
+    "Closing date of applications"
+   ]
+  ],
+  "9.6.7": [
+   [
+    "விண்ணப்பக் கடிதம்",
+    "Covering letter"
+   ],
+   [
+    "தொழில் வெற்றிடம்",
+    "Job vacancy"
+   ],
+   [
+    "விளித்தல்",
+    "Salutation"
+   ],
+   [
+    "கடித வடிவம்",
+    "Letter format"
+   ],
+   [
+    "தகுதிப் பொருத்தம்",
+    "Suitability"
+   ]
+  ],
+  "9.6.8": [
+   [
+    "நேர்முகப் பரீட்சை",
+    "Interview"
+   ],
+   [
+    "உடல் மொழி",
+    "Body language"
+   ],
+   [
+    "கண்தொடர்பு",
+    "Eye contact"
+   ],
+   [
+    "தொடர்பாடல் திறன்கள்",
+    "Communication skills"
+   ],
+   [
+    "முன்னாயத்தம்",
+    "Prior preparation"
+   ]
+  ],
+  "9.6.9": [
+   [
+    "நேர்முகப் பரீட்சைக் குழு",
+    "Interview board"
+   ],
+   [
+    "தோற்றப் பொலிவு",
+    "Personal grooming"
+   ],
+   [
+    "சுயநம்பிக்கை",
+    "Self-confidence"
+   ],
+   [
+    "நேர்முகப் பரீட்சை நெறிமுறைகள்",
+    "Interview etiquette"
+   ],
+   [
+    "ஆளுமை",
+    "Personality"
+   ]
+  ],
+  "9.6.10": [
+   [
+    "நேர முகாமைத்துவம்",
+    "Time management"
+   ],
+   [
+    "முன்னுரிமைப்படுத்தல்",
+    "Prioritization"
+   ],
+   [
+    "காலந்தவறாமை",
+    "Punctuality"
+   ],
+   [
+    "நேர அட்டவணை",
+    "Time table"
+   ],
+   [
+    "நேர விரயம்",
+    "Time wastage"
+   ]
+  ],
+  "9.6.11": [
+   [
+    "தொழில் ஒழுக்கம்",
+    "Work ethics"
+   ],
+   [
+    "நேர்மை",
+    "Integrity"
+   ],
+   [
+    "நற்பண்பு",
+    "Good conduct"
+   ],
+   [
+    "விசுவாசம்",
+    "Loyalty"
+   ],
+   [
+    "பொறுப்புணர்வு",
+    "Sense of responsibility"
+   ]
+  ],
+  "9.6.12": [
+   [
+    "தனிப்பட்ட நிதி முகாமை",
+    "Personal financial management"
+   ],
+   [
+    "வரவு செலவுத் திட்டம்",
+    "Budget"
+   ],
+   [
+    "சேமிப்பு",
+    "Savings"
+   ],
+   [
+    "முதலீடு",
+    "Investment"
+   ],
+   [
+    "செலவினக் கட்டுப்பாடு",
+    "Expenditure control"
+   ]
+  ],
+  "9.6.13": [
+   [
+    "தொழில்-வாழ்க்கைச் சமநிலை",
+    "Work-life balance"
+   ],
+   [
+    "மன அழுத்த முகாமைத்துவம்",
+    "Stress management"
+   ],
+   [
+    "பொழுதுபோக்கு",
+    "Leisure"
+   ],
+   [
+    "குடும்ப நல்வாழ்வு",
+    "Family well-being"
+   ],
+   [
+    "ஆரோக்கியமான வாழ்க்கை முறை",
+    "Healthy lifestyle"
+   ]
+  ]
+ }
+}
