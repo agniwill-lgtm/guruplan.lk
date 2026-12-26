@@ -3,9 +3,472 @@
   "scheme": "g08-hpe",
   "grade": "08",
   "subject": "சுகாதாரமும் உடற்கல்வியும்",
-  "made": "2026-12-25",
+  "made": "2026-12-26",
   "model": "gemini-3.8-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "2.1": [
+   [
+    "சுயகௌரவம்",
+    "Self-esteem"
+   ],
+   [
+    "சுய அடைவு",
+    "Self-actualization"
+   ],
+   [
+    "உயர்நிலை மானுடத் தேவைகள்",
+    "Higher order human needs"
+   ],
+   [
+    "தன்மதிப்பு",
+    "Self-worth"
+   ],
+   [
+    "அங்கீகாரம்",
+    "Recognition"
+   ]
+  ],
+  "3.1": [
+   [
+    "கொண்ணிலை",
+    "Posture"
+   ],
+   [
+    "வலம் திரும்புதல்",
+    "Right turn"
+   ],
+   [
+    "இடம் திரும்புதல்",
+    "Left turn"
+   ],
+   [
+    "பின் திரும்புதல்",
+    "About turn"
+   ],
+   [
+    "கவனக் கொண்ணிலை",
+    "Attention posture"
+   ]
+  ],
+  "3.2": [
+   [
+    "அணிநடை",
+    "Drill / March past"
+   ],
+   [
+    "விரைந்து நடத்தல்",
+    "Quick march"
+   ],
+   [
+    "நடை நிறுத்துதல்",
+    "Halt"
+   ],
+   [
+    "அசைவுக் கோலம்",
+    "Movement pattern"
+   ],
+   [
+    "காலடி இடைவெளி",
+    "Pacing / Step length"
+   ]
+  ],
+  "4.2": [
+   [
+    "மேற்கைப் பணித்தல்",
+    "Overhead pass"
+   ],
+   [
+    "மேற்கை உயர்த்துதல்",
+    "Overhead serve / Setting"
+   ],
+   [
+    "பணித்தல்",
+    "Passing / Digging"
+   ],
+   [
+    "சுழற்சி முறை",
+    "Rotation system"
+   ],
+   [
+    "தாண்டுதல்",
+    "Take-off"
+   ]
+  ],
+  "4.3": [
+   [
+    "நெஞ்செறிதல்",
+    "Chest pass"
+   ],
+   [
+    "தலையெறிதல்",
+    "Overhead pass"
+   ],
+   [
+    "துள்ளெறிதல்",
+    "Bounce pass"
+   ],
+   [
+    "அடிநிலைக் காலிடல்",
+    "Pivoting"
+   ],
+   [
+    "பிடித்தல்",
+    "Catching"
+   ]
+  ],
+  "5.2": [
+   [
+    "புறப்பாடு",
+    "Start"
+   ],
+   [
+    "குந்திய புறப்பாடு",
+    "Crouch start"
+   ],
+   [
+    "நின்ற புறப்பாடு",
+    "Standing start"
+   ],
+   [
+    "தொடக்கக் கட்டை",
+    "Starting blocks"
+   ],
+   [
+    "ஆயத்த நிலை",
+    "Set position"
+   ]
+  ],
+  "1.1": [
+   [
+    "சுகாதார மேம்பாடு",
+    "Health promotion"
+   ],
+   [
+    "பாடசாலைச் சுகாதாரக் கொள்கை",
+    "School health policy"
+   ],
+   [
+    "கழிவு முகாமைத்துவம்",
+    "Waste management"
+   ],
+   [
+    "சுகாதாரச் சுற்றாடல்",
+    "Healthy environment"
+   ],
+   [
+    "சுகாதாரப் பரிசோதனை",
+    "Health screening"
+   ]
+  ],
+  "4.1": [
+   [
+    "வழிவிளையாட்டுக்கள்",
+    "Lead-up games"
+   ],
+   [
+    "ஓய்வுநேர முகாமைத்துவம்",
+    "Leisure time management"
+   ],
+   [
+    "குழுப்பணி",
+    "Teamwork"
+   ],
+   [
+    "சமூகமயமாதல்",
+    "Socialization"
+   ],
+   [
+    "விளையாட்டு விதிகள்",
+    "Game rules"
+   ]
+  ],
+  "4.4": [
+   [
+    "உட்பாத உதை",
+    "Inside of foot kick"
+   ],
+   [
+    "வெளிப்பாத உதை",
+    "Outside of foot kick"
+   ],
+   [
+    "தலையால் அடித்தல்",
+    "Heading"
+   ],
+   [
+    "பந்து நகர்த்தல்",
+    "Dribbling"
+   ],
+   [
+    "பந்து பொறித்தல்",
+    "Trapping"
+   ]
+  ],
+  "5.1": [
+   [
+    "முழங்கால் உயர்த்துதல்",
+    "High knees drill"
+   ],
+   [
+    "குதிக்கால் அடித்தல்",
+    "Heel kicks"
+   ],
+   [
+    "சுவட்டெல்லை",
+    "Stride length"
+   ],
+   [
+    "சுவட்டு வேகம்",
+    "Stride frequency"
+   ],
+   [
+    "வெள்ளோட்டம்",
+    "Striding / Acceleration run"
+   ]
+  ],
+  "5.3": [
+   [
+    "நீளம் பாய்தல்",
+    "Long jump"
+   ],
+   [
+    "ஓடிவருதல்",
+    "Approach run"
+   ],
+   [
+    "உதைப்புப் பலகை",
+    "Take-off board"
+   ],
+   [
+    "பறத்தல்",
+    "Flight"
+   ],
+   [
+    "தரையிறங்குதல்",
+    "Landing"
+   ]
+  ],
+  "8.1": [
+   [
+    "இனப்பெருக்கச் சுகாதாரம்",
+    "Reproductive health"
+   ],
+   [
+    "பருவமடைதல்",
+    "Puberty"
+   ],
+   [
+    "மாதவிடாய் வட்டம்",
+    "Menstrual cycle"
+   ],
+   [
+    "விந்துப் பாய்ச்சல்",
+    "Nocturnal emission"
+   ],
+   [
+    "இரண்டாம் நிலை பாலியல் இயல்புகள்",
+    "Secondary sexual characteristics"
+   ]
+  ],
+  "8.2": [
+   [
+    "பால்வினைத் தொற்றுக்கள்",
+    "Sexually transmitted infections"
+   ],
+   [
+    "எச்.ஐ.வி / எய்ட்ஸ்",
+    "HIV / AIDS"
+   ],
+   [
+    "துர்ப்பிரயோகம்",
+    "Abuse / Exploitation"
+   ],
+   [
+    "தனிநபர் சுகாதாரம்",
+    "Personal hygiene"
+   ],
+   [
+    "பாதுகாப்பற்ற நடத்தை",
+    "Unsafe behavior"
+   ]
+  ],
+  "5.4": [
+   [
+    "குண்டு போடுதல்",
+    "Shot put"
+   ],
+   [
+    "ஈட்டி எறிதல்",
+    "Javelin throw"
+   ],
+   [
+    "நழுவுதல் முறை",
+    "Glide technique"
+   ],
+   [
+    "விடுவிப்புக் கோணம்",
+    "Angle of release"
+   ],
+   [
+    "விடுவிப்புப் புள்ளி",
+    "Point of release"
+   ]
+  ],
+  "6.1": [
+   [
+    "விளையாட்டுப் பான்மை",
+    "Sportsmanship"
+   ],
+   [
+    "நேர்மையான ஆட்டம்",
+    "Fair play"
+   ],
+   [
+    "நடுவர் தீர்ப்பு",
+    "Referee decision"
+   ],
+   [
+    "தோல்வியை ஏற்றுக்கொள்ளல்",
+    "Accepting defeat"
+   ],
+   [
+    "பரஸ்பர மரியாதை",
+    "Mutual respect"
+   ]
+  ],
+  "7.1": [
+   [
+    "சமபல உணவு",
+    "Balanced diet"
+   ],
+   [
+    "உணவுக் கூம்பகம்",
+    "Food pyramid"
+   ],
+   [
+    "பேரளவு ஊட்டச்சத்துக்கள்",
+    "Macronutrients"
+   ],
+   [
+    "நுண்ணளவு ஊட்டச்சத்துக்கள்",
+    "Micronutrients"
+   ],
+   [
+    "ஊட்டக்குறைபாடு",
+    "Malnutrition"
+   ]
+  ],
+  "7.2": [
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food preservation"
+   ],
+   [
+    "சத்து இழப்பு",
+    "Nutrient loss"
+   ],
+   [
+    "உலர்த்துதல்",
+    "Dehydration / Drying"
+   ],
+   [
+    "ஆவியாக்கல்",
+    "Steaming"
+   ],
+   [
+    "உணவுக் களஞ்சியப்படுத்தல்",
+    "Food storage"
+   ]
+  ],
+  "9.1": [
+   [
+    "உடற்றகைமை",
+    "Physical fitness"
+   ],
+   [
+    "இருதயக் குருதிக்குழாய்த் தாங்குதிறன்",
+    "Cardiovascular endurance"
+   ],
+   [
+    "தசை வலிமை",
+    "Muscular strength"
+   ],
+   [
+    "தசைத் தாங்குதிறன்",
+    "Muscular endurance"
+   ],
+   [
+    "நெகிழ்ச்சித்தன்மை",
+    "Flexibility"
+   ]
+  ],
+  "9.2": [
+   [
+    "வாழ்க்கைத் தேர்ச்சிகள்",
+    "Life skills"
+   ],
+   [
+    "ஆளிடைத் தொடர்பாடல்",
+    "Interpersonal communication"
+   ],
+   [
+    "மனவெழுச்சி முகாமைத்துவம்",
+    "Managing emotions"
+   ],
+   [
+    "பிரச்சினை தீர்த்தல்",
+    "Problem solving"
+   ],
+   [
+    "பரிவுணர்வு",
+    "Empathy"
+   ]
+  ],
+  "10.1": [
+   [
+    "இயற்கை அனர்த்தங்கள்",
+    "Natural disasters"
+   ],
+   [
+    "மின்னல் தாக்கம்",
+    "Lightning hazard"
+   ],
+   [
+    "மண்சரிவு",
+    "Landslide"
+   ],
+   [
+    "வெள்ளப்பெருக்கு",
+    "Floods"
+   ],
+   [
+    "அனர்த்த முகாமைத்துவம்",
+    "Disaster management"
+   ]
+  ],
+  "10.2": [
+   [
+    "முதலுதவி",
+    "First aid"
+   ],
+   [
+    "குருதிப்பெருக்கு",
+    "Haemorrhage / Bleeding"
+   ],
+   [
+    "சுளுக்கு",
+    "Sprain"
+   ],
+   [
+    "எலும்பு முறிவு",
+    "Fracture"
+   ],
+   [
+    "கட்டுப் போடுதல்",
+    "Bandaging"
+   ]
+  ]
+ }
 }

@@ -3,9 +3,602 @@
   "scheme": "g09-mat",
   "grade": "09",
   "subject": "கணிதம்",
-  "made": "2026-12-25",
+  "made": "2026-12-26",
   "model": "gemini-3.8-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "2.1": [
+   [
+    "பொது உறுப்பு",
+    "General term"
+   ],
+   [
+    "பொது வித்தியாசம்",
+    "Common difference"
+   ],
+   [
+    "தொடர்முறை",
+    "Sequence"
+   ],
+   [
+    "முக்கோண எண்",
+    "Triangular number"
+   ],
+   [
+    "கூட்டல் விருத்தி",
+    "Arithmetic progression"
+   ]
+  ],
+  "1.3": [
+   [
+    "துவித எண்",
+    "Binary number"
+   ],
+   [
+    "பதின்ம எண்",
+    "Decimal number"
+   ],
+   [
+    "அடி",
+    "Base"
+   ],
+   [
+    "இடப்பெறுமானம்",
+    "Place value"
+   ],
+   [
+    "விருத்தி வடிவம்",
+    "Expanded form"
+   ]
+  ],
+  "3.1": [
+   [
+    "கலப்பு எண்",
+    "Mixed number"
+   ],
+   [
+    "முறாப்பின்னம்",
+    "Improper fraction"
+   ],
+   [
+    "நிகரி",
+    "Reciprocal"
+   ],
+   [
+    "பொதுப் பொproperty/மடங்கு (பொ.பொ.ம)",
+    "Lowest Common Multiple (LCM)"
+   ],
+   [
+    "பின்னக் கோவை",
+    "Fractional expression"
+   ]
+  ],
+  "5.1": [
+   [
+    "இலாப சதவீதம்",
+    "Percentage profit"
+   ],
+   [
+    "நட்ட சதவீதம்",
+    "Percentage loss"
+   ],
+   [
+    "குறித்த விலை",
+    "Marked price"
+   ],
+   [
+    "கழிவு",
+    "Discount"
+   ],
+   [
+    "கொள்விலை",
+    "Cost price"
+   ]
+  ],
+  "14.1 / 14.2": [
+   [
+    "பிரதியிடல்",
+    "Substitution"
+   ],
+   [
+    "ஈருறுப்புக் கோவை",
+    "Binomial expression"
+   ],
+   [
+    "அடைப்பு நீக்கல்",
+    "Expansion of brackets"
+   ],
+   [
+    "ஒத்த உறுப்புகள்",
+    "Like terms"
+   ],
+   [
+    "குணகம்",
+    "Coefficient"
+   ]
+  ],
+  "15.1 / 15.2": [
+   [
+    "பொதுக் காரணி",
+    "Common factor"
+   ],
+   [
+    "இருபடி மூவுறுப்புக் கோவை",
+    "Quadratic trinomial"
+   ],
+   [
+    "வர்க்க வித்தியாசம்",
+    "Difference of two squares"
+   ],
+   [
+    "காரணிப்படுத்தல்",
+    "Factorisation"
+   ],
+   [
+    "நடு உறுப்பு",
+    "Middle term"
+   ]
+  ],
+  "23.1": [
+   [
+    "வெளிப்படை உண்மை",
+    "Axiom"
+   ],
+   [
+    "தேற்றம்",
+    "Theorem"
+   ],
+   [
+    "எடுகோள்",
+    "Postulate"
+   ],
+   [
+    "நிறுவல்",
+    "Proof"
+   ],
+   [
+    "முடிபு",
+    "Conclusion"
+   ]
+  ],
+  "21.1 / 21.2 / 21.3": [
+   [
+    "குத்தெதிர்க் கோணங்கள்",
+    "Vertically opposite angles"
+   ],
+   [
+    "அயற்கோணங்கள்",
+    "Adjacent angles"
+   ],
+   [
+    "ஒத்த கோணங்கள்",
+    "Corresponding angles"
+   ],
+   [
+    "ஒன்றுவிட்ட கோணங்கள்",
+    "Alternate angles"
+   ],
+   [
+    "நேயக் கோணங்கள்",
+    "Allied angles"
+   ],
+   [
+    "குறுக்குவெட்டி",
+    "Transversal"
+   ]
+  ],
+  "11.1": [
+   [
+    "கொள்ளளவு",
+    "Capacity"
+   ],
+   [
+    "மில்லிலீற்றர்",
+    "Millilitre"
+   ],
+   [
+    "லீற்றர்",
+    "Litre"
+   ],
+   [
+    "கனசென்ரிமீற்றர்",
+    "Cubic centimetre"
+   ]
+  ],
+  "4.1": [
+   [
+    "நேர் விகிதசமன்",
+    "Direct proportion"
+   ],
+   [
+    "விகிதசம மாறிலி",
+    "Constant of proportionality"
+   ],
+   [
+    "ஏக அலகு முறை",
+    "Unitary method"
+   ],
+   [
+    "விகிதம்",
+    "Ratio"
+   ]
+  ],
+  "6.2": [
+   [
+    "செயற்பாட்டுச் சாவி",
+    "Operation key"
+   ],
+   [
+    "நினைவகச் சாவி",
+    "Memory key"
+   ],
+   [
+    "சுழியமாக்கல்",
+    "Clear key"
+   ],
+   [
+    "திரை",
+    "Display screen"
+   ]
+  ],
+  "6.1": [
+   [
+    "சுட்டி",
+    "Index"
+   ],
+   [
+    "அடி",
+    "Base"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "சுட்டி விதிகள்",
+    "Laws of indices"
+   ],
+   [
+    "பூச்சியச் சுட்டி",
+    "Zero index"
+   ]
+  ],
+  "1.1 / 1.2": [
+   [
+    "மட்டந்தட்டல்",
+    "Rounding off"
+   ],
+   [
+    "விஞ்ஞானமுறைக் குறிப்பீடு",
+    "Scientific notation"
+   ],
+   [
+    "முக்கிய எண்ணுருக்கள்",
+    "Significant figures"
+   ],
+   [
+    "அண்ணளவாக்கல்",
+    "Approximation"
+   ],
+   [
+    "பதின்மத் தானம்",
+    "Decimal place"
+   ]
+  ],
+  "27.1 / 27.2": [
+   [
+    "ஒழுக்கு",
+    "Locus"
+   ],
+   [
+    "செங்குத்திருகூறாக்கி",
+    "Perpendicular bisector"
+   ],
+   [
+    "கோண இருகூறாக்கி",
+    "Angle bisector"
+   ],
+   [
+    "சமதூரத்திலுள்ள புள்ளி",
+    "Equidistant point"
+   ],
+   [
+    "செங்குத்துக் கோடு",
+    "Perpendicular line"
+   ]
+  ],
+  "17.1 / 17.2": [
+   [
+    "எளிய சமன்பாடு",
+    "Simple equation"
+   ],
+   [
+    "ஒருங்கமை சமன்பாடுகள்",
+    "Simultaneous equations"
+   ],
+   [
+    "நீக்கல் முறை",
+    "Elimination method"
+   ],
+   [
+    "பிரதியீட்டு முறை",
+    "Substitution method"
+   ],
+   [
+    "தெரியாத கணியம்",
+    "Unknown quantity"
+   ]
+  ],
+  "23.2 / 23.3": [
+   [
+    "அகக்கோணம்",
+    "Interior angle"
+   ],
+   [
+    "புறக்கோணம்",
+    "Exterior angle"
+   ],
+   [
+    "அகத்தெதிர்க் கோணம்",
+    "Interior opposite angle"
+   ],
+   [
+    "கூட்டுத்தொகை",
+    "Sum"
+   ]
+  ],
+  "19.1": [
+   [
+    "சூத்திரம்",
+    "Formula"
+   ],
+   [
+    "எழுவாய்",
+    "Subject of the formula"
+   ],
+   [
+    "எழுவாய் மாற்றம்",
+    "Changing the subject"
+   ],
+   [
+    "மாறி",
+    "Variable"
+   ]
+  ],
+  "7.1": [
+   [
+    "பரிதி",
+    "Circumference"
+   ],
+   [
+    "விட்டம்",
+    "Diameter"
+   ],
+   [
+    "ஆரை",
+    "Radius"
+   ],
+   [
+    "பை",
+    "Pi"
+   ],
+   [
+    "அரைவட்டம்",
+    "Semicircle"
+   ]
+  ],
+  "23.5": [
+   [
+    "செம்பக்கம்",
+    "Hypotenuse"
+   ],
+   [
+    "செங்கோண முக்கோணி",
+    "Right-angled triangle"
+   ],
+   [
+    "செங்கோணத்தை ஆக்கும் பக்கங்கள்",
+    "Sides containing the right angle"
+   ],
+   [
+    "பைதகரசின் மும்மை",
+    "Pythagorean triple"
+   ]
+  ],
+  "20.1": [
+   [
+    "கார்ட்டீசியன் தளம்",
+    "Cartesian plane"
+   ],
+   [
+    "படித்திறன்",
+    "Gradient"
+   ],
+   [
+    "வெட்டுத்துண்டு",
+    "Intercept"
+   ],
+   [
+    "வரிசைச்சோடி",
+    "Ordered pair"
+   ],
+   [
+    "அச்சு",
+    "Axis"
+   ]
+  ],
+  "18.1": [
+   [
+    "சமனிலி",
+    "Inequality"
+   ],
+   [
+    "எண்கோடு",
+    "Number line"
+   ],
+   [
+    "சமனிலிக் குறி",
+    "Inequality sign"
+   ],
+   [
+    "முழுவெண் தீர்வுகள்",
+    "Integral solutions"
+   ]
+  ],
+  "30.1": [
+   [
+    "அகிலத் தொடை",
+    "Universal set"
+   ],
+   [
+    "வெண்வரிப்படம்",
+    "Venn diagram"
+   ],
+   [
+    "தொடைப்பிரிவு",
+    "Subset"
+   ],
+   [
+    "நிரப்பி",
+    "Complement"
+   ],
+   [
+    "மூலகம்",
+    "Element"
+   ]
+  ],
+  "8.1": [
+   [
+    "இணைகரம்",
+    "Parallelogram"
+   ],
+   [
+    "சரிவகம்",
+    "Trapezium"
+   ],
+   [
+    "செங்குத்துயரம்",
+    "Perpendicular height"
+   ],
+   [
+    "சமாந்தரப் பக்கங்கள்",
+    "Parallel sides"
+   ]
+  ],
+  "31.1": [
+   [
+    "நிகழ்ச்சி",
+    "Event"
+   ],
+   [
+    "மாதிரி வெளி",
+    "Sample space"
+   ],
+   [
+    "சமவாய்ப்புப் பரிசோதனை",
+    "Random experiment"
+   ],
+   [
+    "நிகழ்தகவு",
+    "Probability"
+   ],
+   [
+    "சமநிகழ்தகவுடைய பேறுகள்",
+    "Equally likely outcomes"
+   ]
+  ],
+  "23.4": [
+   [
+    "ஒழுங்கான பல்கோணி",
+    "Regular polygon"
+   ],
+   [
+    "பல்கோணி",
+    "Polygon"
+   ],
+   [
+    "புறக்கோணங்களின் கூட்டுத்தொகை",
+    "Sum of exterior angles"
+   ],
+   [
+    "அகக்கோணங்களின் கூட்டுத்தொகை",
+    "Sum of interior angles"
+   ],
+   [
+    "மூலைவிட்டம்",
+    "Diagonal"
+   ]
+  ],
+  "16.1": [
+   [
+    "அட்சரகணிதப் பின்னம்",
+    "Algebraic fraction"
+   ],
+   [
+    "பொதுப்பகுதி",
+    "Common denominator"
+   ],
+   [
+    "பகுதி",
+    "Denominator"
+   ],
+   [
+    "தொகுதி",
+    "Numerator"
+   ],
+   [
+    "எளிய வடிவம்",
+    "Simplest form"
+   ]
+  ],
+  "13.1 / 13.2": [
+   [
+    "அளவிடை",
+    "Scale"
+   ],
+   [
+    "திசைகோள்",
+    "Bearing"
+   ],
+   [
+    "ஏற்றக்கோணம்",
+    "Angle of elevation"
+   ],
+   [
+    "இறக்கக்கோணம்",
+    "Angle of depression"
+   ],
+   [
+    "கிடைத்தளம்",
+    "Horizontal plane"
+   ]
+  ],
+  "28.1 / 29.1": [
+   [
+    "மீடிறன் பல்கோணி",
+    "Frequency polygon"
+   ],
+   [
+    "மீடிறன் பரம்பல்",
+    "Frequency distribution"
+   ],
+   [
+    "இடை",
+    "Mean"
+   ],
+   [
+    "ஆகாரம்",
+    "Mode"
+   ],
+   [
+    "இடையம்",
+    "Median"
+   ],
+   [
+    "வகுப்பாயிடை",
+    "Class interval"
+   ]
+  ]
+ }
 }

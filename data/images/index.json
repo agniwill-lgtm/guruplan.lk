@@ -1594,5 +1594,25 @@
  "his-megalithic-burial": {
   "src": "data/images/his-megalithic-burial.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "com-account-form": {
+  "src": "data/images/com-account-form.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "com-bank-building": {
+  "src": "data/images/com-bank-building.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "com-bank-card": {
+  "src": "data/images/com-bank-card.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-hospital-building": {
+  "src": "data/images/geo-hospital-building.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "geo-market-shop": {
+  "src": "data/images/geo-market-shop.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
