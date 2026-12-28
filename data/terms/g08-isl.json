@@ -3,9 +3,666 @@
   "scheme": "g08-isl",
   "grade": "08",
   "subject": "இஸ்லாம்",
-  "made": "2026-12-27",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "அல்-காலிஃக்",
+    "The Creator"
+   ],
+   [
+    "அர்-ரஹ்மான்",
+    "The Most Gracious"
+   ],
+   [
+    "அர்-ரஹீம்",
+    "The Most Merciful"
+   ],
+   [
+    "இஸ்திஆனா",
+    "Seeking Help"
+   ],
+   [
+    "தவக்குள்",
+    "Reliance on Allah"
+   ]
+  ],
+  "1.2": [
+   [
+    "வஹிய்",
+    "Divine Revelation"
+   ],
+   [
+    "அல்குர்ஆன்",
+    "The Holy Quran"
+   ],
+   [
+    "ஹிதாயா",
+    "Guidance"
+   ],
+   [
+    "அல்-புர்கான்",
+    "The Criterion"
+   ],
+   [
+    "கலாமுல்லாஹ்",
+    "Word of Allah"
+   ]
+  ],
+  "1.3": [
+   [
+    "நபி",
+    "Prophet"
+   ],
+   [
+    "றஸூல்",
+    "Messenger"
+   ],
+   [
+    "இஸ்மா",
+    "Infallibility of Prophets"
+   ],
+   [
+    "முஃஜிஸா",
+    "Miracle"
+   ],
+   [
+    "நபுவ்வத்",
+    "Prophethood"
+   ]
+  ],
+  "2.1": [
+   [
+    "தக்பீருல் இஹ்ராம்",
+    "Takbir-ul-Ihram"
+   ],
+   [
+    "ருகூஃ",
+    "Bowing in Prayer"
+   ],
+   [
+    "ஸுஜூத்",
+    "Prostration"
+   ],
+   [
+    "கவ்மா",
+    "Standing after Ruku"
+   ],
+   [
+    "ஜல்ஸா",
+    "Sitting between Prostrations"
+   ]
+  ],
+  "2.2": [
+   [
+    "பர்ளு",
+    "Obligatory"
+   ],
+   [
+    "ஸுன்னத்",
+    "Sunnah"
+   ],
+   [
+    "நஃபில்",
+    "Voluntary Prayer"
+   ],
+   [
+    "ஜமாஅத் தொழுகை",
+    "Congregational Prayer"
+   ],
+   [
+    "வித்ர்",
+    "Witr Prayer"
+   ]
+  ],
+  "2.3": [
+   [
+    "ஆன்மீகப் பயன்கள்",
+    "Spiritual Benefits"
+   ],
+   [
+    "லௌகீகப் பயன்கள்",
+    "Temporal Benefits"
+   ],
+   [
+    "ஃபஹ்ஷா",
+    "Immorality"
+   ],
+   [
+    "முன்கர்",
+    "Evil Deeds"
+   ],
+   [
+    "தக்வா",
+    "Piety"
+   ]
+  ],
+  "2.4": [
+   [
+    "ஸஜ்தத்துத் திலாவத்",
+    "Prostration of Recitation"
+   ],
+   [
+    "ஸஜ்தத்துஸ் ஸஹ்வு",
+    "Prostration of Forgetfulness"
+   ],
+   [
+    "ஸஜ்தத்துச் ஷுக்ர்",
+    "Prostration of Gratitude"
+   ],
+   [
+    "ஸஜ்தா",
+    "Prostration"
+   ]
+  ],
+  "2.5": [
+   [
+    "றமழான்",
+    "Ramadan"
+   ],
+   [
+    "ஸியாம்",
+    "Fasting"
+   ],
+   [
+    "லைலத்துல் கத்ர்",
+    "Night of Decree"
+   ],
+   [
+    "இஃப்தார்",
+    "Breaking the Fast"
+   ],
+   [
+    "ஸஹர்",
+    "Pre-dawn Meal"
+   ]
+  ],
+  "2.6": [
+   [
+    "ஸகாத்",
+    "Obligatory Charity"
+   ],
+   [
+    "ஸதகா",
+    "Voluntary Charity"
+   ],
+   [
+    "நிஸாப்",
+    "Threshold limit for Zakat"
+   ],
+   [
+    "ஹவ்ல்",
+    "Lunar Year completion"
+   ],
+   [
+    "ஏழைகள்",
+    "Recipients of Zakat"
+   ]
+  ],
+  "2.7": [
+   [
+    "துஆ",
+    "Supplication"
+   ],
+   [
+    "இஸ்திக்பார்",
+    "Arrogance"
+   ],
+   [
+    "இஜ்ஹாப்",
+    "Acceptance of Duas"
+   ],
+   [
+    "முஸ்தஜாப்",
+    "Answered Prayer"
+   ],
+   [
+    "கியாம்",
+    "Standing in Prayer"
+   ]
+  ],
+  "3.1": [
+   [
+    "ஆலிம்",
+    "Islamic Scholar"
+   ],
+   [
+    "உலமா",
+    "Scholars"
+   ],
+   [
+    "வாரிஸூல் அம்பியா",
+    "Inheritors of Prophets"
+   ],
+   [
+    "மார்க்க அறிவு",
+    "Religious Knowledge"
+   ],
+   [
+    "கண்ணியப்படுத்துதல்",
+    "Honoring"
+   ]
+  ],
+  "3.2": [
+   [
+    "துர்க்குணம்",
+    "Bad Character"
+   ],
+   [
+    "அல்-கிப்ரு",
+    "Arrogance"
+   ],
+   [
+    "அல்-ஹஸத்",
+    "Envy"
+   ],
+   [
+    "அல்-கீபத்",
+    "Backbiting"
+   ],
+   [
+    "அல்-புஹ்தான்",
+    "Slander"
+   ]
+  ],
+  "3.3": [
+   [
+    "சிறுவர்",
+    "Children"
+   ],
+   [
+    "அன்பு காட்டுதல்",
+    "Showing Compassion"
+   ],
+   [
+    "ரஹ்மத்",
+    "Mercy"
+   ],
+   [
+    "நற்குணம்",
+    "Good Morals"
+   ],
+   [
+    "மென்மை",
+    "Gentleness"
+   ]
+  ],
+  "3.4": [
+   [
+    "அனாதை",
+    "Orphan"
+   ],
+   [
+    "விதவை",
+    "Widow"
+   ],
+   [
+    "உதவி",
+    "Assistance"
+   ],
+   [
+    "நற்கருமங்கள்",
+    "Good Deeds"
+   ],
+   [
+    "சமூக சேவை",
+    "Social Service"
+   ]
+  ],
+  "3.5": [
+   [
+    "பாவம்",
+    "Sin"
+   ],
+   [
+    "கபாயிர்",
+    "Major Sins"
+   ],
+   [
+    "ஸகாயிர்",
+    "Minor Sins"
+   ],
+   [
+    "பாவமன்னிப்பு",
+    "Repentance"
+   ],
+   [
+    "தவ்பா",
+    "Seeking Forgiveness"
+   ]
+  ],
+  "3.6": [
+   [
+    "நம்பிக்கை",
+    "Trustworthiness"
+   ],
+   [
+    "நாணயம்",
+    "Honesty"
+   ],
+   [
+    "அமானித்",
+    "Trusts"
+   ],
+   [
+    "ஹியாமத்",
+    "Betrayal of Trust"
+   ],
+   [
+    "சத்தியம்",
+    "Truthfulness"
+   ]
+  ],
+  "3.7": [
+   [
+    "பிரயாணம்",
+    "Journey"
+   ],
+   [
+    "கஸர் தொழுகை",
+    "Shortened Prayer"
+   ],
+   [
+    "ஜம்உ தொழுகை",
+    "Combined Prayer"
+   ],
+   [
+    "பிரயாண ஒழுங்குகள்",
+    "Etiquettes of Travel"
+   ],
+   [
+    "வழிப்போக்கர்",
+    "Traveler"
+   ]
+  ],
+  "4.1": [
+   [
+    "திலாவத்",
+    "Recitation of Quran"
+   ],
+   [
+    "தஜ்வீத்",
+    "Rules of Quranic Recitation"
+   ],
+   [
+    "ம்காமுல் குர்ஆன்",
+    "Excellence of Quran"
+   ],
+   [
+    "ஹிப்ழ்",
+    "Memorization"
+   ],
+   [
+    "நினைவூட்டல்",
+    "Remembrance"
+   ]
+  ],
+  "4.2": [
+   [
+    "ஸூறதுல் மாஊன்",
+    "Surah Al-Ma'un"
+   ],
+   [
+    "மறுமை மறுப்பாளர்",
+    "Denier of Judgment"
+   ],
+   [
+    "ஏழை",
+    "Needy person"
+   ],
+   [
+    "தொழுகையை அலட்சியம் செய்தல்",
+    "Neglecting Prayer"
+   ],
+   [
+    "உதவிகள்",
+    "Small kindnesses"
+   ]
+  ],
+  "4.3": [
+   [
+    "அல்-ஹதீஸ்",
+    "Hadith"
+   ],
+   [
+    "அல்-ஹதீஸுல் குத்ஸி",
+    "Hadith Qudsi"
+   ],
+   [
+    "அல்-ஹதீஸுன் நபவி",
+    "Prophetic Hadith"
+   ],
+   [
+    "மத்ன்",
+    "Text of Hadith"
+   ],
+   [
+    "இஸ்னாத்",
+    "Chain of Narration"
+   ]
+  ],
+  "4.4": [
+   [
+    "ஸஹீஹ்",
+    "Authentic Hadith"
+   ],
+   [
+    "ஹஸன்",
+    "Good Hadith"
+   ],
+   [
+    "ழஈஃப்",
+    "Weak Hadith"
+   ],
+   [
+    "ஸிஹாவுஸ் ஸித்தா",
+    "The Six Authentic Books"
+   ],
+   [
+    "இமாம்கள்",
+    "Hadith Compilers"
+   ]
+  ],
+  "4.5": [
+   [
+    "மவ்ழுஉ",
+    "Fabricated Hadith"
+   ],
+   [
+    "இட்டுக் கட்டப்பட்டவை",
+    "Fabrications"
+   ],
+   [
+    "பொய் ஹதீஸ்",
+    "False Hadith"
+   ],
+   [
+    "எச்சரிக்கை",
+    "Warning"
+   ],
+   [
+    "காரணங்கள்",
+    "Causes of Fabrication"
+   ]
+  ],
+  "5.1": [
+   [
+    "நுபுவ்வத்",
+    "Prophethood"
+   ],
+   [
+    "மிஃராஜ்",
+    "Ascension to Heavens"
+   ],
+   [
+    "இஸ்ரா",
+    "Night Journey"
+   ],
+   [
+    "அல்-அமீன்",
+    "The Trustworthy"
+   ],
+   [
+    "ஹிஜ்ரத்",
+    "Migration"
+   ]
+  ],
+  "5.2.1": [
+   [
+    "தஃவா",
+    "Invitation to Islam"
+   ],
+   [
+    "சவால்கள்",
+    "Challenges"
+   ],
+   [
+    "துன்புறுத்தல்",
+    "Persecution"
+   ],
+   [
+    "பொறுமை",
+    "Patience"
+   ],
+   [
+    "மதீனா",
+    "Madinah"
+   ]
+  ],
+  "5.2.2": [
+   [
+    "உம்மஹாத்துல் முஃமினீன்",
+    "Mothers of the Believers"
+   ],
+   [
+    "மனைவியர்",
+    "Wives of the Prophet"
+   ],
+   [
+    "கதீஜா (ரலி)",
+    "Khadija (R)"
+   ],
+   [
+    "ஆயிஷா (ரலி)",
+    "Aisha (R)"
+   ],
+   [
+    "முன்னுதாரணம்",
+    "Role Model"
+   ]
+  ],
+  "5.2.3": [
+   [
+    "ஸஹாபா",
+    "Companion of the Prophet"
+   ],
+   [
+    "அபூபக்கர் (ரலி)",
+    "Abu Bakr (R)"
+   ],
+   [
+    "உமர் (ரலி)",
+    "Umar (R)"
+   ],
+   [
+    "தியாகம்",
+    "Sacrifice"
+   ],
+   [
+    "முன்மாதிரி",
+    "Exemplary Life"
+   ]
+  ],
+  "5.3": [
+   [
+    "இப்ராஹீம் (அலை)",
+    "Prophet Ibrahim (AS)"
+   ],
+   [
+    "ஏகத்துவக் கொள்கை",
+    "Monotheism"
+   ],
+   [
+    "கஃபா",
+    "The Kaaba"
+   ],
+   [
+    "குர்பானி",
+    "Sacrifice"
+   ],
+   [
+    "சிலை வழிபாடு",
+    "Idol Worship"
+   ]
+  ],
+  "6.1": [
+   [
+    "அஜ்னபி",
+    "Non-Mahram"
+   ],
+   [
+    "மஹ்ரமி",
+    "Mahram"
+   ],
+   [
+    "ஹிஜாப்",
+    "Islamic Veil"
+   ],
+   [
+    "வரையறைகள்",
+    "Boundaries"
+   ],
+   [
+    "ஒழுக்கக்கோவை",
+    "Code of Conduct"
+   ]
+  ],
+  "7.1": [
+   [
+    "சமூகப் பணி",
+    "Social Work"
+   ],
+   [
+    "நற்கருமங்கள்",
+    "Good Deeds"
+   ],
+   [
+    "ஒத்துழைப்பு",
+    "Cooperation"
+   ],
+   [
+    "பொது நலன்",
+    "Public Welfare"
+   ],
+   [
+    "பங்களிப்பு",
+    "Contribution"
+   ]
+  ],
+  "7.2": [
+   [
+    "பொதுச் சொத்து",
+    "Public Property"
+   ],
+   [
+    "பாதுகாத்தல்",
+    "Protection"
+   ],
+   [
+    "அமானித்",
+    "Trust"
+   ],
+   [
+    "சேதம் விளைவித்தல்",
+    "Vandalism"
+   ],
+   [
+    "பொறுப்பு",
+    "Responsibility"
+   ]
+  ]
+ }
 }

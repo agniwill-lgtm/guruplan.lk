@@ -3,9 +3,362 @@
   "scheme": "g07-sai",
   "grade": "07",
   "subject": "சைவநெறி",
-  "made": "2026-12-27",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "பரத்துவம்",
+    "Supremacy"
+   ],
+   [
+    "கருணைத்திறம்",
+    "Grace"
+   ],
+   [
+    "இறைசிந்தனை",
+    "Divine contemplation"
+   ],
+   [
+    "தாயுமானவர்",
+    "Thayumanavar"
+   ],
+   [
+    "பேரின்பம்",
+    "Supreme bliss"
+   ]
+  ],
+  "1.2": [
+   [
+    "நாளாந்த செயற்பாடு",
+    "Daily activity"
+   ],
+   [
+    "வாழ்வியல்",
+    "Way of life"
+   ],
+   [
+    "ஆரம்ப வழிபாடு",
+    "Initial worship"
+   ],
+   [
+    "பள்ளி ஒழுக்கம்",
+    "School discipline"
+   ],
+   [
+    "சமயப் பண்பாடு",
+    "Religious culture"
+   ]
+  ],
+  "1.3": [
+   [
+    "ஒழுகலாறுகள்",
+    "Codes of conduct"
+   ],
+   [
+    "வழக்காறுகள்",
+    "Customs and traditions"
+   ],
+   [
+    "நற்பண்புகள்",
+    "Good virtues"
+   ],
+   [
+    "ஒழுக்கம்",
+    "Discipline"
+   ],
+   [
+    "கைம்மாறு",
+    "Recipay"
+   ]
+  ],
+  "3.1": [
+   [
+    "திருமுறை",
+    "Thirumurai"
+   ],
+   [
+    "பஞ்சபுராணம்",
+    "Panchapuranam"
+   ],
+   [
+    "தோத்திரப் பாடல்கள்",
+    "Hymns of praise"
+   ],
+   [
+    "பண்",
+    "Musical mode"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ]
+  ],
+  "1.4": [
+   [
+    "புதுமனை புகுதல்",
+    "Housewarming ceremony"
+   ],
+   [
+    "சடங்குகள்",
+    "Rituals"
+   ],
+   [
+    "வாழ்வியல் மேம்பாடு",
+    "Improvement of life"
+   ],
+   [
+    "கிரியை",
+    "Religious rite"
+   ],
+   [
+    "வாஸ்து",
+    "Vastu"
+   ]
+  ],
+  "1.5": [
+   [
+    "விரதங்கள்",
+    "Fasts / Vows"
+   ],
+   [
+    "பண்டிகைகள்",
+    "Festivals"
+   ],
+   [
+    "உண்ணாவிரதம்",
+    "Fasting"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ],
+   [
+    "சிறப்பு நாட்கள்",
+    "Special days"
+   ]
+  ],
+  "2.1": [
+   [
+    "வைப்பு முறை",
+    "Classification system"
+   ],
+   [
+    "சமய நூல்கள்",
+    "Religious texts"
+   ],
+   [
+    "பக்தி வெளிப்பாடு",
+    "Expression of devotion"
+   ],
+   [
+    "பன்னிரு திருமுறை",
+    "Twelve Thirumurai"
+   ],
+   [
+    "தொகுப்பு",
+    "Compilation"
+   ]
+  ],
+  "2.2": [
+   [
+    "நாயன்மார்",
+    "Nayanmars"
+   ],
+   [
+    "இறைநம்பிக்கை",
+    "Faith in God"
+   ],
+   [
+    "பக்தி உணர்வு",
+    "Devotional feeling"
+   ],
+   [
+    "காரைக்கால் அம்மையார்",
+    "Karaikal Ammaiyar"
+   ],
+   [
+    "முத்தி",
+    "Salvation"
+   ]
+  ],
+  "4.1": [
+   [
+    "ஆலய வழிபாடு",
+    "Temple worship"
+   ],
+   [
+    "வழிபாட்டு முறை",
+    "Mode of worship"
+   ],
+   [
+    "பிரகார வலம்",
+    "Walking around the temple precinct"
+   ],
+   [
+    "அபிடேகம்",
+    "Abishekam"
+   ],
+   [
+    "தீபாராதனை",
+    "Deeparadhana"
+   ]
+  ],
+  "5.1": [
+   [
+    "சமய குரவர்",
+    "Religious preceptors / Gurus"
+   ],
+   [
+    "முன்மாதிரி",
+    "Role model"
+   ],
+   [
+    "நால்வர்",
+    "The four"
+   ],
+   [
+    "ஞானம்",
+    "Wisdom"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ]
+  ],
+  "5.2": [
+   [
+    "ஈழம்",
+    "Eelam / Sri Lanka"
+   ],
+   [
+    "சமயப் பணி",
+    "Religious service"
+   ],
+   [
+    "பெரியார்கள்",
+    "Great personalities"
+   ],
+   [
+    "மதிப்பளித்தல்",
+    "Paying tribute"
+   ],
+   [
+    "சைவப் புலவர்",
+    "Saiva scholar"
+   ]
+  ],
+  "6.1": [
+   [
+    "சைவ சித்தாந்தம்",
+    "Saiva Siddhanta"
+   ],
+   [
+    "பதி",
+    "Pati (God)"
+   ],
+   [
+    "பசு",
+    "Pashu (Soul)"
+   ],
+   [
+    "பாசம்",
+    "Pasham (Bondage)"
+   ],
+   [
+    "தத்துவம்",
+    "Philosophy"
+   ]
+  ],
+  "7.1": [
+   [
+    "நாட்டார் வழிபாடு",
+    "Folk worship"
+   ],
+   [
+    "நாட்டார் வழக்காறு",
+    "Folk tradition"
+   ],
+   [
+    "சக்தி வழிபாடு",
+    "Shakti worship"
+   ],
+   [
+    "கிராம தேவதை",
+    "Village deity"
+   ],
+   [
+    "பலிபீடம்",
+    "Sacrificial altar"
+   ]
+  ],
+  "8.1": [
+   [
+    "ஈழத்துச் சைவம்",
+    "Saivism in Eelam"
+   ],
+   [
+    "தொன்மை வரலாறு",
+    "Ancient history"
+   ],
+   [
+    "ஆதாரம்",
+    "Evidence"
+   ],
+   [
+    "வரலாற்றுச் சான்று",
+    "Historical proof"
+   ],
+   [
+    "வளர்ச்சி",
+    "Development"
+   ]
+  ],
+  "9.1": [
+   [
+    "சைவ ஆலயம்",
+    "Saiva temple"
+   ],
+   [
+    "சிறப்பம்சம்",
+    "Special feature"
+   ],
+   [
+    "கட்டடக்கலை",
+    "Architecture"
+   ],
+   [
+    "மூலமூர்த்தி",
+    "Presiding deity"
+   ],
+   [
+    "கோபுரம்",
+    "Gopuram"
+   ]
+  ],
+  "10.1": [
+   [
+    "சமய நல்லிணக்கம்",
+    "Religious harmony"
+   ],
+   [
+    "பிற சமயம்",
+    "Other religion"
+   ],
+   [
+    "சகிப்புத்தன்மை",
+    "Tolerance"
+   ],
+   [
+    "ஒத்துழைப்பு",
+    "Cooperation"
+   ],
+   [
+    "மத நல்லிணக்கம்",
+    "Inter-religious harmony"
+   ]
+  ]
+ }
 }

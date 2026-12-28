@@ -3,9 +3,346 @@
   "scheme": "g07-ict",
   "grade": "07",
   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
-  "made": "2026-12-28",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "மையச் செயற்பாட்டலககம்",
+    "Central Processing Unit"
+   ],
+   [
+    "கட்டுப்பாட்டகம்",
+    "Control Unit"
+   ],
+   [
+    "எண்கணித தர்க்க அலககம்",
+    "Arithmetic Logic Unit"
+   ],
+   [
+    "பதிவகம்",
+    "Register"
+   ]
+  ],
+  "1.2": [
+   [
+    "வெற்றிடக் குழாய்",
+    "Vacuum Tube"
+   ],
+   [
+    "டிரான்சிஸ்டர்",
+    "Transistor"
+   ],
+   [
+    "தொகுசுற்று",
+    "Integrated Circuit"
+   ],
+   [
+    "நுண்செயலி",
+    "Microprocessor"
+   ]
+  ],
+  "2.1": [
+   [
+    "இயக்க முறைமை",
+    "Operating System"
+   ],
+   [
+    "பயன்பாட்டு மென்பொருள்",
+    "Application Software"
+   ],
+   [
+    "கட்டளை வரி இயக்க முறைமை",
+    "Command Line Operating System"
+   ],
+   [
+    "இடைமுகம்",
+    "Interface"
+   ]
+  ],
+  "2.2": [
+   [
+    "சேமிப்பக ஊடகம்",
+    "Storage Medium"
+   ],
+   [
+    "நிலை வட்டு",
+    "Hard Disk Drive"
+   ],
+   [
+    "திண்ம நிலை வட்டு",
+    "Solid State Drive"
+   ],
+   [
+    "ஒளியியல் வட்டு",
+    "Optical Disc"
+   ],
+   [
+    "USB நினைவகச் சில்லு",
+    "USB Flash Drive"
+   ]
+  ],
+  "2.3": [
+   [
+    "கோப்பு",
+    "File"
+   ],
+   [
+    "கோப்புறை",
+    "Folder"
+   ],
+   [
+    "நகரமைத்தல்",
+    "Move"
+   ],
+   [
+    "பிரதி செய்தல்",
+    "Copy"
+   ],
+   [
+    "மறுபெயரிடுதல்",
+    "Rename"
+   ]
+  ],
+  "2.4": [
+   [
+    "கோப்புப் பண்புகள்",
+    "File Properties"
+   ],
+   [
+    "கோப்பு நீட்சி",
+    "File Extension"
+   ],
+   [
+    "வரிசைப்படுத்தல்",
+    "Sorting"
+   ],
+   [
+    "கோப்பு அளவு",
+    "File Size"
+   ]
+  ],
+  "3.1": [
+   [
+    "பௌதிகப் பாதுகாப்பு",
+    "Physical Security"
+   ],
+   [
+    "மின்னதிர்வுத் தவிர்ப்பி",
+    "Surge Protector"
+   ],
+   [
+    "தடங்கலற்ற மின்வழங்கி",
+    "Uninterruptible Power Supply"
+   ],
+   [
+    "தூசி காப்பு",
+    "Dust Protection"
+   ]
+  ],
+  "3.2": [
+   [
+    "மென்பொருள் பாதுகாப்பு",
+    "Software Security"
+   ],
+   [
+    "நச்சுநிரல்",
+    "Computer Virus"
+   ],
+   [
+    "நச்சுநிரல் எதிர்ப்பு மென்பொருள்",
+    "Antivirus Software"
+   ],
+   [
+    "கடவுச்சொல்",
+    "Password"
+   ]
+  ],
+  "4.1": [
+   [
+    "தொடு தட்டெழுத்து",
+    "Touch Typing"
+   ],
+   [
+    "முகப்பு வரிசை",
+    "Home Row"
+   ],
+   [
+    "விரல் நிலமை",
+    "Finger Placement"
+   ],
+   [
+    "விசைப்பலகை",
+    "Keyboard"
+   ]
+  ],
+  "5.1": [
+   [
+    "பாய்ச்சற்கோட்டுப்படம்",
+    "Flowchart"
+   ],
+   [
+    "செயற்பாட்டுச் சின்னம்",
+    "Process Symbol"
+   ],
+   [
+    "தீர்மானச் சின்னம்",
+    "Decision Symbol"
+   ],
+   [
+    "இணைப்புச் சின்னம்",
+    "Connector Symbol"
+   ]
+  ],
+  "5.2": [
+   [
+    "கட்புல நிரலாக்கம்",
+    "Visual Programming"
+   ],
+   [
+    "செய்நிரல்",
+    "Script"
+   ],
+   [
+    "வளையகம்",
+    "Sprite"
+   ],
+   [
+    "மேடை",
+    "Stage"
+   ],
+   [
+    "தொகுதி",
+    "Block"
+   ]
+  ],
+  "5.3": [
+   [
+    "மாறி",
+    "Variable"
+   ],
+   [
+    "மதிப்பு",
+    "Value"
+   ],
+   [
+    "மாறியை அமைத்தல்",
+    "Set Variable"
+   ],
+   [
+    "மாறியை மாற்றுதல்",
+    "Change Variable"
+   ]
+  ],
+  "5.4": [
+   [
+    "வழு",
+    "Bug"
+   ],
+   [
+    "வழு நீக்கல்",
+    "Debugging"
+   ],
+   [
+    "syntax பிழை",
+    "Syntax Error"
+   ],
+   [
+    "தர்க்கப் பிழை",
+    "Logic Error"
+   ]
+  ],
+  "6.1": [
+   [
+    "நிகழ்த்துகை",
+    "Presentation"
+   ],
+   [
+    "நிகழ்த்துகை மென்பொருள்",
+    "Presentation Software"
+   ],
+   [
+    "வில்லை",
+    "Slide"
+   ],
+   [
+    "வடிவமைப்பு வார்ப்புரு",
+    "Design Template"
+   ]
+  ],
+  "7.1": [
+   [
+    "இணையம்",
+    "Internet"
+   ],
+   [
+    "உலகளாவிய வலை",
+    "World Wide Web"
+   ],
+   [
+    "வலை உலாவி",
+    "Web Browser"
+   ],
+   [
+    "தேடு பொறி",
+    "Search Engine"
+   ]
+  ],
+  "7.2": [
+   [
+    "மின்னஞ்சல்",
+    "E-mail"
+   ],
+   [
+    "நேரலைத் தொடர்பாடல்",
+    "Live Communication"
+   ],
+   [
+    "தொடரறாத் தொடர்பாடல்",
+    "Asynchronous Communication"
+   ],
+   [
+    "தொடரறுத் தொடர்பாடல்",
+    "Synchronous Communication"
+   ]
+  ],
+  "7.3": [
+   [
+    "வலைப் பக்கம்",
+    "Web Page"
+   ],
+   [
+    "HTML குறிதுகள்",
+    "HTML Tag"
+   ],
+   [
+    "உள்ளடக்கம்",
+    "Content"
+   ],
+   [
+    "மீஉரைக் குறிமொழி",
+    "HyperText Markup Language"
+   ]
+  ],
+  "7.4": [
+   [
+    "இணையப் பாதுகாப்பு",
+    "Internet Safety"
+   ],
+   [
+    "ஒழுக்கவியல்",
+    "Ethics"
+   ],
+   [
+    "சைபர் மிரட்டல்",
+    "Cyberbullying"
+   ],
+   [
+    "தனிப்பட்ட தரவு",
+    "Personal Data"
+   ]
+  ]
+ }
 }

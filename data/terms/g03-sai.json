@@ -3,9 +3,366 @@
   "scheme": "g03-sai",
   "grade": "03",
   "subject": "சைவநெறி",
-  "made": "2026-12-28",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "ஆனைமுகன்",
+    "Elephant-faced God"
+   ],
+   [
+    "விநாயகர்",
+    "Vinayagar"
+   ],
+   [
+    "கருமமாற்றுதல்",
+    "Commencing work"
+   ],
+   [
+    "வணங்குதல்",
+    "Worshipping"
+   ],
+   [
+    "அருள்",
+    "Grace"
+   ]
+  ],
+  "1.2": [
+   [
+    "அன்பே சிவம்",
+    "Love is God / Shiva is Love"
+   ],
+   [
+    "சிவபெருமான்",
+    "Lord Shiva"
+   ],
+   [
+    "இயல்புகள்",
+    "Attributes / Characteristics"
+   ],
+   [
+    "கருணை",
+    "Compassion"
+   ],
+   [
+    "பேரொளி",
+    "Supreme Light"
+   ]
+  ],
+  "1.3": [
+   [
+    "அம்மையப்பர்",
+    "Divine Parents (Uma and Shiva)"
+   ],
+   [
+    "உமாதேவியார்",
+    "Goddess Uma"
+   ],
+   [
+    "இறை சிந்தனை",
+    "Divine contemplation"
+   ],
+   [
+    "வ விருத்தி",
+    "Development"
+   ],
+   [
+    "அம்மை",
+    "Mother"
+   ],
+   [
+    "அப்பர்",
+    "Father"
+   ]
+  ],
+  "2.1": [
+   [
+    "பெரியோர்",
+    "Elders / Noble persons"
+   ],
+   [
+    "போற்றுதல்",
+    "Revering / Honoring"
+   ],
+   [
+    "தாய்",
+    "Mother"
+   ],
+   [
+    "தந்தை",
+    "Father"
+   ],
+   [
+    "மூத்தவர்கள்",
+    "Seniors / Elderly people"
+   ],
+   [
+    "வணக்கம்",
+    "Salutation"
+   ]
+  ],
+  "3.1": [
+   [
+    "வீட்டில் வழிபாடு",
+    "Worship at home"
+   ],
+   [
+    "விளக்கேற்றல்",
+    "Lighting the lamp"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ],
+   [
+    "தீபம்",
+    "Lamp"
+   ],
+   [
+    "நாளாந்தம்",
+    "Daily"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ]
+  ],
+  "3.2": [
+   [
+    "சிவசின்னங்கள்",
+    "Symbols of Lord Shiva"
+   ],
+   [
+    "விபூதி",
+    "Holy ash (Vibuthi)"
+   ],
+   [
+    "உருத்திராக்கம்",
+    "Rudraksha"
+   ],
+   [
+    "நாளாந்தச் சமயக் கடமைகள்",
+    "Daily religious duties"
+   ],
+   [
+    "நெற்றி",
+    "Forehead"
+   ],
+   [
+    "அணிதல்",
+    "Wearing"
+   ]
+  ],
+  "3.3": [
+   [
+    "தீபாவளி",
+    "Deepavali"
+   ],
+   [
+    "பண்டிகை",
+    "Festival"
+   ],
+   [
+    "தீபத் திருவிழா",
+    "Festival of lights"
+   ],
+   [
+    "பட்டாசு",
+    "Firecrackers"
+   ],
+   [
+    "புத்தாடை",
+    "New clothes"
+   ],
+   [
+    "மகிழ்ச்சி",
+    "Joy / Happiness"
+   ]
+  ],
+  "3.4": [
+   [
+    "ஆலய வழிபாடு",
+    "Temple worship"
+   ],
+   [
+    "தொண்டுகள்",
+    "Service / Voluntary service"
+   ],
+   [
+    "திருக்கோணேச்சரம்",
+    "Thirukoneswaram"
+   ],
+   [
+    "ஆலயம்",
+    "Temple"
+   ],
+   [
+    "முறைகள்",
+    "Methods / Procedures"
+   ],
+   [
+    "பயபக்தி",
+    "Reverence"
+   ]
+  ],
+  "3.5": [
+   [
+    "காலைப் பிரார்த்தனை",
+    "Morning prayer"
+   ],
+   [
+    "பூ மரங்களை வளர்த்தல்",
+    "Growing flowering trees"
+   ],
+   [
+    "நவராத்திரி",
+    "Navaratri"
+   ],
+   [
+    "சமய வழிபாடு",
+    "Religious observance"
+   ],
+   [
+    "பாடசாலை",
+    "School"
+   ],
+   [
+    "பூக்கள்",
+    "Flowers"
+   ]
+  ],
+  "4.1": [
+   [
+    "தோத்திரப் பாடல்கள்",
+    "Devotional hymns"
+   ],
+   [
+    "தேவாரம்",
+    "Thevaram"
+   ],
+   [
+    "திருவாசகம்",
+    "Thiruvasagam"
+   ],
+   [
+    "பெரியபுராணம்",
+    "Periyapuranam"
+   ],
+   [
+    "இறைவன்",
+    "God"
+   ],
+   [
+    "பாடல்",
+    "Song / Hymn"
+   ]
+  ],
+  "4.2": [
+   [
+    "உலக நீதி",
+    "Ulaganeethi (Universal Justice)"
+   ],
+   [
+    "அறநெறிப் பாடல்கள்",
+    "Moral verses"
+   ],
+   [
+    "அறம்",
+    "Righteousness / Virtue"
+   ],
+   [
+    "நீதி",
+    "Justice / Morality"
+   ],
+   [
+    "ஒழுக்கம்",
+    "Discipline / Conduct"
+   ],
+   [
+    "போதனை",
+    "Teaching"
+   ]
+  ],
+  "5.1": [
+   [
+    "சமயக் கதைகள்",
+    "Religious stories"
+   ],
+   [
+    "இறை நம்பிக்கை",
+    "Faith in God"
+   ],
+   [
+    "விநாயகர்",
+    "Vinayagar"
+   ],
+   [
+    "முருகன்",
+    "Murugan"
+   ],
+   [
+    "கண்ணன்",
+    "Kannan"
+   ],
+   [
+    "நீதிக்கதை",
+    "Moral story"
+   ]
+  ],
+  "6.1": [
+   [
+    "இறையடியார்கள்",
+    "Devotees of God"
+   ],
+   [
+    "நாயன்மார்கள்",
+    "Nayanmars"
+   ],
+   [
+    "சம்பந்தர்",
+    "Sambanthar"
+   ],
+   [
+    "அப்பர்",
+    "Appar"
+   ],
+   [
+    "சுந்தரர்",
+    "Sundarar"
+   ],
+   [
+    "வாழ்வு",
+    "Life"
+   ]
+  ],
+  "7.1": [
+   [
+    "சமய ஒழுக்கங்கள்",
+    "Religious morals / Discipline"
+   ],
+   [
+    "சமய நற்பண்புகள்",
+    "Good religious virtues"
+   ],
+   [
+    "பிறருக்கு உதவுதல்",
+    "Helping others"
+   ],
+   [
+    "கருணை",
+    "Compassion / Mercy"
+   ],
+   [
+    "உண்மை",
+    "Truth"
+   ],
+   [
+    "ஒற்றுமை",
+    "Unity"
+   ]
+  ]
+ }
 }

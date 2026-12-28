@@ -3,9 +3,186 @@
   "scheme": "g07-pts",
   "grade": "07",
   "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
-  "made": "2026-12-28",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "மண்ணரிப்பு",
+    "Soil erosion"
+   ],
+   [
+    "மண் வளம்",
+    "Soil fertility"
+   ],
+   [
+    "தடுப்புமுறை",
+    "Conservation method"
+   ],
+   [
+    "படிக்கட்டு முறை",
+    "Terracing"
+   ],
+   [
+    "புல் வரப்பு",
+    "Grass bund"
+   ]
+  ],
+  "1.2": [
+   [
+    "கழிவு முகாமைத்துவம்",
+    "Waste management"
+   ],
+   [
+    "மக்கும் கழிவு",
+    "Biodegradable waste"
+   ],
+   [
+    "மக்காத கழிவு",
+    "Non-biodegradable waste"
+   ],
+   [
+    "மீள்சுழற்சி",
+    "Recycling"
+   ],
+   [
+    "நிறைமாற்றம்",
+    "Composting"
+   ]
+  ],
+  "1.3": [
+   [
+    "நாற்றுமேடை",
+    "Nursery"
+   ],
+   [
+    "விதைப்படுக்கை",
+    "Seedbed"
+   ],
+   [
+    "விதையுயிர்ப்பு",
+    "Seed germination"
+   ],
+   [
+    "நாற்று நடவு",
+    "Transplanting"
+   ],
+   [
+    "நடுகைப் பொருள்",
+    "Planting material"
+   ]
+  ],
+  "2.1": [
+   [
+    "சமையலறைக் கருவி",
+    "Kitchen utensil"
+   ],
+   [
+    "வெட்டுக்கருவி",
+    "Cutting tool"
+   ],
+   [
+    "அளவைக் கரண்டி",
+    "Measuring spoon"
+   ],
+   [
+    "பாத்திரப் பராமரிப்பு",
+    "Utensil maintenance"
+   ],
+   [
+    "சமையல் உபகரணம்",
+    "Cooking appliance"
+   ]
+  ],
+  "5.1": [
+   [
+    "உலர் கலம்",
+    "Dry cell"
+   ],
+   [
+    "மின்சுற்று",
+    "Electric circuit"
+   ],
+   [
+    "மின் கடத்தி",
+    "Electrical conductor"
+   ],
+   [
+    "மின் காப்பு",
+    "Electrical insulator"
+   ],
+   [
+    "சுவிட்ச்",
+    "Switch"
+   ]
+  ],
+  "9.4": [
+   [
+    "உற்பத்திச் செயன்முறை",
+    "Production process"
+   ],
+   [
+    "படிமுறை",
+    "Procedure"
+   ],
+   [
+    "மூலப்பொருள்",
+    "Raw material"
+   ],
+   [
+    "மதிப்புக்கூட்டுதல்",
+    "Value addition"
+   ],
+   [
+    "தயாரிப்பு",
+    "Product"
+   ]
+  ],
+  "10.1": [
+   [
+    "கலைநயம்",
+    "Aesthetics"
+   ],
+   [
+    "அலங்கார வேலைப்பாடு",
+    "Decorative craft"
+   ],
+   [
+    "ஊடகம்",
+    "Medium"
+   ],
+   [
+    "கைவினைப் பொருள்",
+    "Handicraft"
+   ],
+   [
+    "வடிவமைப்பு",
+    "Design"
+   ]
+  ],
+  "7.1": [
+   [
+    "ஆக்கக் கண்காட்சி",
+    "Creative exhibition"
+   ],
+   [
+    "காட்சிப்படுத்தல்",
+    "Display"
+   ],
+   [
+    "விளக்கவுரை",
+    "Presentation"
+   ],
+   [
+    "மதிப்பீடு",
+    "Evaluation"
+   ],
+   [
+    "ஆக்கம்",
+    "Creation"
+   ]
+  ]
+ }
 }

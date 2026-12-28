@@ -464,7 +464,7 @@ def check(L, pmin):
     return w
 
 
-HARD = re.compile(r'இல்லை|நேரம்|படிகள்|SVG|SMART')  # problems worth a re-ask; the rest are review notes
+HARD = re.compile(r'வேறு மொழி|இல்லை|நேரம்|படிகள்|SVG|SMART')  # problems worth a re-ask; the rest are review notes
 
 
 def fix(L, meta, l, comp, comp_t, n):
@@ -505,11 +505,101 @@ _MEND = [(re.compile('\x0c(?=rac|orall)'), '\\f'), (re.compile('\t(?=ext|imes|he
          (re.compile('\n(?=eq\\b|abla)'), '\\n')]
 
 
+# letters of another script inside a Tamil word («अवதானிப்பர்») – slips of the model found in the library so far; new ones are re-asked (foreign())
+_SLIP = {
+         "மனநிலைய مست வீச்சிலும்": "மனநிலையிலும்",
+         "ஆகியவற்றைக் గుర్తிக்க": "ஆகியவற்றை இனங்காண",
+         "சரியாகக் గుర్తించத்": "சரியாக இனங்காணத்",
+         "പരിചயப்படுத்துவார்": "பரிச்சயப்படுத்துவார்",
+         "ನೀர்த்துளிகளையும்": "நீர்த்துளிகளையும்",
+         "கம்பിച്ചുருளின்": "கம்பிச்சுருளின்",
+         "महिமையையும்": "மகிமையையும்",
+         "ആരംഭிக்கும்": "ஆரம்பிக்கும்",
+         "അടங்கியுள்ள": "அடங்கியுள்ள",
+         "अवதானிப்பர்": "அவதானிப்பர்",
+         "مثلக்கோணம்": "முக்கோணம்",
+         "காண்பിച്ച്": "காண்பித்து",
+         "ചിത്രங்கள்": "படங்கள்",
+         "अवதானித்து": "அவதானித்து",
+         "ഒന്നணைந்து": "ஒன்றிணைந்து",
+         "గుర్తించத்": "இனங்காணத்",
+         "ശ്രദ്ധிக்க": "கவனிக்க",
+         "ನಡೆத்தித்": "நடத்தித்",
+         "வாયુக்கள்": "வாயுக்கள்",
+         "గుర్తிக்க": "இனங்காண",
+         "విషయங்கள்": "விடயங்கள்",
+         "геометри": "கேத்திரகணித",
+         "পরিசோதனை": "பரிசோதனை",
+         "চিহ্নিত": "குறிப்பிடச்",
+         "стороны": "பக்கம்",
+         "బొம்மை": "பொம்மை",
+         "നീக்கி": "நீக்கி",
+         "വെള്ളை": "வெள்ளை",
+         "ನೀரின்": "நீரின்",
+         "শূন্য": "வெற்று",
+         "வোলற்": "வோல்ற்",
+         "నేர்": "நேர்",
+         "नीல": "நீல",
+         "இണை": "இணை"
+}
+_FOREIGN = re.compile(r'[^\s,.;:()«»<>*/-]*[\u0600-\u06FF\u0900-\u0B7F\u0C00-\u0DFF\u0400-\u04FF][^\s,.;:()«»<>*/-]*')
+_SUP = str.maketrans('0123456789n', '⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ')
+
+
+def _frac(m):
+    p = lambda t: t.strip() if re.fullmatch(r'\s*(?:-?[\d.]+|[^\W\d])\s*|\s*\([^()]*\)\s*', t) else '(' + t.strip() + ')'
+    r = p(m.group(1)) + '/' + p(m.group(2))
+    return '(' + r + ')' if m.group(3) and not m.group(3)[0].isspace() else r
+
+
+_PLAIN = [(re.compile(r'\\(?:text|mathrm|textbf|mathbf)\{([^{}]*)\}'), r'\1'), (re.compile(r'(?<=\d)(?=\\d?frac\{)'), ' '), (re.compile(r'\\log_a(?![A-Za-z])'), 'logₐ'), (re.compile(r'\\sqrt\[n\]\{([^{}]*)\}'), r'ⁿ√\1'),   # 1\frac{3}{4} is «1 3/4», never 13/4
+          (re.compile(r'\\d?frac\{([^{}]*)\}\{([^{}]*)\}(?=(\s*[(\w]?))'), lambda m: _frac(m)),
+          (re.compile(r'\\cancel\{([^{}]*)\}'), r'\1/'),
+          (re.compile(r'\\sqrt\{([^{}\s\\]*)\}'), r'√\1'), (re.compile(r'\\sqrt\{\\quad\}'), '√'), (re.compile(r'\\sqrt\{([^{}]*)\}'), r'√(\1)'),
+          (re.compile(r'\^\{?\\circ\}?'), '°')] + [(re.compile(r'\\' + a + r'(?![A-Za-z])'), b) for a, b in
+          [('times', '×'), ('in', '∈'), ('notin', '∉'), ('implies', '⇒'), ('Rightarrow', '⇒'), ('therefore', '∴'), ('cap', '∩'), ('cup', '∪'), ('subset', '⊂'), ('emptyset', '∅'), ('sigma', 'σ'), ('mu', 'μ'), ('rho', 'ρ'), ('omega', 'ω'), ('gamma', 'γ'), ('ldots', '…'), ('dots', '…'), ('checkmark', '✓'), ('left', ''), ('right', ''), ('sum', 'Σ'), ('infty', '∞'), ('propto', '∝'), ('sin', 'sin'), ('log', 'log'), ('cos', 'cos'), ('tan', 'tan'), ('div', '÷'), ('cdot', '·'), ('pm', '±'), ('leq?', '≤'), ('geq?', '≥'), ('neq?', '≠'), ('approx', '≈'), ('rightarrow', '→'), ('to', '→'), ('pi', 'π'),
+           ('theta', 'θ'), ('alpha', 'α'), ('beta', 'β'), ('lambda', 'λ'), ('Omega', 'Ω'), ('Delta', 'Δ'), ('angle', '∠'), ('triangle', '△'), ('perp', '⊥'), ('parallel', '∥'), ('quad', ' '), ('degree', '°'), ('[,;]', ' ')]]
+
+
+def tidy(x):
+    """common slips in one text: another script inside a word; maths commands left outside $…$ (they printed as «\\times»); a lone $ at the end."""
+    if _FOREIGN.search(x):
+        for a, b in _SLIP.items(): x = x.replace(a, b)
+    if '\\' in x and '<svg' not in x and '$$' not in x:
+        x = x.replace('$, \\lambda \\rightarrow', '$, $\\lambda \\rightarrow')
+        if x.count('$') == 1 and x.rstrip().endswith('$'): x = x.rstrip()[:-1].rstrip()
+        if x.count('$') % 2 == 0:
+            p = re.split(r'(\$[^$]*\$)', x)
+            for i in range(0, len(p), 2):
+                if '\\' in p[i]:
+                    for _ in range(3):
+                        for q, v in _PLAIN: p[i] = q.sub(v, p[i])
+                    p[i] = re.sub(r'(?<=[\w)])\^(?:\{([\dn]+)\}|([\dn])(?![\w]))', lambda m: (m.group(1) or m.group(2)).translate(_SUP), p[i])
+            x = ''.join(p)
+    return x
+
+
+def foreign(L, sid=''):
+    """words with letters of another script that tidy() did not know. Language subjects are left alone; Islam may quote Arabic."""
+    if re.search(r'-(sin|bha|isn|art|dra)$', sid): return []
+    out = []
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+        elif isinstance(o, str):
+            for m in _FOREIGN.finditer(o):
+                if not (sid.endswith('-isl') and re.fullmatch(r'[\u0600-\u06FF\W]+', m.group(0))): out.append(m.group(0))
+    walk(L)
+    return ['வேறு மொழி எழுத்து: «%s» – தமிழில் மட்டும் எழுதுக' % '», «'.join(dict.fromkeys(out[:5]))] if out else []
+
+
 def mend_latex(x):
     """repair lessons made before jloads: control character + «rac» → «\\frac» etc. (in place for dict / list; returns strings)."""
     if isinstance(x, str):
         for r, v in _MEND: x = r.sub(v.replace('\\', '\\\\'), x)
-        return x
+        return tidy(x)
     if isinstance(x, dict):
         for k in x: x[k] = mend_latex(x[k])
     elif isinstance(x, list):
@@ -731,7 +821,7 @@ def main():
                 L = got.get(n)
                 if L is None: retry.append(n); continue
                 try:
-                    L = fix(L, meta, l, comp, comp_t, n); w = check(L, pmin)
+                    L = fix(mend_latex(L), meta, l, comp, comp_t, n); w = check(L, pmin) + foreign(L, a.scheme)
                 except (KeyError, TypeError, AttributeError, ValueError):
                     retry.append(n); continue
                 if [x for x in w if HARD.search(x)]: retry.append(n); continue
@@ -742,8 +832,8 @@ def main():
             for tryno in range(3):
                 try:
                     txt, fr, mdl = ai.ask(lesson_prompt(meta, l, comp, comp_t, n, outline, pmin, rules, problems, ex=ex))
-                    L = fix(parse(txt)['lessons'][0], meta, l, comp, comp_t, n)
-                    w = check(L, pmin)
+                    L = fix(mend_latex(parse(txt)['lessons'][0]), meta, l, comp, comp_t, n)
+                    w = check(L, pmin) + foreign(L, a.scheme)
                     if fr == 'MAX_TOKENS': w.append('பதில் வெட்டப்பட்டது (MAX_TOKENS)')
                 except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
                     L, w = None, ['JSON பிழை: %s' % e]
@@ -809,7 +899,7 @@ def main():
         ok = 0
         for (lv, n), L in got.items():
             l = byl[lv]; comp, comp_t = comp_of(levels, l)
-            try: L = fix(L, metaof(l), l, comp, comp_t, n); w = check(L, pmin)
+            try: L = fix(mend_latex(L), metaof(l), l, comp, comp_t, n); w = check(L, pmin) + foreign(L, a.scheme)
             except (KeyError, TypeError, AttributeError, ValueError): continue
             if [x for x in w if HARD.search(x)]: continue
             if w: L['_warn'] = w

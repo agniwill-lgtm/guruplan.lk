@@ -3,9 +3,226 @@
   "scheme": "g05-sai",
   "grade": "05",
   "subject": "சைவநெறி",
-  "made": "2026-12-28",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "இறைவணக்கம்",
+    "Invocation"
+   ],
+   [
+    "பக்திப் பாடல்கள்",
+    "Devotional songs"
+   ],
+   [
+    "போற்றுதல்",
+    "Praising"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ]
+  ],
+  "1.2": [
+   [
+    "அட்டமூர்த்தங்கள்",
+    "Eight manifestations"
+   ],
+   [
+    "சிவபெருமான்",
+    "Lord Shiva"
+   ],
+   [
+    "ஆகாயம்",
+    "Akasa / Space"
+   ],
+   [
+    "பஞ்சபூதங்கள்",
+    "Five elements"
+   ],
+   [
+    "சங்காரம்",
+    "Dissolution"
+   ]
+  ],
+  "2.1": [
+   [
+    "உருவச்சிறப்பு",
+    "Iconography / Physical features"
+   ],
+   [
+    "கஜமுகம்",
+    "Elephant face"
+   ],
+   [
+    "பாசம்",
+    "Noose"
+   ],
+   [
+    "அங்குசம்",
+    "Goad"
+   ],
+   [
+    "மோதகம்",
+    "Modak"
+   ]
+  ],
+  "2.2": [
+   [
+    "அறுபடை வீடுகள்",
+    "Six abodes"
+   ],
+   [
+    "வேல்",
+    "Vel / Spear"
+   ],
+   [
+    "மயில் வாகனம்",
+    "Peacock mount"
+   ],
+   [
+    "திருப்பரங்குன்றம்",
+    "Thiruparankundram"
+   ],
+   [
+    "கார்த்திகேயன்",
+    "Kartikeya"
+   ]
+  ],
+  "3.1": [
+   [
+    "அம்பிகை",
+    "Ambigai / Goddess"
+   ],
+   [
+    "சக்தி வழிபாடு",
+    "Shakti worship"
+   ],
+   [
+    "துர்க்கை",
+    "Durga"
+   ],
+   [
+    "காளி",
+    "Kali"
+   ],
+   [
+    "நவராத்திரி",
+    "Navaratri"
+   ]
+  ],
+  "4.1": [
+   [
+    "சிவனடியார்",
+    "Devotee of Shiva"
+   ],
+   [
+    "திருநாவுக்கரசர்",
+    "Thirunavukkarasar"
+   ],
+   [
+    "சுந்தரர்",
+    "Sundarar"
+   ],
+   [
+    "சிவத்தொண்டு",
+    "Service to Lord Shiva"
+   ],
+   [
+    "தேவாரம்",
+    "Tevaram"
+   ]
+  ],
+  "5.1": [
+   [
+    "நித்திய பூசை",
+    "Daily worship"
+   ],
+   [
+    "நைமித்திய கிரியை",
+    "Occasional rituals"
+   ],
+   [
+    "பிரகார வலம்",
+    "Circumambulation"
+   ],
+   [
+    "அபிடேகம்",
+    "Abhisheka"
+   ],
+   [
+    "தீபாராதனை",
+    "Deeparadhana"
+   ]
+  ],
+  "6.1": [
+   [
+    "அறநெறி",
+    "Moral code / Ethics"
+   ],
+   [
+    "பெரியாரைத் துணைக்கோடல்",
+    "Seeking the aid of great men"
+   ],
+   [
+    "ஒழுக்கப் பண்புகள்",
+    "Moral values"
+   ],
+   [
+    "நற்பண்புகள்",
+    "Virtues"
+   ],
+   [
+    "தீயோர்",
+    "Evil persons"
+   ]
+  ],
+  "7.1": [
+   [
+    "பன்னிரு திருமுறைகள்",
+    "Twelve Thirumurai"
+   ],
+   [
+    "பதிகம்",
+    "Pathikam"
+   ],
+   [
+    "நாயன்மார்கள்",
+    "Nayanmars"
+   ],
+   [
+    "பெரியபுராணம்",
+    "Periya Puranam"
+   ],
+   [
+    "சைவ இலக்கியம்",
+    "Saiva literature"
+   ]
+  ],
+  "8.1": [
+   [
+    "மகா சிவராத்திரி",
+    "Maha Shivaratri"
+   ],
+   [
+    "நாவலர் பெருமான்",
+    "Navalar Peruman"
+   ],
+   [
+    "சைவ வித்தை",
+    "Saiva education"
+   ],
+   [
+    "பிரசங்கம்",
+    "Religious discourse"
+   ],
+   [
+    "மதகுரு",
+    "Religious preceptor"
+   ]
+  ]
+ }
 }

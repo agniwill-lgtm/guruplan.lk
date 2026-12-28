@@ -3,9 +3,472 @@
   "scheme": "g07-isl",
   "grade": "07",
   "subject": "இஸ்லாம்",
-  "made": "2026-12-28",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "ஈமான்",
+    "Faith / Belief"
+   ],
+   [
+    "அகீதா",
+    "Creed"
+   ],
+   [
+    "விசுவாசம்",
+    "Belief"
+   ],
+   [
+    "இஸ்லாம்",
+    "Islam"
+   ],
+   [
+    "தீன்",
+    "Religion"
+   ]
+  ],
+  "1.2": [
+   [
+    "தவ்ஹீத்",
+    "Monotheism"
+   ],
+   [
+    "ஷிர்க்",
+    "Polytheism"
+   ],
+   [
+    "இபாதத்",
+    "Worship"
+   ],
+   [
+    "ரபூபிய்யத்",
+    "Lordship"
+   ],
+   [
+    "உலூஹிய்யத்",
+    "Divinity"
+   ]
+  ],
+  "1.3": [
+   [
+    "ஸிபாத்",
+    "Attributes"
+   ],
+   [
+    "தல்பியத்",
+    "Confirmation"
+   ],
+   [
+    "அஸ்மாவுல் ஹுஸ்னா",
+    "Beautiful Names"
+   ],
+   [
+    "தஸ்பீஹ்",
+    "Glorification"
+   ],
+   [
+    "தக்தீஸ்",
+    "Sanctification"
+   ]
+  ],
+  "1.4": [
+   [
+    "மலக்குகள்",
+    "Angels"
+   ],
+   [
+    "நூர்",
+    "Light"
+   ],
+   [
+    "வஹி",
+    "Revelation"
+   ],
+   [
+    "கிதாப்",
+    "Record"
+   ],
+   [
+    "ஜிப்ரீல்",
+    "Gabriel"
+   ]
+  ],
+  "2.1": [
+   [
+    "நஜீஸ்",
+    "Impurity"
+   ],
+   [
+    "தாகிர்",
+    "Purity"
+   ],
+   [
+    "ஹகீகி",
+    "Real impurity"
+   ],
+   [
+    "ஹுகுமி",
+    "Legal impurity"
+   ],
+   [
+    "ஸ்திஞ்சா",
+    "Cleansing"
+   ]
+  ],
+  "2.2": [
+   [
+    "வுழு",
+    "Ablution"
+   ],
+   [
+    "தயம்மும்",
+    "Dry ablution"
+   ],
+   [
+    "ஹதஸ்",
+    "Ritual impurity"
+   ],
+   [
+    "துஹுர்",
+    "Purification"
+   ],
+   [
+    "மஸ்ஹ்",
+    "Wiping"
+   ]
+  ],
+  "2.5": [
+   [
+    "துஆ",
+    "Supplication"
+   ],
+   [
+    "திக்ர்",
+    "Remembrance"
+   ],
+   [
+    "இஸ்திக்பார்",
+    "Seeking forgiveness"
+   ],
+   [
+    "தர்ஃபீத்",
+    "Elevation"
+   ],
+   [
+    "துஆக் குனூத்",
+    "Qunoot supplication"
+   ]
+  ],
+  "3.1": [
+   [
+    "ரஃபீக்",
+    "Companion"
+   ],
+   [
+    "நத்மா",
+    "Friendship"
+   ],
+   [
+    "ஸுஹ்பா",
+    "Company"
+   ],
+   [
+    "அக்லாக்",
+    "Morality"
+   ],
+   [
+    "தக்வா",
+    "Piety"
+   ]
+  ],
+  "3.2": [
+   [
+    "உதவி",
+    "Assistance"
+   ],
+   [
+    "தஃவான்",
+    "Cooperation"
+   ],
+   [
+    "ஈசார்",
+    "Altruism"
+   ],
+   [
+    "ஸதகா",
+    "Charity"
+   ],
+   [
+    "இஹ்சான்",
+    "Benevolence"
+   ]
+  ],
+  "3.3": [
+   [
+    "இஸ்திஃதான்",
+    "Seeking permission"
+   ],
+   [
+    "ஸலாம்",
+    "Salutation"
+   ],
+   [
+    "ஹுர்மா",
+    "Privacy"
+   ],
+   [
+    "அத்ஹப்",
+    "Etiquette"
+   ],
+   [
+    "ஹக்",
+    "Right"
+   ]
+  ],
+  "4.1": [
+   [
+    "வேதம்",
+    "Scripture"
+   ],
+   [
+    "அல்குர்ஆன்",
+    "The Quran"
+   ],
+   [
+    "தவ்றாத்",
+    "Torah"
+   ],
+   [
+    "இஞ்சீல்",
+    "Gospel"
+   ],
+   [
+    "ஸபூர்",
+    "Psalms"
+   ]
+  ],
+  "4.2": [
+   [
+    "ஸூரா",
+    "Chapter"
+   ],
+   [
+    "லைலத்துல்கத்ர்",
+    "Night of Decree"
+   ],
+   [
+    "மலக்கு",
+    "Angel"
+   ],
+   [
+    "ஸலாம்",
+    "Peace"
+   ],
+   [
+    "ஃபஜ்ர்",
+    "Dawn"
+   ]
+  ],
+  "4.3": [
+   [
+    "ஸுன்னா",
+    "Tradition"
+   ],
+   [
+    "ஹதீஸ்",
+    "Saying"
+   ],
+   [
+    "ஹதியா",
+    "Guidance"
+   ],
+   [
+    "முஸ்லிம்",
+    "Muslim"
+   ],
+   [
+    "முஃமின்",
+    "Believer"
+   ]
+  ],
+  "4.4": [
+   [
+    "ஹயா",
+    "Modesty"
+   ],
+   [
+    "வெட்கம்",
+    "Shy"
+   ],
+   [
+    "அக்லாக்",
+    "Character"
+   ],
+   [
+    "இப்ஃபத்",
+    "Chastity"
+   ],
+   [
+    "தவாது",
+    "Humility"
+   ]
+  ],
+  "5.1": [
+   [
+    "ஹிஜ்ரா",
+    "Migration"
+   ],
+   [
+    "மதீனா",
+    "Medina"
+   ],
+   [
+    "அன்ஸார்",
+    "Helpers"
+   ],
+   [
+    "முஹாஜிர்",
+    "Emigrants"
+   ],
+   [
+    "உதுவத்து",
+    "Brotherhood"
+   ]
+  ],
+  "5.2": [
+   [
+    "உம்மஹாதுல் முஃமினீன்",
+    "Mothers of Believers"
+   ],
+   [
+    "ஹப்ஸா",
+    "Hafsa"
+   ],
+   [
+    "உம்மு ஸலமா",
+    "Ummu Salama"
+   ],
+   [
+    "ஹிஜ்ரத்",
+    "Migration"
+   ],
+   [
+    "ஸஹாபிய்யா",
+    "Female companion"
+   ]
+  ],
+  "5.3": [
+   [
+    "அஹ்லு பைத்",
+    "Household"
+   ],
+   [
+    "ஹஸன்",
+    "Hasan"
+   ],
+   [
+    "ஹுஸைன்",
+    "Hussein"
+   ],
+   [
+    "பேரன்",
+    "Grandson"
+   ],
+   [
+    "ஷஹித்",
+    "Martyr"
+   ]
+  ],
+  "5.4": [
+   [
+    "நபி",
+    "Prophet"
+   ],
+   [
+    "நூஹ்",
+    "Noah"
+   ],
+   [
+    "கப்பல்",
+    "Ark"
+   ],
+   [
+    "பிரளயம்",
+    "Flood"
+   ],
+   [
+    "தஃவா",
+    "Propagation"
+   ]
+  ],
+  "6.1": [
+   [
+    "அவ்ரத்",
+    "Awra"
+   ],
+   [
+    "ஹிஜாப்",
+    "Hijab"
+   ],
+   [
+    "ஆடை",
+    "Clothing"
+   ],
+   [
+    "மஃரஃப்",
+    "Modesty"
+   ],
+   [
+    "பார்வை",
+    "Gaze"
+   ]
+  ],
+  "6.2": [
+   [
+    "ஒழுக்கம்",
+    "Etiquette"
+   ],
+   [
+    "வீட்டுச் சூழல்",
+    "Home environment"
+   ],
+   [
+    "பெற்றோர்",
+    "Parents"
+   ],
+   [
+    "உறவு",
+    "Relationship"
+   ],
+   [
+    "அடக்கம்",
+    "Modesty"
+   ]
+  ],
+  "7.1": [
+   [
+    "பொதுச் சொத்து",
+    "Public property"
+   ],
+   [
+    "பாதுகாப்பு",
+    "Protection"
+   ],
+   [
+    "அமனா",
+    "Trust"
+   ],
+   [
+    "வீண்விரயம்",
+    "Extravagance"
+   ],
+   [
+    "பொறுப்பு",
+    "Responsibility"
+   ]
+  ]
+ }
 }
