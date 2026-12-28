@@ -1,0 +1,430 @@
+{
+ "meta": {
+  "scheme": "g07-hpe",
+  "grade": "07",
+  "subject": "சுகாதாரமும் உடற்கல்வியும்",
+  "made": "2026-12-27",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "குடும்ப நல்வாழ்வு",
+    "Family wellbeing"
+   ],
+   [
+    "தனிநபர் சுகாதாரம்",
+    "Personal hygiene"
+   ],
+   [
+    "சமூக ஆரோக்கியம்",
+    "Social health"
+   ],
+   [
+    "குடும்பச் சூழல்",
+    "Family environment"
+   ],
+   [
+    "உள நலம்",
+    "Mental wellbeing"
+   ]
+  ],
+  "2.1": [
+   [
+    "அடிப்படைத் தேவைகள்",
+    "Basic needs"
+   ],
+   [
+    "உளவியல் தேவைகள்",
+    "Psychological needs"
+   ],
+   [
+    "பாதுகாப்புத் தேவைகள்",
+    "Safety needs"
+   ],
+   [
+    "தன்மதிப்பு",
+    "Self-esteem"
+   ],
+   [
+    "ஏற்புடைமை",
+    "Belongingness"
+   ]
+  ],
+  "4.1": [
+   [
+    "பாரம்பரிய விளையாட்டுக்கள்",
+    "Traditional games"
+   ],
+   [
+    "வியூக உத்தி",
+    "Strategy"
+   ],
+   [
+    "சமூக ஒருமைப்பாடு",
+    "Social cohesion"
+   ],
+   [
+    "சுறுசுறுப்பு",
+    "Agility"
+   ],
+   [
+    "உடல் வலு",
+    "Physical strength"
+   ]
+  ],
+  "4.2": [
+   [
+    "பணித்தல்",
+    "Service"
+   ],
+   [
+    "கீழ்க்கைப் பணித்தல்",
+    "Underhand serve"
+   ],
+   [
+    "மேற்கைப் பணித்தல்",
+    "Overhand serve"
+   ],
+   [
+    "பந்து பெறுதல்",
+    "Receiving"
+   ],
+   [
+    "மேற்கைப் பந்தடித்தல்",
+    "Volleying"
+   ]
+  ],
+  "4.3": [
+   [
+    "சுழலுகை",
+    "Pivoting"
+   ],
+   [
+    "பாத அசைவு",
+    "Footwork"
+   ],
+   [
+    "ஓரடி நில்லுகை",
+    "One-foot landing"
+   ],
+   [
+    "ஈரடி நில்லுகை",
+    "Two-foot landing"
+   ],
+   [
+    "பாய்ச்சல் நில்லுகை",
+    "Jump stop"
+   ]
+  ],
+  "4.4": [
+   [
+    "உட்பாத உதைத்தல்",
+    "Inside foot kick"
+   ],
+   [
+    "புறப்பாத உதைத்தல்",
+    "Outside foot kick"
+   ],
+   [
+    "பந்து கட்டுப்படுத்துதல்",
+    "Ball control"
+   ],
+   [
+    "உள்ளங்கால் பந்தடக்கல்",
+    "Sole trap"
+   ],
+   [
+    "துரித நகர்த்தல்",
+    "Dribbling"
+   ]
+  ],
+  "3.1": [
+   [
+    "கொண்ணிலை",
+    "Posture"
+   ],
+   [
+    "முதுகெலும்பு நேர்கோடு",
+    "Spinal alignment"
+   ],
+   [
+    "இடுப்பு மூட்டு",
+    "Hip joint"
+   ],
+   [
+    "செங்குத்தான கொண்ணிலை",
+    "Upright posture"
+   ],
+   [
+    "ஆசனப் பரப்பு",
+    "Seating surface"
+   ]
+  ],
+  "3.2": [
+   [
+    "நடை ஒழுங்கு",
+    "Gait"
+   ],
+   [
+    "குதிங்கால் பதித்தல்",
+    "Heel strike"
+   ],
+   [
+    "கால்விரல் உந்துதல்",
+    "Toe push-off"
+   ],
+   [
+    "புவியீர்ப்பு மையம்",
+    "Centre of gravity"
+   ],
+   [
+    "இருபுறச் சமநிலை",
+    "Bilateral balance"
+   ]
+  ],
+  "3.3": [
+   [
+    "மல்லாந்து படுத்தல்",
+    "Supine position"
+   ],
+   [
+    "குப்புறப் படுத்தல்",
+    "Prone position"
+   ],
+   [
+    "ஒருக்களித்துப் படுத்தல்",
+    "Side-lying position"
+   ],
+   [
+    "முதுகெலும்பு வளைவு",
+    "Spinal curvature"
+   ],
+   [
+    "தசைத் தளர்வு",
+    "Muscle relaxation"
+   ]
+  ],
+  "5.1": [
+   [
+    "குறுந்தூர ஓட்டம்",
+    "Sprint"
+   ],
+   [
+    "தொடக்கக் கொண்ணிலை",
+    "Starting stance"
+   ],
+   [
+    "பாத அடிவைப்பு வீச்சு",
+    "Stride length"
+   ],
+   [
+    "அடிவைப்பு அதிர்வெண்",
+    "Stride frequency"
+   ],
+   [
+    "முடிவெல்லை உத்தி",
+    "Finishing technique"
+   ]
+  ],
+  "5.2": [
+   [
+    "அணுகு ஓட்டம்",
+    "Approach run"
+   ],
+   [
+    "உந்துதல்",
+    "Take-off"
+   ],
+   [
+    "பறத்தல் நிலை",
+    "Flight phase"
+   ],
+   [
+    "தரையிறங்குதல்",
+    "Landing"
+   ],
+   [
+    "உந்து கால்",
+    "Take-off foot"
+   ]
+  ],
+  "5.3": [
+   [
+    "பிடிப்பு",
+    "Grip"
+   ],
+   [
+    "ஆயத்த நிலை",
+    "Preparation phase"
+   ],
+   [
+    "விடுவித்தல்",
+    "Release"
+   ],
+   [
+    "விடுவித்தல் கோணம்",
+    "Angle of release"
+   ],
+   [
+    "தொடர் இயக்கம்",
+    "Follow-through"
+   ]
+  ],
+  "7.1": [
+   [
+    "சமபல உணவு",
+    "Balanced diet"
+   ],
+   [
+    "பேரூட்டச்சத்துக்கள்",
+    "Macronutrients"
+   ],
+   [
+    "நுண்ணூட்டச்சத்துக்கள்",
+    "Micronutrients"
+   ],
+   [
+    "உணவுக் கூம்பு",
+    "Food pyramid"
+   ],
+   [
+    "நார்ப்பொருள்",
+    "Dietary fibre"
+   ]
+  ],
+  "9.4": [
+   [
+    "மனவெழுச்சி",
+    "Emotion"
+   ],
+   [
+    "கோப முகாமைத்துவம்",
+    "Anger management"
+   ],
+   [
+    "மனவழுத்தம்",
+    "Stress"
+   ],
+   [
+    "ஆளிடைத் தொடர்புகள்",
+    "Interpersonal relationships"
+   ],
+   [
+    "உடனனுபூதி",
+    "Empathy"
+   ]
+  ],
+  "6.1": [
+   [
+    "விளையாட்டு ஒழுக்கம்",
+    "Sportsmanship"
+   ],
+   [
+    "நியாயமான விளையாட்டு",
+    "Fair play"
+   ],
+   [
+    "நடுவர் தீர்ப்பு",
+    "Referee decision"
+   ],
+   [
+    "விதிமீறல்",
+    "Infringement"
+   ],
+   [
+    "தவறிழைத்தல்",
+    "Foul"
+   ]
+  ],
+  "8.1": [
+   [
+    "சுற்றோட்டத் தொகுதி",
+    "Circulatory system"
+   ],
+   [
+    "சுவாசத் தொகுதி",
+    "Respiratory system"
+   ],
+   [
+    "சமிபாட்டுத் தொகுதி",
+    "Digestive system"
+   ],
+   [
+    "என்புக் கூட்டுத் தொகுதி",
+    "Skeletal system"
+   ],
+   [
+    "தசைத் தொகுதி",
+    "Muscular system"
+   ]
+  ],
+  "9.3": [
+   [
+    "உடற்றகைமை",
+    "Physical fitness"
+   ],
+   [
+    "நெகிழுந்தன்மை",
+    "Flexibility"
+   ],
+   [
+    "சுறுசுறுப்பு",
+    "Agility"
+   ],
+   [
+    "தசைப்பலம்",
+    "Muscular strength"
+   ],
+   [
+    "இதயக்குருதிக்கலன் உறுதி",
+    "Cardiovascular endurance"
+   ]
+  ],
+  "10.1": [
+   [
+    "பருவமடைதல்",
+    "Puberty"
+   ],
+   [
+    "இரண்டாம் நிலை பாலியல் இயல்புகள்",
+    "Secondary sexual characteristics"
+   ],
+   [
+    "மாதவிடாய் சுகாதாரம்",
+    "Menstrual hygiene"
+   ],
+   [
+    "இனப்பெருக்க உறுப்புகள்",
+    "Reproductive organs"
+   ],
+   [
+    "சுய தூய்மை",
+    "Personal cleanliness"
+   ]
+  ],
+  "10.2": [
+   [
+    "தொற்றா நோய்கள்",
+    "Non-communicable diseases"
+   ],
+   [
+    "குருதி அமுக்கம்",
+    "Hypertension"
+   ],
+   [
+    "நீரிழிவு",
+    "Diabetes mellitus"
+   ],
+   [
+    "உடற்பருமன்",
+    "Obesity"
+   ],
+   [
+    "ஆரோக்கிய வாழ்க்கைக்கோலம்",
+    "Healthy lifestyle"
+   ]
+  ]
+ }
+}

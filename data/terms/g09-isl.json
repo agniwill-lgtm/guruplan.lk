@@ -3,9 +3,494 @@
   "scheme": "g09-isl",
   "grade": "09",
   "subject": "இஸ்லாம்",
-  "made": "2026-12-26",
+  "made": "2026-12-27",
   "model": "gemini-3.8-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "அல்-அஸீஸ்",
+    "The Almighty (Al-Azeez)"
+   ],
+   [
+    "அல்-காதிர்",
+    "The Omnipotent (Al-Qadir)"
+   ],
+   [
+    "அல்-ஹகீம்",
+    "The All-Wise (Al-Hakeem)"
+   ],
+   [
+    "அஸ்-ஸமீஉ",
+    "The All-Hearing (As-Samee')"
+   ],
+   [
+    "அல்-பஸீர்",
+    "The All-Seeing (Al-Baseer)"
+   ]
+  ],
+  "1.2": [
+   [
+    "மஹ்ஷர்",
+    "The Gathering / Plain of Mahshar"
+   ],
+   [
+    "மீஸான்",
+    "The Balance / Scales of deeds"
+   ],
+   [
+    "ஸிராத் பாலம்",
+    "The Sirat bridge"
+   ],
+   [
+    "ஹவ்ழுல் கவ்தர்",
+    "The Pond of Kawthar"
+   ],
+   [
+    "ஷபாஅத்",
+    "Intercession"
+   ]
+  ],
+  "1.3": [
+   [
+    "அல்கழா",
+    "Divine Decree"
+   ],
+   [
+    "அல்கத்ர்",
+    "Predestination"
+   ],
+   [
+    "லவ்ஹுல் மஹ்பூழ்",
+    "The Preserved Tablet"
+   ],
+   [
+    "இராதா",
+    "Divine Will"
+   ],
+   [
+    "தவக்குல்",
+    "Reliance on Allah"
+   ]
+  ],
+  "2.1": [
+   [
+    "வாஜிபான குளிப்பு",
+    "Obligatory bath (Ghusl Wajib)"
+   ],
+   [
+    "சுன்னத்தான குளிப்பு",
+    "Recommended bath (Ghusl Sunnah)"
+   ],
+   [
+    "ஹதஸுல் அக்பர்",
+    "Major ritual impurity"
+   ],
+   [
+    "ஹைழு",
+    "Menstruation"
+   ],
+   [
+    "நிபாஸ்",
+    "Postnatal bleeding"
+   ]
+  ],
+  "2.2": [
+   [
+    "ஜம்உத் தக்தீம்",
+    "Combining in advance"
+   ],
+   [
+    "ஜம்உத் தஃகீர்",
+    "Combining in delay"
+   ],
+   [
+    "கஸர் தொழுகை",
+    "Shortened prayer"
+   ],
+   [
+    "முஸாஃபிர்",
+    "Traveller / Wayfarer"
+   ],
+   [
+    "இகாமத்",
+    "Temporary stay / Period of residence"
+   ]
+  ],
+  "3.1": [
+   [
+    "வக்து",
+    "Prescribed time"
+   ],
+   [
+    "அல்அஸ்ர்",
+    "The Time / Epoch"
+   ],
+   [
+    "நேர முகாமைத்துவம்",
+    "Time management"
+   ],
+   [
+    "சோம்பல்",
+    "Idleness / Procrastination"
+   ],
+   [
+    "பொறுப்புக்கூறல்",
+    "Accountability"
+   ]
+  ],
+  "4.1": [
+   [
+    "வஹீ",
+    "Divine Revelation"
+   ],
+   [
+    "பைதுல் இஸ்ஸா",
+    "Bayt al-Izzah (House of Might)"
+   ],
+   [
+    "வஹீ எழுத்தாளர்கள்",
+    "Scribes of Revelation"
+   ],
+   [
+    "ஸுஹுப்",
+    "Scripture sheets / Parchment scrolls"
+   ],
+   [
+    "முஸ்ஹஃப்",
+    "Mushaf (Compiled Book of Quran)"
+   ]
+  ],
+  "2.3": [
+   [
+    "குத்பா",
+    "Friday Sermon (Khutbah)"
+   ],
+   [
+    "கத்தீப்",
+    "Preacher (Khateeb)"
+   ],
+   [
+    "முரக்கபாத் தொழுகை",
+    "Sunnah prayers of Jumu'ah"
+   ],
+   [
+    "ஸானி அதான்",
+    "Second Adhan of Jumu'ah"
+   ],
+   [
+    "இமாமத்",
+    "Leadership of prayer"
+   ]
+  ],
+  "2.4": [
+   [
+    "தஜ்ஹீஸ்",
+    "Funeral preparations"
+   ],
+   [
+    "கஃபனிடல்",
+    "Shrouding"
+   ],
+   [
+    "ஜனாஸாத் தொழுகை",
+    "Funeral prayer"
+   ],
+   [
+    "தஃபன் செய்தல்",
+    "Burial / Interment"
+   ],
+   [
+    "தஃஸியா",
+    "Condolence"
+   ]
+  ],
+  "2.5": [
+   [
+    "நிஸாப்",
+    "Minimum taxable threshold (Nisab)"
+   ],
+   [
+    "ஹவ்ல்",
+    "One lunar year completion (Hawl)"
+   ],
+   [
+    "அஸ்னாபுஸ் ஸமானியா",
+    "Eight categories of recipients"
+   ],
+   [
+    "ஸகாதுல் ஃபித்ர்",
+    "Zakat al-Fitr"
+   ],
+   [
+    "அமுவால்",
+    "Zakat-eligible assets"
+   ]
+  ],
+  "3.2": [
+   [
+    "தஹிய்யதுல் மஸ்ஜித்",
+    "Mosque greeting prayer"
+   ],
+   [
+    "இஃதிகாஃப்",
+    "Spiritual retreat in mosque"
+   ],
+   [
+    "மஸ்ஜித் ஆதாபுகள்",
+    "Mosque etiquettes"
+   ],
+   [
+    "கিব்லா",
+    "Direction of prayer (Qiblah)"
+   ],
+   [
+    "ஸஃப் அமைத்தல்",
+    "Straightening prayer rows"
+   ]
+  ],
+  "4.2": [
+   [
+    "அழ்-ழுஹா",
+    "The Forenoon / Morning brightness"
+   ],
+   [
+    "பத்ரத்துல் வஹீ",
+    "Pause in Divine Revelation"
+   ],
+   [
+    "யதீம்",
+    "Orphan"
+   ],
+   [
+    "ஸாஇல்",
+    "Destitute petitioner / Beggar"
+   ],
+   [
+    "நிஃமத்",
+    "Divine blessing / Bounty"
+   ]
+  ],
+  "5.1": [
+   [
+    "அரஃபா உரை",
+    "Farewell Address of Arafah"
+   ],
+   [
+    "அமானிதம்",
+    "Trust / Amanah"
+   ],
+   [
+    "வட்டி ஒழிப்பு",
+    "Abolition of usury (Riba)"
+   ],
+   [
+    "சமத்துவம்",
+    "Human equality"
+   ],
+   [
+    "பெண்ணுரிமை",
+    "Rights of women"
+   ]
+  ],
+  "5.2": [
+   [
+    "இத்திபாஉர் ரசூல்",
+    "Emulation of the Prophet"
+   ],
+   [
+    "ஸலவாத்",
+    "Invocation of blessings"
+   ],
+   [
+    "உஸ்வதுன் ஹஸனா",
+    "Noble role model"
+   ],
+   [
+    "சுன்னாஹ்",
+    "Prophetic tradition"
+   ],
+   [
+    "மஹப்பத்",
+    "Affection and devotion"
+   ]
+  ],
+  "2.6": [
+   [
+    "இஹ்ராம்",
+    "Sacred state of consecration"
+   ],
+   [
+    "தவாஃப்",
+    "Circumambulation"
+   ],
+   [
+    "ஸஃயு",
+    "Ritual pacing between Safa and Marwah"
+   ],
+   [
+    "வூகூஃப்",
+    "Standing at Arafat"
+   ],
+   [
+    "ஜமராத் எறிதல்",
+    "Stoning of the Jamarat"
+   ]
+  ],
+  "3.3": [
+   [
+    "தவ்பா",
+    "Repentance"
+   ],
+   [
+    "இஸ்திஃபார்",
+    "Seeking forgiveness"
+   ],
+   [
+    "நதாமத்",
+    "Remorse / Regret"
+   ],
+   [
+    "இக்லாஃ",
+    "Renouncing the sin"
+   ],
+   [
+    "அஸ்ம்",
+    "Firm resolve not to repeat"
+   ]
+  ],
+  "4.3": [
+   [
+    "ஸனத்",
+    "Chain of narrators"
+   ],
+   [
+    "மதன்",
+    "Text of the Hadith"
+   ],
+   [
+    "ஸிஹாஹுஸ் ஸித்தா",
+    "The Six Authentic Books of Hadith"
+   ],
+   [
+    "ஸஹீஹ்",
+    "Authentic Hadith"
+   ],
+   [
+    "ழஈஃப்",
+    "Weak Hadith"
+   ]
+  ],
+  "5.3": [
+   [
+    "உம்மஹாத்துல் முஃமினீன்",
+    "Mothers of the Believers"
+   ],
+   [
+    "அத்-தாஹிரா",
+    "The Pure Woman (Title of Khadijah R.A)"
+   ],
+   [
+    "ஹுமைரா",
+    "Humaira (Title of Aisha R.A)"
+   ],
+   [
+    "ஹிஜாப்",
+    "Modesty / Veil"
+   ],
+   [
+    "முஃமினா",
+    "Believing woman"
+   ]
+  ],
+  "5.4": [
+   [
+    "ஸைபுல்லாஹ்",
+    "Sword of Allah"
+   ],
+   [
+    "பராஅத்",
+    "Bravery / Military valor"
+   ],
+   [
+    "ஷஹீத்",
+    "Martyr in the path of Allah"
+   ],
+   [
+    "தளபதி",
+    "Commander / General"
+   ],
+   [
+    "ஜிஹாத்",
+    "Struggle in the cause of Allah"
+   ]
+  ],
+  "5.5": [
+   [
+    "முஃஜிஸா",
+    "Prophetic miracle"
+   ],
+   [
+    "தவ்ராத்",
+    "Torah (revealed to Prophet Musa)"
+   ],
+   [
+    "இன்ஜீல்",
+    "Gospel (revealed to Prophet Isa)"
+   ],
+   [
+    "ஹவாரிய்யூன்",
+    "Apostles / Disciples"
+   ],
+   [
+    "உலுல் அஸ்ம்",
+    "Messengers of firm resolve"
+   ]
+  ],
+  "6.1": [
+   [
+    "இஸ்ராஃப்",
+    "Extravagance / Wastefulness"
+   ],
+   [
+    "தப்ஸீர்",
+    "Squandering / Prodigality"
+   ],
+   [
+    "இக்திஸாத்",
+    "Moderation / Frugality"
+   ],
+   [
+    "சேமிப்பு",
+    "Savings"
+   ],
+   [
+    "ஸதகா",
+    "Voluntary charity"
+   ]
+  ],
+  "7.1": [
+   [
+    "ஸஹவாழ்வு",
+    "Co-existence"
+   ],
+   [
+    "சகிப்புத்தன்மை",
+    "Mutual tolerance"
+   ],
+   [
+    "மதீனா சாசனம்",
+    "Charter of Medina"
+   ],
+   [
+    "பல்லின சமூகம்",
+    "Multi-ethnic society"
+   ],
+   [
+    "மனிதநேயம்",
+    "Humanity / Humaneness"
+   ]
+  ]
+ }
 }

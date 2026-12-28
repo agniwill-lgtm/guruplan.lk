@@ -1,0 +1,276 @@
+{
+ "meta": {
+  "scheme": "g08-pts",
+  "grade": "08",
+  "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
+  "made": "2026-12-27",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.4": [
+   [
+    "பூச்சிபீடை முகாமைத்துவம்",
+    "Pest management"
+   ],
+   [
+    "களைக்கட்டுப்பாடு",
+    "Weed control"
+   ],
+   [
+    "பயிர்ச்சுழற்சி",
+    "Crop rotation"
+   ],
+   [
+    "கலப்புப் பயிர்ச்செய்கை",
+    "Mixed cropping"
+   ],
+   [
+    "மண் அரிப்பு",
+    "Soil erosion"
+   ]
+  ],
+  "2.3": [
+   [
+    "மழைநீர் அறுவடை",
+    "Rainwater harvesting"
+   ],
+   [
+    "சொட்டுநீர்ப்பாசனம்",
+    "Drip irrigation"
+   ],
+   [
+    "தெளிப்புநீர்ப்பாசனம்",
+    "Sprinkler irrigation"
+   ],
+   [
+    "நிலத்தடி நீர்",
+    "Ground water"
+   ],
+   [
+    "நீர்ப்பிடிப்புப் பிரதேசம்",
+    "Catchment area"
+   ]
+  ],
+  "3.2": [
+   [
+    "பண்ணை விலங்குகள்",
+    "Farm animals"
+   ],
+   [
+    "ஆழ்க்கூள முறை",
+    "Deep litter system"
+   ],
+   [
+    "பக்கவிளைபொருட்கள்",
+    "By-products"
+   ],
+   [
+    "சேதனப்பசளை",
+    "Organic manure"
+   ],
+   [
+    "சமபலூட்டிய உணவு",
+    "Balanced ration"
+   ]
+  ],
+  "4.7": [
+   [
+    "உணவு பழுதடைதல்",
+    "Food spoilage"
+   ],
+   [
+    "நுண்ணங்கிகள்",
+    "Microorganisms"
+   ],
+   [
+    "நொதியத் தொழிற்பாடு",
+    "Enzymatic action"
+   ],
+   [
+    "உணவு நஞ்சாதல்",
+    "Food poisoning"
+   ],
+   [
+    "அழுகல்",
+    "Putrefaction"
+   ]
+  ],
+  "4.8": [
+   [
+    "உணவு நற்காப்பு",
+    "Food preservation"
+   ],
+   [
+    "நீரகற்றல்",
+    "Dehydration"
+   ],
+   [
+    "பாய்ச்சராக்கம்",
+    "Pasteurization"
+   ],
+   [
+    "குளிரூட்டல்",
+    "Refrigeration"
+   ],
+   [
+    "உறைபதனமாக்கல்",
+    "Freezing"
+   ]
+  ],
+  "5.1": [
+   [
+    "அறுவடைக்குப் பிந்திய இழப்பு",
+    "Post-harvest loss"
+   ],
+   [
+    "அறுவடை முதிர்ச்சி",
+    "Harvest maturity"
+   ],
+   [
+    "தரம்பிரித்தல்",
+    "Grading"
+   ],
+   [
+    "பொதியிடல்",
+    "Packaging"
+   ],
+   [
+    "களஞ்சியப்படுத்தல்",
+    "Storage"
+   ]
+  ],
+  "6.5": [
+   [
+    "தடுப்புப் பராமரிப்பு",
+    "Preventive maintenance"
+   ],
+   [
+    "வெப்பமாக்கல் மூலகம்",
+    "Heating element"
+   ],
+   [
+    "வெப்பநிலைக் கட்டுப்படுத்தி",
+    "Thermostat"
+   ],
+   [
+    "மின் காவலி",
+    "Electrical insulator"
+   ],
+   [
+    "குறைபாடு நிவர்த்தி",
+    "Troubleshooting"
+   ]
+  ],
+  "6.6": [
+   [
+    "அச்சிடப்பட்ட சுற்றுப்பலகை",
+    "Printed Circuit Board (PCB)"
+   ],
+   [
+    "பற்றவைத்தல்",
+    "Soldering"
+   ],
+   [
+    "இருவாயி",
+    "Diode"
+   ],
+   [
+    "ஒளி உமிழ் இருவாயி",
+    "Light Emitting Diode (LED)"
+   ],
+   [
+    "தடயகம்",
+    "Breadboard"
+   ]
+  ],
+  "7.3": [
+   [
+    "வெளி முகாமைத்துவம்",
+    "Space management"
+   ],
+   [
+    "பல்பயன்பாடு",
+    "Multi-purpose"
+   ],
+   [
+    "சுவர்த் தொங்கி",
+    "Wall hanging"
+   ],
+   [
+    "தளக்கோலம்",
+    "Layout"
+   ],
+   [
+    "ஆக்கத்திறன்",
+    "Creativity"
+   ]
+  ],
+  "9.5": [
+   [
+    "வணிக வாய்ப்புக்கள்",
+    "Business opportunities"
+   ],
+   [
+    "உள்ளூர் வளங்கள்",
+    "Local resources"
+   ],
+   [
+    "தொழில்முயற்சியாண்மை",
+    "Entrepreneurship"
+   ],
+   [
+    "சுயதொழில்",
+    "Self-employment"
+   ],
+   [
+    "பெறுமதி சேர்த்தல்",
+    "Value addition"
+   ]
+  ],
+  "9.6": [
+   [
+    "விற்பனை மேம்பாடு",
+    "Sales promotion"
+   ],
+   [
+    "விளம்பரம்",
+    "Advertising"
+   ],
+   [
+    "விலைக்கழிவு",
+    "Price discount"
+   ],
+   [
+    "நேரடி விற்பனை",
+    "Direct selling"
+   ],
+   [
+    "விளம்பரப்படுத்தல்",
+    "Publicity"
+   ]
+  ],
+  "9.7": [
+   [
+    "நிலையான கிரயம்",
+    "Fixed cost"
+   ],
+   [
+    "மாறுபடும் கிரயம்",
+    "Variable cost"
+   ],
+   [
+    "உற்பத்திக் கிரயம்",
+    "Production cost"
+   ],
+   [
+    "இலாப வரம்பு",
+    "Profit margin"
+   ],
+   [
+    "விற்பனை விலை",
+    "Selling price"
+   ]
+  ]
+ }
+}

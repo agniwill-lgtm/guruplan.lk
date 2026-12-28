@@ -1614,5 +1614,45 @@
  "geo-market-shop": {
   "src": "data/images/geo-market-shop.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "geo-river": {
+  "src": "data/images/geo-river.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-basic-needs": {
+  "src": "data/images/hea-basic-needs.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-clean-house": {
+  "src": "data/images/hea-clean-house.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-doctor": {
+  "src": "data/images/hea-doctor.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-extended-family": {
+  "src": "data/images/hea-extended-family.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-family-duties": {
+  "src": "data/images/hea-family-duties.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-family-needs": {
+  "src": "data/images/hea-family-needs.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-food-items": {
+  "src": "data/images/hea-food-items.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-happy-family": {
+  "src": "data/images/hea-happy-family.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "hea-health-care": {
+  "src": "data/images/hea-health-care.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }
