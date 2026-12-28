@@ -302,26 +302,31 @@ var GPAI = (function () {
   /* key setup card (shared by #/plan and settings) */
   function keyCard(id) {
     var k = key(), saved = ls.get('gp.gkeyAt', '');
-    return '<div class="aikey" id="' + id + '"><h4>🔑 உங்கள் இலவச Gemini key – ஒருமுறை மட்டும்</h4>' +
-      (k ? '<p class="keyok">✓ Key சேமிக்கப்பட்டுள்ளது: <code>AIza…' + hx(k.slice(-4)) + '</code>' + (saved ? ' · ' + hx(saved) : '') + ' <button class="figbtn" type="button" id="' + id + 'Test">🔍 சோதி</button></p>' : '') +
-      '<details class="keyhow"' + (k ? '' : ' open') + '><summary>' + (k ? 'புதிய key இடுவது எப்படி?' : 'Key பெறுவது எப்படி? (2 நிமிடம்)') + '</summary>' +
-      '<ol class="pk-how"><li><button class="bigbtn gem" type="button" id="' + id + 'Open">🔗 Google AI Studio ஐப் புதிய tab இல் திற</button><br><small class="muted">(aistudio.google.com/apikey) – உங்கள் Gmail இல் உள்நுழைக.</small></li>' +
-      '<li><b>ஏற்கனவே key பட்டியலில் இருந்தால் புதிதாக உருவாக்க வேண்டாம்</b> – அந்த key ஐத் தொட்டு <b>Copy</b> செய்க.<br>பட்டியல் வெறுமையாக இருந்தால் மட்டும் <b>Create API key</b> அழுத்துக. «project» கேட்டால் காட்டப்படும் project ஐ (Default Gemini Project) அப்படியே தெரிக.</li>' +
-      '<li>இந்தப் பக்கத்துக்குத் திரும்பி <b>📋 ஒட்டு</b> அழுத்துக (அல்லது பெட்டியில் நீண்டு அழுத்தி Paste) → <b>சேமி</b>.</li></ol></details>' +
-      '<div class="row"><input class="grow" type="password" autocomplete="off" id="' + id + 'In" placeholder="AIza…">' +
-      '<button class="bigbtn" type="button" id="' + id + 'Paste">📋 ஒட்டு</button><button class="bigbtn copy" type="button" id="' + id + 'Save">சேமி</button></div><p class="small muted" id="' + id + 'Msg">' +
-      (k ? 'Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்பட்டுள்ளது; Google க்கு மட்டுமே அனுப்பப்படும்.' : 'இலவசம் – கட்டணம் இல்லை, கடன் அட்டை தேவையில்லை. Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்; Google க்கு மட்டுமே அனுப்பப்படும்.') + '</p></div>';
+    return '<div class="aikey" id="' + id + '"><h4>🔑 இலவச Google இணைப்பு – ஒருமுறை மட்டும்</h4>' +
+      (k ? '<p class="keyok">✓ இணைக்கப்பட்டுள்ளது: <code>AIza…' + hx(k.slice(-4)) + '</code>' + (saved ? ' · ' + hx(saved) : '') + ' <button class="figbtn" type="button" id="' + id + 'Test">🔍 சோதி</button></p><details class="keyhow"><summary>வேறு key இட</summary>' : '') +
+      '<ol class="ks"><li><a class="bigbtn gem" target="_blank" rel="noopener" href="' + KEYURL + '" id="' + id + 'Open">Google பக்கத்தைத் திற</a><small>உங்கள் Gmail கணக்கால் உள்நுழைக.</small></li>' +
+      '<li><b>Create API key</b> அழுத்தி, வரும் key ஐ <b>Copy</b> செய்க.<small>ஏற்கனவே key இருந்தால் புதிதாக வேண்டாம் – அதையே Copy செய்க. «project» கேட்டால் காட்டப்படுவதை அப்படியே தெரிக.</small></li>' +
+      '<li><button class="bigbtn copy" type="button" id="' + id + 'Paste">📋 இங்கே ஒட்டு</button><small>GuruPlan க்குத் திரும்பி இதை அழுத்தினால் போதும்.</small></li></ol>' +
+      '<p class="keymsg" id="' + id + 'Msg" role="status"></p>' +
+      '<details class="keyhand" id="' + id + 'Hand"><summary>ஒட்டு வேலை செய்யவில்லையா?</summary><div class="row"><input class="grow" type="password" autocomplete="off" id="' + id + 'In" placeholder="AIza…">' +
+      '<button class="bigbtn copy" type="button" id="' + id + 'Save">சேமி</button></div><small>பெட்டியில் நீண்டு அழுத்தி Paste → சேமி.</small></details>' +
+      '<p class="small muted">கட்டணம் இல்லை, கடன் அட்டை தேவையில்லை. Key இந்தச் சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p>' + (k ? '</details>' : '') + '</div>';
   }
   function hx(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function wireKeyCard(id, done) {
     var b = document.getElementById(id + 'Save'), inp = document.getElementById(id + 'In'), msg = document.getElementById(id + 'Msg');
     if (!b) return;
     var op = document.getElementById(id + 'Open'), pa = document.getElementById(id + 'Paste'), te = document.getElementById(id + 'Test');
-    if (op) op.onclick = function () { var w = window.open(KEYURL, '_blank', 'noopener'); if (!w) location.href = KEYURL; msg.textContent = 'Key ஐ copy செய்தபின் இங்கே திரும்பி «📋 ஒட்டு» அழுத்துக.'; };
+    function hand() { var h = document.getElementById(id + 'Hand'); if (h) h.open = true; inp.focus(); }
+    if (op) op.onclick = function () { GPNav.leaving(); msg.textContent = 'Key ஐ Copy செய்தபின் இங்கே திரும்பி «📋 இங்கே ஒட்டு» அழுத்துக.'; };
+    document.addEventListener('visibilitychange', function vis() {   // back from AI Studio with this screen still here
+      if (!document.getElementById(id + 'In')) { document.removeEventListener('visibilitychange', vis); return; }
+      if (document.visibilityState === 'visible') GPNav.returned();
+    });
     if (pa) pa.onclick = function () {
-      if (!navigator.clipboard || !navigator.clipboard.readText) { inp.focus(); msg.textContent = 'பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; return; }
+      if (!navigator.clipboard || !navigator.clipboard.readText) { hand(); msg.textContent = 'பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; return; }
       navigator.clipboard.readText().then(function (t) { var v = pickKey(t); if (/^AIza/.test(v)) { inp.value = v; inp.type = 'password'; b.click(); } else msg.textContent = 'Clipboard இல் Gemini key இல்லை – AI Studio இல் key ஐ Copy செய்து மீண்டும் அழுத்துக.'; },
-        function () { inp.focus(); msg.textContent = 'அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; });
+        function () { hand(); msg.textContent = 'அனுமதி இல்லை – பெட்டியில் நீண்டு அழுத்தி Paste செய்க.'; });
     };
     inp.onpaste = function () { setTimeout(function () { var v = pickKey(inp.value); if (/^AIza/.test(v)) { inp.value = v; b.click(); } }, 30); };
     if (te) te.onclick = function () { te.disabled = true; msg.textContent = 'சோதிக்கிறது…'; testKey().then(function (r) { te.disabled = false; msg.textContent = r.msg; }); };

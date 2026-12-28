@@ -65,17 +65,23 @@
   function setColor(on) { st.color = on; TM.save(st); document.body.classList.toggle('bw', !on); }
   function pageSize(sz) { $('#pagesize').textContent = '@page{size:' + sz + ';margin:' + (sz.indexOf('A3') === 0 ? '10mm' : '9mm 10mm 10mm 10mm') + '}'; }
   function bar(title, extra) {
-    return '<header class="bar no-print"><button class="ib" onclick="history.length>1?history.back():location.hash=\'#/\'" aria-label="பின்">←</button><h2>' + title + '</h2><div class="bar-r">' + (extra || '') +
-      '<button class="ib tg" id="bwBtn" title="வண்ணம் / கறுப்பு-வெள்ளை">' + (st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W') + '</button>' + GPI18N.button() + '<a class="ib" href="#/help" title="உதவி">❓</a></div></header>';
+    return '<header class="bar no-print"><button class="ib" onclick="GPNav.back()" aria-label="பின்" title="பின்">←</button><button class="ib hm" onclick="GPNav.home()" aria-label="முகப்பு" title="முகப்பு"><img src="img/logo.svg" alt=""><span>முகப்பு</span></button><h2>' + title + '</h2><div class="bar-r">' + (extra || '') +
+      '</div><details class="barm"><summary class="ib" aria-label="மேலும்" title="மேலும்">⋯</summary><div class="barm-in"><button class="ib tg" id="bwBtn" title="வண்ணம் / கறுப்பு-வெள்ளை">' + (st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W') + '</button>' + GPI18N.button() + '<a class="ib" href="#/help" title="உதவி">❓ உதவி</a></div></details></header>';
   }
   function wireBar(rerender) {
+    /* one screen, one job: only the main buttons stay on the bar, the rest waits behind «⋯» */
+    var m = $('.barm-in'), r = $('.bar-r');
+    if (m && r) {
+      Array.prototype.slice.call(r.querySelectorAll('#docBtn,#odBtn,#drvBtn,#slBtn,#altBtn,#lkBtn,#pReset,#pcTop,[href^="#/share/"],[href="#/paste"],label.ib')).reverse().forEach(function (x) { m.insertBefore(x, m.firstChild); });
+      r.hidden = !r.children.length;
+    }
     var b = $('#bwBtn'); if (b) b.onclick = function () { setColor(!st.color); b.innerHTML = st.color ? '🎨 வண்ணம்' : '⚫ B&amp;W'; if (rerender) rerender(); };
   }
-  function printBtns() { return '<button class="ib pr" id="prBtn">🖨 அச்சிடு</button><button class="ib pr" id="pdfBtn">📄 PDF</button>'; }
+  function printBtns() { return '<button class="ib pr" id="prBtn">🖨 அச்சிடு / PDF</button>'; }
+  document.addEventListener('click', function (e) { var d = document.querySelector('.barm[open]'); if (d && !e.target.closest('.barm > summary')) setTimeout(function () { d.open = false; }, 0); });
   function wirePrint() {
-    var p = $('#prBtn'), d = $('#pdfBtn');
-    if (p) p.onclick = function () { doPrint(); };
-    if (d) d.onclick = function () { toast('அச்சுப் பெட்டியில் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக'); setTimeout(doPrint, 700); };
+    var p = $('#prBtn');
+    if (p) p.onclick = function () { toast('PDF வேண்டுமெனின் «Save as PDF / PDF ஆகச் சேமி» என்பதைத் தெரிக'); setTimeout(doPrint, 700); };
   }
   /* a long document (a whole term) has hundreds of pictures: print only when they are all here (at most 25 s) */
   function picsReady() {
@@ -153,8 +159,8 @@
     var has = st.classes && st.classes.length;
     // one screen, no scrolling on a phone: brand bar · today card · 6 tiles (2 × 3) · small links
     app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
-      '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/feedback" aria-label="கருத்து / யோசனை" title="கருத்து / யோசனை">💬</a><a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
-      '<div class="cnchips"><a href="#/connect" class="' + (GPAI.hasKey() ? 'ok' : 'warn') + '">' + (GPAI.hasKey() ? '✨ AI ✓' : '✨ AI இணை') + '</a>' +
+      '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
+      '<div class="cnchips">' + (GPAI.hasKey() ? '<a href="#/connect" class="ok">✨ AI ✓</a>' : '') +
       '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
       '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
       (GPP.isOn(st) ? (function () {   // Grade 1–2 class teacher (reform): their own tiles
@@ -180,13 +186,14 @@
       '</div>') + '<details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பைத் திற</label>' +
-      '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a><a href="#/tools">🧰 என் கருவிகள்</a><a href="#/news">🔔 புதியவை</a></div></details>' +
+      '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a><a href="#/tools">🧰 என் கருவிகள்</a><a href="#/news">🔔 புதியவை</a><a href="#/feedback">💬 கருத்து / யோசனை</a></div></details><a class="invline" href="#/invite">🎁 சக ஆசிரியருக்குக் கொடு <small>QR · WhatsApp</small></a>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
     autoLine(GPTT.prefillState());
     GPNews.card({ st: st, getJSON: getJSON, toast: toast });
+    if (has || GPP.isOn(st)) GPInstall.nudge(function () { if (has && !GPP.isOn(st) && window.GPTour) GPTour.maybe(); });
     if (GPP.isOn(st)) GPP.homeCard({ st: st }, $('#tcard'));
-    else if (has) { GPTT.homeCard(ttEnv(), $('#tcard')); if (window.GPTour) GPTour.maybe(); } else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a><a class="tc-start p1start" href="#/ct"><b>🧒 வகுப்பாசிரியரா? (தரம் 1–5)</b><span>எல்லாப் பாடங்களும் தானாக · தரம் 1, 2 புதிய சீர்திருத்தம்</span></a>';
+    else if (has) GPTT.homeCard(ttEnv(), $('#tcard')); else $('#tcard').innerHTML = '<a class="tc-start" href="#/start"><b>👋 தொடங்குவோம்</b><span>உங்கள் வகுப்புகளை இடுக – ஒரு நிமிடம்</span></a><a class="tc-start p1start" href="#/ct"><b>🧒 வகுப்பாசிரியரா? (தரம் 1–5)</b><span>எல்லாப் பாடங்களும் தானாக · தரம் 1, 2 புதிய சீர்திருத்தம்</span></a>';
   }
   /* 🔌 one place for everything the teacher connects: Gemini key, Google Drive */
   function connectView() {
@@ -249,8 +256,9 @@
       app.innerHTML = bar(esc(L.topic_short || L.topic), sel + slBtn + altBtn + keyBtn + printBtns() + '<button class="ib pr" id="docBtn" title="Word கோப்பாகப் பதிவிறக்கு – திருத்தக்கூடியது">📝 Word</button>' +
         (GPOneDrive.connected() ? '<button class="ib pr" id="odBtn" title="Word கோப்பாக உங்கள் OneDrive இல் (Apps/GuruPlan) சேமி">Ⓜ OneDrive</button>' : '') +
         (GPDrive.connected() ? '<button class="ib pr" id="drvBtn" title="Word கோப்பாக உங்கள் Google Drive இல் (GuruPlan folder) சேமி">☁ Drive</button>' : '') +
-        (x.mine ? '<a class="ib" href="#/share/' + encodeURIComponent(x.fid) + '" title="இந்தப் பாடக்குறிப்பை GuruPlan நூலகத்துக்குப் பகிர்">📤 பகிர்</a>' : '')) + '<main id="doc" class="doc"></main>';
+        (x.mine ? '<a class="ib" href="#/share/' + encodeURIComponent(x.fid) + '" title="இந்தப் பாடக்குறிப்பை GuruPlan நூலகத்துக்குப் பகிர்">📤 பகிர்</a>' : '<button class="ib" id="lkBtn" title="இந்தப் பாடக்குறிப்பின் இணைப்பை இன்னோர் ஆசிரியருக்கு அனுப்பு">🔗 அனுப்பு</button>')) + '<main id="doc" class="doc"></main>';
       var lastCtx = null;
+      if ($('#lkBtn')) $('#lkBtn').onclick = function () { GPNav.send('GuruPlan', (kind === 'ws' ? '📝 பயிற்சித் தாள்' : '📘 பாடக்குறிப்பு') + ' – தரம் ' + (+meta.grade || meta.grade || '') + ' ' + (meta.subject || '') + ': ' + (L.topic_short || L.topic || ''), GPNav.LINK + '#/' + kind + '/' + encodeURIComponent(decodeURIComponent(key)), toast); };
       $('#docBtn').onclick = function () {
         var b = $('#docBtn'); b.disabled = true; b.textContent = '⏳ Word…';
         toWord(kind === 'ws' ? R.worksheets(meta, L, lastCtx, withKey) : R.lesson(meta, L, lastCtx), (kind === 'ws' ? 'பயிற்சித்தாள்' : 'பாடக்குறிப்பு') + ' தரம்' + (meta.grade || '') + ' ' + (L.lvl || '') + ' பாவே' + (L.n || ''))
@@ -397,7 +405,7 @@
   function termView(ci, ti) {
     pageSize('A3 landscape');
     var c = (st.classes || [])[ci];
-    if (!c) { location.hash = '#/term'; return; }
+    if (!c) { GPNav.swap('#/term'); return; }
     app.innerHTML = bar('தவணைத் திட்டம் · ' + esc(TM.className(c)), '<a class="ib" href="#/bundle/term/' + ci + '/' + ti + '" title="இத் தவணையின் எல்லாப் பாடக்குறிப்புகளும் ஒரே PDF">📦 பாடக்குறிப்புகள்</a>' + printBtns()) + '<main id="doc" class="doc a3doc"></main>';
     var LMc = null;
     function lessonMap() { // lvl#n → lesson, for this class's grade + subject (the teacher's own first)
@@ -596,6 +604,7 @@
     lib.schemes = builtin.concat(GPAI.schemeEntries());
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
+    GPNav.tabs(st, !REVIEW && ((st.classes || []).length || GPP.isOn(st)) && p[0] !== 'start' && p[0] !== 'ct' && !(p[0] === 'p1' && p[1] === 'setup'));
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
     if (!REVIEW && window.GPStore && !GPStore.ok && !window.__gpNsSeen && p[0] !== 'help') {   // saving blocked: say so once, before the questions
       window.__gpNsSeen = true; pageSize('A4');
@@ -604,10 +613,10 @@
     }
     if (GPP.isOn(st) && !(st.classes || []).length) {   // Grade 1–2 class teacher only: the subject-teacher screens point to their own
       var P1 = { today: '#/p1', week: '#/p1', tt: '#/p1/tt', term: '#/p1/term' }[p[0]];
-      if (P1) { location.replace(P1); return; }
+      if (P1) { GPNav.swap(P1); return; }
     }
     if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
-    if (!REVIEW && (p[0] === 'start' || p[0] === 'ct') || !REVIEW && (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup')) {
+    if (!REVIEW && (p[0] === 'start' || p[0] === 'ct') || !REVIEW && (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup' && p[0] !== 'invite' && !((p[0] === 'lp' || p[0] === 'ws') && /^lib(:|%3A)/i.test(p[1] || '')))) {
       pageSize('A4');
       return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } }, p[0] === 'ct' ? { from: 'grade' } : null);
     }
@@ -628,6 +637,7 @@
       case 'help': pageSize('A4'); return GPHelp.view({ app: app, bar: bar, wireBar: wireBar });
       case 'backup': pageSize('A4'); return GPDrive.view({ app: app, bar: bar, wireBar: wireBar });
       case 'share': return shareView(decodeURIComponent(p[1] || ''));
+      case 'invite': pageSize('A4'); return GPNav.invite({ app: app, bar: bar, wireBar: wireBar, toast: toast });
       case 'paste': return paste();
       case 'news': pageSize('A4'); return GPNews.view({ app: app, st: st, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast });
       case 'tools': pageSize('A4'); return GPNews.tools(Object.assign(ttEnv(), { getJSON: getJSON }));

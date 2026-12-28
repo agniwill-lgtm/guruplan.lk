@@ -3,8 +3,8 @@
   "scheme": "g08-ict",
   "grade": "08",
   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
-  "made": "2026-12-27",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-28",
+  "model": "gemini-3.6-flash",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
  "terms": {}

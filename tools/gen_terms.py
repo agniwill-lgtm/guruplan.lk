@@ -39,6 +39,35 @@ def prompt(meta, levels):
             % (meta.get('grade', ''), meta.get('subject', ''), units))
 
 
+def read_terms(got, lv):
+    """{lvl: [[ta, en], …]} out of any shape the model used: «1.1 | அலகு …» as the key, {"terms": {…}}, [{"lvl": …, "terms": […]}], [{"1.1": […]}]"""
+    out = {}
+    def key(k):
+        k = str(k).strip()
+        if k in lv: return k
+        m = re.search(r'\d+(?:\.\d+)*', k)
+        return m.group(0) if m and m.group(0) in lv else None
+    def pair(x):
+        if isinstance(x, dict): x = [v for v in x.values() if isinstance(v, str)]
+        elif isinstance(x, str): x = re.split(r'\s+[–—-]\s+', x, maxsplit=1)
+        return [str(x[0]).strip(), str(x[1]).strip()] if isinstance(x, (list, tuple)) and len(x) >= 2 and str(x[0]).strip() else None
+    def add(k, v):
+        ps = [p for p in map(pair, v) if p][:6]
+        if ps and k not in out: out[k] = ps
+    def walk(o):
+        if isinstance(o, list):
+            for x in o: walk(x)
+        elif isinstance(o, dict):
+            idk = next((key(v) for v in o.values() if isinstance(v, (str, int, float)) and key(v)), None)
+            for k, v in o.items():
+                kk = key(k)
+                if isinstance(v, list) and (kk or idk): add(kk or idk, v)
+                elif isinstance(v, dict) and kk: add(kk, [[a, b] for a, b in v.items() if isinstance(b, str)])
+                elif isinstance(v, (list, dict)): walk(v)
+    walk(got)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--repo', required=True)
@@ -58,23 +87,20 @@ def main():
     if not todo or a.dry:
         for t in todo: print('  ', t[0], len(t[4]), 'அலகுகள்')
         return 0
-    ai = G.Gemini(G.key_of(a), [a.model] if a.model else G.pick_models(G.key_of(a)), a.rpm)
+    ai = G.Gemini(G.key_of(a), [a.model] if a.model else G.pick_models(G.key_of(a), lite=True), a.rpm)
     done = 0
     for sid, d, p, have, miss in todo[:a.limit]:
         try:
             txt, fin, model = ai.ask(prompt(d.get('meta') or {}, miss))
             got = G.jloads(txt)
         except G.QuotaDay as e:
-            print('   ✗ இன்றைய Gemini வரம்பு:', e); return 3
+            print('   ✗ இன்றைய Gemini (lite) வரம்பு:', e); return 0   # the lessons use other models: go on with them
         except Exception as e:
             print('   ✗', sid, str(e)[:200]); continue
         lv = {str(l.get('lvl')): l for l in miss}
         n = 0
-        for k, v in (got or {}).items():
-            k = str(k).strip()
-            if k not in lv or not isinstance(v, list): continue
-            pairs = [[str(x[0]).strip(), str(x[1]).strip()] for x in v if isinstance(x, (list, tuple)) and len(x) >= 2 and str(x[0]).strip()][:6]
-            if pairs: have[k] = pairs; n += 1
+        for k, pairs in read_terms(got, lv).items(): have[k] = pairs; n += 1
+        if not n: print('   … பதில் வடிவம் புரியவில்லை:', re.sub(r'\s+', ' ', txt or '')[:300])
         G.save_json(p, {'meta': {'scheme': sid, 'grade': (d.get('meta') or {}).get('grade'), 'subject': (d.get('meta') or {}).get('subject'),
                                  'made': time.strftime('%Y-%m-%d'), 'model': model, 'note': 'AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க'}, 'terms': have})
         print('   ✓ %s: %d / %d அலகுகள் (%s)' % (sid, n, len(miss), model)); done += 1

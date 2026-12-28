@@ -156,7 +156,7 @@ var GPP = (function () {
   /* ---------- the day: one A4 ---------- */
   function day(env, iso) {
     var st = env.st, p1 = p1Of(st);
-    if (!p1.cls) { location.hash = '#/p1/setup'; return; }
+    if (!p1.cls) { GPNav.swap('#/p1/setup'); return; }
     iso = iso || GPTerm.iso(new Date());
     env.pageSize('A4');
     var wd = wdOf(iso), ti = termOf(st, iso), hol = GPTerm.holidaySet(st)[iso];
@@ -361,11 +361,11 @@ var GPP = (function () {
   // #/p1/lp/<iso>/<k>  one period   ·   #/p1/lps/<iso>  every period of the day
   function lp(env, iso, k) {
     var st = env.st, p1 = p1Of(st);
-    if (!p1.cls) { location.hash = '#/p1/setup'; return; }
+    if (!p1.cls) { GPNav.swap('#/p1/setup'); return; }
     iso = iso || nextTeach(st, GPTerm.iso(new Date()), false) || GPTerm.iso(new Date());
     var ti = termOf(st, iso), bl = teachBlocks(iso), one = k != null && k !== '';
     env.pageSize('A4');
-    if (ti < 0 || !bl.length) { location.hash = '#/p1/day/' + iso; return; }
+    if (ti < 0 || !bl.length) { GPNav.swap('#/p1/day/' + iso); return; }
     var pick = one ? bl.filter(function (r) { return String(r.k) === String(k); }) : bl;
     if (!pick.length) pick = bl.slice(0, 1);
     var cur = one ? bl.indexOf(pick[0]) : -1;
@@ -486,7 +486,7 @@ var GPP = (function () {
   }
   function term(env, s, t) {
     var st = env.st, p1 = p1Of(st), ti = Math.max(0, Math.min(2, (+t || Math.max(0, termOf(st, nextTeach(st, GPTerm.iso(new Date()), false) || '')) + 1) - 1));
-    if (!p1.cls) { location.hash = '#/p1/setup'; return; }
+    if (!p1.cls) { GPNav.swap('#/p1/setup'); return; }
     s = s === 'all' || TEACH.indexOf(s) >= 0 ? s : TEACH[0];
     env.pageSize('A3 landscape');
     var tabs = '<div class="p1"><div class="p1tabs no-print">' + TEACH.concat('all').map(function (x) { return '<a class="' + (x === s ? 'on' : '') + '" href="#/p1/term/' + x + '/' + (ti + 1) + '">' + (x === 'all' ? '📚 எல்லாப் பாடங்களும்' : SUBJ[x].i + ' ' + SUBJ[x].n) + '</a>'; }).join('') + '</div><div class="p1tabs no-print">' +
@@ -571,7 +571,7 @@ var GPP = (function () {
   function bulk(env, t, mode) {
     var st = env.st, p1 = p1Of(st), ti = Math.max(0, Math.min(2, (+t || 1) - 1));
     mode = mode === 'day' || mode === 'lp' ? mode : 'all';
-    if (!p1.cls) { location.hash = '#/p1/setup'; return; }
+    if (!p1.cls) { GPNav.swap('#/p1/setup'); return; }
     env.pageSize('A4');
     var days = teachDays(st, ti);
     var tabs = '<div class="p1tabs no-print">' + [0, 1, 2].map(function (k) { return '<a class="' + (k === ti ? 'on' : '') + '" href="#/p1/bulk/' + (k + 1) + '/' + mode + '">' + GPTerm.TERM_NAMES[k] + '</a>'; }).join('') + '</div>' +

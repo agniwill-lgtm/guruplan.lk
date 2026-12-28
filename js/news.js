@@ -63,7 +63,7 @@ var GPNews = (function () {
       firstRun(st);
       var b = document.querySelector('.bell'); if (b) b.outerHTML = bell(st);
       var u = unseen(st); if (!u.length) return;
-      if (document.querySelector('.tour')) { setTimeout(function () { if (location.hash === '' || location.hash === '#/' || location.hash === '#') card(env); }, 4000); return; }   // first-time tour on screen: wait
+      if (document.querySelector('.tour, .nudge') || window.GPInstall && !GPInstall.installed() && !get('gp.instAsk', 0)) { setTimeout(function () { if (location.hash === '' || location.hash === '#/' || location.hash === '#') card(env); }, 4000); return; }   // first-time tour on screen: wait
       var shown = get(SHOWN, {}); if (shown.d === today() && shown.id !== u[0].id) return;
       var x = u[0]; set(SHOWN, { d: today(), id: x.id });
       var old = document.getElementById('newsCard'); if (old) old.remove();

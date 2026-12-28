@@ -132,6 +132,7 @@ var GPPlan = (function () {
 
     function prompt(api, ex) { var l = level(); return buildPrompt(p, st, l, compOf(l), pmin(), total(), dates(), rules, api, ex); }
 
+    var asking = false; try { asking = !GPAI.hasKey() && Date.now() - (+localStorage.getItem('gp.needKey') || 0) < 36e5; } catch (e) { }
     function draw() {
       save(p);
       var se = schemeEntry(), c = myClass(), pm = pmin(), auto0 = c ? GPTerm.classPmin(c, st.year) : GPTerm.autoMin(p.grade, st.year), tot = total();
@@ -199,11 +200,20 @@ var GPPlan = (function () {
         '<ol class="pk-how"><li><b>Copy</b> அழுத்துக.</li><li>Gemini / ChatGPT / Claude இல் ஒட்டி அனுப்புக.</li><li>பதிலிலுள்ள code பெட்டியின் <b>Copy</b> ஐ அழுத்தி, <a href="#/paste"><b>📋 Gemini பதிலை ஒட்டு</b></a> இல் ஒட்டுக.</li></ol></details></details>';
       var hasPack = !!GPAI.packEntry(env.lib, p.grade, p.subject), key = GPAI.hasKey();
       h += '<div id="pRes" class="pres"></div>' +
-        '<div class="pk-go"><p class="small muted">' + (key ? (hasPack ? '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதியுடன்' : (l0 && l0.tg ? '📚 ஆசிரியர் வழிகாட்டிப் பகுதியுடன்' : 'பொதி இல்லை – AI தனது அறிவுடன்; ஆ.வ. உடன் சரிபார்க்க')) + ' · 1–3 நிமிடம்' : '🔌 AI இன்னும் இணைக்கப்படவில்லை – ஒருமுறை மட்டும், 2 நிமிடம்') + '</p>' +
-        '<button class="bigbtn gem big1" id="pGen">' + (key ? '✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') : '🔌 AI ஐ இணை → பின் உருவாக்கு') + '</button></div>';
+        '<div class="pk-go"><p class="small muted">' + (key ? (hasPack ? '📚 ஆசிரியர் வழிகாட்டி + பாடநூல் பொதியுடன்' : (l0 && l0.tg ? '📚 ஆசிரியர் வழிகாட்டிப் பகுதியுடன்' : 'பொதி இல்லை – AI தனது அறிவுடன்; ஆ.வ. உடன் சரிபார்க்க')) + ' · 1–3 நிமிடம்' : 'முதல் முறை மட்டும் இலவச Google இணைப்பு கேட்கப்படும் – 2 நிமிடம்') + '</p>' +
+        '<button class="bigbtn gem big1" id="pGen">' + '✨ உருவாக்கு' + (p.periods.length > 1 ? ' (' + p.periods.length + ' பாடவேளைகள்)' : '') + '</button></div>';
       env.app.innerHTML = env.bar('புதிய பாடக்குறிப்பு – ஆசிரியர் தெரிவு', '<button class="ib" id="pReset" title="மீளமை">↺</button>') + '<div class="pick">' + h + '</div>';
       env.wireBar();
       wire();
+      if (asking && !key) askKey();
+    }
+    /* first «உருவாக்கு»: the free Google key is asked right here, and the lesson is made as soon as it is pasted */
+    function askKey(go) {
+      var res = document.getElementById('pRes'); if (!res) return;
+      asking = true; try { localStorage.setItem('gp.needKey', String(Date.now())); } catch (e) { }
+      res.innerHTML = '<div class="askkey"><p><b>இன்னும் ஒரே ஒரு படி.</b> பாடக்குறிப்பை எழுதுவது Google இன் Gemini. அதை ஒருமுறை இணைத்தால் போதும் – பின் இது மீண்டும் கேட்கப்படாது.</p>' + GPAI.keyCard('pk') + '</div>';
+      GPAI.wireKeyCard('pk', function () { asking = false; try { localStorage.removeItem('gp.needKey'); } catch (e) { } if (!document.getElementById('pRes')) return; draw(); generate(); });
+      if (go) try { res.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
     }
     function datesBox() {
       var ds = dates(), c = myClass();
@@ -241,12 +251,12 @@ var GPPlan = (function () {
       bind('pLvl', 'lvl'); bind('pLvlT', 'lvl_t'); bind('pTot', 'total', true, true); bind('pDate', 'date', false, true); bind('pNote', 'note');
       document.getElementById('pCopy').onclick = function () { copy(document.getElementById('pOut').value); };
       var adv = document.getElementById('pAdv'); if (adv) adv.ontoggle = function () { p.adv = adv.open; save(p); };
-      document.getElementById('pGen').onclick = function () { if (!GPAI.hasKey()) { try { sessionStorage.setItem('gp.back', '#/plan'); } catch (e) { } location.hash = '#/connect'; return; } generate(); };
+      document.getElementById('pGen').onclick = function () { if (!GPAI.hasKey()) return askKey(true); generate(); };
       document.getElementById('pReset').onclick = function () { if (!confirm('தெரிவுகளை மீளமைக்கவா?')) return; try { localStorage.removeItem(KEY); } catch (e) { } view(env); };
     }
     function generate() {
       var btn = document.getElementById('pGen'), res = document.getElementById('pRes');
-      if (!GPAI.hasKey()) { location.hash = '#/connect'; return; }
+      if (!GPAI.hasKey()) return askKey(true);
       if (!rules) { res.innerHTML = '<p class="pk-warn">விதிகள் இன்னும் ஏற்றப்படவில்லை – இணைய இணைப்புடன் சில வினாடிகளில் மீண்டும் அழுத்துக.</p>'; return; }
       var l = level(), cp = compOf(l), per = p.periods.slice().sort(function (a, b) { return a - b; }), pm = pmin();
       var lv = l || (p.lvl || p.lvl_t ? { lvl: p.lvl, lvl_t: p.lvl_t, unit: p.unit } : null);

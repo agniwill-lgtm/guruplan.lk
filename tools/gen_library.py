@@ -87,6 +87,7 @@ def excerpt(pk, lvl, words, budget):
     """same selection as js/ai.js: chunks that mention the level number / share word stems with the level text."""
     if not pk: return ''
     st = list(dict.fromkeys(w[:5] for w in TAW.findall(words or '')))
+    lvl = re.sub(r' \(\d+\)$', '', str(lvl or ''))
     lv = [x for x in re.split(r'\s*/\s*', str(lvl or '')) if x]
     lre = re.compile(r'(^|[^\d.])(' + '|'.join(map(re.escape, lv)) + r')(?![\d])') if lv else None
     out = []
@@ -135,6 +136,32 @@ def scheme_prompt(grade, subject, year, pk):
 SUBJ_OF = {}  # filled from pack meta
 
 
+def uniq_levels(levels):
+    """a scheme may teach the same competency level in several terms («3.1» three times). Lessons are stored and found by level number,
+    so the 2nd, 3rd … become «3.1 (2)», «3.1 (3)». Returns True when something changed. The first one keeps its lessons."""
+    seen, ch = {}, False
+    for l in levels:
+        k = str(l.get('lvl', '')); seen[k] = seen.get(k, 0) + 1
+        if seen[k] > 1:
+            n = seen[k]
+            while '%s (%d)' % (k, n) in seen: n += 1
+            l['lvl'] = '%s (%d)' % (k, n); seen[l['lvl']] = 1; ch = True
+    return ch
+
+
+def scheme_obj(j):
+    """the model sometimes answers with the bare list of levels, or wraps the object in a list – take all three."""
+    if isinstance(j, list):
+        w = [x for x in j if isinstance(x, dict) and isinstance(x.get('levels'), list)]
+        j = w[0] if w else {'levels': j}
+    if not isinstance(j, dict): raise ValueError('scheme பொருள் இல்லை')
+    j['levels'] = [x for x in (j.get('levels') or []) if isinstance(x, dict) and x.get('lvl')]
+    if not isinstance(j.get('meta'), dict): j['meta'] = {}
+    for l in j['levels']: l['lvl'] = str(l['lvl']).strip()
+    uniq_levels(j['levels'])
+    return j
+
+
 def make_scheme(args, ai, sid, year):
     """no scheme for this id yet: Gemini builds it from the pack → <repo>/data/schemes/<id>.json + library.json entry."""
     if not args.repo: sys.exit('«%s» க்கு scheme இல்லை – AI scheme க்கு --repo (repo clone) தேவை' % sid)
@@ -145,7 +172,7 @@ def make_scheme(args, ai, sid, year):
     for _ in range(3):
         txt, _fr, mdl = ai.ask(scheme_prompt(grade, subject, year, pk))
         try:
-            j = jloads(txt); lv = j.get('levels') or []
+            j = scheme_obj(jloads(txt)); lv = j['levels']
             if len(lv) < 3: raise ValueError('levels %d' % len(lv))
             break
         except (ValueError, KeyError) as e: print('   … scheme பிழை:', e)
@@ -219,6 +246,56 @@ def lesson_prompt(meta, l, comp, comp_t, ns, outline, pmin, rules, problems=None
     return '\n'.join(x for x in lines if x is not None)
 
 
+def outlines_prompt(meta, parts):
+    """period plans for many levels in ONE request. parts = [(l, comp, comp_t)]"""
+    out = ['நீங்கள் இலங்கை NIE பாடத்திட்ட நிபுணர். கீழுள்ள ஒவ்வொரு தேர்ச்சி மட்டத்தின் உள்ளடக்கத்தையும் அதற்குக் குறிப்பிட்ட எண்ணிக்கையான பாடவேளைகளுக்கு வரிசையாகப் பகிர்க.',
+           '• தரம்: ' + meta['grade'] + ' • பாடம்: ' + meta['subject'] + ' • மொழிமூலம்: தமிழ்', '']
+    for l, comp, comp_t in parts:
+        out += ['=== மட்டம் ' + l['lvl'] + ' – ' + l.get('lvl_t', '') + ' === (பாடவேளைகள்: சரியாக ' + str(int(l['periods'])) + ')', '• தேர்ச்சி: ' + comp + ' – ' + comp_t]
+        if l.get('unit'): out.append('• அலகு: ' + l['unit'])
+        out += [tg_block(l) or '', '']
+    out += ['விதிகள்: ஒவ்வொரு பாடவேளைக்கும் தனித்த, மீளாத பாடப்பரப்பு (மட்டங்களுக்கிடையேயும் மீளக்கூடாது); எளியதிலிருந்து சிக்கலானதற்கு; TG அறிவுறுத்தல்களிலுள்ள செயற்பாடுகள் / பரிசோதனைகள் / செயற்றிட்டங்கள் பொருத்தமான பாடவேளையில்; '
+            'ஒரு மட்டத்துக்கு 3 அல்லது அதற்கு மேற்பட்ட பாடவேளைகள் இருந்தால் கடைசிப் பாடவேளை = முன்வைப்பு / கணிப்பீடு / மீட்டல். இலங்கைக் கல்வித் தமிழ் மட்டும்.',
+            'பதில்: JSON மட்டும் – {"levels":[{"lvl":"1.1","periods":[{"n":1,"topic":"பாடப்பரப்பு (ஒரு வரி)","focus":"இப் பாடவேளையில் கற்பிக்கப்படும் எண்ணக்கருக்கள்","activity":"பிரதான மாணவர் செயற்பாடு"}]}]} – ' + str(len(parts)) + ' மட்டங்களும், மேலுள்ள வரிசையில்; ஒவ்வொன்றிலும் n = 1 முதல் அதன் எண்ணிக்கை வரை.']
+    return '\n'.join(out)
+
+
+def multi_prompt(meta, parts, pmin, rules):
+    """lessons of 2–3 neighbouring levels in one request. parts = [(l, comp, comp_t, ns, outline, ex)]"""
+    want = [(p[0]['lvl'], n) for p in parts for n in p[3]]
+    out = ['நீங்கள் «GuruPlan Lesson Planner». கீழுள்ள GuruPlan விதிகளையும் FORMAT ஐயும் முழுமையாகப் பின்பற்றுக.', '',
+           'கீழுள்ள ' + str(len(want)) + ' பாடவேளைகளுக்கும் தனித்தனி GuruPlan JSON பாடக்குறிப்பும் (NIE 01–17) பயிற்சித் தாளும் தயாரிக்கவும். இவை GuruPlan நூலகத்தின் அடிப்படைப் பாடக்குறிப்புகள் – எந்த ஆசிரியரும் பயன்படுத்தக்கூடியதாக, திகதி இல்லாமல்.', '',
+           '• தரம்: ' + meta['grade'], '• பாடம்: ' + meta['subject'], '• மொழிமூலம்: தமிழ்', '• ஆண்டு / தவணை: ' + meta['year'] + ' · ' + meta['term'],
+           '• "lessons" இல் சரியாக ' + str(len(want)) + ' பொருள்கள், இவ் வரிசையில்: ' + '; '.join('"lvl":"%s","n":%d' % w for w in want) + '. ஒவ்வொன்றிலும் "lvl" உம் "n" உம் கட்டாயம்; ஒவ்வொன்றும் முழுமையான தனிப் பாடக்குறிப்பு (எல்லாப் புலங்களும், சொந்தப் பயிற்சித் தாளும் விடைக் குறிப்பும்) – பின்னையவற்றைச் சுருக்க வேண்டாம்.',
+           '• பாடவேளை நேரம்: ' + str(pmin) + ' நிமிடம் → meta.period_min = ' + str(pmin) + ' (ஒவ்வொரு பாடக்குறிப்பிலும் படிகள் ' + str(42 if pmin == 50 else 35) + ' + மதிப்பீடு ' + str(8 if pmin == 50 else 5) + ')',
+           '• "date_s", "day" வெறுமையாக ("") விடுக.',
+           '• பயிற்சித் தாள்: 4–6 வினாக்கள் (பகுதி A – அறிவு / விளக்கம், பகுதி B – பிரயோகம் / சிந்தனை); "total" = வினாப் புள்ளிகளின் கூட்டுத்தொகை; ஒவ்வொரு வினாவுக்கும் "key" இல் விடை.',
+           '• கற்றல் பேறுகள்: ஒவ்வொரு பாடக்குறிப்பிலும் 3 உம் கட்டாயமாக SMART (விதிகள் பகுதி 2) – அவதானிக்கக்கூடிய -வர் வினை, இப் பாடவேளைக்கு மட்டும், மதிப்பீட்டில் / பயிற்சித் தாளில் சோதிக்கப்படுபவை.',
+           '• அணுகுமுறை: கலப்பு – ஆசிரியர் அறிமுகம் → மாணவர் செயற்பாடு → ஆசிரியர் தொகுப்பு; பாடவேளைகளுக்கிடையே முறைகளை வேறுபடுத்துக.',
+           '• ஒவ்வொரு பாடவேளையும் தனக்குரிய பாடப்பரப்பை மட்டும் கற்பிக்கும்.', '']
+    for l, comp, comp_t, ns, outline, ex in parts:
+        o = {int(p.get('n', i + 1)): p for i, p in enumerate(outline)}
+        out += ['=================== மட்டம் ' + l['lvl'] + ' ===================', '• தேர்ச்சி: ' + comp + ' – ' + comp_t, '• தேர்ச்சி மட்டம்: ' + l['lvl'] + ' – ' + l.get('lvl_t', '')]
+        if l.get('unit'): out.append('• அலகு / பாடப்பரப்பு: ' + l['unit'])
+        for k in sorted(o):
+            p = o[k]
+            out.append(('► ' if k in ns else '  ') + 'பா.வே. ' + str(k) + ' / ' + str(int(l['periods'])) + ': ' + str(p.get('topic', '')) + ('. எண்ணக்கருக்கள்: ' + str(p.get('focus', '')) + '. பிரதான செயற்பாடு: ' + str(p.get('activity', '')) if k in ns else ''))
+        out += [tg_block(l) or '']
+        if ex: out += ['NIE ஆசிரியர் வழிகாட்டி / பாடநூல் பகுதிகள் (தானாகத் தெரியப்பட்டவை; பொருந்தாதவற்றைப் புறக்கணிக்க; "src" இல் பக்கங்கள்):', ex, '']
+    out += ['► குறியிட்ட பாடவேளைகளை மட்டும் எழுதுக. ஒரே JSON object மட்டும் ({"meta":{...},"lessons":[{...}, …]}) – வேறு உரை வேண்டாம்.', '', rules]
+    return '\n'.join(out)
+
+
+def groups_of(jobs, k, maxlv=3):
+    """[(lvl, n), …] in scheme order → requests of at most k lessons from at most maxlv levels"""
+    out = []
+    for lv, n in jobs:
+        g = out[-1] if out else None
+        if g is None or len(g) >= k or (lv not in {x[0] for x in g} and len({x[0] for x in g}) >= maxlv): g = []; out.append(g)
+        g.append((lv, n))
+    return out
+
+
 # ---------- Gemini ----------
 def key_of(args):
     k = os.environ.get('GEMINI_API_KEY', '').strip()
@@ -245,13 +322,17 @@ def list_models(key):
         if not tok: return out
 
 
-def pick_models(key):
+def pick_models(key, lite=False):
     """flash text models, newest first (not image / audio / tts / live); lite models last as fallback."""
     def ver(n):
         m = re.search(r'gemini-(\d+)(?:\.(\d+))?', n); return (int(m.group(1)), int(m.group(2) or 0)) if m else (0, 0)
     try: names = [m['name'].split('/')[-1] for m in list_models(key)]
     except urllib.error.HTTPError as e: raise RuntimeError('model பட்டியல் HTTP %d: %s' % (e.code, e.read().decode('utf-8', 'replace')[:400]))
     ok = [n for n in names if 'flash' in n and not re.search(r'lite|image|audio|tts|live|exp|embedding|thinking', n)]  # lite: weaker Tamil
+    if lite:   # short word lists: the lite models first – their free quota is separate, so the flash quota stays for lessons
+        lt = [n for n in names if 'flash' in n and 'lite' in n and not re.search(r'image|audio|tts|live|exp|embedding|thinking', n)]
+        lt.sort(key=lambda n: ('preview' not in n, ver(n)), reverse=True)
+        if lt: return lt[:3]
     if not ok: sys.exit('பொருத்தமான Gemini flash model கிடைக்கவில்லை – --models ஓட்டி, --model இல் ஒன்றைத் தருக.')
     ok.sort(key=lambda n: ('preview' not in n, ver(n), '-latest' not in n, -len(n)), reverse=True)
     return ok
@@ -489,7 +570,9 @@ def main():
     ap.add_argument('--model', help='Gemini model (default: newest flash this key can use)')
     ap.add_argument('--rpm', type=float, default=8, help='max requests per minute (free tier: keep ≤ 8)')
     ap.add_argument('--workers', type=int, default=4, help='competency levels generated at the same time')
-    ap.add_argument('--per-call', type=int, default=4, help='lessons asked in one request (free tier counts requests); failures are re-asked one by one')
+    ap.add_argument('--weekly', action='store_true', help='keep to --upto-week strictly (all subjects week by week); without it the whole term is made')
+    ap.add_argument('--no-new-scheme', action='store_true', help='skip a subject that has no scheme yet (finish the others first)')
+    ap.add_argument('--per-call', type=int, default=6, help='lessons asked in one request (free tier counts requests); failures are re-asked one by one')
     ap.add_argument('--year', type=int, default=2027)
     ap.add_argument('--term', type=int, default=0, help='only competency levels of this term (1, 2, 3)')
     ap.add_argument('--upto-week', type=int, default=0, help='only the periods taught in the first N weeks of each term (date order across subjects: run every scheme with 1, then 2, …)')
@@ -507,6 +590,10 @@ def main():
 
     lib = json.loads(read_text(a, 'data/library.json'))
     ent = [s for s in lib.get('schemes', []) if s['id'] == a.scheme]
+    if a.upto_week and not a.weekly:   # 28.12: whole term, unit by unit (week by week asked for 2–3 lessons a request instead of 6).
+        if a.upto_week == 1: a.no_new_scheme = True   # the queue's first round finishes every subject that has a scheme; new subjects from the second round
+        a.upto_week = 0
+    if not ent and a.no_new_scheme: print('%s · scheme இன்னும் இல்லை – பின்னர்' % a.scheme); return 0
     if not ent and not (a.check or a.dry):  # no scheme yet: Gemini makes it from the TG + textbook pack
         try: make_scheme(a, Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm), a.scheme, a.year)
         except QuotaDay: print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை மீண்டும் ஓட்டுக.'); return 3
@@ -517,6 +604,8 @@ def main():
     if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
     rules = read_text(a, 'data/prompt/rules-full.txt')
     m0, levels = sch['meta'], sch['levels']
+    if uniq_levels(levels) and a.repo and not (a.check or a.dry):
+        save_json(os.path.join(a.repo, ent[0]['file']), sch); print('%s: மீண்டும் வந்த மட்ட இலக்கங்கள் தனித்தனியாக்கப்பட்டன' % a.scheme)
     pmin = 40  # circular 32/2026: 40-minute periods from 2027, reform grades included
     out = a.out or (os.path.join(a.repo, 'data', 'lessons', a.scheme) if a.repo else os.path.join('GuruPlan_library', a.scheme))
     os.makedirs(os.path.join(out, '_outline'), exist_ok=True)
@@ -668,11 +757,94 @@ def main():
                 continue
             save(n, best[0], best[2], mdl)
 
+    # ---- first pass: as few requests as possible (the free tier counts requests) ----
+    #  1) all missing period plans of these levels together   2) six lessons a request, across neighbouring levels
+    #  whatever is missing or faulty afterwards is made level by level (level() above), as before
+    byl = {l['lvl']: l for l in todo}
+    def fp(l): return os.path.join(out, slug(l['lvl']) + '.json')
+    def op(l): return os.path.join(out, '_outline', slug(l['lvl']) + '.json')
+    def metaof(l):
+        return {'subject': m0['subject'], 'grade': m0['grade'], 'year': str(a.year), 'term': TERM_NAMES[int(l.get('term') or 1) - 1], 'medium': 'தமிழ்', 'period_min': pmin,
+                'source': 'GuruPlan நூலகம் · ' + (l.get('tg') or {}).get('pages', '')}
+    def holes(l):
+        d = load_json(fp(l), None)
+        if d is None and a.repo:
+            d = load_json(os.path.join(a.repo, 'data', 'lessons', a.scheme, slug(l['lvl']) + '.json'), None)
+            if d: save_json(fp(l), d)
+        o = load_json(op(l), None)
+        if o and len(o) != int(l['periods']): return None      # scheme changed: level() cleans up
+        have = {int(x['n']) for x in (d or {}).get('lessons', []) if str(x.get('lvl', l['lvl'])) == str(l['lvl'])}
+        return [n for n in range(1, (cut.get(l['lvl'], int(l['periods'])) if a.upto_week else int(l['periods'])) + 1) if n not in have]
+    def plan_group(g):
+        if STOP.is_set(): return
+        say('▶ பாடவேளைத் திட்டம் – %d மட்டங்கள் ஒரே அழைப்பில்: %s' % (len(g), ', '.join(l['lvl'] for l in g)))
+        txt, _fr, mdl = ai.ask(outlines_prompt(m0, [(l,) + tuple(comp_of(levels, l)) for l in g]))
+        j = jloads(txt); arr = j.get('levels') if isinstance(j, dict) else j
+        arr = [x for x in (arr or []) if isinstance(x, dict)]
+        for i, l in enumerate(g):
+            x = next((y for y in arr if str(y.get('lvl')).strip() == l['lvl']), arr[i] if len(arr) == len(g) and not arr[i].get('lvl') else None)
+            o = (x or {}).get('periods')
+            if isinstance(o, list) and len(o) == int(l['periods']) and all(isinstance(p, dict) for p in o): save_json(op(l), o); log(out, lvl=l['lvl'], outline_model=mdl)
+    flock = threading.Lock()
+    def lesson_group(g):
+        if STOP.is_set(): return
+        lvs = []
+        for lv, _n in g:
+            if lv not in lvs: lvs.append(lv)
+        parts, f = [], {1: 1.0, 2: .75, 3: .6}[len(lvs)]
+        for lv in lvs:
+            l = byl[lv]; tg = l.get('tg') or {}
+            words = ' '.join([l.get('lvl_t', ''), l.get('unit', ''), ' '.join(tg.get('lo') or []), tg.get('concepts', '') or ''])
+            lim = {'tg': 8000, 'tb': 14000} if tg.get('lo') or tg.get('raw') else {'tg': 18000, 'tb': 14000, 'sy': 4000}
+            parts.append((l,) + tuple(comp_of(levels, l)) + ([n for v, n in g if v == lv], load_json(op(l), []), excerpt(pk, lv, words, {k: int(v * f) for k, v in lim.items()})))
+        txt, fr, mdl = ai.ask(multi_prompt(metaof(byl[lvs[0]]), parts, pmin, rules))
+        try: ls = parse(txt)['lessons']
+        except ValueError: ls = salvage(txt)
+        got = {}
+        for i, L in enumerate(ls):
+            try: k = (str(L.get('lvl') or '').strip(), int(L.get('n') or 0))
+            except (TypeError, ValueError, AttributeError): continue
+            if k not in g and len(ls) == len(g): k = g[i]
+            if k in g and k not in got: got[k] = L
+        ok = 0
+        for (lv, n), L in got.items():
+            l = byl[lv]; comp, comp_t = comp_of(levels, l)
+            try: L = fix(L, metaof(l), l, comp, comp_t, n); w = check(L, pmin)
+            except (KeyError, TypeError, AttributeError, ValueError): continue
+            if [x for x in w if HARD.search(x)]: continue
+            if w: L['_warn'] = w
+            else: L.pop('_warn', None)
+            with flock:
+                d = load_json(fp(l), None) or {'meta': metaof(l), 'lessons': []}
+                d['meta'] = metaof(l); d['lessons'] = sorted([x for x in d['lessons'] if int(x['n']) != n] + [L], key=lambda x: int(x['n'])); save_json(fp(l), d)
+            with cnt: st['made'] += 1
+            ok += 1; log(out, lvl=lv, n=n, ok=True, warn=w, model=mdl, batch=len(g))
+        say('  ✓ ஒரே அழைப்பில் %d / %d பாடக்குறிப்புகள் (%s)  [இம்முறை %d]' % (ok, len(g), ', '.join('%s-%d' % x for x in g), st['made']))
+    def first_pass(ex):
+        need = [(l, holes(l)) for l in todo]; need = [(l, h) for l, h in need if h]
+        noplan, g, s0 = [], [], 0
+        for l, _h in need:
+            if load_json(op(l), None): continue
+            if g and (s0 + int(l['periods']) > 45 or len(g) >= 10): noplan.append(g); g, s0 = [], 0
+            g.append(l); s0 += int(l['periods'])
+        if g: noplan.append(g)
+        def run(fn, gs):
+            for f in [ex.submit(fn, g) for g in gs]:
+                try: f.result()
+                except QuotaDay: STOP.set(); raise
+                except Exception as e: print('   … கூட்டு அழைப்பு தவறியது (%s) – தனித்தனியாக' % str(e)[:120])
+        run(plan_group, noplan)
+        for t in sorted({int(l.get('term') or 1) for l, _h in need}):
+            run(lesson_group, groups_of([(l['lvl'], n) for l, h in need if int(l.get('term') or 1) == t and load_json(op(l), None) for n in h], max(1, a.per_call)))
+
     ai = None
     try:
         ai = Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm)
         print('Model:', ai.model, ('(அடுத்து: %s)' % ', '.join(ai.models[1:4])) if len(ai.models) > 1 else '', '· ஒரே நேரத்தில்', a.workers)
         with ThreadPoolExecutor(max_workers=max(1, a.workers)) as ex:
+            if not a.limit and len(byl) == len(todo):   # (a level number used twice in a scheme: the old way)
+                try: first_pass(ex)
+                except QuotaDay: st['stop'] = '\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை மீண்டும் ஓட்டுக (நிறுத்திய இடத்திலிருந்து தொடரும்).'
             futs = [ex.submit(level, l) for l in todo]
             for f in futs:
                 try: f.result()

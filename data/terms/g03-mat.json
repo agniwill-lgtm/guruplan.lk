@@ -1,0 +1,794 @@
+{
+ "meta": {
+  "scheme": "g03-mat",
+  "grade": "03",
+  "subject": "கணிதம்",
+  "made": "2026-12-28",
+  "model": "gemini-3.8-flash",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "இரண்டிரண்டாக எண்ணுதல்",
+    "Skip counting by twos"
+   ],
+   [
+    "ஐந்தைந்தாக எண்ணுதல்",
+    "Skip counting by fives"
+   ],
+   [
+    "பத்துப்பத்தாக எண்ணுதல்",
+    "Skip counting by tens"
+   ],
+   [
+    "முன்னோக்கி எண்ணுதல்",
+    "Forward counting"
+   ],
+   [
+    "பின்னோக்கி எண்ணுதல்",
+    "Backward counting"
+   ]
+  ],
+  "2.1": [
+   [
+    "இடப்பெறுமானம்",
+    "Place value"
+   ],
+   [
+    "முகப்பெறுமானம்",
+    "Face value"
+   ],
+   [
+    "பத்துக்கள்",
+    "Tens"
+   ],
+   [
+    "ஒன்றுகள்",
+    "Units / Ones"
+   ],
+   [
+    "எண்குறி",
+    "Numeral"
+   ],
+   [
+    "எண்பெயர்",
+    "Number name"
+   ]
+  ],
+  "3.1": [
+   [
+    "கூட்டல்",
+    "Addition"
+   ],
+   [
+    "கூட்டுத்தொகை",
+    "Sum / Total"
+   ],
+   [
+    "கொண்டுசெல்லலின்றி",
+    "Without carrying / Without regrouping"
+   ],
+   [
+    "ஈரிலக்க எண்",
+    "Two-digit number"
+   ],
+   [
+    "கூட்டுகை",
+    "Addend"
+   ]
+  ],
+  "4.1": [
+   [
+    "மீற்றர்",
+    "Metre"
+   ],
+   [
+    "நீளம்",
+    "Length"
+   ],
+   [
+    "நியம அலகு",
+    "Standard unit"
+   ],
+   [
+    "மீற்றர்கோல்",
+    "Metre rule"
+   ],
+   [
+    "அளவீடு",
+    "Measurement"
+   ]
+  ],
+  "5.1": [
+   [
+    "கழித்தல்",
+    "Subtraction"
+   ],
+   [
+    "வித்தியாசம்",
+    "Difference"
+   ],
+   [
+    "கழிபடுவெண்",
+    "Minuend"
+   ],
+   [
+    "கழிவெண்",
+    "Subtrahend"
+   ],
+   [
+    "கொண்டுசெல்லலின்றி",
+    "Without borrowing / Without regrouping"
+   ]
+  ],
+  "6.1": [
+   [
+    "கிழமையின் நாட்கள்",
+    "Days of the week"
+   ],
+   [
+    "மாதங்கள்",
+    "Months"
+   ],
+   [
+    "நாள்காட்டி",
+    "Calendar"
+   ],
+   [
+    "நேற்று",
+    "Yesterday"
+   ],
+   [
+    "நாளை",
+    "Tomorrow"
+   ],
+   [
+    "காலப் பகுதி",
+    "Duration / Time period"
+   ]
+  ],
+  "7.1": [
+   [
+    "பெருக்கல்",
+    "Multiplication"
+   ],
+   [
+    "மறைமுகக் கூட்டல்",
+    "Repeated addition"
+   ],
+   [
+    "பெருக்கல் வாய்ப்பாடு",
+    "Multiplication table"
+   ],
+   [
+    "பெருக்கத்தொகை",
+    "Product"
+   ],
+   [
+    "காரணி",
+    "Factor"
+   ]
+  ],
+  "8.1": [
+   [
+    "தளவடிவம்",
+    "Plane shape"
+   ],
+   [
+    "திண்மம்",
+    "Solid"
+   ],
+   [
+    "நான்முகி",
+    "Tetrahedron"
+   ],
+   [
+    "சதுரமுகி",
+    "Cube"
+   ],
+   [
+    "செவ்வகத்திண்மம்",
+    "Cuboid"
+   ],
+   [
+    "வட்டம்",
+    "Circle"
+   ]
+  ],
+  "9.1": [
+   [
+    "வகுத்தல்",
+    "Division"
+   ],
+   [
+    "சமமாகப் பங்கீடு செய்தல்",
+    "Equal sharing"
+   ],
+   [
+    "பகிர்ந்தளித்தல்",
+    "Partitioning"
+   ],
+   [
+    "தொடர் கழித்தல்",
+    "Repeated subtraction"
+   ],
+   [
+    "பங்கு",
+    "Share / Group"
+   ]
+  ],
+  "10.1": [
+   [
+    "பின்னம்",
+    "Fraction"
+   ],
+   [
+    "முழுமை",
+    "Whole"
+   ],
+   [
+    "அரைவாசி / பாதி",
+    "Half"
+   ],
+   [
+    "சமபாகம்",
+    "Equal part"
+   ],
+   [
+    "மடிப்பு",
+    "Fold"
+   ]
+  ],
+  "15.1": [
+   [
+    "வலது கைத் திசை",
+    "Right-hand direction"
+   ],
+   [
+    "இடது கைத் திசை",
+    "Left-hand direction"
+   ],
+   [
+    "முன்னோக்கி",
+    "Forwards"
+   ],
+   [
+    "பின்னோக்கி",
+    "Backwards"
+   ],
+   [
+    "திசை",
+    "Direction"
+   ]
+  ],
+  "1.1-15.1": [
+   [
+    "மீட்டல்",
+    "Revision"
+   ],
+   [
+    "மதிப்பீடு",
+    "Assessment"
+   ],
+   [
+    "தேர்ச்சி மட்டம்",
+    "Competency level"
+   ],
+   [
+    "பிரசினந் தீர்த்தல்",
+    "Problem solving"
+   ],
+   [
+    "சுயமதிப்பீடு",
+    "Self-assessment"
+   ]
+  ],
+  "2.2": [
+   [
+    "நூறுகள்",
+    "Hundreds"
+   ],
+   [
+    "இடப்பெறுமான அட்டவணை",
+    "Place value table"
+   ],
+   [
+    "விரித்தெழுதிய வடிவம்",
+    "Expanded form"
+   ],
+   [
+    "மூவிலக்க எண்",
+    "Three-digit number"
+   ],
+   [
+    "எண் சட்டம்",
+    "Abacus"
+   ]
+  ],
+  "13.1": [
+   [
+    "நாணயக் குற்றி",
+    "Coin"
+   ],
+   [
+    "காசுத்தாள்",
+    "Currency note"
+   ],
+   [
+    "பெறுமதி",
+    "Value"
+   ],
+   [
+    "ரூபாய்",
+    "Rupee"
+   ],
+   [
+    "சதம்",
+    "Cent"
+   ]
+  ],
+  "16.1": [
+   [
+    "எண் கோலம்",
+    "Number pattern"
+   ],
+   [
+    "வடிவக் கோலம்",
+    "Shape pattern"
+   ],
+   [
+    "தொடரி",
+    "Sequence"
+   ],
+   [
+    "ஒழுங்கு",
+    "Order / Regularity"
+   ],
+   [
+    "கோல விதி",
+    "Pattern rule"
+   ]
+  ],
+  "3.2": [
+   [
+    "கொண்டுசெல்லலுடன் கூட்டல்",
+    "Addition with carrying / regrouping"
+   ],
+   [
+    "பத்துக்களை மாற்றுதல்",
+    "Regrouping tens"
+   ],
+   [
+    "செங்குத்துக் கூட்டல்",
+    "Vertical addition"
+   ],
+   [
+    "நிரல் கூட்டல்",
+    "Column addition"
+   ],
+   [
+    "கூட்டுத்தொகை",
+    "Sum"
+   ]
+  ],
+  "11.1": [
+   [
+    "கொள்ளளவு",
+    "Capacity"
+   ],
+   [
+    "கனவளவு",
+    "Volume"
+   ],
+   [
+    "எதேச்சையான அலகு",
+    "Arbitrary unit / Non-standard unit"
+   ],
+   [
+    "திரவம்",
+    "Liquid"
+   ],
+   [
+    "பாத்திரம்",
+    "Vessel / Container"
+   ]
+  ],
+  "5.2": [
+   [
+    "கடன் எடுத்தல் / மாற்றீடு",
+    "Borrowing / Regrouping / Decomposition"
+   ],
+   [
+    "பத்தை மாற்றுதல்",
+    "Exchanging a ten"
+   ],
+   [
+    "செங்குத்துக் கழித்தல்",
+    "Vertical subtraction"
+   ],
+   [
+    "வித்தியாசம்",
+    "Difference"
+   ],
+   [
+    "சரிபார்த்தல்",
+    "Verification"
+   ]
+  ],
+  "12.1": [
+   [
+    "மணித்தியாலம்",
+    "Hour"
+   ],
+   [
+    "கடிகார முகம்",
+    "Clock face"
+   ],
+   [
+    "மணி முள்",
+    "Hour hand"
+   ],
+   [
+    "நிமிட முள்",
+    "Minute hand"
+   ],
+   [
+    "நேரம்",
+    "Time"
+   ]
+  ],
+  "7.2": [
+   [
+    "அணி ஒழுங்கு",
+    "Array"
+   ],
+   [
+    "நிரை",
+    "Row"
+   ],
+   [
+    "நிரல்",
+    "Column"
+   ],
+   [
+    "பெருக்கற் செய்கை",
+    "Multiplication operation"
+   ],
+   [
+    "பெருக்கத்தொகை",
+    "Product"
+   ]
+  ],
+  "16.2": [
+   [
+    "சமச்சீர்",
+    "Symmetry"
+   ],
+   [
+    "சமச்சீரச்சு",
+    "Axis of symmetry / Line of symmetry"
+   ],
+   [
+    "மடிப்புக்கோடு",
+    "Fold line"
+   ],
+   [
+    "சமச்சீரான உருவம்",
+    "Symmetrical figure"
+   ],
+   [
+    "இருபக்கச் சமச்சீர்",
+    "Bilateral symmetry"
+   ]
+  ],
+  "9.2": [
+   [
+    "ஈவு",
+    "Quotient"
+   ],
+   [
+    "வகுபடுவெண்",
+    "Dividend"
+   ],
+   [
+    "வகுவெண்",
+    "Divisor"
+   ],
+   [
+    "மீதி",
+    "Remainder"
+   ],
+   [
+    "மீதியின்றி வகுத்தல்",
+    "Exact division / Division without remainder"
+   ]
+  ],
+  "17.1": [
+   [
+    "தரவு",
+    "Data"
+   ],
+   [
+    "தகவல்",
+    "Information"
+   ],
+   [
+    "தரவு சேகரித்தல்",
+    "Data collection"
+   ],
+   [
+    "அட்டவணைப்படுத்தல்",
+    "Tabulation"
+   ],
+   [
+    "குறியீடு",
+    "Symbol / Mark"
+   ]
+  ],
+  "2.2-17.1": [
+   [
+    "மீளாய்வு",
+    "Review"
+   ],
+   [
+    "அடைவு மட்டம்",
+    "Achievement level"
+   ],
+   [
+    "செயற்பாட்டுத்தாள்",
+    "Activity sheet"
+   ],
+   [
+    "பின்னூட்டல்",
+    "Feedback"
+   ],
+   [
+    "கற்றல் இடர்பாடு",
+    "Learning difficulty"
+   ]
+  ],
+  "13.2": [
+   [
+    "கொடுக்கல் வாங்கல்",
+    "Transaction"
+   ],
+   [
+    "மீதிப் பணம்",
+    "Balance / Change"
+   ],
+   [
+    "விலைப்பட்டியல்",
+    "Price list / Bill"
+   ],
+   [
+    "செலவு",
+    "Expense"
+   ],
+   [
+    "மொத்தப் பெறுமதி",
+    "Total value"
+   ]
+  ],
+  "2.3": [
+   [
+    "ஆயிரங்கள்",
+    "Thousands"
+   ],
+   [
+    "எண் கோடு",
+    "Number line"
+   ],
+   [
+    "ஏறுவரிசை",
+    "Ascending order"
+   ],
+   [
+    "இறங்குவரிசை",
+    "Descending order"
+   ],
+   [
+    "எண்களை ஒப்பிடுதல்",
+    "Comparing numbers"
+   ]
+  ],
+  "4.2": [
+   [
+    "சென்டீமீற்றர்",
+    "Centimetre"
+   ],
+   [
+    "அடிக்கோல்",
+    "Ruler"
+   ],
+   [
+    "குறியீடு (cm)",
+    "Symbol (cm)"
+   ],
+   [
+    "நீள வித்தியாசம்",
+    "Difference in length"
+   ],
+   [
+    "துல்லிய அளவீடு",
+    "Accurate measurement"
+   ]
+  ],
+  "3.3": [
+   [
+    "மூவிலக்க எண்களின் கூட்டல்",
+    "Addition of three-digit numbers"
+   ],
+   [
+    "நூறுகளை மாற்றுதல்",
+    "Regrouping hundreds"
+   ],
+   [
+    "மதிப்பிடல் / உத்தேசமதிப்பு",
+    "Estimation / Approximation"
+   ],
+   [
+    "இடப்பெறுமான ஒழுங்கமைப்பு",
+    "Place value alignment"
+   ],
+   [
+    "கூட்டுத்தொகை",
+    "Total / Sum"
+   ]
+  ],
+  "5.3": [
+   [
+    "மூவிலக்க எண்களின் கழித்தல்",
+    "Subtraction of three-digit numbers"
+   ],
+   [
+    "நூறுகளிலிருந்து மாற்றீடு",
+    "Regrouping from hundreds"
+   ],
+   [
+    "வித்தியாசம்",
+    "Difference"
+   ],
+   [
+    "சரிபார்த்தல்",
+    "Checking / Verification"
+   ],
+   [
+    "மனக்கணக்கு",
+    "Mental arithmetic"
+   ]
+  ],
+  "14.1": [
+   [
+    "நிறை",
+    "Mass / Weight"
+   ],
+   [
+    "கிலோகிராம்",
+    "Kilogram"
+   ],
+   [
+    "தராசு",
+    "Balance / Scale"
+   ],
+   [
+    "நிறை கூடியது",
+    "Heavier"
+   ],
+   [
+    "நிறை குறைந்தது",
+    "Lighter"
+   ]
+  ],
+  "17.2": [
+   [
+    "பட வரைபு",
+    "Pictograph / Picture graph"
+   ],
+   [
+    "சாவி / அளவுகோல்",
+    "Key / Scale"
+   ],
+   [
+    "உருவக் குறி",
+    "Pictorial symbol"
+   ],
+   [
+    "தரவு விளக்கம்",
+    "Data interpretation"
+   ],
+   [
+    "செங்குத்து அச்சு",
+    "Vertical axis"
+   ]
+  ],
+  "7.3": [
+   [
+    "ஈரிலக்க எண்ணைப் பெருக்குதல்",
+    "Multiplication of a two-digit number"
+   ],
+   [
+    "பெருக்கற்பேறு",
+    "Product"
+   ],
+   [
+    "முறைவழிப் பெருக்கல்",
+    "Algorithm of multiplication"
+   ],
+   [
+    "குறுக்குப் பெருக்கல்",
+    "Short multiplication"
+   ],
+   [
+    "காரணி",
+    "Factor"
+   ]
+  ],
+  "9.3": [
+   [
+    "ஈரிலக்க எண்ணை வகுத்தல்",
+    "Division of a two-digit number"
+   ],
+   [
+    "வகுத்தல் குறி (÷)",
+    "Division symbol (÷)"
+   ],
+   [
+    "ஈவு",
+    "Quotient"
+   ],
+   [
+    "சரிபார்த்தல் முறைமை",
+    "Verification method"
+   ],
+   [
+    "பகிர்ந்தளித்தல்",
+    "Distribution"
+   ]
+  ],
+  "11.2": [
+   [
+    "லீற்றர்",
+    "Litre"
+   ],
+   [
+    "நியமக் கொள்ளளவு",
+    "Standard capacity"
+   ],
+   [
+    "அளக்கும் பாத்திரம்",
+    "Measuring vessel"
+   ],
+   [
+    "குறியீடு (l / L)",
+    "Symbol (l / L)"
+   ],
+   [
+    "கொள்ளளவை ஒப்பிடுதல்",
+    "Comparison of capacities"
+   ]
+  ],
+  "1.1-17.2": [
+   [
+    "ஆண்டிறுதி மதிப்பீடு",
+    "Year-end assessment"
+   ],
+   [
+    "தேர்ச்சி அடைவு",
+    "Competency achievement"
+   ],
+   [
+    "பாடப்பரப்பு",
+    "Subject content / Syllabus area"
+   ],
+   [
+    "பயிற்சி வினாத்தாள்",
+    "Practice paper / Test paper"
+   ],
+   [
+    "கற்றல் அடைவு",
+    "Learning outcome / achievement"
+   ]
+  ]
+ }
+}

@@ -1654,5 +1654,25 @@
  "hea-health-care": {
   "src": "data/images/hea-health-care.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "acc-bank": {
+  "src": "data/images/acc-bank.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "acc-budget": {
+  "src": "data/images/acc-budget.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "acc-report": {
+  "src": "data/images/acc-report.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "acc-reports": {
+  "src": "data/images/acc-reports.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "acc-shop": {
+  "src": "data/images/acc-shop.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }

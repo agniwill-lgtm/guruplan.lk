@@ -124,6 +124,9 @@ var GPTT = (function () {
         }
         if (de.off) h += '<div class="card off"><b>🌴 ' + esc(de.off) + '</b><small>இன்று பாடவேளைகள் இல்லை</small></div>';
         else if (!de.list.length) h += '<div class="card off"><b>இந்த நாளில் உங்களுக்குப் பாடவேளைகள் இல்லை</b><small><a href="#/tt">நேரசூசியை மாற்ற →</a></small></div>';
+        if (de.off || !de.list.length) {   // nothing on this day: one tap to the next day that has lessons
+          for (var kk = 1; kk < 60; kk++) { var nx = addDays(d, kk), nen = dayEntries(st, schemes, nx, cache); if (!nen.off && nen.list.length) { h += '<a class="nextday" href="#/day/' + TM.iso(nx) + '"><small>அடுத்த பாடசாலை நாள்</small><b>' + dayLabel(nx) + ' →</b></a>'; break; } }
+        }
         de.list.forEach(function (e, i) {
           var c = e.c, cc = col(st, c), btns = '', open = '';
           if (e.mark === 's') {
@@ -210,7 +213,7 @@ var GPTT = (function () {
     if (!(st.classes || []).length) return noClasses(env, '📦 ஒரே PDF');
     if (mode === 'term') {
       ci = +a || 0; ti = +b || 0;
-      if (!st.classes[ci]) { location.hash = '#/term'; return; }
+      if (!st.classes[ci]) { GPNav.swap('#/term'); return; }
       title = TM.className(st.classes[ci]) + ' · ' + TM.TERM_NAMES[ti];
     } else {
       var m0 = addDays(monday(today()), (+a || 0) * 7);
@@ -218,7 +221,7 @@ var GPTT = (function () {
       title = 'வாரம் ' + TM.lk(days[0]).slice(0, 5) + ' – ' + TM.lk(days[4]);
     }
     var opts = '<select class="ib" id="bxWhat"><option value="lp">📘 பாடக்குறிப்புகள்</option><option value="ws">📝 பயிற்சித் தாள்கள்</option><option value="both">📘 + 📝 இரண்டும்</option></select>' +
-      '<button class="ib tg" id="bxKey" style="display:none">🔑 விடை: இல்லை</button><button class="ib pr" id="prBtn">🖨 அச்சிடு</button><button class="ib pr" id="pdfBtn">📄 PDF</button>';
+      '<button class="ib tg" id="bxKey" style="display:none">🔑 விடை: இல்லை</button><button class="ib pr" id="prBtn">🖨 அச்சிடு / PDF</button>';
     env.app.innerHTML = env.bar('📦 ' + esc(title), opts) + '<main id="doc" class="doc"><p class="muted pad">ஏற்றுகிறது…</p></main>';
     env.pageSize('A4');
     Promise.all([loadSchemes(env), env.allLessons().catch(function () { return []; })]).then(function (r) {
