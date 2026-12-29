@@ -196,5 +196,5 @@ var GPRender = (function () {
     return out;
   }
 
-  return { lesson: lesson, worksheets: worksheetsOnly, timing: timing, esc: esc, rich: rich, pad: pad, subjCode: subjCode, baseUrl: baseUrl };
+  return { question: question, sheet: sheet, lesson: lesson, worksheets: worksheetsOnly, timing: timing, esc: esc, rich: rich, pad: pad, subjCode: subjCode, baseUrl: baseUrl };
 })();

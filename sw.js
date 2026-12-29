@@ -1,6 +1,6 @@
 /* GuruPlan service worker – app shell cache-first, data network-first, fonts / MathJax cached when first used. */
-var V = 'gp-v96';
-var SHELL = ['./', 'index.html', 'css/app.css', 'js/nav.js', 'js/qr.js', 'js/figs.js', 'js/render.js', 'js/term.js', 'js/check.js', 'js/subjects.js', 'js/ai.js', 'js/plan.js', 'js/start.js', 'js/tt.js', 'js/primary.js', 'js/i18n.js', 'js/store.js', 'js/help.js', 'js/config.js', 'js/drive.js', 'js/onedrive.js', 'js/install.js', 'js/tour.js', 'js/news.js', 'js/feedback.js', 'js/slides.js', 'js/papers.js', 'js/viz.js', 'js/games.js', 'data/prompt/rules-full.txt', 'js/app.js', 'js/splash.js',
+var V = 'gp-v97';
+var SHELL = ['./', 'index.html', 'css/app.css', 'js/nav.js', 'js/qr.js', 'js/figs.js', 'js/render.js', 'js/term.js', 'js/check.js', 'js/subjects.js', 'js/ai.js', 'js/plan.js', 'js/start.js', 'js/tt.js', 'js/primary.js', 'js/i18n.js', 'js/store.js', 'js/help.js', 'js/config.js', 'js/drive.js', 'js/onedrive.js', 'js/install.js', 'js/tour.js', 'js/news.js', 'js/feedback.js', 'js/slides.js', 'js/papers.js', 'js/viz.js', 'js/games.js', 'js/ui.js', 'js/kuru.js', 'js/contest.js', 'js/maker.js', 'data/prompt/rules-full.txt', 'js/app.js', 'js/splash.js',
   'fonts/NotoSansTamil-VF.ttf', 'img/logo.svg', 'img/icon-192.png', 'img/icon-512.png', 'manifest.webmanifest', 'data/library.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {

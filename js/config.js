@@ -12,5 +12,6 @@ var GPConfig = {
   msClientId: '',
   shareUrl: 'https://script.google.com/macros/s/AKfycbylKwU9Y3-0LfcpTYicKfCmluJE3lHUa5VEfvI9-G2ii6mEJqgz-SORtrUbKNVYrLAk/exec',
   adminUrl: 'https://script.google.com/macros/s/AKfycbxKPslhT5lXqQzilqHzMOpTm30EpWWRXcQwJS2uXoQrES6utQzKNcqjEEtO_UAaEg4d/exec',     // tools/admin Apps Script /exec link (Google login; only emails the review Sheet is shared with)
+  contestUrl: '',   // tools/potti_endpoint.gs /exec – 🏆 competitions; empty = the daily challenge works on each phone alone, no leaderboard
   contact: '075 064 7358'
 };

@@ -158,14 +158,14 @@
     pageSize('A4');
     var has = st.classes && st.classes.length;
     // one screen, no scrolling on a phone: brand bar · today card · 6 tiles (2 × 3) · small links
-    app.innerHTML = '<div class="home"><div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
+    app.innerHTML = '<div class="home th">' + GPUI.toggle() + '<div class="brandbar"><img src="img/logo.svg" alt="GuruPlan"><div><h1 class="wm">Guru<span>Plan</span></h1><p>ஆசிரியரின் திட்டத் துணை</p></div>' +
       '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
       '<div class="cnchips">' + (GPAI.hasKey() ? '<a href="#/connect" class="ok">✨ AI ✓</a>' : '') +
       '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
       '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
       (GPP.isOn(st) ? (function () {   // Grade 1–2 class teacher (reform): their own tiles
         var t1 = GPTerm.iso(new Date()), tn = (function () { for (var k = 0; k < 3; k++) if (GPTerm.ranges(st.terms[k]).some(function (r) { return t1 <= GPTerm.iso(r[1]); })) return k + 1; return 1; })();
-        return '<p class="tgh">🧒 வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
+        return '<p class="tgh">வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
           '<a class="tile t1 p1main" href="#/p1/lps"><span class="ti">📘</span><b>பாடக்குறிப்புகள்</b><small>ஒவ்வொரு பாடவேளைக்கும் · அச்சு / PDF</small></a>' +
           '<a class="tile t5" href="#/p1/tt"><span class="ti">🗓</span><b>நேரசூசி</b><small>அமைச்சின் மாதிரி · அச்சு</small></a>' +
           '<a class="tile t3" href="#/p1/term"><span class="ti">📅</span><b>தவணைக் குறிப்பு (Scheme)</b><small>ஒவ்வொரு பாடத்துக்கும் · A3 · PDF</small></a>' +
@@ -174,21 +174,22 @@
           '<a class="tile t2" href="#/p1/chk"><span class="ti">☑</span><b>செக்லிஸ்ட்</b><small>நாள் · ஆண்டு</small></a>' +
           '<a class="tile t4" href="#/p1/setup"><span class="ti">⚙</span><b>வகுப்பு அமைப்பு</b><small>மாணவர் · சமயம்</small></a></div>';
       })() : '') +
-      (GPP.isOn(st) && !has ? '' : '<p class="tgh">📚 பாடக்குறிப்புகள்</p><div class="tiles">' +
+      (GPP.isOn(st) && !has ? '' : '<p class="tgh">பாடக்குறிப்பும் தாள்களும்</p><div class="tiles">' +
       '<a class="tile t1" href="#/list/lp"><span class="ti">📘</span><b>பாடக்குறிப்பு</b><small>நூலகம் · அச்சு / PDF</small></a>' +
       '<a class="tile t2" href="#/list/ws"><span class="ti">📝</span><b>பயிற்சித் தாள்</b><small>மாணவருக்கு · விடையுடன்</small></a>' +
-      '<a class="tile t4 wide" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>வகுப்பு + திகதி → ஒரு தொடுகை · AI</small></a>' +
-      '</div><p class="tgh">🗓 திட்டமிடல்</p><div class="tiles t3col">' +
+      '<a class="tile t4" href="#/plan"><span class="ti">✨</span><b>புதிய பாடக்குறிப்பு</b><small>வகுப்பு + திகதி · AI</small></a><a class="tile t3" href="#/maker"><span class="ti">🧾</span><b>வினாத்தாள் தயாரி</b><small>தேர்வு, பரீட்சை · விடையுடன்</small></a>' +
+      '</div><p class="tgh">திட்டமிடல்</p><div class="tiles t3col">' +
       '<a class="tile t5" href="#/today"><span class="ti">📆</span><b>இன்று</b><small>✓ / ⏭</small></a>' +
       '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · தானாக</small></a>' +
       '<a class="tile t4 wide" href="#/bulk"><span class="ti">📦</span><b>தவணைப் பாடக்குறிப்புகள் – மொத்தமாக</b><small>ஒரு வகுப்பு · ஒரு தவணை · ஒரே PDF / Word</small></a>' +
-      '</div>') + '<p class="tgh">📄 வளங்கள்</p><div class="tiles"><a class="tile t2" href="#/papers"><span class="ti">📄</span><b>வினாத்தாள் & வளங்கள்</b><small>தாள் · விடை · குறிப்பு · நூல்</small></a><a class="tile t5" href="#/game"><span class="ti">🎮</span><b>விளையாட்டு & காட்சிகள்</b><small>வினாவிடை · நகர்த்திக் கற்க</small></a></div>' +
+      '</div>') + '<p class="tgh">வளங்களும் மாணவரும்</p><div class="tiles"><a class="tile t2" href="#/papers"><span class="ti">📄</span><b>வினாத்தாள் & வளங்கள்</b><small>தாள் · விடை · குறிப்பு · நூல்</small></a><a class="tile t5" href="#/game"><span class="ti">🎮</span><b>விளையாட்டு & காட்சிகள்</b><small>வினாவிடை · 3D · நகர்த்திக் கற்க</small></a><a class="tile t1" href="#/assign"><span class="ti">📤</span><b>மாணவருக்குப் பணி</b><small>WhatsApp / QR மூலம்</small></a><a class="tile t4" href="#/potti"><span class="ti">🏆</span><b>வகுப்புப் போட்டி</b><small>குறியீடு · தானாகப் புள்ளி</small></a></div>' +
       '<details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பைத் திற</label>' +
       '<a href="#/backup">💾 Backup / மீள ஏற்று</a><a href="#/tt">🗓 நேரசூசி</a><a href="#/tools">🧰 என் கருவிகள்</a><a href="#/news">🔔 புதியவை</a><a href="#/feedback">💬 கருத்து / யோசனை</a></div></details><a class="invline" href="#/invite">🎁 சக ஆசிரியருக்குக் கொடு <small>QR · WhatsApp</small></a>' +
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
+    GPUI.wireToggle({ app: app, route: route }); GPUI.icons(app);
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
     autoLine(GPTT.prefillState());
     GPNews.card({ st: st, getJSON: getJSON, toast: toast });
@@ -253,7 +254,7 @@
       var sel = cls.length > 1 ? '<select class="ib" id="clsSel">' + cls.map(function (c, i) { return '<option value="' + i + '">' + esc(TM.className(c)) + '</option>'; }).join('') + '</select>' : '';
       var keyBtn = kind === 'ws' ? '<button class="ib tg" id="keyBtn">🔑 விடை: இல்லை</button>' : '';
       var vz = GPViz.match(meta.subject, +meta.grade, [L.topic, L.topic_short].join(' '));   // what belongs to this lesson: visuals + papers, notes, guides
-      var relBtn = vz.slice(0, 2).map(function (v) { return '<a class="ib" href="#/viz/' + v.id + '" title="' + esc(v.t) + '">🎮 ' + v.i + ' காட்சி</a>'; }).join('') + '<a class="ib" href="#/papers/' + (+meta.grade || 0) + '/' + encodeURIComponent(meta.subject || '') + '" title="இப் பாடத்துக்கான வினாத்தாள், குறிப்பு, வழிகாட்டி">📚 வளங்கள்</a><a class="ib" href="#/game/quiz/' + (+meta.grade || 0) + '/' + encodeURIComponent(meta.subject || '') + '" title="இந்தப் பாடத்திலிருந்து 10 வினாக்கள்">🎮 வினாவிடை</a>';
+      var relBtn = vz.slice(0, 2).map(function (v) { return '<a class="ib" href="#/viz/' + v.id + '" title="' + esc(v.t) + '">🎮 ' + v.i + ' காட்சி</a>'; }).join('') + '<a class="ib" href="#/papers/' + (+meta.grade || 0) + '/' + encodeURIComponent(meta.subject || '') + '" title="இப் பாடத்துக்கான வினாத்தாள், குறிப்பு, வழிகாட்டி">📚 வளங்கள்</a><a class="ib" href="#/game/quiz/' + (+meta.grade || 0) + '/' + encodeURIComponent(meta.subject || '') + '" title="இந்தப் பாடத்திலிருந்து 10 வினாக்கள்">🎮 வினாவிடை</a><a class="ib" href="#/assign/' + (+meta.grade || 0) + '/' + encodeURIComponent(meta.subject || '') + '">📤 மாணவருக்குப் பணி</a>';
       var altBtn = kind === 'lp' ? '<button class="ib" id="altBtn" title="இதே பாடப்பரப்பை வேறு கற்பித்தல் முறையில் உருவாக்க">🔄 முறையை மாற்று</button>' : '';
       var slBtn = kind === 'lp' && GPNews.on(st, 'slides') ? '<button class="ib" id="slBtn" title="வகுப்பில் காட்ட / PowerPoint">📽 ஸ்லைடு</button>' : '';
       app.innerHTML = bar(esc(L.topic_short || L.topic), sel + relBtn + slBtn + altBtn + keyBtn + printBtns() + '<button class="ib pr" id="docBtn" title="Word கோப்பாகப் பதிவிறக்கு – திருத்தக்கூடியது">📝 Word</button>' +
@@ -607,7 +608,16 @@
     lib.schemes = builtin.concat(GPAI.schemeEntries());
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
-    GPNav.tabs(st, !REVIEW && ((st.classes || []).length || GPP.isOn(st)) && p[0] !== 'start' && p[0] !== 'ct' && !(p[0] === 'p1' && p[1] === 'setup'));
+    if (!p[0]) try { sessionStorage.removeItem('gp.task'); } catch (e) { }   // home: the task is behind us
+    var UE = { app: app, st: st, lib: lib, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast, typeset: typeset, route: route }, stu = !REVIEW && GPUI.isStudent(), OPEN = { viz: 1, game: 1, papers: 1, task: 1, potti: 1, help: 1, feedback: 1 };
+    document.body.classList.toggle('stu', stu);
+    if (!REVIEW) { GPKuru.mount(function () { UE.st = TM.load(); UE.lib = lib; return UE; }); GPKuru.show(!(p[0] === 'start' || p[0] === 'ct' || !stu && !p[0] && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st))); }
+    GPNav.tabs(st, stu || !REVIEW && ((st.classes || []).length || GPP.isOn(st)) && p[0] !== 'start' && p[0] !== 'ct' && !(p[0] === 'p1' && p[1] === 'setup'));
+    if (p[0] === 'potti' && !GPUI.side() && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st)) { try { localStorage.setItem('gp.side', 's'); } catch (e) { } return route(); }   // a class link opened by a new pupil
+    if (p[0] === 'potti') { pageSize('A4'); return GPContest.view(UE, p[1], p[2], p[3]); }
+    if (p[0] === 'task') { pageSize('A4'); return GPUI.task(UE, p[1]); }
+    if (!REVIEW && !p[0] && !GPUI.side() && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st)) { pageSize('A4'); return GPUI.gate(UE); }
+    if (stu && !OPEN[p[0]] && !((p[0] === 'lp' || p[0] === 'ws') && /^lib(:|%3A)/i.test(p[1] || ''))) { pageSize('A4'); return GPUI.student(UE); }
     if (p[0] === 'res') return resources(p[1], p[2], p.slice(3).join('/'));
     if (!REVIEW && window.GPStore && !GPStore.ok && !window.__gpNsSeen && p[0] !== 'help') {   // saving blocked: say so once, before the questions
       window.__gpNsSeen = true; pageSize('A4');
@@ -619,9 +629,11 @@
       if (P1) { GPNav.swap(P1); return; }
     }
     if (p[0] === 'p1') return GPP.view({ app: app, st: st, getJSON: getJSON, bar: bar, wireBar: wireBar, printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize, toast: toast }, p);
-    if (!REVIEW && (p[0] === 'start' || p[0] === 'ct') || !REVIEW && (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup' && p[0] !== 'invite' && p[0] !== 'viz' && p[0] !== 'game' && !((p[0] === 'lp' || p[0] === 'ws') && /^lib(:|%3A)/i.test(p[1] || '')))) {
+    if (!REVIEW && (p[0] === 'start' || p[0] === 'ct') || !REVIEW && (!st.onboarded && !(st.classes && st.classes.length) && !GPP.isOn(st) && p[0] !== 'paste' && p[0] !== 'help' && p[0] !== 'backup' && p[0] !== 'invite' && p[0] !== 'viz' && p[0] !== 'game' && !(stu && OPEN[p[0]]) && !((p[0] === 'lp' || p[0] === 'ws') && /^lib(:|%3A)/i.test(p[1] || '')))) {
       pageSize('A4');
-      return GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } }, p[0] === 'ct' ? { from: 'grade' } : null);
+      GPStart.run({ app: app, st: st, SUBJECTS: SUBJECTS, toast: toast, getJSON: getJSON, done: function () { if (location.hash === '#/') route(); else location.hash = '#/'; } }, p[0] === 'ct' ? { from: 'grade' } : null);
+      if (!st.onboarded && !p[0]) { app.insertAdjacentHTML('afterbegin', '<div style="text-align:center;padding-top:.6rem">' + GPUI.toggle() + '</div>'); GPUI.wireToggle(UE); }
+      return;
     }
     switch (p[0]) {
       case 'list': return list(p[1] === 'ws' ? 'ws' : 'lp');
@@ -645,6 +657,8 @@
       case 'news': pageSize('A4'); return GPNews.view({ app: app, st: st, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast });
       case 'viz': pageSize('A4'); return GPViz.view({ app: app, bar: bar, wireBar: wireBar, toast: toast }, p[1]);
       case 'game': pageSize('A4'); return GPGames.view({ app: app, st: st, lib: lib, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast, typeset: typeset }, p[1], p[2], p[3]);
+      case 'maker': pageSize('A4'); return GPMaker.view(Object.assign(UE, { printBtns: printBtns, wirePrint: wirePrint, toWord: toWord }), p[1]);
+      case 'assign': pageSize('A4'); return GPUI.assign(UE, p[1], p[2]);
       case 'papers': pageSize('A4'); return GPPapers.view({ app: app, st: st, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast }, p[1], p[2]);
       case 'tools': pageSize('A4'); return GPNews.tools(Object.assign(ttEnv(), { getJSON: getJSON }));
       case 'plan': pageSize('A4'); return GPPlan.view({ app: app, st: st, lib: lib, getJSON: getJSON, SUBJECTS: SUBJECTS, bar: bar, wireBar: wireBar, toast: toast, addData: addData });
