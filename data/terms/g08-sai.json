@@ -3,9 +3,362 @@
   "scheme": "g08-sai",
   "grade": "08",
   "subject": "சைவநெறி",
-  "made": "2026-12-27",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "சர்வ வியாபகம்",
+    "Omnipresence"
+   ],
+   [
+    "பரத்துவம்",
+    "Supremacy"
+   ],
+   [
+    "உப்பிலா நீர்",
+    "Saline-less water / Dissolved salt metaphor"
+   ],
+   [
+    "ஆலம் வித்து",
+    "Banyan seed"
+   ],
+   [
+    "உபநிடதத் தத்துவம்",
+    "Upanishadic philosophy"
+   ]
+  ],
+  "1.2": [
+   [
+    "நித்திய கிரியை",
+    "Nithya Kiriya / Daily rituals"
+   ],
+   [
+    "நைமித்திய கிரியை",
+    "Naimithiya Kiriya / Occasional rituals"
+   ],
+   [
+    "காமிக கிரியை",
+    "Kamika Kiriya / Voluntary rituals"
+   ],
+   [
+    "ஆலய வழிபாடு",
+    "Temple worship"
+   ],
+   [
+    "கிரியைகள்",
+    "Rituals"
+   ]
+  ],
+  "1.3": [
+   [
+    "இயமம்",
+    "Yama / Restraints"
+   ],
+   [
+    "நியமம்",
+    "Niyama / Observances"
+   ],
+   [
+    "கோபுர தரிசனம்",
+    "Gopura Darshana"
+   ],
+   [
+    "விழுமியங்கள்",
+    "Values"
+   ],
+   [
+    "ஒழுகலாறுகள்",
+    "Codes of conduct"
+   ]
+  ],
+  "3.1": [
+   [
+    "பஞ்சபுராணம்",
+    "Pancha Purana"
+   ],
+   [
+    "தேவாரம்",
+    "Thevaram"
+   ],
+   [
+    "பண்",
+    "Pann / Musical mode"
+   ],
+   [
+    "தோத்திரப் பாடல்கள்",
+    "Hymns / Stotras"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ]
+  ],
+  "1.4": [
+   [
+    "பிறந்தநாள் சடங்கு",
+    "Birthday ritual"
+   ],
+   [
+    "வாழ்வியல் மேம்பாடு",
+    "Life advancement"
+   ],
+   [
+    "சைவ முறைகள்",
+    "Saiva traditions"
+   ],
+   [
+    "சடங்குகள்",
+    "Rituals"
+   ],
+   [
+    "கடைப்பிடித்தல்",
+    "Observing / Practicing"
+   ]
+  ],
+  "1.5": [
+   [
+    "விரதம்",
+    "Virtham / Fasting vow"
+   ],
+   [
+    "பண்டிகை",
+    "Festival"
+   ],
+   [
+    "மகா சிவராத்திரி",
+    "Maha Shivarathri"
+   ],
+   [
+    "சித்திரை வருடப்பிறப்பு",
+    "Chithirai New Year"
+   ],
+   [
+    "முக்கியத்துவம்",
+    "Significance"
+   ]
+  ],
+  "2.1": [
+   [
+    "திருமுறை",
+    "Thirumurai"
+   ],
+   [
+    "புராணம்",
+    "Purana"
+   ],
+   [
+    "இதிகாசம்",
+    "Itihasa"
+   ],
+   [
+    "பக்தி வெளிப்பாடு",
+    "Devotional expression"
+   ],
+   [
+    "சமய நூல்",
+    "Religious text"
+   ]
+  ],
+  "2.2": [
+   [
+    "கண்ணப்ப நாயனார்",
+    "Kannappa Nayanar"
+   ],
+   [
+    "நாயன்மார்",
+    "Nayanmar"
+   ],
+   [
+    "ஒப்பற்ற பக்தி",
+    "Matchless devotion"
+   ],
+   [
+    "இறை நம்பிக்கை",
+    "Faith in God"
+   ],
+   [
+    "வரலாறு",
+    "History / Chronicle"
+   ]
+  ],
+  "4.1": [
+   [
+    "கட்டிடக் கலை",
+    "Architecture"
+   ],
+   [
+    "ஆலய அறிவியல்",
+    "Temple science"
+   ],
+   [
+    "சடங்கு முறைகள்",
+    "Ritualistic methods"
+   ],
+   [
+    "ஆற்றல் மையம்",
+    "Energy center"
+   ],
+   [
+    "விஞ்ஞான அடிப்படை",
+    "Scientific basis"
+   ]
+  ],
+  "5.1": [
+   [
+    "சமய குரவர்",
+    "Samaya Kuravar / Religious preceptors"
+   ],
+   [
+    "அற்புதங்கள்",
+    "Miracles"
+   ],
+   [
+    "முன்மாதிரி",
+    "Role model"
+   ],
+   [
+    "நால்வர்",
+    "The Four"
+   ],
+   [
+    "வரலாறு",
+    "Biography"
+   ]
+  ],
+  "5.2": [
+   [
+    "ஈழத்துச் சைவப் பெரியார்",
+    "Saiva scholar of Eelam"
+   ],
+   [
+    "அ. சிவபாதசுந்தரனார்",
+    "A. Sivapathasundaranar"
+   ],
+   [
+    "சமய பணி",
+    "Religious service"
+   ],
+   [
+    "மதிப்பளித்தல்",
+    "Paying tribute"
+   ],
+   [
+    "ஈழம்",
+    "Eelam / Sri Lanka"
+   ]
+  ],
+  "6.1": [
+   [
+    "சைவ சித்தாந்தம்",
+    "Saiva Siddhanta"
+   ],
+   [
+    "முப்பொருள்கள்",
+    "Three Realities (Pati, Pasa, Pasu)"
+   ],
+   [
+    "பசு",
+    "Pasu / Soul / Atma"
+   ],
+   [
+    "பதி",
+    "Pati / God"
+   ],
+   [
+    "பாசம்",
+    "Pasa / Bondage"
+   ]
+  ],
+  "7.1": [
+   [
+    "நாட்டார் வழிபாடு",
+    "Folk worship"
+   ],
+   [
+    "ஆகமம் சாரா வழிபாடு",
+    "Non-Agamic worship"
+   ],
+   [
+    "குமாரத்தன்",
+    "Kumarathan"
+   ],
+   [
+    "மதுரை வீரன்",
+    "Madurai Veeran"
+   ],
+   [
+    "நாட்டார் வழக்காறு",
+    "Folk tradition"
+   ]
+  ],
+  "8.1": [
+   [
+    "சைவ சமய வளர்ச்சி",
+    "Growth of Saivism"
+   ],
+   [
+    "தொன்மை",
+    "Antiquity"
+   ],
+   [
+    "உபநிடத சிந்தனைகள்",
+    "Upanishadic thoughts"
+   ],
+   [
+    "ஆதாரம்",
+    "Evidence"
+   ],
+   [
+    "வரலாற்றுப் பின்புலம்",
+    "Historical background"
+   ]
+  ],
+  "9.1": [
+   [
+    "வரலாற்றுச் சிறப்புமிக்க ஆலயம்",
+    "Historically significant temple"
+   ],
+   [
+    "சிறப்பம்சங்கள்",
+    "Salient features"
+   ],
+   [
+    "ஈழத்து ஆலயம்",
+    "Temple in Eelam"
+   ],
+   [
+    "ஸ்தலபுராணம்",
+    "Sthala Purana / Temple legend"
+   ],
+   [
+    "வழிபாட்டுத் தளம்",
+    "Place of worship"
+   ]
+  ],
+  "10.1": [
+   [
+    "பிற சமயங்கள்",
+    "Other religions"
+   ],
+   [
+    "பொது விளக்கம்",
+    "General explanation"
+   ],
+   [
+    "சமய நல்லிணக்கம்",
+    "Religious harmony"
+   ],
+   [
+    "சமய வழக்காறுகள்",
+    "Religious practices"
+   ],
+   [
+    "ஒழுகலாறுகள்",
+    "Codes of conduct"
+   ]
+  ]
+ }
 }

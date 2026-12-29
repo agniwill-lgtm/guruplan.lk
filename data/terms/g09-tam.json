@@ -3,9 +3,190 @@
   "scheme": "g09-tam",
   "grade": "09",
   "subject": "தமிழ்",
-  "made": "2026-12-26",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "3.1": [
+   [
+    "உச்சரிப்பு",
+    "Pronunciation"
+   ],
+   [
+    "தொனி",
+    "Tone"
+   ],
+   [
+    "உரைநடை",
+    "Prose"
+   ],
+   [
+    "நன்னெறி",
+    "Moral"
+   ],
+   [
+    "நல்லெண்ணம்",
+    "Goodwill"
+   ]
+  ],
+  "6.1": [
+   [
+    "சிறுகதை",
+    "Short story"
+   ],
+   [
+    "கதைமாந்தர்",
+    "Characters"
+   ],
+   [
+    "கருப்பொருள்",
+    "Theme"
+   ],
+   [
+    "முடிவுரை",
+    "Conclusion"
+   ],
+   [
+    "பண்பு",
+    "Characteristic"
+   ]
+  ],
+  "5.1": [
+   [
+    "பெயர்ச்சொல்",
+    "Noun"
+   ],
+   [
+    "வினைச்சொல்",
+    "Verb"
+   ],
+   [
+    "பொருட்பெயர்",
+    "Name of an object"
+   ],
+   [
+    "இடப்பெயர்",
+    "Name of a place"
+   ],
+   [
+    "காலப்பெயர்",
+    "Name of time"
+   ],
+   [
+    "செயப்படுபொருள்",
+    "Object"
+   ]
+  ],
+  "6.2": [
+   [
+    "நீதி இலக்கியம்",
+    "Didactic literature"
+   ],
+   [
+    "விழுமியம்",
+    "Value"
+   ],
+   [
+    "வாழ்வியல்",
+    "Way of life"
+   ],
+   [
+    "இனியவை",
+    "Pleasant things"
+   ],
+   [
+    "சுவடி",
+    "Manuscript"
+   ]
+  ],
+  "4.1": [
+   [
+    "முறைசார் கடிதம்",
+    "Formal letter"
+   ],
+   [
+    "முறைசாராக் கடிதம்",
+    "Informal letter"
+   ],
+   [
+    "முகவரி",
+    "Address"
+   ],
+   [
+    "திகதி",
+    "Date"
+   ],
+   [
+    "உள்ளடக்கம்",
+    "Content"
+   ]
+  ],
+  "6.3": [
+   [
+    "காப்பியம்",
+    "Epic"
+   ],
+   [
+    "வெண்பா",
+    "Venba (A type of Tamil metre)"
+   ],
+   [
+    "சுவை",
+    "Aesthetic pleasure"
+   ],
+   [
+    "நயத்தல்",
+    "Appreciation"
+   ],
+   [
+    "களவியல்",
+    "Kalaviyal (A section in Poetics)"
+   ]
+  ],
+  "2.1": [
+   [
+    "நாடகப் பிரதி",
+    "Drama script"
+   ],
+   [
+    "பாத்திரம்",
+    "Character / Role"
+   ],
+   [
+    "உரையாடல்",
+    "Dialogue"
+   ],
+   [
+    "அரங்கு",
+    "Stage"
+   ],
+   [
+    "அভিনயம்",
+    "Acting / Expression"
+   ]
+  ],
+  "6.4": [
+   [
+    "சங்க இலக்கியம்",
+    "Sangam literature"
+   ],
+   [
+    "வரலாற்றுச் சிறப்பு",
+    "Historical significance"
+   ],
+   [
+    "சமுதாயம்",
+    "Society"
+   ],
+   [
+    "புலவர்",
+    "Poet"
+   ],
+   [
+    "அகத்திணை",
+    "Aga-thinai (Subjective theme)"
+   ]
+  ]
+ }
 }

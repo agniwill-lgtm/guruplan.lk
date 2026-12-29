@@ -3,9 +3,428 @@
   "scheme": "g09-sci",
   "grade": "09",
   "subject": "விஞ்ஞானம்",
-  "made": "2026-12-26",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "நுண்ணங்கி",
+    "Microorganism"
+   ],
+   [
+    "நொதித்தல்",
+    "Fermentation"
+   ],
+   [
+    "அபாயகரமான நுண்ணங்கிகள்",
+    "Harmful microorganisms"
+   ],
+   [
+    "நுண்ணங்கித் தாக்கம்",
+    "Microbial action"
+   ],
+   [
+    "உணவுப் பழுதடைதல்",
+    "Food spoilage"
+   ]
+  ],
+  "1.2": [
+   [
+    "விழிவெண்படலம்",
+    "Conjunctiva"
+   ],
+   [
+    "கண்மணி",
+    "Pupil"
+   ],
+   [
+    "விழித்திரை",
+    "Retina"
+   ],
+   [
+    "நத்தச்சுருள்",
+    "Cochlea"
+   ],
+   [
+    "அரைவட்டக் கால்வாய்கள்",
+    "Semicircular canals"
+   ]
+  ],
+  "2.1": [
+   [
+    "திண்மம்",
+    "Solid"
+   ],
+   [
+    "திரவம்",
+    "Liquid"
+   ],
+   [
+    "வாயு",
+    "Gas"
+   ],
+   [
+    "பதங்கமாதல்",
+    "Sublimation"
+   ],
+   [
+    "அணுக்கொள்கை",
+    "Atomic theory"
+   ]
+  ],
+  "3.1": [
+   [
+    "விசை",
+    "Force"
+   ],
+   [
+    "உராய்வு",
+    "Friction"
+   ],
+   [
+    "நிகர விசை",
+    "Net force"
+   ],
+   [
+    "ஈர்ப்பு விசை",
+    "Gravitational force"
+   ],
+   [
+    "சமநிலையான விசைகள்",
+    "Balanced forces"
+   ]
+  ],
+  "3.2": [
+   [
+    "அமுக்கம்",
+    "Pressure"
+   ],
+   [
+    "பரப்பளவு",
+    "Surface area"
+   ],
+   [
+    "விசையும் அமுக்கமும்",
+    "Force and pressure"
+   ],
+   [
+    "திண்ம அமுக்கம்",
+    "Solid pressure"
+   ],
+   [
+    "பயனுறு அமுக்கம்",
+    "Effective pressure"
+   ]
+  ],
+  "1.3": [
+   [
+    "குருதிச் சுற்றோட்டம்",
+    "Blood circulation"
+   ],
+   [
+    "இதயம்",
+    "Heart"
+   ],
+   [
+    "தமனி",
+    "Artery"
+   ],
+   [
+    "நாடி",
+    "Vein"
+   ],
+   [
+    "மயிர்த்துளைக்குழாய்",
+    "Capillary"
+   ]
+  ],
+  "1.4": [
+   [
+    "வளர்ச்சிப் பதார்த்தம்",
+    "Growth substance"
+   ],
+   [
+    "ஒதுக்கத் திசு",
+    "Meristem"
+   ],
+   [
+    "ஆக்சின்",
+    "Auxin"
+   ],
+   [
+    "இலை உதிர்தல்",
+    "Leaf abscission"
+   ],
+   [
+    "விதை உறக்கம்",
+    "Seed dormancy"
+   ]
+  ],
+  "1.5": [
+   [
+    "பொறிமுறை ஆதாரம்",
+    "Mechanical support"
+   ],
+   [
+    "எலும்புக்கூட்டுத் தொகுதி",
+    "Skeletal system"
+   ],
+   [
+    "தசைத்தொகுதி",
+    "Muscular system"
+   ],
+   [
+    "மூட்டு",
+    "Joint"
+   ],
+   [
+    "அசைவு",
+    "Movement"
+   ]
+  ],
+  "1.6": [
+   [
+    "உயிரியல் பல்வகைமை",
+    "Biological diversity"
+   ],
+   [
+    "கூர்ப்பு",
+    "Evolution"
+   ],
+   [
+    "இயற்கைத் தெரிவு",
+    "Natural selection"
+   ],
+   [
+    "புதைபடிவு",
+    "Fossil"
+   ],
+   [
+    "பரணங்கு",
+    "Endemic species"
+   ]
+  ],
+  "2.2": [
+   [
+    "மின்னிரசாயனம்",
+    "Electrochemistry"
+   ],
+   [
+    "மின்பகுப்பு",
+    "Electrolysis"
+   ],
+   [
+    "மின்பகுளி",
+    "Electrolyte"
+   ],
+   [
+    "மின்முனை",
+    "Electrode"
+   ],
+   [
+    "அனோமுனை",
+    "Anode"
+   ]
+  ],
+  "3.5": [
+   [
+    "அடர்த்தி",
+    "Density"
+   ],
+   [
+    "திணிவு",
+    "Mass"
+   ],
+   [
+    "கனவளவு",
+    "Volume"
+   ],
+   [
+    "மிதத்தல்",
+    "Floating"
+   ],
+   [
+    "மூழ்குதல்",
+    "Sinking"
+   ]
+  ],
+  "4.4": [
+   [
+    "உயிர்ப்பல்வகைமை",
+    "Biodiversity"
+   ],
+   [
+    "சூழற்தொகுதி",
+    "Ecosystem"
+   ],
+   [
+    "மரபணுப் பல்வகைமை",
+    "Genetic diversity"
+   ],
+   [
+    "இனப்பெருக்கம்",
+    "Reproduction"
+   ],
+   [
+    "அழிவுறும் இனம்",
+    "Endangered species"
+   ]
+  ],
+  "4.5": [
+   [
+    "செயற்கைச் சுற்றாடல்",
+    "Artificial environment"
+   ],
+   [
+    "பசுமை எண்ணக்கரு",
+    "Green concept"
+   ],
+   [
+    "சுற்றுச்சூழல் தாக்கம்",
+    "Environmental impact"
+   ],
+   [
+    "நிலைபேறான அபிவிருத்தி",
+    "Sustainable development"
+   ],
+   [
+    "கழிவு முகாமைத்துவம்",
+    "Waste management"
+   ]
+  ],
+  "3.3": [
+   [
+    "அலைத்தெறிப்பு",
+    "Wave reflection"
+   ],
+   [
+    "அலைமுறிவு",
+    "Wave refraction"
+   ],
+   [
+    "படுகோணம்",
+    "Angle of incidence"
+   ],
+   [
+    "தெறிப்புக் கோணம்",
+    "Angle of reflection"
+   ],
+   [
+    "முறிவுச் சுட்டெண்",
+    "Refractive index"
+   ]
+  ],
+  "3.4": [
+   [
+    "எளிய பொறி",
+    "Simple machine"
+   ],
+   [
+    "நெம்புகோல்",
+    "Lever"
+   ],
+   [
+    "தாங்குபுள்ளி",
+    "Fulcrum"
+   ],
+   [
+    "சுமை",
+    "Load"
+   ],
+   [
+    "முயற்சி",
+    "Effort"
+   ]
+  ],
+  "4.1": [
+   [
+    "நனோ தொழிநுட்பம்",
+    "Nanotechnology"
+   ],
+   [
+    "நனோ துகள்",
+    "Nanoparticle"
+   ],
+   [
+    "நனோ மீட்டர்",
+    "Nanometer"
+   ],
+   [
+    "மேற்பரப்புப் பரப்பளவு",
+    "Surface area"
+   ],
+   [
+    "பிரயோகம்",
+    "Application"
+   ]
+  ],
+  "4.2": [
+   [
+    "மின்னல்",
+    "Lightning"
+   ],
+   [
+    "மின்னல் தாக்கம்",
+    "Lightning strike"
+   ],
+   [
+    "மின்னல் காப்பு",
+    "Lightning protection"
+   ],
+   [
+    "மின்னல் தாங்கி",
+    "Lightning arrester"
+   ],
+   [
+    "பூமிப்படுத்தல்",
+    "Earthing"
+   ]
+  ],
+  "4.3": [
+   [
+    "இயற்கை அனர்த்தம்",
+    "Natural disaster"
+   ],
+   [
+    "நிலநடுக்கம்",
+    "Earthquake"
+   ],
+   [
+    "சுனாமி",
+    "Tsunami"
+   ],
+   [
+    "மண்சரிவு",
+    "Landslide"
+   ],
+   [
+    "விஞ்ஞான ரீதியான பின்னணி",
+    "Scientific background"
+   ]
+  ],
+  "4.6": [
+   [
+    "இயற்கை வளம்",
+    "Natural resource"
+   ],
+   [
+    "பேண்தகு நுகர்வு",
+    "Sustainable consumption"
+   ],
+   [
+    "புதுப்பிக்கத்தக்க வளம்",
+    "Renewable resource"
+   ],
+   [
+    "புதுப்பிக்க முடியாத வளம்",
+    "Non-renewable resource"
+   ],
+   [
+    "வளப் பரம்பல்",
+    "Resource distribution"
+   ]
+  ]
+ }
 }

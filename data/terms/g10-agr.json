@@ -1,0 +1,474 @@
+{
+ "meta": {
+  "scheme": "g10-agr",
+  "grade": "10",
+  "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "பாரம்பரிய விவசாயம்",
+    "Traditional agriculture"
+   ],
+   [
+    "செயிர் நீக்கிய விவசாயம்",
+    "Shifted agriculture"
+   ],
+   [
+    "அங்குவிட்ட காலம்",
+    "Chena cultivation"
+   ],
+   [
+    "நீர்ப்பாசனத் நாகரிகம்",
+    "Irrigation civilization"
+   ],
+   [
+    "வரலாற்றுப் பின்னணி",
+    "Historical background"
+   ]
+  ],
+  "1.2": [
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food security"
+   ],
+   [
+    "தேசிய உற்பத்தி",
+    "National production"
+   ],
+   [
+    "ஏற்றுமதி வருமானம்",
+    "Export income"
+   ],
+   [
+    "வேலைவாய்ப்பு",
+    "Employment"
+   ],
+   [
+    "மொத்த உள்நாட்டு உற்பத்தி",
+    "Gross Domestic Product"
+   ]
+  ],
+  "2.1": [
+   [
+    "வானிலை",
+    "Weather"
+   ],
+   [
+    "காலநிலை",
+    "Climate"
+   ],
+   [
+    "வானிலைத் தரவு",
+    "Weather data"
+   ],
+   [
+    "மழைவீழ்ச்சி",
+    "Rainfall"
+   ],
+   [
+    "வெப்பநிலை",
+    "Temperature"
+   ]
+  ],
+  "2.2": [
+   [
+    "ஒளிக்காலம்",
+    "Photoperiod"
+   ],
+   [
+    "சாரீரப்பதன்",
+    "Relative humidity"
+   ],
+   [
+    "காற்றோட்டம்",
+    "Ventilation"
+   ],
+   [
+    "சூரிய ஒளி",
+    "Sunlight"
+   ],
+   [
+    "பயிர்ச் செய்கை",
+    "Cultivation"
+   ]
+  ],
+  "3.1": [
+   [
+    "மண்ணுருவாக்கம்",
+    "Soil formation"
+   ],
+   [
+    "தாய்க்கல்",
+    "Parent rock"
+   ],
+   [
+    "மண் தோற்றம்",
+    "Soil profile"
+   ],
+   [
+    "மண் தாழ்வாரம்",
+    "Soil horizon"
+   ],
+   [
+    "வானிலைச் சிதைவு",
+    "Weathering"
+   ]
+  ],
+  "3.3": [
+   [
+    "மண் கட்டமைப்பு",
+    "Soil structure"
+   ],
+   [
+    "மண் இழைவு",
+    "Soil texture"
+   ],
+   [
+    "மண் துளைவெளிகள்",
+    "Soil pores"
+   ],
+   [
+    "மண் அடர்த்தி",
+    "Soil density"
+   ],
+   [
+    "மண் பௌதிக இயல்புகள்",
+    "Soil physical properties"
+   ]
+  ],
+  "3.4": [
+   [
+    "மண் தாழ்வுநிலை",
+    "Soil pH"
+   ],
+   [
+    "செறிவூட்டல்",
+    "Saturation"
+   ],
+   [
+    "போசணைமூலகங்கள்",
+    "Nutrients"
+   ],
+   [
+    "அமிலத்தன்மை",
+    "Acidity"
+   ],
+   [
+    "காரத்தன்மை",
+    "Alkalinity"
+   ]
+  ],
+  "3.6": [
+   [
+    "மண் அரிப்பு",
+    "Soil erosion"
+   ],
+   [
+    "மண் வளங்குன்றல்",
+    "Soil degradation"
+   ],
+   [
+    "மட்காப்பு",
+    "Soil conservation"
+   ],
+   [
+    "படிக்கட்டு விவசாயம்",
+    "Terracing"
+   ],
+   [
+    "தடுப்புச் சுவர்கள்",
+    "Retaining walls"
+   ]
+  ],
+  "4.2": [
+   [
+    "தாவர வகைப்படுத்தல்",
+    "Plant classification"
+   ],
+   [
+    "மூலிகைப் பயிர்கள்",
+    "Herbal crops"
+   ],
+   [
+    "தானியப் பயிர்கள்",
+    "Cereal crops"
+   ],
+   [
+    "கிழங்குப் பயிர்கள்",
+    "Root crops"
+   ],
+   [
+    "பயறு வகைப் பயிர்கள்",
+    "Legume crops"
+   ]
+  ],
+  "5.1": [
+   [
+    "நிலம் பண்படுத்தல்",
+    "Land preparation"
+   ],
+   [
+    "உலாவுதல்",
+    "Ploughing"
+   ],
+   [
+    "மண் குழைத்தல்",
+    "Puddling"
+   ],
+   [
+    "களையகற்றுதல்",
+    "Weeding"
+   ],
+   [
+    "மட்டமாக்கல்",
+    "Levelling"
+   ]
+  ],
+  "6.1": [
+   [
+    "நாற்றுமேடை",
+    "Nursery"
+   ],
+   [
+    "தற்காலிக நாற்றுமேடை",
+    "Temporary nursery"
+   ],
+   [
+    "நிரந்தர நாற்றுமேடை",
+    "Permanent nursery"
+   ],
+   [
+    "பலபகைப் பைகள்",
+    "Polythene bags"
+   ],
+   [
+    "நாற்றுமேடைப் படுகை",
+    "Nursery bed"
+   ]
+  ],
+  "6.2": [
+   [
+    "நிழல்வலை",
+    "Shade net"
+   ],
+   [
+    "நாற்றுப் பராமரிப்பு",
+    "Nursery management"
+   ],
+   [
+    "தரம் பிரித்தல்",
+    "Grading"
+   ],
+   [
+    "வேர் வளர்ச்சி",
+    "Root development"
+   ],
+   [
+    "நடவு செய்தல்",
+    "Transplanting"
+   ]
+  ],
+  "7.2": [
+   [
+    "நீர்ப்பாசனம்",
+    "Irrigation"
+   ],
+   [
+    "சொட்டு நீர்ப்பாசனம்",
+    "Drip irrigation"
+   ],
+   [
+    "தெளிப்பு நீர்ப்பாசனம்",
+    "Sprinkler irrigation"
+   ],
+   [
+    "அமுக்க நீர்ப்பாசனம்",
+    "Pressurized irrigation"
+   ],
+   [
+    "மேற்பரப்பு நீர்ப்பாசனம்",
+    "Surface irrigation"
+   ]
+  ],
+  "7.3": [
+   [
+    "நீர்வடிப்பு",
+    "Drainage"
+   ],
+   [
+    "கால்வாய்",
+    "Drainage channel"
+   ],
+   [
+    "நீர் தேங்குதல்",
+    "Waterlogging"
+   ],
+   [
+    "மண்ணீர்க் கசிவு",
+    "Seepage"
+   ],
+   [
+    "மேலதிக நீர்",
+    "Excess water"
+   ]
+  ],
+  "8.1": [
+   [
+    "தாவரப் போசணை",
+    "Plant nutrition"
+   ],
+   [
+    "பேற்றைப் போசணைமூலகங்கள்",
+    "Macronutrients"
+   ],
+   [
+    "நுண் போசணைமூலகங்கள்",
+    "Micronutrients"
+   ],
+   [
+    "அத்தியாவசிய மூலகங்கள்",
+    "Essential elements"
+   ],
+   [
+    "குறைபாட்டு அறிகுறிகள்",
+    "Deficiency symptoms"
+   ]
+  ],
+  "8.2": [
+   [
+    "சேதனப் பசளை",
+    "Organic fertilizer"
+   ],
+   [
+    "GREEN MANURE",
+    "பச்சை உரம்"
+   ],
+   [
+    "இலை மக்கு",
+    "Leaf mold"
+   ],
+   [
+    "கம்போஸ்ட்",
+    "Compost"
+   ],
+   [
+    "தொழுஉரம்",
+    "Farmyard manure"
+   ]
+  ],
+  "8.4": [
+   [
+    "பசளையிடல்",
+    "Fertilization"
+   ],
+   [
+    "இலைவழிப் பிரயோகம்",
+    "Foliar application"
+   ],
+   [
+    "பக்கப் பிரயோகம்",
+    "Side dressing"
+   ],
+   [
+    "அடியுரம்",
+    "Basal application"
+   ],
+   [
+    "வினைத்திறன்",
+    "Efficiency"
+   ]
+  ],
+  "9.2": [
+   [
+    "களை முகாமைத்துவம்",
+    "Weed management"
+   ],
+   [
+    "களைக்கொல்லி",
+    "Herbicide"
+   ],
+   [
+    "உடல்முறைக் கட்டுப்பாடு",
+    "Physical control"
+   ],
+   [
+    "பண்பாட்டு முறை",
+    "Cultural method"
+   ],
+   [
+    "களை அகற்றுதல்",
+    "Weeding"
+   ]
+  ],
+  "9.4": [
+   [
+    "பூச்சிப் பீடை",
+    "Insect pest"
+   ],
+   [
+    "நோய் முகாமைத்துவம்",
+    "Disease management"
+   ],
+   [
+    "பீடைக் கொல்லி",
+    "Pesticide"
+   ],
+   [
+    "உயிரியல் கட்டுப்பாடு",
+    "Biological control"
+   ],
+   [
+    "பொருத்தமான உத்திகள்",
+    "Appropriate strategies"
+   ]
+  ],
+  "10.1": [
+   [
+    "நெற்செய்கை",
+    "Paddy cultivation"
+   ],
+   [
+    "நெல் உற்பத்தி",
+    "Rice production"
+   ],
+   [
+    "பாரம்பரிய நெல் இரகங்கள்",
+    "Traditional rice varieties"
+   ],
+   [
+    "மேம்படுத்தப்பட்ட இரகங்கள்",
+    "Improved varieties"
+   ],
+   [
+    "உணவுத் பாதுகாப்பு",
+    "Food security"
+   ]
+  ],
+  "10.2": [
+   [
+    "விதை நெல்",
+    "Seed paddy"
+   ],
+   [
+    "விதை நேர்த்தி",
+    "Seed treatment"
+   ],
+   [
+    "நாற்று நடுதல்",
+    "Transplanting"
+   ],
+   [
+    "நேரடி விதைப்பு",
+    "Direct seeding"
+   ],
+   [
+    "அறுவடை",
+    "Harvesting"
+   ]
+  ]
+ }
+}

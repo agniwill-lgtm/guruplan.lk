@@ -3,9 +3,164 @@
   "scheme": "g10-geo",
   "grade": "10",
   "subject": "புவியியல்",
-  "made": "2026-12-25",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "10.1.1": [
+   [
+    "புவித்தொகுதி",
+    "Earth System"
+   ],
+   [
+    "வளிமண்டலம்",
+    "Atmosphere"
+   ],
+   [
+    "நீர்மண்டலம்",
+    "Hydrosphere"
+   ],
+   [
+    "உயிர்க்கோளம்",
+    "Biosphere"
+   ],
+   [
+    "பாறைக்கோளம்",
+    "Lithosphere"
+   ]
+  ],
+  "10.2.1": [
+   [
+    "புவிமேலோடு",
+    "Crust"
+   ],
+   [
+    "கவசம்",
+    "Mantle"
+   ],
+   [
+    "மையக்கரு",
+    "Core"
+   ],
+   [
+    "தட்டுப் புவிப்பிறப்புவியல்",
+    "Plate Tectonics"
+   ],
+   [
+    "நிலத்தட்டு",
+    "Tectonic Plate"
+   ]
+  ],
+  "10.7.1": [
+   [
+    "இடவிளக்கவியல் தேசப்படம்",
+    "Topographical Map"
+   ],
+   [
+    "خطوط समोच्च - சமவுயர்க்கோடு",
+    "Contour Line"
+   ],
+   [
+    "திசைகாட்டி",
+    "Compass"
+   ],
+   [
+    "திசையன்",
+    "Bearing"
+   ],
+   [
+    "அளவிடை",
+    "Scale"
+   ]
+  ],
+  "10.3.1": [
+   [
+    "வாழ்வாதார விவசாயம்",
+    "Subsistence Agriculture"
+   ],
+   [
+    "வணிக விவசாயம்",
+    "Commercial Agriculture"
+   ],
+   [
+    "பெருந்தோட்ட விவசாயம்",
+    "Plantation Agriculture"
+   ],
+   [
+    "நாடுகாண் விவசாயம்",
+    "Nomadic Herding"
+   ],
+   [
+    "கலப்பு விவசாயம்",
+    "Mixed Farming"
+   ]
+  ],
+  "10.4.1": [
+   [
+    "செய்கைப்பண்ணை",
+    "Farm"
+   ],
+   [
+    "விலங்கு வேளாண்மை",
+    "Animal Husbandry"
+   ],
+   [
+    "பயிர்ச்செய்கை",
+    "Cultivation"
+   ],
+   [
+    "பண்டமாற்றுப் பயிர்",
+    "Cash Crop"
+   ],
+   [
+    "உள்நாட்டு மீன்பிடிக் கைத்தொழில்",
+    "Inland Fishery"
+   ]
+  ],
+  "10.5.1": [
+   [
+    "உற்பத்திக் கைத்தொழில்",
+    "Manufacturing Industry"
+   ],
+   [
+    "மூலப்பொருள்",
+    "Raw Material"
+   ],
+   [
+    "பாரிய கைத்தொழில்",
+    "Heavy Industry"
+   ],
+   [
+    "குடிசைக் கைத்தொழில்",
+    "Cottage Industry"
+   ],
+   [
+    "தொழில் வலயம்",
+    "Industrial Zone"
+   ]
+  ],
+  "10.6.1": [
+   [
+    "ஏற்றுமதி செயலாக்க வலயம்",
+    "Export Processing Zone"
+   ],
+   [
+    "சிறுமைக் கைத்தொழில்",
+    "Small Scale Industry"
+   ],
+   [
+    "கைத்தொழில் பேட்டை",
+    "Industrial Estate"
+   ],
+   [
+    "மதிப்புக்கூட்டல்",
+    "Value Addition"
+   ],
+   [
+    "உள்ளூர் சந்தை",
+    "Local Market"
+   ]
+  ]
+ }
 }

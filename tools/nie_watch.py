@@ -127,6 +127,13 @@ def main():
     state = load(statep, {})
     nold = tidy_old(a.lib, wdir)
     if nold: print('தரம் 2/6 தேடல்: «(NEW)(2015)» என்ற பழைய நூல்கள் %d «2027» folder இலிருந்து _watch\\old க்கு நகர்த்தப்பட்டன.' % nold)
+    if a.repo:   # 📄 links for the app's paper centre (own 3-day rhythm; never stops the run)
+        try:
+            import papers_watch; print(papers_watch.watch(a.repo, force=a.force))
+        except Exception as e: print('வினாத்தாள் இணைப்புகள்: %s' % str(e)[:160])
+        try:
+            import g06_fetch; print(g06_fetch.fetch(here, a.repo))
+        except Exception as e: print('தரம் 6 நூல்கள்: %s' % str(e)[:160])
     if state.get('last') == today and not a.force:
         print('தரம் %s 2027 தேடல்: இன்று ஏற்கனவே பார்க்கப்பட்டது (%s).' % ('/'.join(a.grades), state.get('msg', ''))); return 0
     rmsg = ries_watch(a.repo, wdir, today); print(rmsg)

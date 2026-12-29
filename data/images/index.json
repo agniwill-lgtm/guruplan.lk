@@ -1674,5 +1674,105 @@
  "acc-shop": {
   "src": "data/images/acc-shop.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "art-mask-deer-ant": {
+  "src": "data/images/art-mask-deer-ant.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "bus-basic-needs": {
+  "src": "data/images/bus-basic-needs.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "bus-daily-items": {
+  "src": "data/images/bus-daily-items.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "bus-goods-services": {
+  "src": "data/images/bus-goods-services.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "bus-raw-material": {
+  "src": "data/images/bus-raw-material.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "bus-wants-food": {
+  "src": "data/images/bus-wants-food.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "geo-rain": {
+  "src": "data/images/geo-rain.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "hea-hospital": {
+  "src": "data/images/hea-hospital.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "hea-interior-decor": {
+  "src": "data/images/hea-interior-decor.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "hea-nuclear-family": {
+  "src": "data/images/hea-nuclear-family.svg",
+  "ai": "gemini-3.5-flash"
+ },
+ "hea-room-elements": {
+  "src": "data/images/hea-room-elements.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-athens-acropolis": {
+  "src": "data/images/his-athens-acropolis.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-ola-leaf": {
+  "src": "data/images/his-ola-leaf.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-sl-rivers-map": {
+  "src": "data/images/his-sl-rivers-map.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-sl-tank-map": {
+  "src": "data/images/his-sl-tank-map.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "his-stone-tools": {
+  "src": "data/images/his-stone-tools.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-computer-peripherals": {
+  "src": "data/images/ict-computer-peripherals.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-cpu-chip": {
+  "src": "data/images/ict-cpu-chip.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-decimal-place": {
+  "src": "data/images/ict-decimal-place.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-elearning": {
+  "src": "data/images/ict-elearning.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-formatting-icons": {
+  "src": "data/images/ict-formatting-icons.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-rfid": {
+  "src": "data/images/ict-rfid.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-tower": {
+  "src": "data/images/ict-tower.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "ict-word-ribbon": {
+  "src": "data/images/ict-word-ribbon.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "lan-action-drink": {
+  "src": "data/images/lan-action-drink.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }

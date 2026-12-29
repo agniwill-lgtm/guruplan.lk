@@ -1,0 +1,430 @@
+{
+ "meta": {
+  "scheme": "g10-civ",
+  "grade": "10",
+  "subject": "குடியியல் கல்வி",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "10.1.1": [
+   [
+    "சனநாயகம்",
+    "Democracy"
+   ],
+   [
+    "நேரடிச் சனநாயகம்",
+    "Direct Democracy"
+   ],
+   [
+    "பிரதிநிதித்துவச் சனநாயகம்",
+    "Representative Democracy"
+   ],
+   [
+    "நகரசபைகள்",
+    "City-states"
+   ],
+   [
+    "பண்டைய கிரேக்கம்",
+    "Ancient Greece"
+   ]
+  ],
+  "10.1.2": [
+   [
+    "சட்டத்தின் ஆட்சி",
+    "Rule of Law"
+   ],
+   [
+    "மனித உரிமைகள்",
+    "Human Rights"
+   ],
+   [
+    "சுதந்திரமான தேர்தல்கள்",
+    "Free Elections"
+   ],
+   [
+    "பெரும்பான்மை ஆட்சி",
+    "Majority Rule"
+   ],
+   [
+    "அரசியலமைப்பு",
+    "Constitution"
+   ]
+  ],
+  "10.1.3": [
+   [
+    "அரசு",
+    "State"
+   ],
+   [
+    "அ அரசாங்கம்",
+    "Government"
+   ],
+   [
+    "பிரசை",
+    "Citizen"
+   ],
+   [
+    "இறைமை",
+    "Sovereignty"
+   ],
+   [
+    "பொறுப்புக்கூறல்",
+    "Accountability"
+   ]
+  ],
+  "10.1.4": [
+   [
+    "சனநாயக இலட்சியங்கள்",
+    "Democratic Ideals"
+   ],
+   [
+    "சமத்துவம்",
+    "Equality"
+   ],
+   [
+    "சுதந்திரம்",
+    "Liberty"
+   ],
+   [
+    "சகோதரத்துவம்",
+    "Fraternity"
+   ],
+   [
+    "சகிப்புத்தன்மை",
+    "Tolerance"
+   ]
+  ],
+  "10.2.1": [
+   [
+    "அதிகாரப் பரவலாக்கல்",
+    "Decentralization"
+   ],
+   [
+    "அதிகாரப் பகிர்வு",
+    "Devolution of Power"
+   ],
+   [
+    "அதிகாரப் பன்முகப்படுத்தல்",
+    "Diffusion of Power"
+   ],
+   [
+    "நிர்வாக அலகுகள்",
+    "Administrative Units"
+   ],
+   [
+    "மத்திய அரசு",
+    "Central Government"
+   ]
+  ],
+  "10.2.2": [
+   [
+    "மாகாண சபைகள்",
+    "Provincial Councils"
+   ],
+   [
+    "பிரதேச சபைகள்",
+    "Pradeshiya Sabhas"
+   ],
+   [
+    "நகரசபைகள்",
+    "Urban Councils"
+   ],
+   [
+    "மாநகரசபைகள்",
+    "Municipal Councils"
+   ],
+   [
+    "உள்ளூராட்சி",
+    "Local Government"
+   ]
+  ],
+  "10.2.3": [
+   [
+    "மாகாண சபை",
+    "Provincial Council"
+   ],
+   [
+    "מושל (ஆளுநர்)",
+    "Governor"
+   ],
+   [
+    "முதலமைச்சர்",
+    "Chief Minister"
+   ],
+   [
+    "மாகாண அமைச்சு",
+    "Provincial Ministry"
+   ],
+   [
+    "ஒன்றிய அரசு",
+    "Union Government"
+   ]
+  ],
+  "10.2.4": [
+   [
+    "கட்டமைப்பு மாற்றம்",
+    "Structural Change"
+   ],
+   [
+    "நிர்வாகத் திறன்",
+    "Administrative Efficiency"
+   ],
+   [
+    "பிராந்திய அபிவிருத்தி",
+    "Regional Development"
+   ],
+   [
+    "மக்கள் பங்களிப்பு",
+    "Public Participation"
+   ],
+   [
+    "அதிகாரப் குவிப்பு",
+    "Centralization"
+   ]
+  ],
+  "10.3.1": [
+   [
+    "பல்பண்பாட்டுச் சமூகம்",
+    "Multicultural Society"
+   ],
+   [
+    "பன்மைப் பண்பாடு",
+    "Pluralistic Culture"
+   ],
+   [
+    "கலாச்சார அடையாளம்",
+    "Cultural Identity"
+   ],
+   [
+    "இனக்குழுமம்",
+    "Ethnic Group"
+   ],
+   [
+    "சமூக ஒருமைப்பாடு",
+    "Social Integration"
+   ]
+  ],
+  "10.3.2": [
+   [
+    "கலாச்சாரப் பரிமாற்றம்",
+    "Cultural Exchange"
+   ],
+   [
+    "குடிவரவு",
+    "Immigration"
+   ],
+   [
+    "உலகமயமாதல்",
+    "Globalization"
+   ],
+   [
+    "பல்வகைமை",
+    "Diversity"
+   ],
+   [
+    "சமூகக் கலப்பு",
+    "Social Assimilation"
+   ]
+  ],
+  "10.3.3": [
+   [
+    "நல்லாட்சி",
+    "Good Governance"
+   ],
+   [
+    "சமூக நீதி",
+    "Social Justice"
+   ],
+   [
+    "மனித உரிமைகள் பாதுகாப்பு",
+    "Protection of Human Rights"
+   ],
+   [
+    "சமத்துவம்",
+    "Equality"
+   ],
+   [
+    "சட்டத்தின் ஆட்சி",
+    "Rule of Law"
+   ]
+  ],
+  "10.3.4": [
+   [
+    "சமூக நல்லிணக்கம்",
+    "Social Harmony"
+   ],
+   [
+    "பரஸ்பரப் புரிதல்",
+    "Mutual Understanding"
+   ],
+   [
+    "ஒத்துழைப்பு",
+    "Cooperation"
+   ],
+   [
+    "இன உறவுகள்",
+    "Ethnic Relations"
+   ],
+   [
+    "இணைந்த வாழ்வு",
+    "Coexistence"
+   ]
+  ],
+  "10.4.1": [
+   [
+    "பொருளாதாரப் பிரச்சினைகள்",
+    "Economic Problems"
+   ],
+   [
+    "பொருளாதாரச் செயற்பாடுகள்",
+    "Economic Activities"
+   ],
+   [
+    "வளப்பற்றாக்குறை",
+    "Scarcity of Resources"
+   ],
+   [
+    "உற்பத்தி",
+    "Production"
+   ],
+   [
+    "நுகர்வு",
+    "Consumption"
+   ]
+  ],
+  "10.4.2": [
+   [
+    "பாரம்பரியப் பொருளாதாரம்",
+    "Traditional Economy"
+   ],
+   [
+    "கட்டளைப் பொருளாதாரம்",
+    "Command Economy"
+   ],
+   [
+    "சந்தைப் பொருளாதாரம்",
+    "Market Economy"
+   ],
+   [
+    "கலப்புப் பொருளாதாரம்",
+    "Mixed Economy"
+   ],
+   [
+    "முதலாளித்துவம்",
+    "Capitalism"
+   ]
+  ],
+  "10.4.3": [
+   [
+    "சந்தைப் பொருளாதாரம்",
+    "Market Economy"
+   ],
+   [
+    "போட்டித்தன்மை",
+    "Competitiveness"
+   ],
+   [
+    "விலைச் பொறிமுறை",
+    "Price Mechanism"
+   ],
+   [
+    "தனியார்மயப்படுத்தல்",
+    "Privatization"
+   ],
+   [
+    "தாராளமயப்படுத்தல்",
+    "Liberalization"
+   ]
+  ],
+  "10.4.4": [
+   [
+    "உலகமயமாதல்",
+    "Globalization"
+   ],
+   [
+    "பன்னாட்டு நிறுவனங்கள்",
+    "Multinational Corporations"
+   ],
+   [
+    "நேரடி வெளிநாட்டு முதலீடு",
+    "Foreign Direct Investment"
+   ],
+   [
+    "मुक्त வர்த்தகம்",
+    "Free Trade"
+   ],
+   [
+    "ஏற்றுமதிப் பொருளாதாரம்",
+    "Export Economy"
+   ]
+  ],
+  "10.5.1": [
+   [
+    "முரண்பாடு",
+    "Conflict"
+   ],
+   [
+    "கருத்து வேறுபாடு",
+    "Disagreement"
+   ],
+   [
+    "வளப்போட்டி",
+    "Resource Competition"
+   ],
+   [
+    "நலன் மோதல்",
+    "Conflict of Interest"
+   ],
+   [
+    "சமூக முரண்பாடு",
+    "Social Conflict"
+   ]
+  ],
+  "10.5.2": [
+   [
+    "மோதல் தீர்த்தல்",
+    "Conflict Resolution"
+   ],
+   [
+    "பேச்சுவார்த்தை",
+    "Negotiation"
+   ],
+   [
+    "மத்தியஸ்தம்",
+    "Mediation"
+   ],
+   [
+    "விட்டுக் கொடுத்தல்",
+    "Compromise"
+   ],
+   [
+    "சமாதான முறை",
+    "Peaceful Method"
+   ]
+  ],
+  "10.5.3": [
+   [
+    "சமூக ஸ்திரத்தன்மை",
+    "Social Stability"
+   ],
+   [
+    "அமைதியான சூழல்",
+    "Peaceful Environment"
+   ],
+   [
+    "பேண்தகு அபிவிருத்தி",
+    "Sustainable Development"
+   ],
+   [
+    "சமூக ஒருமைப்பாடு",
+    "Social Integration"
+   ],
+   [
+    "கூட்டுவாழ்வு",
+    "Collective Living"
+   ]
+  ]
+ }
+}

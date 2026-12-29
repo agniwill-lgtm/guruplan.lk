@@ -3,9 +3,186 @@
   "scheme": "g09-pts",
   "grade": "09",
   "subject": "செயன்முறைத் தொழினுட்பத் திறன்கள்",
-  "made": "2026-12-27",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.5": [
+   [
+    "வீட்டுத்தோட்ட வணிகம்",
+    "Home garden business"
+   ],
+   [
+    "வணிகச் சந்தர்ப்பங்கள்",
+    "Business opportunities"
+   ],
+   [
+    "செயற்படுத்துவார்",
+    "Implement"
+   ],
+   [
+    "பொருளாதாரப் பயன்கள்",
+    "Economic benefits"
+   ],
+   [
+    "உற்பத்திச் சந்தைப்படுத்தல்",
+    "Production marketing"
+   ]
+  ],
+  "5.2": [
+   [
+    "உணவு வணிகத் திட்டமிடல்",
+    "Food business planning"
+   ],
+   [
+    "உற்பத்திச் செயன்முறை",
+    "Production process"
+   ],
+   [
+    "கைத்தொழில்",
+    "Industry"
+   ],
+   [
+    "தரக் கட்டுப்பாடு",
+    "Quality control"
+   ],
+   [
+    "வணிகச் செயற்பாடு",
+    "Business operation"
+   ]
+  ],
+  "5.3": [
+   [
+    "உணவுப் பல்வகைமைப்படுத்தல்",
+    "Food diversification"
+   ],
+   [
+    "மதிப்புக் கூட்டல்",
+    "Value addition"
+   ],
+   [
+    "உணவுப் பதப்படுத்தல்",
+    "Food preservation"
+   ],
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food safety"
+   ],
+   [
+    "நுகர்வோர் விருப்பம்",
+    "Consumer preference"
+   ]
+  ],
+  "6.7": [
+   [
+    "தொழினுட்பச் சேவைகள்",
+    "Technical services"
+   ],
+   [
+    "செயல்விளக்கம்",
+    "Demonstration"
+   ],
+   [
+    "கைத்திறன்கள்",
+    "Manual skills"
+   ],
+   [
+    "பராமரிப்புச் சேவைகள்",
+    "Maintenance services"
+   ],
+   [
+    "பழுது பார்த்தல்",
+    "Repairing"
+   ]
+  ],
+  "2.4": [
+   [
+    "பசுமை விவசாயம்",
+    "Green agriculture"
+   ],
+   [
+    "சூழல் நேயத் தன்மை",
+    "Eco-friendliness"
+   ],
+   [
+    "சேதன உரங்கள்",
+    "Organic fertilizers"
+   ],
+   [
+    "pest control",
+    "பூச்சிக் கட்டுப்பாடு"
+   ],
+   [
+    "நிலப் பாதுகாப்பு",
+    "Land conservation"
+   ]
+  ],
+  "7.4": [
+   [
+    "புத்தாக்கங்கள்",
+    "Innovations"
+   ],
+   [
+    "மாதிரி உருவாக்கம்",
+    "Prototyping"
+   ],
+   [
+    "வடிவமைத்தல்",
+    "Designing"
+   ],
+   [
+    "பண்டங்கள்",
+    "Goods"
+   ],
+   [
+    "செயற்றிட்டம்",
+    "Project"
+   ]
+  ],
+  "9.8": [
+   [
+    "முயற்சியாண்மைப் பண்புகள்",
+    "Entrepreneurial characteristics"
+   ],
+   [
+    "சுயகணிப்பீடு",
+    "Self-evaluation"
+   ],
+   [
+    "இடர் முகாமைத்துவம்",
+    "Risk management"
+   ],
+   [
+    "வணிக நோக்கு",
+    "Business vision"
+   ],
+   [
+    "தலைமைத்துவம்",
+    "Leadership"
+   ]
+  ],
+  "9.9": [
+   [
+    "சிற்றளவு வணிகம்",
+    "Small-scale business"
+   ],
+   [
+    "வணிக முகாமைத்துவம்",
+    "Business management"
+   ],
+   [
+    "பின்தொடர் ஆய்வு",
+    "Follow-up study"
+   ],
+   [
+    "பின்னூட்டல்",
+    "Feedback"
+   ],
+   [
+    "பிரேரணைகள்",
+    "Proposals"
+   ]
+  ]
+ }
 }

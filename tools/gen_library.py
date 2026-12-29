@@ -17,7 +17,7 @@ data: scheme + rules are read from --repo (a local clone) or downloaded from the
 out:  --out DIR (default: <repo>/data/lessons/<scheme> with --repo, else ./GuruPlan_library/<scheme>):
       <lvl>.json (GuruPlan JSON, one file per competency level), _outline/<lvl>.json, _log.jsonl, _review.md
 """
-import argparse, json, os, random, re, sys, threading, time, urllib.error, urllib.request
+import argparse, glob, json, os, random, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 LIVE = 'https://agniwill-lgtm.github.io/guruplan.lk/'
@@ -110,7 +110,27 @@ def excerpt(pk, lvl, words, budget):
     return '\n\n'.join(out)
 
 
+def reform_prompt(grade, subject, year, pk):
+    """new curriculum (grade 6): modules and activities instead of competency levels; only the published terms"""
+    m = pk['meta']; terms = m.get('terms') or [1, 2, 3]; pw = m.get('pw'); src, used = '', 0
+    for k, nm, b in (('tg', 'ஆசிரியர் வழிகாட்டி', 130000), ('tb', 'மாணவர் மொடியூல்', 60000 if 'tg' in m['kinds'] else 130000)):
+        t = '\n'.join('[பகுதி %s] %s' % (c['p'], c['t']) for c in pk['chunks'] if c['k'] == k)
+        if t: src += '--- %s ---\n%s\n\n' % (nm, t[:b])
+    n = pw * 12 * len(terms) if pw else 0
+    return '\n'.join([
+        'நீங்கள் இலங்கை NIE புதிய கலைத்திட்ட (கல்விச் சீர்திருத்தம்) நிபுணர். கீழுள்ள தரம் %s «%s» ஆவணப் பகுதிகளைக் கொண்டு %s ஆம் ஆண்டுக்கான தவணை %s திட்டத்தைத் தயாரிக்க. மொழிமூலம்: தமிழ்; ஒரு பாடவேளை 40 நிமிடம்.' % (grade, subject, year, ', '.join(map(str, terms))),
+        'விதிகள்:',
+        '- இது மொடியூல் அடிப்படை. "comp" = மொடியூல் இலக்கம் ("1.0", "2.0" …), "comp_t" = மொடியூலின் பெயர் / மையக் கருத்து. "lvl" = அந்த மொடியூலின் செயற்பாடு / பாடக் கூறு ("1.1", "1.2" … ஒவ்வொன்றும் தனித்தது), "lvl_t" = அதன் கற்றற் பேறு வாசகம், "unit" = செயற்பாட்டின் / பாடக் கூறின் தலைப்பு.',
+        '- ஆவணத்திலுள்ள மொடியூல்கள், செயற்பாடுகள், அவற்றின் ஒழுங்கு அப்படியே; ஆவணத்தில் இல்லாத அலகைச் சேர்க்க வேண்டாம். ஆவணத்தில் தேர்ச்சி இலக்கம் இருந்தால் அதை "tg" இல் குறிப்பிடுக.',
+        '- "term" எப்போதும் %s மட்டும் (மற்றத் தவணைகளின் ஆவணங்கள் இன்னும் சேர்க்கப்படவில்லை).' % ' அல்லது '.join(map(str, terms)),
+        ('- மொத்தப் பாடவேளைகள் சுமார் %d (வாரத்துக்கு %d × 12 கற்பித்தல் வாரங்கள்); ஆவணம் தரும் நேர ஒதுக்கீட்டின் விகிதத்தில் பகிர்க.' % (n, pw)) if n else '- "periods" = ஆவணம் தரும் நேர ஒதுக்கீடு (40 நிமிடப் பாடவேளைகளாக); இல்லையெனில் செயற்பாட்டின் அளவுக்கேற்ப 1–4.',
+        '- "tg" = அந்தச் செயற்பாட்டின் கற்றற் பேறுகள், படிமுறைகள், வளங்கள், கணிப்பீட்டு நியதிகள் – சுருக்கமாக, ஆவணத்திலிருந்து.',
+        '- தமிழ் மட்டும் (இலங்கைக் கல்வித் தமிழ்); PDF சிதைவுகளைச் சரியான சொற்களாக எழுதுக.' if subject != 'ஆங்கிலம்' else '- "unit", "lvl_t" ஆங்கிலத்தில்; மற்றவை தமிழில்.',
+        'JSON மட்டும்: {"meta":{"source":"நூல்"},"levels":[{"comp":"1.0","comp_t":"","lvl":"1.1","lvl_t":"","unit":"","periods":3,"term":1,"tg":""}]}', '', src])
+
+
 def scheme_prompt(grade, subject, year, pk):
+    if pk['meta'].get('reform'): return reform_prompt(grade, subject, year, pk)
     tg = [c for c in pk['chunks'] if c['k'] == 'tg']; tb = [c for c in pk['chunks'] if c['k'] == 'tb']; sy = [c for c in pk['chunks'] if c['k'] == 'sy']
     score = lambda c: c['t'].count('தேர்ச்சி மட்டம்') * 3 + c['t'].count('பாடவேளை') * 2 + c['t'].count('தேர்ச்சி')
     def top(arr, budget):
@@ -149,6 +169,30 @@ def uniq_levels(levels):
     return ch
 
 
+SOON = {'g03-tam', 'g04-tam', 'g05-tam', 'g03-env', 'g04-env', 'g05-env', 'g10-ara', 'g11-ara', 'g03-isl', 'g04-isl', 'g05-isl'} | {'g06-' + x for x in 'tam eng mat sci hpe tfl civ geo his ict sin ent sai cat isl chr art bha lit aqr coc tea eet'.split()}   # new subjects that need not wait for the others to finish
+
+
+# schemes that were made while the guide was an unreadable scan (nothing but the title reached the model): made again now that the text is there
+REDO = {'g05-tam', 'g05-mat', 'g05-sai'}
+
+
+def drop_old(args, sid, out):
+    """after a REDO: the lessons and period plans of the guessed scheme go"""
+    n = 0
+    for d in {out, os.path.join(args.repo, 'data', 'lessons', sid)}:
+        for f in glob.glob(os.path.join(d, '*.json')) + glob.glob(os.path.join(d, '_outline', '*.json')):
+            os.remove(f); n += 1
+    print('%s: வழிகாட்டி இன்றி எழுதப்பட்ட பழைய %d கோப்புகள் நீக்கப்பட்டன – இப்போது ஆ.வ. இலிருந்து' % (sid, n))
+
+
+def source_note(subject):
+    """added to the rules of every lesson: write from the guide, never from guesswork"""
+    s = '\n\nமூல ஆவண விதி: உள்ளடக்கம் மேலே தரப்பட்ட NIE ஆசிரியர் வழிகாட்டி / பாடநூல் பகுதிகளிலிருந்தே. அவற்றில் இல்லாத மேற்கோள், செய்யுள், பாடநூல் பக்க இலக்கம், திகதி, புள்ளிவிபரம் ஆகியவற்றை ஊகித்து எழுத வேண்டாம்; தேவையெனில் «ஆ.வ. / பாடநூலைப் பார்க்க» எனக் குறிப்பிடுக.'
+    if re.search('அறபு|இஸ்லா', subject or ''):
+        s += '\nஅறபு மூலம்: குர்ஆன் வசனம், ஹதீஸ், துஆ, கவிதை ஆகியவற்றின் அறபு வாசகத்தை எழுத வேண்டாம் – ஸூரா : வசன இலக்கம் அல்லது ஆ.வ. / பாடநூல் பக்கத்தை மட்டும் குறிப்பிடுக (ஆசிரியர் மூலத்திலிருந்து காட்டுவார்). தனிச் சொற்கள் / குறுகிய சொற்றொடர்கள் ஆ.வ. இல் உள்ளவாறு மட்டும்.'
+    return s
+
+
 def scheme_obj(j):
     """the model sometimes answers with the bare list of levels, or wraps the object in a list – take all three."""
     if isinstance(j, list):
@@ -162,11 +206,19 @@ def scheme_obj(j):
     return j
 
 
+MIN_PACK = 10000  # characters: a scanned guide gives an empty pack, and the model then invents the syllabus
+
+
+def thin_pack(pk):
+    return pk is not None and sum(len(c.get('t') or '') for c in pk.get('chunks') or []) < MIN_PACK
+
+
 def make_scheme(args, ai, sid, year):
     """no scheme for this id yet: Gemini builds it from the pack → <repo>/data/schemes/<id>.json + library.json entry."""
     if not args.repo: sys.exit('«%s» க்கு scheme இல்லை – AI scheme க்கு --repo (repo clone) தேவை' % sid)
     pk = load_pack(args, sid)
     if not pk: sys.exit('«%s»: scheme உம் இல்லை, பொதியும் (data/packs/%s.json) இல்லை' % (sid, sid))
+    if thin_pack(pk): print('%s: ஆசிரியர் வழிகாட்டி ஸ்கேன் படிவம் – வாசிக்கக்கூடிய உரை இல்லை; பாடத்திட்டம் ஊகிக்கப்படமாட்டாது' % sid); sys.exit(0)
     grade, subject = pk['meta']['grade'], pk['meta']['subject']
     print('▶ %s – Gemini பாடத்திட்டம் (scheme) தயாரிக்கிறது…' % sid)
     for _ in range(3):
@@ -179,8 +231,8 @@ def make_scheme(args, ai, sid, year):
     else: sys.exit('scheme தயாரிக்க முடியவில்லை – நாளை மீண்டும்')
     pbt = [0, 0, 0]
     for l in lv:
-        l['lvl'] = str(l.get('lvl', '')); l['periods'] = max(1, int(l.get('periods') or 1)); l['term'] = min(3, max(1, int(l.get('term') or 1))); pbt[l['term'] - 1] += l['periods']
-    j['meta'] = dict(j.get('meta') or {}, subject=subject, grade=grade, medium='தமிழ்', periods_by_term=pbt, periods_total=sum(pbt),
+        l['lvl'] = str(l.get('lvl', '')); l['periods'] = max(1, int(l.get('periods') or 1)); l['term'] = min(3, max(1, int(l.get('term') or 1))) if not pk['meta'].get('terms') or int(l.get('term') or 1) in pk['meta']['terms'] else pk['meta']['terms'][-1]; pbt[l['term'] - 1] += l['periods']
+    j['meta'] = dict(j.get('meta') or {}, subject=subject, grade=grade, medium='தமிழ்', periods_by_term=pbt, periods_total=sum(pbt), guide_chars=sum(len(c.get('t') or '') for c in pk['chunks']), **({'reform': 1, 'terms': pk['meta']['terms']} if pk['meta'].get('reform') else {}),
                      status='Gemini உருவாக்கியது (%s) – ஆசிரியர் வழிகாட்டியுடன் சரிபார்க்க' % mdl)
     save_json(os.path.join(args.repo, 'data', 'schemes', sid + '.json'), j)
     lp = os.path.join(args.repo, 'data', 'library.json'); lib = load_json(lp, {'schemes': []})
@@ -581,7 +633,7 @@ def tidy(x):
 
 def foreign(L, sid=''):
     """words with letters of another script that tidy() did not know. Language subjects are left alone; Islam may quote Arabic."""
-    if re.search(r'-(sin|bha|isn|art|dra)$', sid): return []
+    if re.search(r'-(sin|bha|isn|art|dra|ara)$', sid): return []
     out = []
     def walk(o):
         if isinstance(o, dict):
@@ -683,17 +735,24 @@ def main():
     if a.upto_week and not a.weekly:   # 28.12: whole term, unit by unit (week by week asked for 2–3 lessons a request instead of 6).
         if a.upto_week == 1: a.no_new_scheme = True   # the queue's first round finishes every subject that has a scheme; new subjects from the second round
         a.upto_week = 0
+    if a.no_new_scheme and a.scheme in SOON: a.no_new_scheme = False
+    redo = False
+    if ent and a.scheme in REDO and a.repo and not (a.check or a.dry):
+        m1 = (load_json(os.path.join(a.repo, ent[0]['file']), None) or {}).get('meta') or {}
+        redo = 'Gemini' in str(m1.get('status') or '') and not m1.get('guide_chars') and not thin_pack(load_pack(a, a.scheme) or {'chunks': []})
+        if redo: ent = []; a.no_new_scheme = False
     if not ent and a.no_new_scheme: print('%s · scheme இன்னும் இல்லை – பின்னர்' % a.scheme); return 0
     if not ent and not (a.check or a.dry):  # no scheme yet: Gemini makes it from the TG + textbook pack
         try: make_scheme(a, Gemini(key_of(a), [a.model] if a.model else pick_models(key_of(a)), a.rpm), a.scheme, a.year)
         except QuotaDay: print('\nஇன்றைய Gemini வரம்பு முடிந்தது – நாளை மீண்டும் ஓட்டுக.'); return 3
         lib = json.loads(read_text(a, 'data/library.json'))
         ent = [s for s in lib.get('schemes', []) if s['id'] == a.scheme]
+        if redo: drop_old(a, a.scheme, a.out or os.path.join(a.repo, 'data', 'lessons', a.scheme))
     if not ent: sys.exit('library.json இல் «%s» scheme இல்லை' % a.scheme)
     sch = json.loads(read_text(a, ent[0]['file']))
     if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
-    rules = read_text(a, 'data/prompt/rules-full.txt')
     m0, levels = sch['meta'], sch['levels']
+    rules = read_text(a, 'data/prompt/rules-full.txt') + source_note(m0.get('subject'))
     if uniq_levels(levels) and a.repo and not (a.check or a.dry):
         save_json(os.path.join(a.repo, ent[0]['file']), sch); print('%s: மீண்டும் வந்த மட்ட இலக்கங்கள் தனித்தனியாக்கப்பட்டன' % a.scheme)
     pmin = 40  # circular 32/2026: 40-minute periods from 2027, reform grades included
@@ -719,6 +778,8 @@ def main():
         if not (a.check or a.dry) and not any(missing(l) for l in todo):
             print('%s · வாரம் %d வரை முடிந்தது' % (a.scheme, a.upto_week)); return 0
     pk = load_pack(a, a.scheme)
+    if thin_pack(pk) and not (a.check or a.dry) and 'Gemini' in str(m0.get('status') or ''):
+        print('%s: ஆசிரியர் வழிகாட்டி ஸ்கேன் படிவம் – வாசிக்கக்கூடிய உரை இல்லை; பாடக்குறிப்புகள் ஊகத்தில் எழுதப்படமாட்டா' % a.scheme); return 0
     want = sum(cut.get(l['lvl'], int(l['periods'])) if a.upto_week else int(l['periods']) for l in todo)
     print('GuruPlan நூலகம் · %s · %d மட்டங்கள் · %d பாடவேளைகள் · %d நிமி → %s' % (a.scheme, len(todo), want, pmin, os.path.abspath(out)))
 

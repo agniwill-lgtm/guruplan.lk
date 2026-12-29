@@ -1,0 +1,478 @@
+{
+ "meta": {
+  "scheme": "g10-bac",
+  "grade": "10",
+  "subject": "வணிகமும் கணக்கீட்டுக் கல்வியும்",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "பொருளாதார நடவடிக்கைகள்",
+    "Economic activities"
+   ],
+   [
+    "வணிக நடவடிக்கைகள்",
+    "Business activities"
+   ],
+   [
+    "இலாப நோக்கு",
+    "Profit motive"
+   ],
+   [
+    "சேவை நோக்கு",
+    "Service motive"
+   ],
+   [
+    "தேவைகள்",
+    "Needs"
+   ],
+   [
+    "விருப்பங்கள்",
+    "Wants"
+   ]
+  ],
+  "1.2": [
+   [
+    "பங்குதாரர்கள்",
+    "Stakeholders"
+   ],
+   [
+    "உரிமையாளர்கள்",
+    "Owners"
+   ],
+   [
+    "ஊழியர்கள்",
+    "Employees"
+   ],
+   [
+    "நுகர்வோர்",
+    "Consumers"
+   ],
+   [
+    "சமூகப் பொறுப்பு",
+    "Social responsibility"
+   ]
+  ],
+  "2.1": [
+   [
+    "பேரண்டச் சூழல்",
+    "Macro environment"
+   ],
+   [
+    "நுண் சூழல்",
+    "Micro environment"
+   ],
+   [
+    "சட்டக் கட்டமைப்பு",
+    "Legal framework"
+   ],
+   [
+    "அரசின் தலையீடு",
+    "Government intervention"
+   ],
+   [
+    "ஒழுங்குபடுத்தல்",
+    "Regulation"
+   ]
+  ],
+  "2.2": [
+   [
+    "தொழில்நுட்பச் சூழல்",
+    "Technological environment"
+   ],
+   [
+    "பொருளாதாரச் சூழல்",
+    "Economic environment"
+   ],
+   [
+    "பணவீக்கம்",
+    "Inflation"
+   ],
+   [
+    "வட்டி வீதம்",
+    "Interest rate"
+   ],
+   [
+    "மறுசீரமைப்பு",
+    "Restructuring"
+   ]
+  ],
+  "2.3": [
+   [
+    "பூகோளமயமாக்கல்",
+    "Globalization"
+   ],
+   [
+    "பன்னாட்டு வணிகம்",
+    "International business"
+   ],
+   [
+    "ஏற்றுமதி",
+    "Export"
+   ],
+   [
+    "இறக்குமதி",
+    "Import"
+   ],
+   [
+    "வெளிநாட்டு முதலீடு",
+    "Foreign investment"
+   ]
+  ],
+  "3.1": [
+   [
+    "வணிக அமைப்புக்கள்",
+    "Business organizations"
+   ],
+   [
+    "தனியாள் உடைமை",
+    "Sole proprietorship"
+   ],
+   [
+    "கூட்டாண்மை",
+    "Partnership"
+   ],
+   [
+    "நிறுவாக்கம்",
+    "Incorporation"
+   ],
+   [
+    "கூட்டுத்தாபனம்",
+    "Corporation"
+   ]
+  ],
+  "3.2": [
+   [
+    "பொறுப்பு வரையறை",
+    "Limited liability"
+   ],
+   [
+    "வரையறுக்கப்பட்ட நிறுவனம்",
+    "Limited company"
+   ],
+   [
+    "பொது நிறுவனங்கள்",
+    "Public enterprises"
+   ],
+   [
+    "கூட்டுறவுச் சங்கம்",
+    "Co-operative society"
+   ],
+   [
+    "பங்குதாரர்",
+    "Shareholder"
+   ]
+  ],
+  "3.3": [
+   [
+    "வணிகப் பதிவு",
+    "Business registration"
+   ],
+   [
+    "பதிவுக் கட்டணம்",
+    "Registration fee"
+   ],
+   [
+    "வணிகப் பெயர்",
+    "Business name"
+   ],
+   [
+    "உடைமையாளர்",
+    "Proprietor"
+   ],
+   [
+    "சான்றிதழ்",
+    "Certificate"
+   ]
+  ],
+  "4.1": [
+   [
+    "கணக்கீட்டுச் சமன்பாடு",
+    "Accounting equation"
+   ],
+   [
+    "சொத்துக்கள்",
+    "Assets"
+   ],
+   [
+    "பொறுப்புக்கள்",
+    "Liabilities"
+   ],
+   [
+    "உரிமை",
+    "Equity"
+   ],
+   [
+    "கொடுக்கல் வாங்கல்கள்",
+    "Transactions"
+   ]
+  ],
+  "4.2": [
+   [
+    "இரட்டைப் பதிவு முறைமை",
+    "Double entry system"
+   ],
+   [
+    "பற்று",
+    "Debit"
+   ],
+   [
+    "வரவு",
+    "Credit"
+   ],
+   [
+    "பேரேடு",
+    "Ledger"
+   ],
+   [
+    "இருப்பு",
+    "Balance"
+   ]
+  ],
+  "5.1": [
+   [
+    "காசேடு",
+    "Cash book"
+   ],
+   [
+    "பற்றுப் பக்கம்",
+    "Debit side"
+   ],
+   [
+    "வரவுப் பக்கம்",
+    "Credit side"
+   ],
+   [
+    "காசுப் பெறுமதி",
+    "Cash value"
+   ],
+   [
+    "மூல ஏடுகள்",
+    "Original entry books"
+   ]
+  ],
+  "5.2": [
+   [
+    "வங்கிக் கணக்கு",
+    "Bank account"
+   ],
+   [
+    "காசோலை",
+    "Cheque"
+   ],
+   [
+    "வைப்பு",
+    "Deposit"
+   ],
+   [
+    "பற்றுச்சீட்டு",
+    "Bank slip"
+   ],
+   [
+    "வங்கி அறிக்கை",
+    "Bank statement"
+   ]
+  ],
+  "5.3": [
+   [
+    "வங்கிக் கணக்கிணக்கக் கூற்று",
+    "Bank reconciliation statement"
+   ],
+   [
+    "நிகழ்ந்தமை தவறியவை",
+    "Unpresented cheques"
+   ],
+   [
+    "வசூலிக்கப்படாதவை",
+    "Uncredited deposits"
+   ],
+   [
+    "வங்கிக் கட்டணங்கள்",
+    "Bank charges"
+   ],
+   [
+    "இணக்கம்",
+    "Reconciliation"
+   ]
+  ],
+  "5.4": [
+   [
+    "காசுக் கழிவு",
+    "Cash discount"
+   ],
+   [
+    "வரவுக் கழிவு",
+    "Discount allowed"
+   ],
+   [
+    "பற்றுக் கழிவு",
+    "Discount received"
+   ],
+   [
+    "கழிவுக் காலம்",
+    "Discount period"
+   ],
+   [
+    "கழிவுக் கோலம்",
+    "Discount column"
+   ]
+  ],
+  "5.5": [
+   [
+    "சில்லறைக் காசேடு",
+    "Petty cash book"
+   ],
+   [
+    "முன்னளிப்பு முறை",
+    "Imprest system"
+   ],
+   [
+    "சில்லறைக் காசு",
+    "Petty cash"
+   ],
+   [
+    "பொறுப்பதிகாரி",
+    "Imprest holder"
+   ],
+   [
+    "கூட்டுக் கொடுப்பனவு",
+    "Analysis column"
+   ]
+  ],
+  "5.6": [
+   [
+    "கொள்வனவு நாளேடு",
+    "Purchases journal"
+   ],
+   [
+    "கடனிற்குக் கொள்வனவு",
+    "Credit purchases"
+   ],
+   [
+    "வணிகப் பொருள்",
+    "Goods"
+   ],
+   [
+    "விலைப்பட்டியல்",
+    "Invoice"
+   ],
+   [
+    "கொள்வனவுப் பட்டியல்",
+    "Purchase order"
+   ]
+  ],
+  "5.7": [
+   [
+    "விற்பனை நாளேடு",
+    "Sales journal"
+   ],
+   [
+    "கடனிற்குக் விற்பனை",
+    "Credit sales"
+   ],
+   [
+    "வெளிவிற்பனை",
+    "Outward sales"
+   ],
+   [
+    "விற்பனைப் பட்டியல்",
+    "Sales invoice"
+   ],
+   [
+    "நுகர்வோர் கணக்கு",
+    "Customer account"
+   ]
+  ],
+  "5.8": [
+   [
+    "பொது நாட்குறிப்பேடு",
+    "General journal"
+   ],
+   [
+    "ஆரம்பப் பதிவுகள்",
+    "Opening entries"
+   ],
+   [
+    "திருப்பங்கள்",
+    "Returns"
+   ],
+   [
+    "சரிசெய்தல் பதிவுகள்",
+    "Adjusting entries"
+   ],
+   [
+    "குறிப்பேட்டுப் பதிவு",
+    "Journal entry"
+   ]
+  ],
+  "5.9": [
+   [
+    "பரீட்சை மீதி",
+    "Trial balance"
+   ],
+   [
+    "பேரேட்டுக் கணக்குகள்",
+    "Ledger accounts"
+   ],
+   [
+    "மீதியிடல்",
+    "Balancing off"
+   ],
+   [
+    "கணக்கீட்டுத் துல்லியம்",
+    "Arithmetic accuracy"
+   ],
+   [
+    "இருப்பு நிலை",
+    "Balance state"
+   ]
+  ],
+  "5.10": [
+   [
+    "வழுத்திருத்தல்",
+    "Correction of errors"
+   ],
+   [
+    "கோட்பாட்டு வழு",
+    "Error of principle"
+   ],
+   [
+    "ஒட்டுமொத்த வழு",
+    "Error of commission"
+   ],
+   [
+    "ஈடுசெய்தல் வழு",
+    "Compensating error"
+   ],
+   [
+    "மூல வழு",
+    "Error of original entry"
+   ]
+  ],
+  "5.11": [
+   [
+    "நவீன தொழில்நுட்பம்",
+    "Modern technology"
+   ],
+   [
+    "இணைய வங்கி",
+    "Online banking"
+   ],
+   [
+    "இலத்திரனாக நிதிமாற்றம்",
+    "Electronic fund transfer"
+   ],
+   [
+    "தானியங்கிப் பண இயந்திரம்",
+    "ATM"
+   ],
+   [
+    "கணினிமயமாக்கப்பட்ட கணக்கீடு",
+    "Computerized accounting"
+   ]
+  ]
+ }
+}

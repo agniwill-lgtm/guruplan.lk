@@ -3,9 +3,382 @@
   "scheme": "g09-sai",
   "grade": "09",
   "subject": "சைவநெறி",
-  "made": "2026-12-26",
-  "model": "gemini-3.8-flash",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
- "terms": {}
+ "terms": {
+  "1.1": [
+   [
+    "பரத்துவம்",
+    "Supremacy"
+   ],
+   [
+    "அடிமுடி",
+    "Feet and Crown"
+   ],
+   [
+    "கருணைத்திறம்",
+    "Graceful nature"
+   ],
+   [
+    "இறைசிந்தனை",
+    "Divine contemplation"
+   ],
+   [
+    "சோதிவடிவம்",
+    "Form of light"
+   ]
+  ],
+  "1.2": [
+   [
+    "பஞ்சாங்கம்",
+    "Panchangam / Almanac"
+   ],
+   [
+    "திதி",
+    "Tithi / Lunar day"
+   ],
+   [
+    "வாரம்",
+    "Vara / Weekday"
+   ],
+   [
+    "நட்சத்திரம்",
+    "Nakshatra / Constellation"
+   ],
+   [
+    "யோகம்",
+    "Yoga"
+   ],
+   [
+    "கரணம்",
+    "Karana"
+   ]
+  ],
+  "1.3": [
+   [
+    "நித்திய கருமம்",
+    "Daily rituals"
+   ],
+   [
+    "அறச்செயல்",
+    "Virtuous deeds"
+   ],
+   [
+    "ஒழுகலாறு",
+    "Conduct / Code of conduct"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ],
+   [
+    "தானம்",
+    "Charity / Donation"
+   ]
+  ],
+  "1.4": [
+   [
+    "வாழ்வியல் சடங்கு",
+    "Life-cycle ritual"
+   ],
+   [
+    "பூப்புனித நீராட்டு விழா",
+    "Attainment ceremony / Puberty ceremony"
+   ],
+   [
+    "சடங்கு முறை",
+    "Ritualistic procedure"
+   ],
+   [
+    "மங்கலச் சடங்கு",
+    "Auspicious ritual"
+   ],
+   [
+    "நிகழ்வு",
+    "Event / Ceremony"
+   ]
+  ],
+  "1.5": [
+   [
+    "சைவ விரதம்",
+    "Saivite vow / Fast"
+   ],
+   [
+    "பண்டிகை",
+    "Festival"
+   ],
+   [
+    "ஆடிப்பூரம்",
+    "Aadi Pooram"
+   ],
+   [
+    "ஆவணிச் சதுர்த்தி",
+    "Aavani Chaturthi"
+   ],
+   [
+    "நவராத்திரி",
+    "Navaratri"
+   ],
+   [
+    "ஆடிப்பிறப்பு",
+    "Aadi Pirappu"
+   ]
+  ],
+  "2.1": [
+   [
+    "நாலாயிரத் திவ்விய பிரபந்தம்",
+    "Nalayira Divya Prabandham"
+   ],
+   [
+    "பக்தி வெளிப்பாடு",
+    "Devotional expression"
+   ],
+   [
+    "ஆழ்வார்",
+    "Alwar"
+   ],
+   [
+    "சமய நூல்",
+    "Religious scripture"
+   ],
+   [
+    "பாசுரம்",
+    "Pasuram"
+   ]
+  ],
+  "2.2": [
+   [
+    "நாயனார்",
+    "Nayanar"
+   ],
+   [
+    "இறை நம்பிக்கை",
+    "Faith in God"
+   ],
+   [
+    "பக்தி உணர்வு",
+    "Devotional feeling"
+   ],
+   [
+    "வரலாறு",
+    "History / Biography"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ]
+  ],
+  "3.1": [
+   [
+    "பஞ்ச புராணம்",
+    "Pancha Puranam"
+   ],
+   [
+    "தோத்திரப் பாடல்",
+    "Hymn / Stotra"
+   ],
+   [
+    "தேவாரம்",
+    "Thevaram"
+   ],
+   [
+    "திருவாசகம்",
+    "Thiruvachagam"
+   ],
+   [
+    "பண்",
+    "Musical mode / Pann"
+   ],
+   [
+    "திருப்புகழ்",
+    "Thirupugazh"
+   ]
+  ],
+  "4.1": [
+   [
+    "தலயாத்திரை",
+    "Pilgrimage"
+   ],
+   [
+    "ஆன்மீகம்",
+    "Spirituality"
+   ],
+   [
+    "புனித தலம்",
+    "Holy shrine / Sacred place"
+   ],
+   [
+    "வழிபாட்டுத் தலம்",
+    "Place of worship"
+   ],
+   [
+    "பயணம்",
+    "Journey"
+   ]
+  ],
+  "5.1": [
+   [
+    "சமய குரவர்",
+    "Religious preceptors / Samaya Kuravar"
+   ],
+   [
+    "நாற்பாதம்",
+    "Four paths of attaining liberation"
+   ],
+   [
+    "சரியை",
+    "Chariyai"
+   ],
+   [
+    "கிரியை",
+    "Kiriyai"
+   ],
+   [
+    "யோகம்",
+    "Yoga"
+   ],
+   [
+    "ஞானம்",
+    "Jnana"
+   ]
+  ],
+  "5.2": [
+   [
+    "சைவப் பெரியார்",
+    "Saivite scholar / Elder"
+   ],
+   [
+    "சமயப் பணி",
+    "Religious service"
+   ],
+   [
+    "ஈழத்துச் சமயம்",
+    "Eelam religion / Saivism in Sri Lanka"
+   ],
+   [
+    "மதிப்பளிப்பு",
+    "Paying tribute / Respect"
+   ],
+   [
+    "அருணாசல தேசிகர்",
+    "Arunagirinatha Desikar / Arunasala Desikar"
+   ]
+  ],
+  "6.1": [
+   [
+    "சைவ சித்தாந்தம்",
+    "Saiva Siddhanta"
+   ],
+   [
+    "முப்பொருள்",
+    "Three realities (Pati, Pasu, Pasa)"
+   ],
+   [
+    "மும்மலம்",
+    "Three impurities (Anavam, Kanmam, Mayai)"
+   ],
+   [
+    "பாசம்",
+    "Pasa / Bondage"
+   ],
+   [
+    "பதி",
+    "Pati / Lord"
+   ],
+   [
+    "பசு",
+    "Pasu / Soul"
+   ]
+  ],
+  "7.1": [
+   [
+    "நாட்டார் வழிபாடு",
+    "Folk worship / Folk religion"
+   ],
+   [
+    "பெரியதம்பிரான்",
+    "Periyatambiran"
+   ],
+   [
+    "காத்தவராயன்",
+    "Kattavarayan"
+   ],
+   [
+    "ஐயனார்",
+    "Aiyanar"
+   ],
+   [
+    "கிராமிய தெய்வம்",
+    "Village deity"
+   ]
+  ],
+  "8.1": [
+   [
+    "சைவ சமயம்",
+    "Saivism / Saiva religion"
+   ],
+   [
+    "அனுராதபுர காலம்",
+    "Anuradhapura period"
+   ],
+   [
+    "பொலன்னறுவைக் காலம்",
+    "Polonnaruwa period"
+   ],
+   [
+    "தொன்மை",
+    "Antiquity"
+   ],
+   [
+    "ஆதாரங்கள்",
+    "Historical evidences / Sources"
+   ]
+  ],
+  "9.1": [
+   [
+    "வரலாற்றுச் சிறப்புமிக்க",
+    "Historically significant"
+   ],
+   [
+    "ஆலயம்",
+    "Temple"
+   ],
+   [
+    "சிறப்பம்சம்",
+    "Special feature"
+   ],
+   [
+    "கோவில்",
+    "Temple / Kovil"
+   ],
+   [
+    "புனித ஸ்தலம்",
+    "Sacred site"
+   ]
+  ],
+  "10.1": [
+   [
+    "சமயங்கள்",
+    "Religions"
+   ],
+   [
+    "பொது விளக்கம்",
+    "General explanation"
+   ],
+   [
+    "பிற சமயங்கள்",
+    "Other religions"
+   ],
+   [
+    "சமய வழக்காறு",
+    "Religious tradition"
+   ],
+   [
+    "ஒழுகலாறு",
+    "Conduct / Religious practice"
+   ]
+  ]
+ }
 }

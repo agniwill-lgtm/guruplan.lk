@@ -3283,30 +3283,6 @@
    ]
   },
   {
-   "file": "data/lessons/g05-tam/1.1.json",
-   "title": "1.1 · பாடசாலைச் சூழல் (பா.வே. 3/6)",
-   "grade": "05",
-   "subject": "தமிழ்",
-   "lvl": "1.1",
-   "n": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
-   "file": "data/lessons/g05-mat/1.1.json",
-   "title": "1.1 · எண்கள் (பா.வே. 3/10)",
-   "grade": "05",
-   "subject": "கணிதம்",
-   "lvl": "1.1",
-   "n": [
-    1,
-    2,
-    3
-   ]
-  },
-  {
    "file": "data/lessons/g05-sai/1.1.json",
    "title": "1.1 · இறைவணக்கம் (பா.வே. 2/4)",
    "grade": "05",
@@ -3431,6 +3407,357 @@
     4,
     5,
     6
+   ]
+  },
+  {
+   "file": "data/lessons/g03-tam/1.1.json",
+   "title": "1.1 · அலகு 01: அடிப்படை மொழித்திறன்களும் பொறிமுறைகளும் (பாடநூல்: ப (பா.வே. 20)",
+   "grade": "03",
+   "subject": "தமிழ்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "file": "data/lessons/g03-tam/2.1.json",
+   "title": "2.1 · அலகு 02: மொழித்திறன் விருத்தி (பாடநூல்: சுவை, ஞாயிற்றுக்கிழம (பா.வே. 20)",
+   "grade": "03",
+   "subject": "தமிழ்",
+   "lvl": "2.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "file": "data/lessons/g03-tam/3.1.json",
+   "title": "3.1 · அலகு 03: மொழி இரசனை (பாடநூல்: பாவைப்பிள்ளை, மறவாதே, உடல் நலம (பா.வே. 20)",
+   "grade": "03",
+   "subject": "தமிழ்",
+   "lvl": "3.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "file": "data/lessons/g04-tam/1.1.json",
+   "title": "1.1 · செவிமடுத்தல், பேசுதல் மற்றும் வாசிப்பு, எழுத்துப் பொறிமுறைகள (பா.வே. 20)",
+   "grade": "04",
+   "subject": "தமிழ்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "file": "data/lessons/g04-tam/2.1.json",
+   "title": "2.1 · சொற்களும் வாக்கிய அமைப்பும் (இலக்கணக் கூறுகள்) (பா.வே. 25)",
+   "grade": "04",
+   "subject": "தமிழ்",
+   "lvl": "2.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "file": "data/lessons/g04-tam/3.1.json",
+   "title": "3.1 · இரசிப்பும் ஆக்கத்திறனும் (பாடல்கள், கதைகள், நாடகங்கள்) (பா.வே. 20)",
+   "grade": "04",
+   "subject": "தமிழ்",
+   "lvl": "3.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "file": "data/lessons/g05-tam/1.1.json",
+   "title": "1.1 · பவனி வரும் நிலா (பாடல்) (பா.வே. 6)",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "file": "data/lessons/g05-tam/4.1.json",
+   "title": "4.1 · தமிழ் எழுத்துகள் (இலக்கணம்) (பா.வே. 8)",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "lvl": "4.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "file": "data/lessons/g05-tam/3.1.json",
+   "title": "3.1 · காலைக் காட்சி (உரைநடை) (பா.வே. 6)",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "lvl": "3.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "file": "data/lessons/g05-tam/5.1.json",
+   "title": "5.1 · திணை (இலக்கணம்) (பா.வே. 5)",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "lvl": "5.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/1.1.json",
+   "title": "1.1 · எண்கள் (பா.வே. 8)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "1.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/1.2.json",
+   "title": "1.2 · எண்கள் (பா.வே. 4)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "1.2",
+   "n": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/2.1.json",
+   "title": "2.1 · எண் கோலங்கள் (பா.வே. 6)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "2.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/6.1.json",
+   "title": "6.1 · கூட்டல் (பா.வே. 8)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "6.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/7.1.json",
+   "title": "7.1 · கழித்தல் (பா.வே. 8)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "7.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/16.1.json",
+   "title": "16.1 · வடிவங்களும் திண்மங்களும் (பா.வே. 10)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "16.1",
+   "n": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "file": "data/lessons/g05-mat/3.1.json",
+   "title": "3.1 · பின்னங்கள் (பா.வே. 4/10)",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "lvl": "3.1",
+   "n": [
+    1,
+    2,
+    3,
+    4
    ]
   }
  ],
@@ -3835,20 +4162,6 @@
    "title": "தரம் 04 கணிதம் (AI · 150 பா.வே.)"
   },
   {
-   "id": "g05-tam",
-   "file": "data/schemes/g05-tam.json",
-   "grade": "05",
-   "subject": "தமிழ்",
-   "title": "தரம் 05 தமிழ் (AI · 105 பா.வே.)"
-  },
-  {
-   "id": "g05-mat",
-   "file": "data/schemes/g05-mat.json",
-   "grade": "05",
-   "subject": "கணிதம்",
-   "title": "தரம் 05 கணிதம் (AI · 79 பா.வே.)"
-  },
-  {
    "id": "g05-sai",
    "file": "data/schemes/g05-sai.json",
    "grade": "05",
@@ -3896,62 +4209,393 @@
    "grade": "12",
    "subject": "வணிகக் கல்வி",
    "title": "தரம் 12 வணிகக் கல்வி (AI · 121 பா.வே.)"
+  },
+  {
+   "id": "g03-tam",
+   "file": "data/schemes/g03-tam.json",
+   "grade": "03",
+   "subject": "தமிழ்",
+   "title": "தரம் 03 தமிழ் (AI · 180 பா.வே.)"
+  },
+  {
+   "id": "g04-tam",
+   "file": "data/schemes/g04-tam.json",
+   "grade": "04",
+   "subject": "தமிழ்",
+   "title": "தரம் 04 தமிழ் (AI · 200 பா.வே.)"
+  },
+  {
+   "id": "g05-tam",
+   "file": "data/schemes/g05-tam.json",
+   "grade": "05",
+   "subject": "தமிழ்",
+   "title": "தரம் 05 தமிழ் (AI · 65 பா.வே.)"
+  },
+  {
+   "id": "g05-mat",
+   "file": "data/schemes/g05-mat.json",
+   "grade": "05",
+   "subject": "கணிதம்",
+   "title": "தரம் 05 கணிதம் (AI · 140 பா.வே.)"
   }
  ],
  "packs": [
+  {
+   "file": "data/packs/g03-cat.json",
+   "grade": "03",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 45143
+  },
+  {
+   "file": "data/packs/g03-chr.json",
+   "grade": "03",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 33501
+  },
+  {
+   "file": "data/packs/g03-env.json",
+   "grade": "03",
+   "subject": "சுற்றாடல் சார்ந்த செயற்பாடுகள்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 243056
+  },
+  {
+   "file": "data/packs/g03-isl.json",
+   "grade": "03",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 24959
+  },
   {
    "file": "data/packs/g03-mat.json",
    "grade": "03",
    "subject": "கணிதம்",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 226559
+   "chars": 307101
   },
   {
    "file": "data/packs/g03-sai.json",
    "grade": "03",
    "subject": "சைவநெறி",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 90210
+   "chars": 90145
+  },
+  {
+   "file": "data/packs/g03-tam.json",
+   "grade": "03",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 158730
+  },
+  {
+   "file": "data/packs/g04-cat.json",
+   "grade": "04",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 69133
+  },
+  {
+   "file": "data/packs/g04-chr.json",
+   "grade": "04",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 55821
+  },
+  {
+   "file": "data/packs/g04-env.json",
+   "grade": "04",
+   "subject": "சுற்றாடல் சார்ந்த செயற்பாடுகள்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 259504
+  },
+  {
+   "file": "data/packs/g04-isl.json",
+   "grade": "04",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 62671
   },
   {
    "file": "data/packs/g04-mat.json",
    "grade": "04",
    "subject": "கணிதம்",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 288877
+   "chars": 288945
+  },
+  {
+   "file": "data/packs/g04-sai.json",
+   "grade": "04",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 97834
+  },
+  {
+   "file": "data/packs/g04-tam.json",
+   "grade": "04",
+   "subject": "தமிழ்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 299950
+  },
+  {
+   "file": "data/packs/g05-cat.json",
+   "grade": "05",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 66275
+  },
+  {
+   "file": "data/packs/g05-chr.json",
+   "grade": "05",
+   "subject": "கிறிஸ்தவம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 61358
+  },
+  {
+   "file": "data/packs/g05-env.json",
+   "grade": "05",
+   "subject": "சுற்றாடல் சார்ந்த செயற்பாடுகள்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 430487
+  },
+  {
+   "file": "data/packs/g05-isl.json",
+   "grade": "05",
+   "subject": "இஸ்லாம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 77270
   },
   {
    "file": "data/packs/g05-mat.json",
    "grade": "05",
    "subject": "கணிதம்",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 26
+   "chars": 383106
   },
   {
    "file": "data/packs/g05-sai.json",
    "grade": "05",
    "subject": "சைவநெறி",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 0
+   "chars": 209029
   },
   {
    "file": "data/packs/g05-tam.json",
    "grade": "05",
    "subject": "தமிழ்",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 0
+   "chars": 466383
+  },
+  {
+   "file": "data/packs/g06-aqr.json",
+   "grade": "06",
+   "subject": "நீரியல் வளங்கள்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 76311
+  },
+  {
+   "file": "data/packs/g06-art.json",
+   "grade": "06",
+   "subject": "சித்திரம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 73785
+  },
+  {
+   "file": "data/packs/g06-bha.json",
+   "grade": "06",
+   "subject": "நடனம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 77980
+  },
+  {
+   "file": "data/packs/g06-cat.json",
+   "grade": "06",
+   "subject": "கத்தோலிக்கம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 111256
+  },
+  {
+   "file": "data/packs/g06-civ.json",
+   "grade": "06",
+   "subject": "குடியியல் கல்வி",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 30202
+  },
+  {
+   "file": "data/packs/g06-coc.json",
+   "grade": "06",
+   "subject": "தென்னைக் கைத்தொழில்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 39233
+  },
+  {
+   "file": "data/packs/g06-eet.json",
+   "grade": "06",
+   "subject": "மின் இலத்திரனியல் தொழினுட்பவியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 70124
+  },
+  {
+   "file": "data/packs/g06-eng.json",
+   "grade": "06",
+   "subject": "ஆங்கிலம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 82324
+  },
+  {
+   "file": "data/packs/g06-ent.json",
+   "grade": "06",
+   "subject": "முயற்சியாண்மையும் நிதியியல் அறிவும்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 36138
+  },
+  {
+   "file": "data/packs/g06-hpe.json",
+   "grade": "06",
+   "subject": "சுகாதாரமும் உடற்கல்வியும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 168521
+  },
+  {
+   "file": "data/packs/g06-lit.json",
+   "grade": "06",
+   "subject": "தமிழ் இலக்கிய நயம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 110630
+  },
+  {
+   "file": "data/packs/g06-mat.json",
+   "grade": "06",
+   "subject": "கணிதம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 113403
+  },
+  {
+   "file": "data/packs/g06-sai.json",
+   "grade": "06",
+   "subject": "சைவநெறி",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 79583
+  },
+  {
+   "file": "data/packs/g06-sci.json",
+   "grade": "06",
+   "subject": "விஞ்ஞானம்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 186021
+  },
+  {
+   "file": "data/packs/g06-tam.json",
+   "grade": "06",
+   "subject": "தமிழ் மொழியும் இலக்கியமும்",
+   "kinds": [
+    "tb",
+    "tg"
+   ],
+   "chars": 156776
+  },
+  {
+   "file": "data/packs/g06-tea.json",
+   "grade": "06",
+   "subject": "தேயிலைக் கைத்தொழில்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 31444
+  },
+  {
+   "file": "data/packs/g06-tfl.json",
+   "grade": "06",
+   "subject": "வாழ்க்கைக்கான தொழினுட்பம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 72286
   },
   {
    "file": "data/packs/g07-art.json",
@@ -4097,7 +4741,7 @@
    "kinds": [
     "tb"
    ],
-   "chars": 30640
+   "chars": 5873
   },
   {
    "file": "data/packs/g07-tam.json",
@@ -4116,7 +4760,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 74
+   "chars": 130832
   },
   {
    "file": "data/packs/g08-bha.json",
@@ -4135,7 +4779,7 @@
    "kinds": [
     "tb"
    ],
-   "chars": 39295
+   "chars": 112190
   },
   {
    "file": "data/packs/g08-chr.json",
@@ -4254,7 +4898,7 @@
    "kinds": [
     "tb"
    ],
-   "chars": 39483
+   "chars": 16267
   },
   {
    "file": "data/packs/g08-tam.json",
@@ -4272,7 +4916,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 53203
+   "chars": 159777
   },
   {
    "file": "data/packs/g09-bha.json",
@@ -4412,7 +5056,7 @@
    "kinds": [
     "tb"
    ],
-   "chars": 43480
+   "chars": 12567
   },
   {
    "file": "data/packs/g09-tam.json",
@@ -4441,6 +5085,15 @@
     "tg"
    ],
    "chars": 132020
+  },
+  {
+   "file": "data/packs/g10-ara.json",
+   "grade": "10",
+   "subject": "அறபு இலக்கிய நயம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 80353
   },
   {
    "file": "data/packs/g10-art.json",
@@ -4509,7 +5162,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 16723
+   "chars": 102984
   },
   {
    "file": "data/packs/g10-dee.json",
@@ -4528,7 +5181,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 18603
+   "chars": 104502
   },
   {
    "file": "data/packs/g10-dra.json",
@@ -4537,7 +5190,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 8875
+   "chars": 168948
   },
   {
    "file": "data/packs/g10-ent.json",
@@ -4567,7 +5220,7 @@
     "tb",
     "tg"
    ],
-   "chars": 121789
+   "chars": 143009
   },
   {
    "file": "data/packs/g10-his.json",
@@ -4676,7 +5329,7 @@
     "tb",
     "tg"
    ],
-   "chars": 87395
+   "chars": 73426
   },
   {
    "file": "data/packs/g10-tam.json",
@@ -4707,6 +5360,15 @@
     "tg"
    ],
    "chars": 240201
+  },
+  {
+   "file": "data/packs/g11-ara.json",
+   "grade": "11",
+   "subject": "அறபு இலக்கிய நயம்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 76082
   },
   {
    "file": "data/packs/g11-art.json",
@@ -4922,7 +5584,7 @@
    "kinds": [
     "tb"
    ],
-   "chars": 61300
+   "chars": 19074
   },
   {
    "file": "data/packs/g11-tam.json",
@@ -4942,7 +5604,7 @@
     "sy",
     "tg"
    ],
-   "chars": 72477
+   "chars": 406339
   },
   {
    "file": "data/packs/g12-agr.json",
@@ -4952,7 +5614,7 @@
     "sy",
     "tg"
    ],
-   "chars": 361945
+   "chars": 361944
   },
   {
    "file": "data/packs/g12-art.json",
@@ -4962,7 +5624,7 @@
     "sy",
     "tg"
    ],
-   "chars": 549866
+   "chars": 549864
   },
   {
    "file": "data/packs/g12-bha.json",
@@ -4972,7 +5634,7 @@
     "sy",
     "tg"
    ],
-   "chars": 71538
+   "chars": 71534
   },
   {
    "file": "data/packs/g12-bio.json",
@@ -5022,7 +5684,7 @@
     "sy",
     "tg"
    ],
-   "chars": 207637
+   "chars": 207636
   },
   {
    "file": "data/packs/g12-chn.json",
@@ -5032,7 +5694,7 @@
     "sy",
     "tg"
    ],
-   "chars": 402435
+   "chars": 402425
   },
   {
    "file": "data/packs/g12-cmt.json",
@@ -5042,7 +5704,7 @@
     "sy",
     "tg"
    ],
-   "chars": 205333
+   "chars": 205332
   },
   {
    "file": "data/packs/g12-dra.json",
@@ -5051,7 +5713,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 401097
+   "chars": 401079
   },
   {
    "file": "data/packs/g12-eco.json",
@@ -5061,7 +5723,7 @@
     "sy",
     "tg"
    ],
-   "chars": 413578
+   "chars": 413448
   },
   {
    "file": "data/packs/g12-egt.json",
@@ -5084,6 +5746,16 @@
    "chars": 375177
   },
   {
+   "file": "data/packs/g12-hec.json",
+   "grade": "12",
+   "subject": "மனைப் பொருளியல்",
+   "kinds": [
+    "sy",
+    "tg"
+   ],
+   "chars": 395989
+  },
+  {
    "file": "data/packs/g12-hin.json",
    "grade": "12",
    "subject": "இந்து நாகரிகம்",
@@ -5091,7 +5763,7 @@
     "sy",
     "tg"
    ],
-   "chars": 296713
+   "chars": 296708
   },
   {
    "file": "data/packs/g12-his.json",
@@ -5101,7 +5773,7 @@
     "sy",
     "tg"
    ],
-   "chars": 673677
+   "chars": 673673
   },
   {
    "file": "data/packs/g12-ict.json",
@@ -5111,7 +5783,7 @@
     "sy",
     "tg"
    ],
-   "chars": 446296
+   "chars": 447195
   },
   {
    "file": "data/packs/g12-isn.json",
@@ -5121,7 +5793,7 @@
     "sy",
     "tg"
    ],
-   "chars": 397032
+   "chars": 396997
   },
   {
    "file": "data/packs/g12-log.json",
@@ -5131,7 +5803,7 @@
     "sy",
     "tg"
    ],
-   "chars": 233963
+   "chars": 233961
   },
   {
    "file": "data/packs/g12-mat.json",
@@ -5141,7 +5813,7 @@
     "sy",
     "tg"
    ],
-   "chars": 152096
+   "chars": 152094
   },
   {
    "file": "data/packs/g12-med.json",
@@ -5151,7 +5823,7 @@
     "sy",
     "tg"
    ],
-   "chars": 264262
+   "chars": 264260
   },
   {
    "file": "data/packs/g12-mus.json",
@@ -5160,7 +5832,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 320737
+   "chars": 320731
   },
   {
    "file": "data/packs/g12-phy.json",
@@ -5183,15 +5855,6 @@
    "chars": 352874
   },
   {
-   "file": "data/packs/g12-sci.json",
-   "grade": "12",
-   "subject": "விஞ்ஞானம்",
-   "kinds": [
-    "tg"
-   ],
-   "chars": 343479
-  },
-  {
    "file": "data/packs/g12-sft.json",
    "grade": "12",
    "subject": "தொழினுட்பத்துக்கான விஞ்ஞானம்",
@@ -5199,7 +5862,7 @@
     "sy",
     "tg"
    ],
-   "chars": 269390
+   "chars": 269387
   },
   {
    "file": "data/packs/g13-acc.json",
@@ -5218,7 +5881,16 @@
     "sy",
     "tg"
    ],
-   "chars": 525354
+   "chars": 525385
+  },
+  {
+   "file": "data/packs/g13-ara.json",
+   "grade": "13",
+   "subject": "அறபு",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 141022
   },
   {
    "file": "data/packs/g13-art.json",
@@ -5237,7 +5909,7 @@
     "sy",
     "tg"
    ],
-   "chars": 85427
+   "chars": 85425
   },
   {
    "file": "data/packs/g13-bio.json",
@@ -5256,7 +5928,7 @@
     "sy",
     "tg"
    ],
-   "chars": 482688
+   "chars": 482678
   },
   {
    "file": "data/packs/g13-bus.json",
@@ -5265,7 +5937,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 1288
+   "chars": 587797
   },
   {
    "file": "data/packs/g13-che.json",
@@ -5274,7 +5946,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 435062
+   "chars": 435057
   },
   {
    "file": "data/packs/g13-chn.json",
@@ -5283,7 +5955,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 421227
+   "chars": 421217
   },
   {
    "file": "data/packs/g13-cmt.json",
@@ -5293,7 +5965,7 @@
     "sy",
     "tg"
    ],
-   "chars": 176202
+   "chars": 189278
   },
   {
    "file": "data/packs/g13-eco.json",
@@ -5324,13 +5996,22 @@
    "chars": 296170
   },
   {
+   "file": "data/packs/g13-hec.json",
+   "grade": "13",
+   "subject": "மனைப் பொருளியல்",
+   "kinds": [
+    "tg"
+   ],
+   "chars": 347798
+  },
+  {
    "file": "data/packs/g13-hin.json",
    "grade": "13",
    "subject": "இந்து நாகரிகம்",
    "kinds": [
     "tg"
    ],
-   "chars": 229577
+   "chars": 229574
   },
   {
    "file": "data/packs/g13-his.json",
@@ -5339,7 +6020,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 526351
+   "chars": 526349
   },
   {
    "file": "data/packs/g13-ict.json",
@@ -5349,7 +6030,7 @@
     "sy",
     "tg"
    ],
-   "chars": 261207
+   "chars": 262115
   },
   {
    "file": "data/packs/g13-isn.json",
@@ -5358,7 +6039,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 421126
+   "chars": 421120
   },
   {
    "file": "data/packs/g13-log.json",
@@ -5367,7 +6048,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 213281
+   "chars": 213280
   },
   {
    "file": "data/packs/g13-mat.json",
@@ -5376,7 +6057,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 93173
+   "chars": 72035
   },
   {
    "file": "data/packs/g13-med.json",
@@ -5385,7 +6066,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 249250
+   "chars": 230678
   },
   {
    "file": "data/packs/g13-mus.json",
@@ -5394,7 +6075,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 307553
+   "chars": 307550
   },
   {
    "file": "data/packs/g13-phy.json",
@@ -5412,7 +6093,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 347061
+   "chars": 347060
   },
   {
    "file": "data/packs/g13-sft.json",
@@ -5431,7 +6112,7 @@
    "kinds": [
     "tg"
    ],
-   "chars": 151727
+   "chars": 151726
   }
  ]
 }

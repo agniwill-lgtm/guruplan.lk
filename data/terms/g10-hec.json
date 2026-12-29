@@ -1,0 +1,540 @@
+{
+ "meta": {
+  "scheme": "g10-hec",
+  "grade": "10",
+  "subject": "மனைப் பொருளியல்",
+  "made": "2026-12-29",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "குடும்ப அலகு",
+    "Family unit"
+   ],
+   [
+    "வாழ்க்கைச் சூழல்",
+    "Living environment"
+   ],
+   [
+    "சமூக உறவுகள்",
+    "Social relationships"
+   ],
+   [
+    "குடும்பப் பொறுப்புகள்",
+    "Family responsibilities"
+   ],
+   [
+    "உளநலம்",
+    "Mental well-being"
+   ]
+  ],
+  "1.2": [
+   [
+    "மனைத் திட்டமிடல்",
+    "Site planning"
+   ],
+   [
+    "நிலத் தெரிவு",
+    "Site selection"
+   ],
+   [
+    "சுற்றுப்புறச் சூழல்",
+    "Surrounding environment"
+   ],
+   [
+    "நீரகழ்வு",
+    "Drainage"
+   ],
+   [
+    "காற்று ஓட்டம்",
+    "Ventilation"
+   ]
+  ],
+  "1.3": [
+   [
+    "மனை ஒழுங்கமைப்பு",
+    "Home organization"
+   ],
+   [
+    "பயன்பாட்டுப் பகுதிகள்",
+    "Functional areas"
+   ],
+   [
+    "போக்குவரத்து வழி",
+    "Traffic flow"
+   ],
+   [
+    "இடவசதி",
+    "Space allocation"
+   ],
+   [
+    "அலகு வடிவமைப்பு",
+    "Unit design"
+   ]
+  ],
+  "2.1": [
+   [
+    "மனை வளங்கள்",
+    "Home resources"
+   ],
+   [
+    "மனித வளங்கள்",
+    "Human resources"
+   ],
+   [
+    "பொருளாதார வளங்கள்",
+    "Material resources"
+   ],
+   [
+    "வள வகைப்படுத்தல்",
+    "Resource classification"
+   ],
+   [
+    "நேர மேலாண்மை",
+    "Time management"
+   ]
+  ],
+  "2.2": [
+   [
+    "வினைத்திறன்",
+    "Efficiency"
+   ],
+   [
+    "வளப் பயன்பாடு",
+    "Resource utilization"
+   ],
+   [
+    "ஆற்றல் சேமிப்பு",
+    "Energy conservation"
+   ],
+   [
+    "செயற்பாட்டு முறை",
+    "Operational method"
+   ],
+   [
+    "உற்பத்தித்திறன்",
+    "Productivity"
+   ]
+  ],
+  "3.1": [
+   [
+    "உணவுத் தொகுதிகள்",
+    "Food groups"
+   ],
+   [
+    "போசணைப் பதார்த்தங்கள்",
+    "Nutrients"
+   ],
+   [
+    "சக்தி தரும் உணவுகள்",
+    "Energy giving foods"
+   ],
+   [
+    "உடற்காப்பு உணவுகள்",
+    "Protective foods"
+   ],
+   [
+    "வளர்ச்சிக்குரிய உணவுகள்",
+    "Body building foods"
+   ]
+  ],
+  "3.2": [
+   [
+    "காபோவைதரேற்று",
+    "Carbohydrate"
+   ],
+   [
+    "புரதம்",
+    "Protein"
+   ],
+   [
+    "இக்கெண்ணெய்கள் / கொழுப்பு",
+    "Fats"
+   ],
+   [
+    "ியமங்கள்",
+    "Minerals"
+   ],
+   [
+    "உயிர்ச்சத்துகள்",
+    "Vitamins"
+   ]
+  ],
+  "4.1": [
+   [
+    "உணவு வேளை திட்டமிடல்",
+    "Meal planning"
+   ],
+   [
+    "சமச்சூர் உணவு",
+    "Balanced diet"
+   ],
+   [
+    "உணவுப் பட்டியல்",
+    "Menu"
+   ],
+   [
+    "குடும்பத் தேவைகள்",
+    "Family needs"
+   ],
+   [
+    "பொருளாதாரச் காரணி",
+    "Economic factor"
+   ]
+  ],
+  "5.1": [
+   [
+    "தரப்பண்புகள்",
+    "Quality characteristics"
+   ],
+   [
+    "உணவுச் சேமிப்பு",
+    "Food storage"
+   ],
+   [
+    "களஞ்சியப்படுத்தல்",
+    "Warehousing"
+   ],
+   [
+    "பழுதடைதல்",
+    "Spoilage"
+   ],
+   [
+    "பதப்படுத்தல்",
+    "Preservation"
+   ]
+  ],
+  "5.2": [
+   [
+    "தயார்படுத்தல்",
+    "Preparation"
+   ],
+   [
+    "சமைத்தல்",
+    "Cooking"
+   ],
+   [
+    "தரப் பேணல்",
+    "Quality maintenance"
+   ],
+   [
+    "சுகாதாரம்",
+    "Hygiene"
+   ],
+   [
+    "போசணை இழப்பு",
+    "Nutrient loss"
+   ]
+  ],
+  "6.1": [
+   [
+    "முன்ஆயத்த நுட்பமுறைகள்",
+    "Pre-preparation techniques"
+   ],
+   [
+    "வெட்டுதல்",
+    "Cutting"
+   ],
+   [
+    "துண்டாக்குதல்",
+    "Chopping"
+   ],
+   [
+    "தோலுரித்தல்",
+    "Peeling"
+   ],
+   [
+    "ஊறவைத்தல்",
+    "Soaking"
+   ]
+  ],
+  "6.2": [
+   [
+    "சமையல் முறைகள்",
+    "Cooking methods"
+   ],
+   [
+    "வெப்ப இடமாறல்",
+    "Heat transfer"
+   ],
+   [
+    "சுடுநீராவி சமையல்",
+    "Steaming"
+   ],
+   [
+    "பொரித்தல்",
+    "Frying"
+   ],
+   [
+    "கொதிப்பித்தல்",
+    "Boiling"
+   ]
+  ],
+  "7.1": [
+   [
+    "உணவு பரிமாறுதல்",
+    "Food service"
+   ],
+   [
+    "மேசை ஒழுங்கமைப்பு",
+    "Table setting"
+   ],
+   [
+    "பரிமாறுதற் கருவிகள்",
+    "Serving utensils"
+   ],
+   [
+    "உணவு அலங்காரம்",
+    "Food presentation"
+   ],
+   [
+    "விருந்தோம்பல்",
+    "Hospitality"
+   ]
+  ],
+  "8.1": [
+   [
+    "உணவுப் பழுதடைதல்",
+    "Food spoilage"
+   ],
+   [
+    "உணவு நற்காப்பு",
+    "Food preservation"
+   ],
+   [
+    "நுண்ணங்கிகள்",
+    "Microorganisms"
+   ],
+   [
+    "பற்றீரியா",
+    "Bacteria"
+   ],
+   [
+    "நச்சுத்தன்மை",
+    "Toxicity"
+   ]
+  ],
+  "9.1": [
+   [
+    "போசணைக் குறைபாடுகள்",
+    "Malnutrition"
+   ],
+   [
+    "போசணைக் குறைபாட்டு நோய்கள்",
+    "Deficiency diseases"
+   ],
+   [
+    "வர்சொக்கர்",
+    "Kwashiorkor"
+   ],
+   [
+    "மராசுமஸ்",
+    "Marasmus"
+   ],
+   [
+    "இரத்தச் சோகை",
+    "Anemia"
+   ]
+  ],
+  "10.1": [
+   [
+    "தையல் முறைகள்",
+    "Stitching methods"
+   ],
+   [
+    "எளிய ஆக்கங்கள்",
+    "Simple creations"
+   ],
+   [
+    "கைத்தையல்",
+    "Hand sewing"
+   ],
+   [
+    "தையற்க இயந்திரம்",
+    "Sewing machine"
+   ],
+   [
+    "அளவு எடுத்தல்",
+    "Taking measurements"
+   ]
+  ],
+  "11.1": [
+   [
+    "நார்களின் பாகுபாடு",
+    "Classification of fibers"
+   ],
+   [
+    "பருத்தித் துணி",
+    "Cotton fabric"
+   ],
+   [
+    "இயற்கை நார்கள்",
+    "Natural fibers"
+   ],
+   [
+    "செயற்கை நார்கள்",
+    "Synthetic fibers"
+   ],
+   [
+    "துணித் தெரிவு",
+    "Fabric selection"
+   ]
+  ],
+  "11.2": [
+   [
+    "மாதிரியுரு",
+    "Pattern"
+   ],
+   [
+    "மாதிரியுரு நிருமாணம்",
+    "Pattern drafting"
+   ],
+   [
+    "குழந்தை ஆடை",
+    "Infant garment"
+   ],
+   [
+    "அளவு வரைபடம்",
+    "Measurement chart"
+   ],
+   [
+    "துணி வெட்டுதல்",
+    "Fabric cutting"
+   ]
+  ],
+  "11.3": [
+   [
+    "ஆடை தைத்தல்",
+    "Garment construction"
+   ],
+   [
+    "தையல் விளிம்பு",
+    "Seam allowance"
+   ],
+   [
+    "மடிப்புத் தையல்",
+    "Hemming"
+   ],
+   [
+    "இணைப்புத் தையல்",
+    "Joining seam"
+   ],
+   [
+    "இறுதி அமுக்கல்",
+    "Final pressing"
+   ]
+  ],
+  "11.4": [
+   [
+    "ஆடை அலங்காரம்",
+    "Garment decoration"
+   ],
+   [
+    "பொதியிடல்",
+    "Packaging"
+   ],
+   [
+    "அலங்காரத் தையல்கள்",
+    "Decorative stitches"
+   ],
+   [
+    "சுருக்கு வைத்தல்",
+    "Gathering"
+   ],
+   [
+    "பூவேலைப்பாடு",
+    "Embroidery"
+   ]
+  ],
+  "12.1": [
+   [
+    "கட்டிளமைப் பருவம்",
+    "Adolescence"
+   ],
+   [
+    "வளர் பருவ மாற்றம்",
+    "Puberty changes"
+   ],
+   [
+    "உடல் வளர்ச்சி",
+    "Physical growth"
+   ],
+   [
+    "உளவியல் மாற்றங்கள்",
+    "Psychological changes"
+   ],
+   [
+    "சுய அடையாளம்",
+    "Self-identity"
+   ]
+  ],
+  "13.1": [
+   [
+    "இனப்பெருக்கத் தொகுதிகள்",
+    "Reproductive systems"
+   ],
+   [
+    "ஆண் இனப்பெருக்கத் தொகுதி",
+    "Male reproductive system"
+   ],
+   [
+    "பெண் இனப்பெருக்கத் தொகுதி",
+    "Female reproductive system"
+   ],
+   [
+    "ஹேமோமோன்கள்",
+    "Hormones"
+   ],
+   [
+    "உடற்கூற்றியல்",
+    "Anatomy"
+   ]
+  ],
+  "13.2": [
+   [
+    "பெற்றோராதல்",
+    "Parenthood"
+   ],
+   [
+    "கர்ப்பிணிப் பராமரிப்பு",
+    "Prenatal care"
+   ],
+   [
+    "மகப்பேறு",
+    "Maternity"
+   ],
+   [
+    "கருவளர்ச்சி",
+    "Fetal development"
+   ],
+   [
+    "மகப்பேற்றுத் தயார்படுத்தல்",
+    "Pregnancy preparation"
+   ]
+  ],
+  "13.3": [
+   [
+    "முற்பிரசவப் பருவம்",
+    "Prenatal period"
+   ],
+   [
+    "கருக்காலம்",
+    "Gestation period"
+   ],
+   [
+    "பிரசவம்",
+    "Childbirth"
+   ],
+   [
+    "நஞ்சுக்கொடி",
+    "Placenta"
+   ],
+   [
+    "சிசு விருத்தி",
+    "Infant development"
+   ]
+  ]
+ }
+}
