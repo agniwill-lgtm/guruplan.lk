@@ -1,0 +1,380 @@
+{
+ "meta": {
+  "scheme": "g10-tam",
+  "grade": "10",
+  "subject": "தமிழ்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "9.1": [
+   [
+    "நீதிப் பாடல்கள்",
+    "Moral Poems"
+   ],
+   [
+    "கருத்து உள்வாங்கல்",
+    "Concept Internalization"
+   ],
+   [
+    "ஒழுக்கவியல்",
+    "Ethics"
+   ],
+   [
+    "சுருக்கக் குறிப்பு",
+    "Summary Note"
+   ]
+  ],
+  "1.1": [
+   [
+    "ஒலி வேறுபாடு",
+    "Phonetic Distinction"
+   ],
+   [
+    "உச்சரிப்பு",
+    "Pronunciation"
+   ],
+   [
+    "ட்ல-ள-ழ பிறப்பிடம்",
+    "Articulation Place"
+   ],
+   [
+    "ஒலிப்பியல்",
+    "Phonetics"
+   ],
+   [
+    "மெல்லினம்",
+    "Nasals"
+   ]
+  ],
+  "12.1": [
+   [
+    "ஒத்தசொல்",
+    "Synonym"
+   ],
+   [
+    "எதிர்ச்சொல்",
+    "Antonym"
+   ],
+   [
+    "ஒருசொல் பலபொருள்",
+    "Polysemy"
+   ],
+   [
+    "சொல்லியல்",
+    "Lexicology"
+   ],
+   [
+    "பிரயோகம்",
+    "Usage"
+   ]
+  ],
+  "5.1": [
+   [
+    "வாசிப்புப் பொறிமுறை",
+    "Reading Mechanism"
+   ],
+   [
+    "விடயத்தெளிவு",
+    "Content Clarity"
+   ],
+   [
+    "உரைநடை",
+    "Prose"
+   ],
+   [
+    "வாழ்க்கை வரலாறு",
+    "Biography"
+   ]
+  ],
+  "11.2": [
+   [
+    "உறவுமுறை கடிதம்",
+    "Personal Letter"
+   ],
+   [
+    "தொழின்முறை கடிதம்",
+    "Official Letter"
+   ],
+   [
+    "விலாசம்",
+    "Address"
+   ],
+   [
+    "நடைமுறைத் தேவை",
+    "Practical Need"
+   ],
+   [
+    "உள்ளடக்கம்",
+    "Content"
+   ]
+  ],
+  "13.4": [
+   [
+    "நிறுத்தக் குறிகள்",
+    "Punctuation Marks"
+   ],
+   [
+    "புள்ளி",
+    "Full Stop"
+   ],
+   [
+    "கால்புள்ளி",
+    "Comma"
+   ],
+   [
+    "வினாக் குறி",
+    "Question Mark"
+   ],
+   [
+    "வியப்புக்குறி",
+    "Exclamation Mark"
+   ]
+  ],
+  "3.2": [
+   [
+    "விளம்பரம்",
+    "Advertisement"
+   ],
+   [
+    "பாவனைப் பேச்சு",
+    "Role Play"
+   ],
+   [
+    "வணிக நோக்கம்",
+    "Commercial Purpose"
+   ],
+   [
+    "கவர்ச்சிகரமான சொற்கள்",
+    "Catchphrases"
+   ],
+   [
+    "ஊடகம்",
+    "Media"
+   ]
+  ],
+  "6.1": [
+   [
+    "மௌன வாசிப்பு",
+    "Silent Reading"
+   ],
+   [
+    "சுயசரிதை",
+    "Autobiography"
+   ],
+   [
+    "கவிதை நயம்",
+    "Poetic Appreciation"
+   ],
+   [
+    "தேசபக்தி",
+    "Patriotism"
+   ]
+  ],
+  "7.1": [
+   [
+    "அணி",
+    "Figure of Speech"
+   ],
+   [
+    "உவமை",
+    "Simile"
+   ],
+   [
+    "உருவகம்",
+    "Metaphor"
+   ],
+   [
+    "உவமேயம்",
+    "Object of Comparison"
+   ],
+   [
+    "உவமை உருபு",
+    "Comparison Marker"
+   ]
+  ],
+  "13.2": [
+   [
+    "பெயர்ச்சொல்",
+    "Noun"
+   ],
+   [
+    "வினைச்சொல்",
+    "Verb"
+   ],
+   [
+    "பொருட்பெயர்",
+    "Name of Substance"
+   ],
+   [
+    "இடப்பெயர்",
+    "Name of Place"
+   ],
+   [
+    "காலப்பெயர்",
+    "Name of Time"
+   ]
+  ],
+  "3.1": [
+   [
+    "நாடகம்",
+    "Drama"
+   ],
+   [
+    "பாத்திரம்",
+    "Character"
+   ],
+   [
+    "குறவஞ்சி",
+    "Kuravanji (Dance Drama)"
+   ],
+   [
+    "நடிப்பு",
+    "Acting"
+   ],
+   [
+    "வசனம்",
+    "Dialogue"
+   ]
+  ],
+  "10.1": [
+   [
+    "வாக்கிய இயைபு",
+    "Sentence Syntax"
+   ],
+   [
+    "எழுவாய்",
+    "Subject"
+   ],
+   [
+    "பயனிலை",
+    "Predicate"
+   ],
+   [
+    "செயப்படுபொருள்",
+    "Object"
+   ],
+   [
+    "இலக்கண வழு",
+    "Grammatical Error"
+   ]
+  ],
+  "1.4": [
+   [
+    "நாட்டார் பாடல்",
+    "Folk Song"
+   ],
+   [
+    "செவிமடுத்தல்",
+    "Listening Comprehension"
+   ],
+   [
+    "வாய்மொழி இலக்கியம்",
+    "Oral Literature"
+   ],
+   [
+    "பண்",
+    "Tune"
+   ]
+  ],
+  "13.3": [
+   [
+    "தனி வாக்கியம்",
+    "Simple Sentence"
+   ],
+   [
+    "கூட்டு வாக்கியம்",
+    "Compound Sentence"
+   ],
+   [
+    "கலப்பு வாக்கியம்",
+    "Complex Sentence"
+   ],
+   [
+    "வாக்கிய அமைப்பு",
+    "Sentence Structure"
+   ]
+  ],
+  "11.1": [
+   [
+    "கட்டுரை",
+    "Essay"
+   ],
+   [
+    "முன்னுரை",
+    "Introduction"
+   ],
+   [
+    "முடிவுரை",
+    "Conclusion"
+   ],
+   [
+    "உபதலைப்பு",
+    "Subheading"
+   ],
+   [
+    "ஆக்க இலக்கியம்",
+    "Creative Writing"
+   ]
+  ],
+  "4.2": [
+   [
+    "மேடைப்பேச்சு",
+    "Stage Speech"
+   ],
+   [
+    "சொற்பொழிவு",
+    "Lecture"
+   ],
+   [
+    "உச்சரிப்புத் தெளிவு",
+    "Vocal Clarity"
+   ],
+   [
+    "உடல்மொழி",
+    "Body Language"
+   ],
+   [
+    "நிகழ்ச்சி நிரல்",
+    "Agenda"
+   ]
+  ],
+  "2.1": [
+   [
+    "தூது இலக்கியம்",
+    "Messenger Literature"
+   ],
+   [
+    "உரையாடல்",
+    "Dialogue"
+   ],
+   [
+    "கற்பனை",
+    "Imagination"
+   ],
+   [
+    "கிளி",
+    "Parrot"
+   ]
+  ],
+  "12.2": [
+   [
+    "தொகைச் சொல்",
+    "Collective Term"
+   ],
+   [
+    "இருபெயரொட்டுப் பண்புத்தொகை",
+    "Appositional Compound"
+   ],
+   [
+    "உயிர்த்தொகை",
+    "Group of Living Beings"
+   ],
+   [
+    "சொற்றொடர்",
+    "Phrase"
+   ]
+  ]
+ }
+}

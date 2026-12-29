@@ -1,0 +1,462 @@
+{
+ "meta": {
+  "scheme": "g10-sai",
+  "grade": "10",
+  "subject": "சைவநெறி",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "மெய்ப்பொருள்",
+    "Absolute Reality"
+   ],
+   [
+    "மூலகாரணர்",
+    "Primal Cause"
+   ],
+   [
+    "என்றுமுள்ளவர்",
+    "Eternal"
+   ],
+   [
+    "சிருஷ்டி",
+    "Creation"
+   ]
+  ],
+  "1.2": [
+   [
+    "நாளாந்தக் கடமைகள்",
+    "Daily Duties"
+   ],
+   [
+    "இறைசிந்தனை",
+    "Divine Contemplation"
+   ],
+   [
+    "சமயச் செயற்பாடுகள்",
+    "Religious Activities"
+   ],
+   [
+    "ஒழுக்கக்கோலம்",
+    "Code of Conduct"
+   ]
+  ],
+  "1.3": [
+   [
+    "விழுமியங்கள்",
+    "Values"
+   ],
+   [
+    "வாய்மை",
+    "Truthfulness"
+   ],
+   [
+    "ஒழுகலாறுகள்",
+    "Disciplines"
+   ],
+   [
+    "வழக்காறுகள்",
+    "Traditions"
+   ]
+  ],
+  "1.4": [
+   [
+    "பஞ்சாங்கம்",
+    "Almanac"
+   ],
+   [
+    "தீபாவளி",
+    "Deepavali"
+   ],
+   [
+    "விரதங்கள்",
+    "Fasts / Vows"
+   ],
+   [
+    "திதி",
+    "Lunar Day"
+   ]
+  ],
+  "1.5": [
+   [
+    "வாழ்வியற் சடங்குகள்",
+    "Life-cycle Rituals"
+   ],
+   [
+    "திருமணம்",
+    "Marriage"
+   ],
+   [
+    "சடங்கு",
+    "Ritual"
+   ],
+   [
+    "மங்கல நிகழ்வு",
+    "Auspicious Event"
+   ]
+  ],
+  "2.1": [
+   [
+    "திருமுறை",
+    "Thirumurai"
+   ],
+   [
+    "தேவாரம்",
+    "Thevaram"
+   ],
+   [
+    "பண்",
+    "Musical Mode"
+   ],
+   [
+    "அருஞ்சொற்கள்",
+    "Glossary / Difficult Words"
+   ]
+  ],
+  "2.2": [
+   [
+    "வேதம்",
+    "Veda"
+   ],
+   [
+    "ஆகமம்",
+    "Agama"
+   ],
+   [
+    "தத்துவக் கருத்துக்கள்",
+    "Philosophical Concepts"
+   ],
+   [
+    "சிறப்பு நூல்கள்",
+    "Special Texts"
+   ]
+  ],
+  "2.3": [
+   [
+    "பெரியபுராணம்",
+    "Periyapuranam"
+   ],
+   [
+    "திருக்கூட்டத்தார்",
+    "Holy Assemblage"
+   ],
+   [
+    "சமய இலக்கியம்",
+    "Religious Literature"
+   ],
+   [
+    "சமய உணர்வு",
+    "Religious Consciousness"
+   ]
+  ],
+  "3.1": [
+   [
+    "திலகவதியார்",
+    "Thilagavathiyar"
+   ],
+   [
+    "நாயன்மார்",
+    "Nayanmar"
+   ],
+   [
+    "பக்தி நிலைகள்",
+    "Stages of Devotion"
+   ],
+   [
+    "வரலாறு",
+    "History / Biography"
+   ]
+  ],
+  "4.1": [
+   [
+    "மகோற்சவம்",
+    "Grand Festival"
+   ],
+   [
+    "கிரியைகள்",
+    "Rituals"
+   ],
+   [
+    "ஆலய உற்சவம்",
+    "Temple Festival"
+   ],
+   [
+    "உண்மைத் தத்துவம்",
+    "True Philosophy"
+   ]
+  ],
+  "5.1": [
+   [
+    "பக்தி வைராக்கியம்",
+    "Devotional Resolve"
+   ],
+   [
+    "ஒழுக்கம்",
+    "Morality"
+   ],
+   [
+    "ஈகை",
+    "Charity"
+   ],
+   [
+    "இறைப்பணி",
+    "Divine Service"
+   ]
+  ],
+  "5.2": [
+   [
+    "சந்தான குரவர்கள்",
+    "Santhana Kuravargal"
+   ],
+   [
+    "மெய்கண்டார்",
+    "Meikandar"
+   ],
+   [
+    "சிவஞானபோதம்",
+    "Sivagnanabodham"
+   ],
+   [
+    "உபதேசம்",
+    "Spiritual Instruction"
+   ]
+  ],
+  "5.3": [
+   [
+    "சித்தர்கள்",
+    "Siddhars"
+   ],
+   [
+    "திருமூலர்",
+    "Thirumoolar"
+   ],
+   [
+    "ஞானியர்கள்",
+    "Sages"
+   ],
+   [
+    "யோகம்",
+    "Yoga"
+   ]
+  ],
+  "5.4": [
+   [
+    "சுவாமி விபுலானந்தர்",
+    "Swami Vipulananda"
+   ],
+   [
+    "சமய பெரியார்கள்",
+    "Religious Elders"
+   ],
+   [
+    "மயில்வவாகனப் புலவர்",
+    "Mayilvagana Pulavar"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ]
+  ],
+  "6.1": [
+   [
+    "பதி",
+    "Pathi (God)"
+   ],
+   [
+    "பசு",
+    "Pasu (Soul)"
+   ],
+   [
+    "பாசம்",
+    "Pasam (Bondage)"
+   ],
+   [
+    "முப்பொருள்",
+    "Three Realities"
+   ]
+  ],
+  "6.2": [
+   [
+    "திருவருட்பયன்",
+    "Thiruvarutpayan"
+   ],
+   [
+    "பதிமுதுநிலை",
+    "Primordial State of Pathi"
+   ],
+   [
+    "சித்தாந்தம்",
+    "Siddhantam"
+   ],
+   [
+    "அருள்",
+    "Divine Grace"
+   ]
+  ],
+  "6.3": [
+   [
+    "குரு",
+    "Guru (Preceptor)"
+   ],
+   [
+    "லிங்கம்",
+    "Linga"
+   ],
+   [
+    "சங்கம்",
+    "Sangama (Devotees)"
+   ],
+   [
+    "ஆன்மீக விடுதலை",
+    "Spiritual Liberation"
+   ]
+  ],
+  "7.1": [
+   [
+    "நாட்டார் வழிபாடு",
+    "Folk Worship"
+   ],
+   [
+    "திரௌபதியம்மன்",
+    "Draupadi Amman"
+   ],
+   [
+    "வைரவர்",
+    "Vairavar"
+   ],
+   [
+    "சடங்கு முறை",
+    "Ritual System"
+   ]
+  ],
+  "7.2": [
+   [
+    "நாட்டார் கலைகள்",
+    "Folk Arts"
+   ],
+   [
+    "கூத்து",
+    "Koothu"
+   ],
+   [
+    "வசந்தன்",
+    "Vasanthan"
+   ],
+   [
+    "கிராமியக் கலை",
+    "Village Art"
+   ]
+  ],
+  "8.1": [
+   [
+    "இராமாயணம்",
+    "Ramayana"
+   ],
+   [
+    "இதிகாசம்",
+    "Epic"
+   ],
+   [
+    "சைவ மரபு",
+    "Saiva Tradition"
+   ],
+   [
+    "பழைமை",
+    "Antiquity"
+   ]
+  ],
+  "8.2": [
+   [
+    "ஈழத்துச் சைவாலயங்கள்",
+    "Saiva Temples of Eelam"
+   ],
+   [
+    "நயினை",
+    "Nainativu"
+   ],
+   [
+    "நல்லூர்",
+    "Nallur"
+   ],
+   [
+    "களுதாவளை",
+    "Kaluthavalai"
+   ]
+  ],
+  "8.3": [
+   [
+    "பிள்ளையார் கதை",
+    "Story of Pillaiyar"
+   ],
+   [
+    "சைவ வித்தியா விருத்திச் சங்கம்",
+    "Saiva Vidiya Virthi Sangam"
+   ],
+   [
+    "இதழ்கள்",
+    "Journals / Magazines"
+   ],
+   [
+    "நிறுவனங்கள்",
+    "Institutions"
+   ]
+  ],
+  "9.1": [
+   [
+    "சரியா",
+    "Chariya (Servitude)"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ],
+   [
+    "மகத்துவம்",
+    "Grandeur / Significance"
+   ],
+   [
+    "உழைப்பு",
+    "Labour"
+   ]
+  ],
+  "9.2": [
+   [
+    "அன்னதானம்",
+    "Donation of Food"
+   ],
+   [
+    "தாகசாந்தி",
+    "Alleviation of Thirst"
+   ],
+   [
+    "பசியாற்றுதல்",
+    "Feeding the Hungry"
+   ],
+   [
+    "தானம்",
+    "Charity"
+   ]
+  ],
+  "10.1": [
+   [
+    "சைவம்",
+    "Saivism"
+   ],
+   [
+    "தம்மபதம்",
+    "Dhammapada"
+   ],
+   [
+    "அறக்கருத்துக்கள்",
+    "Moral Concepts"
+   ],
+   [
+    "ஒப்பீடு",
+    "Comparison"
+   ]
+  ]
+ }
+}

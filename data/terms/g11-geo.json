@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "scheme": "g11-geo",
+  "grade": "11",
+  "subject": "புவியியல்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "11.1.1": [
+   [
+    "இயற்கை வளங்கள்",
+    "Natural Resources"
+   ],
+   [
+    "மீளுருவாக்கப்படும் வளங்கள்",
+    "Renewable Resources"
+   ],
+   [
+    "மீளுருவாக்க முடியாத வளங்கள்",
+    "Non-renewable Resources"
+   ],
+   [
+    "வளப் பரம்பல்",
+    "Resource Distribution"
+   ],
+   [
+    "வள முகாமைத்துவம்",
+    "Resource Management"
+   ]
+  ],
+  "11.2.1": [
+   [
+    "மண் வளம்",
+    "Soil Resource"
+   ],
+   [
+    "நீர்வளம்",
+    "Water Resource"
+   ],
+   [
+    "வன வளம்",
+    "Forest Resource"
+   ],
+   [
+    "கனிம வளம்",
+    "Mineral Resource"
+   ],
+   [
+    "வளப் பயன்பாடு",
+    "Resource Utilization"
+   ]
+  ],
+  "11.3.1": [
+   [
+    "சனத்தொகைப் பரம்பல்",
+    "Population Distribution"
+   ],
+   [
+    "சனத்தொகை அடர்த்தி",
+    "Population Density"
+   ],
+   [
+    "பிறப்பு வீதம்",
+    "Birth Rate"
+   ],
+   [
+    "இறப்பு வீதம்",
+    "Death Rate"
+   ],
+   [
+    "சனத்தொகை வளர்ச்சி",
+    "Population Growth"
+   ]
+  ],
+  "11.4.1": [
+   [
+    "இயற்கை wzrosty",
+    "Natural Increase"
+   ],
+   [
+    "குடிவரவு",
+    "Immigration"
+   ],
+   [
+    "குடியேற்றம்",
+    "Emigration"
+   ],
+   [
+    "சனத்தொகை மாற்றம்",
+    "Population Change"
+   ],
+   [
+    "வயதுக் கட்டமைப்பு",
+    "Age Structure"
+   ]
+  ],
+  "11.5.1": [
+   [
+    "அபிவிருத்தி",
+    "Development"
+   ],
+   [
+    "நிலைபேறான அபிவிருத்தி",
+    "Sustainable Development"
+   ],
+   [
+    "வாழ்க்கைத் தரம்",
+    "Quality of Life"
+   ],
+   [
+    "மனித அபிவிருத்திச் சுட்டெண்",
+    "Human Development Index"
+   ],
+   [
+    "பொருளாதார வளர்ச்சி",
+    "Economic Growth"
+   ]
+  ],
+  "11.5.2": [
+   [
+    "மகாவலி திட்டம்",
+    "Mahaweli Project"
+   ],
+   [
+    "ஏற்றுமதி செயலாக்க வலையம்",
+    "Export Processing Zone"
+   ],
+   [
+    "துறைமுக நகரம்",
+    "Port City"
+   ],
+   [
+    "அபிவிருத்திச் செயற்தட்டம்",
+    "Development Project"
+   ],
+   [
+    "infrastructure",
+    "உட்கட்டமைப்பு"
+   ]
+  ],
+  "11.6.1": [
+   [
+    "இயற்கை இடர்கள்",
+    "Natural Hazards"
+   ],
+   [
+    "நிலநடுக்கம்",
+    "Earthquake"
+   ],
+   [
+    "எரிமலை வெடிப்பு",
+    "Volcanic Eruption"
+   ],
+   [
+    "சூறாவளி",
+    "Cyclone"
+   ],
+   [
+    "சுனாமி",
+    "Tsunami"
+   ]
+  ],
+  "11.7.1": [
+   [
+    "இயற்கை அனர்த்தங்கள்",
+    "Natural Disasters"
+   ],
+   [
+    "அனர்த்த முகாமைத்துவம்",
+    "Disaster Management"
+   ],
+   [
+    "மண்சரிவு",
+    "Landslide"
+   ],
+   [
+    "வெள்ளப்பெருக்கு",
+    "Flood"
+   ],
+   [
+    "வறட்சி",
+    "Drought"
+   ]
+  ],
+  "11.8.1": [
+   [
+    "காலநிலை மாற்றம்",
+    "Climate Change"
+   ],
+   [
+    "புவி வெப்பமாதல்",
+    "Global Warming"
+   ],
+   [
+    "பச்சைவீட்டு விளைவு",
+    "Greenhouse Effect"
+   ],
+   [
+    "காடழிப்பு",
+    "Deforestation"
+   ],
+   [
+    "கரியமில வாயு",
+    "Carbon Dioxide"
+   ]
+  ],
+  "11.9.1": [
+   [
+    "தேசப்படம்",
+    "Topographic Map"
+   ],
+   [
+    "Contour lines",
+    "சமமட்டக் கோடுகள்"
+   ],
+   [
+    "பௌதிக அம்சங்கள்",
+    "Physical Features"
+   ],
+   [
+    "பண்பாட்டு அம்சங்கள்",
+    "Cultural Features"
+   ],
+   [
+    "அளவிடை",
+    "Scale"
+   ]
+  ],
+  "11.10.1": [
+   [
+    "வரிப்படம்",
+    "Graph"
+   ],
+   [
+    "பட்டை வரைபடு",
+    "Bar Graph"
+   ],
+   [
+    "வட்ட வரைபடு",
+    "Pie Chart"
+   ],
+   [
+    "புள்ளி வரைபடு",
+    "Dot Map"
+   ],
+   [
+    "தரவுப் பகுப்பாய்வு",
+    "Data Analysis"
+   ]
+  ]
+ }
+}

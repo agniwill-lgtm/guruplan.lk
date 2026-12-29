@@ -773,3 +773,14 @@ html.review .tabs{display:none}
 .vzc button { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 1.5px solid #c3cde0; background: #fff; font-size: 1.3rem; color: var(--ink); cursor: pointer; }
 .vzq { background: #FFF7E0; border-radius: .8rem; padding: .7rem .9rem; margin: .9rem 0; line-height: 1.55; }
 @media (min-width: 900px) { .viz .vzs { font-size: 1.5rem; } }
+/* 🎮 games */
+.gmsel { display: flex; gap: .6rem; margin-bottom: .8rem; } .gmsel label { font-size: .85rem; font-weight: 600; flex: 1; min-width: 0; } .gmsel label:first-child { flex: 0 0 5rem; } .gmsel select { display: block; width: 100%; font: inherit; padding: .6rem .4rem; border: 1.5px solid #c3cde0; border-radius: .7rem; background: #fff; color: var(--ink); margin-top: .2rem; min-height: 2.9rem; }
+.gmbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem; margin-bottom: .5rem; } .gmbar .tm { padding: .25rem .6rem; border-radius: 1rem; opacity: .55; } .gmbar .tm.on { background: #14213D; color: #fff; opacity: 1; }
+.gmq { font-size: 1.18rem; line-height: 1.6; font-weight: 600; margin: .5rem 0 .9rem; } .gmbig { font-size: 2.4rem; text-align: center; margin: 1.6rem 0; }
+.gmo { display: grid; gap: .6rem; } .gmo.two { grid-template-columns: 1fr 1fr; } .gmo.two button { font-size: 1.6rem; font-weight: 700; text-align: center; }
+.gmo button, .gmp button, .gmc button { font: inherit; font-size: 1.05rem; text-align: left; line-height: 1.45; background: #fff; color: var(--ink); border: 2px solid #c3cde0; border-radius: .9rem; padding: .75rem .9rem; min-height: 3.2rem; cursor: pointer; overflow-wrap: anywhere; }
+.gm button.yes { background: #dff3e6; border-color: #2E9E57; color: #14532d; } .gm button.no { background: #fde6e3; border-color: #E2463A; } .gm button.on { border-color: #2F6FDB; background: #EAF1FC; }
+.gmm { font-weight: 700; margin: .8rem 0 .5rem; } .gmp { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .gmp > div { display: grid; gap: .5rem; align-content: start; } .gmp button { font-size: .92rem; padding: .6rem; }
+.gmc { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; } .gmc button { min-height: 5.6rem; text-align: center; font-size: 1.5rem; font-weight: 700; background: #2F6FDB; color: #fff; border-color: #2F6FDB; padding: .3rem; } .gmc button.up { background: #fff; color: var(--ink); font-size: .86rem; }
+.gmend { text-align: center; padding: 1.2rem 0; font-size: 1.15rem; line-height: 1.7; } .gmst { font-size: 3.4rem; }
+@media (min-width: 900px) { .gmq { font-size: 1.9rem; } .gmo { grid-template-columns: 1fr 1fr; } .gmo button { font-size: 1.5rem; } .gmc { grid-template-columns: repeat(4, 1fr); } .gmc button.up { font-size: 1.15rem; } }

@@ -1,0 +1,430 @@
+{
+ "meta": {
+  "scheme": "g11-bac",
+  "grade": "11",
+  "subject": "வணிகமும் கணக்கீட்டுக் கல்வியும்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "6.1": [
+   [
+    "வங்கிச் சேவைகள்",
+    "Banking Services"
+   ],
+   [
+    "நடமுறைக் கணக்கு",
+    "Current Account"
+   ],
+   [
+    "சேமிப்புக் கணக்கு",
+    "Savings Account"
+   ],
+   [
+    "நிரந்தர வைப்பு",
+    "Fixed Deposit"
+   ],
+   [
+    "overdraft",
+    "மேலதிக பற்று"
+   ]
+  ],
+  "6.2": [
+   [
+    "காசோலை",
+    "Cheque"
+   ],
+   [
+    "கோடிட்ட காசோலை",
+    "Crossed Cheque"
+   ],
+   [
+    "பங்கமறுப்புக் காசோலை",
+    "Dishonoured Cheque"
+   ],
+   [
+    "கிழித்தெழுதுதல்",
+    "Endorsement"
+   ],
+   [
+    "வங்கி அறிக்கை",
+    "Bank Statement"
+   ]
+  ],
+  "6.3": [
+   [
+    "காப்புறுதி",
+    "Insurance"
+   ],
+   [
+    "இடர் முகாமைத்துவம்",
+    "Risk Management"
+   ],
+   [
+    "இழப்பீடு",
+    "Compensation"
+   ],
+   [
+    "பிரீமியம்",
+    "Premium"
+   ],
+   [
+    "நம்பிக்கைடை",
+    "Uberrimae Fidei"
+   ]
+  ],
+  "6.4": [
+   [
+    "தொடர்பாடல்",
+    "Communication"
+   ],
+   [
+    "மின்னஞ்சல்",
+    "E-mail"
+   ],
+   [
+    "தொலைநகல்",
+    "Fax"
+   ],
+   [
+    "குறுஞ்செய்தி",
+    "Short Message Service"
+   ],
+   [
+    "இணையதளம்",
+    "Web site"
+   ]
+  ],
+  "6.5": [
+   [
+    "போக்குவரத்து",
+    "Transport"
+   ],
+   [
+    "சரக்கு இரசீது",
+    "Consignment Note"
+   ],
+   [
+    "சரக்கு இறக்குமதி",
+    "Freight"
+   ],
+   [
+    "பொதிசெய்தல்",
+    "Packaging"
+   ],
+   [
+    "விநியோகச் சங்கிலி",
+    "Supply Chain"
+   ]
+  ],
+  "6.6": [
+   [
+    "உள்நாட்டு வியாபாரம்",
+    "Home Trade"
+   ],
+   [
+    "வெளிநாட்டு வியாபாரம்",
+    "Foreign Trade"
+   ],
+   [
+    "மொத்த வியாபாரம்",
+    "Wholesale Trade"
+   ],
+   [
+    "சில்லறை வியாபாரம்",
+    "Retail Trade"
+   ],
+   [
+    "இறக்குமதி",
+    "Import"
+   ]
+  ],
+  "7.1": [
+   [
+    "முகாமைத்துவம்",
+    "Management"
+   ],
+   [
+    "திட்டமிடல்",
+    "Planning"
+   ],
+   [
+    "ஒழுங்கமைத்தல்",
+    "Organizing"
+   ],
+   [
+    "தலைமைத்துவம்",
+    "Leading"
+   ],
+   [
+    "கட்டுப்படுத்தல்",
+    "Controlling"
+   ]
+  ],
+  "7.2": [
+   [
+    "சந்தைப்படுத்தல்",
+    "Marketing"
+   ],
+   [
+    "சந்தைப்பங்கு",
+    "Market Share"
+   ],
+   [
+    "விலை",
+    "Price"
+   ],
+   [
+    "விளம்பரப்படுத்தல்",
+    "Promotion"
+   ],
+   [
+    "நுகர்வோர்",
+    "Consumer"
+   ]
+  ],
+  "8.1": [
+   [
+    "வியாபாரக் கணக்கு",
+    "Trading Account"
+   ],
+   [
+    "மொத்த இலாபம்",
+    "Gross Profit"
+   ],
+   [
+    "நிகரக் கிரயம்",
+    "Net Cost"
+   ],
+   [
+    "தொடக்க இருப்பு",
+    "Opening Stock"
+   ],
+   [
+    "இறுதி இருப்பு",
+    "Closing Stock"
+   ]
+  ],
+  "8.2": [
+   [
+    "இலாப நட்டக் கணக்கு",
+    "Profit and Loss Account"
+   ],
+   [
+    "வருமானக்கூற்று",
+    "Income Statement"
+   ],
+   [
+    "நிகர இலாபம்",
+    "Net Profit"
+   ],
+   [
+    "இயக்கச் செலவுகள்",
+    "Operating Expenses"
+   ],
+   [
+    "இயக்கமல்லாத வருமானம்",
+    "Non-operating Income"
+   ]
+  ],
+  "8.3": [
+   [
+    "அட்டுறுச் செலவுகள்",
+    "Accrued Expenses"
+   ],
+   [
+    "முன்னிற்குஞ் செலவுகள்",
+    "Prepaid Expenses"
+   ],
+   [
+    "பெறவேண்டிய வருமானங்கள்",
+    "Accrued Incomes"
+   ],
+   [
+    "முன்னிற்குஞ் வருமானங்கள்",
+    "Unearned Incomes"
+   ],
+   [
+    "செம்மையாக்கல்",
+    "Adjustment"
+   ]
+  ],
+  "8.4": [
+   [
+    "அறவிடமுடியாக் கடன்",
+    "Bad Debts"
+   ],
+   [
+    "சந்தேகக் கடன்",
+    "Doubtful Debts"
+   ],
+   [
+    "கடனாளிகள்",
+    "Debtors"
+   ],
+   [
+    "எதிர்பார்க்கப்படும் கடன்",
+    "Provision for Bad Debts"
+   ],
+   [
+    "மீட்கப்பட்ட அறவிடமுடியாக் கடன்",
+    "Bad Debts Recovered"
+   ]
+  ],
+  "8.5": [
+   [
+    "பெறுமானத் தேய்வு",
+    "Depreciation"
+   ],
+   [
+    "நடைமுறையல்லாச் சொத்துக்கள்",
+    "Non-current Assets"
+   ],
+   [
+    "நேர்கோட்டு முறை",
+    "Straight Line Method"
+   ],
+   [
+    "இடசாரி முறை",
+    "Reducing Balance Method"
+   ],
+   [
+    "சேதாரம்",
+    "Amortization"
+   ]
+  ],
+  "8.6": [
+   [
+    "நிதிநிலைமைக்கூற்று",
+    "Statement of Financial Position"
+   ],
+   [
+    "ஐந்தொகை",
+    "Balance Sheet"
+   ],
+   [
+    "மூலதனம்",
+    "Capital"
+   ],
+   [
+    "பொறுப்புக்கள்",
+    "Liabilities"
+   ],
+   [
+    "நடைமுறைச் சொத்துக்கள்",
+    "Current Assets"
+   ]
+  ],
+  "8.7": [
+   [
+    "இலாப நோக்கற்ற நிறுவனங்கள்",
+    "Non-profit Organizations"
+   ],
+   [
+    "பெறுவனவு கொடுப்பனவுக் கணக்கு",
+    "Receipts and Payments Account"
+   ],
+   [
+    "நறுந்தொகை",
+    "Subscriptions"
+   ],
+   [
+    "உறுப்பினர்",
+    "Member"
+   ],
+   [
+    "காசு மீதி",
+    "Cash Balance"
+   ]
+  ],
+  "8.8": [
+   [
+    "வருமானச் செலவுக் கணக்கு",
+    "Income and Expenditure Account"
+   ],
+   [
+    "மிகை",
+    "Surplus"
+   ],
+   [
+    "குறை",
+    "Deficit"
+   ],
+   [
+    "நன்மதிப்பு",
+    "Goodwill"
+   ],
+   [
+    "நன்கொடை",
+    "Donation"
+   ]
+  ],
+  "8.9": [
+   [
+    "உற்பத்திக் கிரய அட்டவணை",
+    "Manufacturing Cost Statement"
+   ],
+   [
+    "நேரடிக் கிரயம்",
+    "Direct Cost"
+   ],
+   [
+    "மறைமுகக் கிரயம்",
+    "Indirect Cost"
+   ],
+   [
+    "தொழிற்சாலை மேல்செலவு",
+    "Factory Overhead"
+   ],
+   [
+    "பணிமனைக் கிரயம்",
+    "Work in Progress"
+   ]
+  ],
+  "9.1": [
+   [
+    "முதலீடு",
+    "Investment"
+   ],
+   [
+    "சேமிப்பு",
+    "Savings"
+   ],
+   [
+    "இலாப ஈட்டம்",
+    "Dividend"
+   ],
+   [
+    "ஆபத்து",
+    "Risk"
+   ],
+   [
+    "திரவத்தன்மை",
+    "Liquidity"
+   ]
+  ],
+  "9.2": [
+   [
+    "பங்குச் சந்தை",
+    "Stock Market"
+   ],
+   [
+    "திறைசேரி உண்டியல்",
+    "Treasury Bills"
+   ],
+   [
+    "பங்குகள்",
+    "Shares"
+   ],
+   [
+    "கொழும்பு பங்குப் பரிவர்த்தனை",
+    "Colombo Stock Exchange"
+   ],
+   [
+    "உள்ளக முதலீட்டாளர்",
+    "Institutional Investor"
+   ]
+  ]
+ }
+}

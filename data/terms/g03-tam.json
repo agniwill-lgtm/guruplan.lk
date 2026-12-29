@@ -1,0 +1,232 @@
+{
+ "meta": {
+  "scheme": "g03-tam",
+  "grade": "03",
+  "subject": "தமிழ்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "படம் பார்த்துக் கூறுவோம்",
+    "Picture Interpretation"
+   ],
+   [
+    "படம் பார்த்துக் கதை கூறுவோம்",
+    "Picture Storytelling"
+   ],
+   [
+    "அந்த இடம்",
+    "Specific Location"
+   ],
+   [
+    "செவிமடுத்தல்",
+    "Listening"
+   ],
+   [
+    "எழுத்துப் பொறிமுறைகள்",
+    "Writing Mechanics"
+   ]
+  ],
+  "2.1": [
+   [
+    "சுவை",
+    "Taste / Relish"
+   ],
+   [
+    "ஞாயிற்றுக்கிழமை",
+    "Sunday"
+   ],
+   [
+    "சொல்வளம்",
+    "Vocabulary"
+   ],
+   [
+    "இலக்கணக் கூறுகள்",
+    "Grammatical Elements"
+   ],
+   [
+    "மொழிப் பயிற்சிகள்",
+    "Language Exercises"
+   ]
+  ],
+  "3.1": [
+   [
+    "பாவைப்பிள்ளை",
+    "Doll / Puppet"
+   ],
+   [
+    "மறவாதே",
+    "Do Not Forget"
+   ],
+   [
+    "உடல் நலம்",
+    "Health / Physical Well-being"
+   ],
+   [
+    "மழையே மழையே",
+    "Rain Oh Rain"
+   ],
+   [
+    "மொழி இரசனை",
+    "Language Appreciation"
+   ]
+  ],
+  "4.1": [
+   [
+    "நூலகப் பயன்பாடு",
+    "Library Utilization"
+   ],
+   [
+    "அன்றாடத் தொடர்புகள்",
+    "Daily Communications"
+   ],
+   [
+    "நாளாந்தத் தேவைகள்",
+    "Daily Needs"
+   ],
+   [
+    "படிவங்களை நிரப்புதல்",
+    "Filling Forms"
+   ],
+   [
+    "தகவல் பரிமாற்றம்",
+    "Information Exchange"
+   ]
+  ],
+  "5.1": [
+   [
+    "வண்ண மீன்கள்",
+    "Colorful Fishes"
+   ],
+   [
+    "விடுகதைகள்",
+    "Riddles"
+   ],
+   [
+    "சொற்களஞ்சிய விருத்தி",
+    "Vocabulary Development"
+   ],
+   [
+    "சொல் வளம்",
+    "Lexical Richness"
+   ],
+   [
+    "பொருளறிதல்",
+    "Comprehension of Meaning"
+   ]
+  ],
+  "6.1": [
+   [
+    "எழுதுவதும் அழிப்பதும்",
+    "Writing and Erasing"
+   ],
+   [
+    "பழமொழிகள்",
+    "Proverbs"
+   ],
+   [
+    "ஊடகச் செயற்பாடுகள்",
+    "Media Activities"
+   ],
+   [
+    "வாழ்வியல் தொடர்பாடல்",
+    "Life Communication"
+   ],
+   [
+    "அறிக்கைப்படுத்துதல்",
+    "Reporting"
+   ]
+  ],
+  "7.1": [
+   [
+    "கைகள்",
+    "Hands"
+   ],
+   [
+    "கிளித்தட்டு",
+    "Kilithattu (Traditional Game)"
+   ],
+   [
+    "உலக நீதி",
+    "Ulaga Neethi (Ethical Text)"
+   ],
+   [
+    "சுயசரிதை",
+    "Autobiography"
+   ],
+   [
+    "நீதி நூல்கள்",
+    "Moral Treatises"
+   ]
+  ],
+  "8.1": [
+   [
+    "ஞாயிற்றுக்கிழமை",
+    "Sunday (Contextual Extension)"
+   ],
+   [
+    "களப் பயணம்",
+    "Field Trip"
+   ],
+   [
+    "பயன்மிகு மரங்கள்",
+    "Useful Trees"
+   ],
+   [
+    "ஒளிப்பட விபரித்தல்",
+    "Photograph Description"
+   ],
+   [
+    "சுற்றாடல் விழிப்புணர்வு",
+    "Environmental Awareness"
+   ]
+  ],
+  "9.1": [
+   [
+    "பூனையால் வந்த புகார்",
+    "Complaint Caused by Cat"
+   ],
+   [
+    "மணல் வீடு",
+    "Sand Castle"
+   ],
+   [
+    "வெற்றி",
+    "Victory / Success"
+   ],
+   [
+    "தொலைபேசியின் தந்தை",
+    "Father of Telephone"
+   ],
+   [
+    "நகைச்சுவை",
+    "Humor"
+   ]
+  ],
+  "10.1": [
+   [
+    "குருவின் அறிவுரை",
+    "Teacher's Advice"
+   ],
+   [
+    "கண்டறிவோம்",
+    "Let Us Find Out"
+   ],
+   [
+    "புதிய தீர்ப்பு",
+    "New Verdict"
+   ],
+   [
+    "நியம மொழிப் பிரயோகம்",
+    "Standard Language Usage"
+   ],
+   [
+    "தேர்ச்சி உறுதிப்படுத்தல்",
+    "Competency Verification"
+   ]
+  ]
+ }
+}

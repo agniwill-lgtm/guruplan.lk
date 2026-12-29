@@ -1,0 +1,606 @@
+{
+ "meta": {
+  "scheme": "g11-agr",
+  "grade": "11",
+  "subject": "விவசாயமும் உணவுத் தொழினுட்பமும்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "பாலின இனப்பெருக்கம்",
+    "Sexual reproduction"
+   ],
+   [
+    "பாலிலா இனப்பெருக்கம்",
+    "Asexual reproduction"
+   ],
+   [
+    "இயற்கை இனப்பெருக்கம்",
+    "Natural propagation"
+   ],
+   [
+    "செயற்கை இனப்பெருக்கம்",
+    "Artificial propagation"
+   ]
+  ],
+  "1.2": [
+   [
+    "வித்துத் தெரிவு",
+    "Seed selection"
+   ],
+   [
+    "வித்தின் முளைதிறன்",
+    "Seed germination capacity"
+   ],
+   [
+    "வித்துத் தூய்மை",
+    "Seed purity"
+   ],
+   [
+    "ஈரப்பதன்",
+    "Moisture content"
+   ]
+  ],
+  "1.3": [
+   [
+    "வித்துப் பரிகரிப்பு",
+    "Seed treatment"
+   ],
+   [
+    "வித்துறைக்கல்",
+    "Seed scarification"
+   ],
+   [
+    "வித்துறைக்கல் நீக்கல்",
+    "Seed stratification"
+   ],
+   [
+    "வித்தரித்தல்",
+    "Seed disinfection"
+   ]
+  ],
+  "1.4": [
+   [
+    "பதிவைத்தல்",
+    "Layering"
+   ],
+   [
+    "பதியம் போடுதல்",
+    "Marcotting"
+   ],
+   [
+    "ஒட்டுப்போடல்",
+    "Grafting"
+   ],
+   [
+    "தண்டுத்துண்டு",
+    "Stem cutting"
+   ]
+  ],
+  "1.5": [
+   [
+    "திசு வளர்ப்பு",
+    "Tissue culture"
+   ],
+   [
+    "நுண்ணிறை பெருக்கு",
+    "Micropropagation"
+   ],
+   [
+    "கலப்புருவாக்கம்",
+    "Hybridization"
+   ],
+   [
+    "தாய்த்தாவரம்",
+    "Stock plant"
+   ]
+  ],
+  "2.1": [
+   [
+    "பச்சைவீடு",
+    "Greenhouse"
+   ],
+   [
+    "நிழல்வலைவீடு",
+    "Net house"
+   ],
+   [
+    "திடீர் கட்டமைப்புகள்",
+    "Temporary structures"
+   ],
+   [
+    "பயிர்ப்பாதுகாப்பு வலை",
+    "Crop protection net"
+   ]
+  ],
+  "2.2": [
+   [
+    "மண்ணின்றிய பயிர்ச்செய்கை",
+    "Soilless culture"
+   ],
+   [
+    "நீர்த் தொங்கு முறை",
+    "Hydroponics"
+   ],
+   [
+    "போசாக்கு ஊடக வளர்ப்பு",
+    "Media culture"
+   ],
+   [
+    "ஏரொப்போனிக்ஸ்",
+    "Aeroponics"
+   ]
+  ],
+  "3.1": [
+   [
+    "ஒருபயிர்ச் செய்கை",
+    "Monoculture"
+   ],
+   [
+    "பல்லினப் பயிர்ச்செய்கை",
+    "Polyculture"
+   ],
+   [
+    "இடைப்பயிர்ச் செய்கை",
+    "Intercropping"
+   ],
+   [
+    "சுழற்சி முறப்பயிர்ச்செய்கை",
+    "Crop rotation"
+   ]
+  ],
+  "3.2": [
+   [
+    "வரிசைக் கோலம்",
+    "Row planting pattern"
+   ],
+   [
+    "சதுரக் கோலம்",
+    "Square pattern"
+   ],
+   [
+    "முக்கோணக் கோலம்",
+    "Triangular pattern"
+   ],
+   [
+    "நாற்கோணக் கோலம்",
+    "Rectangular pattern"
+   ]
+  ],
+  "4.1": [
+   [
+    "அறுவடைக்குப் பிந்திய இழப்பு",
+    "Post-harvest loss"
+   ],
+   [
+    "சுவாச வீதம்",
+    "Respiration rate"
+   ],
+   [
+    "எத்திலீன் உற்பத்தி",
+    "Ethylene production"
+   ],
+   [
+    "யாந்திரிகச் சேதம்",
+    "Mechanical damage"
+   ]
+  ],
+  "4.2": [
+   [
+    "களையெடுப்புச் சேதம்",
+    "Harvesting damage"
+   ],
+   [
+    "சேமிப்பு இழப்பு",
+    "Storage loss"
+   ],
+   [
+    "கையாளுதல் இழப்பு",
+    "Handling loss"
+   ],
+   [
+    "பூஞ்சைத் தாக்கம்",
+    "Fungal infection"
+   ]
+  ],
+  "4.3": [
+   [
+    "பதப்படுத்தல்",
+    "Processing"
+   ],
+   [
+    "குளிரூட்டல்",
+    "Refrigeration"
+   ],
+   [
+    "காற்றோட்டம்",
+    "Ventilation"
+   ],
+   [
+    "முறையான பொதியிடல்",
+    "Proper packaging"
+   ]
+  ],
+  "5.1": [
+   [
+    "போசணைப் பதார்த்தங்கள்",
+    "Nutrients"
+   ],
+   [
+    "சக்திப் பெறுமதி",
+    "Caloric value"
+   ],
+   [
+    "சமநிலையான உணவு",
+    "Balanced diet"
+   ],
+   [
+    "அடிப்படைச் சதைவளர்ச்சி",
+    "Basal metabolism"
+   ]
+  ],
+  "5.2": [
+   [
+    "போசாக்குக்குறைபாடு",
+    "Malnutrition"
+   ],
+   [
+    "குவாசியோர்சொர்க்கர்",
+    "Kwashiorkor"
+   ],
+   [
+    "மராசுமஸ்",
+    "Marasmus"
+   ],
+   [
+    "இரத்தசோகை",
+    "Anemia"
+   ]
+  ],
+  "6.1": [
+   [
+    "உணவு பழுதடைதல்",
+    "Food spoilage"
+   ],
+   [
+    "நுண்ணுயிர்ப் பெருக்கு",
+    "Microbial proliferation"
+   ],
+   [
+    "நொதித்தல்",
+    "Fermentation"
+   ],
+   [
+    "ஆகசியேற்றம்",
+    "Oxidation"
+   ]
+  ],
+  "6.2": [
+   [
+    "உணவு நச்சுத்தன்மை",
+    "Food toxicity"
+   ],
+   [
+    "உணவு நச்சு",
+    "Food poisoning"
+   ],
+   [
+    "வயிற்றுப்போக்கு",
+    "Diarrhea"
+   ],
+   [
+    "ஒவ்வாமை நிலைமை",
+    "Allergic condition"
+   ]
+  ],
+  "7.1": [
+   [
+    "உணவு நற்காப்பு",
+    "Food preservation"
+   ],
+   [
+    "ஈரப்பதன் நீக்கல்",
+    "Dehydration"
+   ],
+   [
+    "வெப்பமூட்டல்",
+    "Pasteurization"
+   ],
+   [
+    "இறைத்தல்",
+    "Sterilization"
+   ]
+  ],
+  "7.2": [
+   [
+    "உலரவைத்தல்",
+    "Drying"
+   ],
+   [
+    "உப்புப்படுத்தல்",
+    "Salting"
+   ],
+   [
+    "புகைமூட்டல்",
+    "Smoking"
+   ],
+   [
+    "சுருக்குபடுத்துதல்",
+    "Freezing"
+   ]
+  ],
+  "7.3": [
+   [
+    "பெறுமதி சேர்த்தல்",
+    "Value addition"
+   ],
+   [
+    "ஜாம்ப தயாரிப்பு",
+    "Jam making"
+   ],
+   [
+    "ஊறுகாய் தயாரிப்பு",
+    "Pickling"
+   ],
+   [
+    "பழச்சாறு தயாரிப்பு",
+    "Juice extraction"
+   ]
+  ],
+  "8.1": [
+   [
+    "கால்நடை வளர்ப்பு",
+    "Animal husbandry"
+   ],
+   [
+    "பண்ணைத் தாக்கம்",
+    "Farm impact"
+   ],
+   [
+    "விலங்குப் புரதங்கள்",
+    "Animal proteins"
+   ],
+   [
+    "சாண உரம்",
+    "Farmyard manure"
+   ]
+  ],
+  "8.2": [
+   [
+    "பண்ணை விலங்கு வர்க்கம்",
+    "Farm animal breed"
+   ],
+   [
+    "பால் மாட்டு வர்க்கம்",
+    "Dairy cattle breed"
+   ],
+   [
+    "இறைச்சி மாட்டு வர்க்கம்",
+    "Beef cattle breed"
+   ],
+   [
+    "கோழி வர்க்கம்",
+    "Poultry breed"
+   ]
+  ],
+  "8.3": [
+   [
+    "விலங்குத் தீனி",
+    "Animal feed"
+   ],
+   [
+    "koncentrate தீனி",
+    "Concentrate feed"
+   ],
+   [
+    "நார்ந்த தீனி",
+    "Roughage feed"
+   ],
+   [
+    "பச்சைப் புல்",
+    "Green fodder"
+   ]
+  ],
+  "8.4": [
+   [
+    "மாட்டுத் தொழுவம்",
+    "Cattle barn"
+   ],
+   [
+    "கட்டுப்படுத்தப்பட்ட முறை",
+    "Stall feeding system"
+   ],
+   [
+    "திறந்த முறை",
+    "Open system"
+   ],
+   [
+    "தொழுவ அமைப்பு",
+    "Barn construction"
+   ]
+  ],
+  "8.5": [
+   [
+    "கறவைப் பராமரிப்பு",
+    "Milking management"
+   ],
+   [
+    "குளம்பு பராமரிப்பு",
+    "Hoof trimming"
+   ],
+   [
+    "தீனி மேலாண்மை",
+    "Feeding management"
+   ],
+   [
+    "தொழுவச் சுத்தம்",
+    "Barn sanitation"
+   ]
+  ],
+  "8.6": [
+   [
+    "மடிவீக்கம்",
+    "Mastitis"
+   ],
+   [
+    "குளம்புக் கழலை",
+    "Foot and mouth disease"
+   ],
+   [
+    "தடுப்பூசி ஏற்றல்",
+    "Vaccination"
+   ],
+   [
+    "கிருமிநாசினிக் பிரயோகம்",
+    "Disinfectant application"
+   ]
+  ],
+  "8.7": [
+   [
+    "கோழி மனை",
+    "Poultry house"
+   ],
+   [
+    "ஆழமான படுக்கை முறை",
+    "Deep litter system"
+   ],
+   [
+    "கூண்டு முறை",
+    "Cage system"
+   ],
+   [
+    "கோழி வலை",
+    "Poultry netting"
+   ]
+  ],
+  "8.8": [
+   [
+    "புரொயிலர்க் கோழி",
+    "Broiler chicken"
+   ],
+   [
+    "இறைச்சி உற்பத்தி",
+    "Meat production"
+   ],
+   [
+    "முதல்தீனி",
+    "Starter feed"
+   ],
+   [
+    "இறுதித்தீனி",
+    "Finisher feed"
+   ]
+  ],
+  "8.9": [
+   [
+    "முட்டையிடும் கோழி",
+    "Layer chicken"
+   ],
+   [
+    "முட்டை உற்பத்தி",
+    "Egg production"
+   ],
+   [
+    "ஒளியூட்டல்",
+    "Lighting program"
+   ],
+   [
+    "முட்டைப் பெட்டி",
+    "Nest box"
+   ]
+  ],
+  "8.10": [
+   [
+    "ராணிகேட் நோய்",
+    "Ranikhet disease"
+   ],
+   [
+    "கோழிக்கொள்ளை நோய்",
+    "Fowl pox"
+   ],
+   [
+    "காாக்சீடியோசிஸ்",
+    "Coccidiosis"
+   ],
+   [
+    "உயிர்Iப் பாதுகாப்பு",
+    "Biosecurity"
+   ]
+  ],
+  "9.1": [
+   [
+    "உணவுப் பொதியிடல்",
+    "Food packaging"
+   ],
+   [
+    "வெற்றிடப் பொதியிடல்",
+    "Vacuum packaging"
+   ],
+   [
+    "நெகிழிப் பை",
+    "Plastic pouch"
+   ],
+   [
+    "அட்டைப்பெட்டி",
+    "Cardboard box"
+   ]
+  ],
+  "9.2": [
+   [
+    "உணவு லேபலிடல்",
+    "Food labeling"
+   ],
+   [
+    "உற்பத்தித் திகதி",
+    "Manufacturing date"
+   ],
+   [
+    "காலாவதித் திகதி",
+    "Expiry date"
+   ],
+   [
+    "போசாட்டுக் குறிப்பு",
+    "Nutritional facts"
+   ]
+  ],
+  "10.1": [
+   [
+    "உணவுக் கலப்படம்",
+    "Food adulteration"
+   ],
+   [
+    "செயற்கை வர்ணம்",
+    "Artificial coloring"
+   ],
+   [
+    "இரசாயனப் பொருள்",
+    "Chemical additive"
+   ],
+   [
+    "நச்சுப்பொருள்",
+    "Toxic substance"
+   ]
+  ],
+  "10.2": [
+   [
+    "தரச் சான்றிதழ்",
+    "Quality certification"
+   ],
+   [
+    "நுகர்வோர் பாதுகாப்பு",
+    "Consumer protection"
+   ],
+   [
+    "உணவுத் தரம்",
+    "Food quality"
+   ],
+   [
+    "சீர்தர நிறுவனம்",
+    "Standards institution"
+   ]
+  ]
+ }
+}

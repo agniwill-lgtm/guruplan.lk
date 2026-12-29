@@ -1,0 +1,236 @@
+{
+ "meta": {
+  "scheme": "g04-tam",
+  "grade": "04",
+  "subject": "தமிழ்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "ஒலி வேறுபாடு",
+    "Sound variation"
+   ],
+   [
+    "ஒருமை பன்மை",
+    "Singular plural"
+   ],
+   [
+    "எழுத்துப் பொறிமுறைகள்",
+    "Writing mechanics"
+   ],
+   [
+    "செவிமடுத்தல்",
+    "Listening"
+   ],
+   [
+    "வாசிப்புத் திறன்",
+    "Reading skill"
+   ]
+  ],
+  "2.1": [
+   [
+    "ஒத்தகருத்துச் சொற்கள்",
+    "Synonyms"
+   ],
+   [
+    "எதிர்க்கருத்துச் சொற்கள்",
+    "Antonyms"
+   ],
+   [
+    "எதிர்ப்பாற் சொற்கள்",
+    "Gender opposites"
+   ],
+   [
+    "வாக்கிய உறுப்புக்கள்",
+    "Sentence components"
+   ],
+   [
+    "பிரயோகித்தல்",
+    "Application"
+   ]
+  ],
+  "3.1": [
+   [
+    "சிறுவர் பாடல்கள்",
+    "Children songs"
+   ],
+   [
+    "சித்திரக்கதைகள்",
+    "Comics / Illustrated stories"
+   ],
+   [
+    "ஆக்கத்திறன்",
+    "Creativity"
+   ],
+   [
+    "நாடகம்",
+    "Drama"
+   ],
+   [
+    "இரசிப்பு",
+    "Appreciation"
+   ]
+  ],
+  "4.1": [
+   [
+    "அறிவித்தல்கள்",
+    "Announcements"
+   ],
+   [
+    "அறிவுறுத்தல்கள்",
+    "Instructions"
+   ],
+   [
+    "படிவங்கள்",
+    "Forms"
+   ],
+   [
+    "குறுஞ்செய்திகள்",
+    "Short messages / SMS"
+   ],
+   [
+    "நாளாந்தத் தொடர்பாடல்",
+    "Daily communication"
+   ]
+  ],
+  "5.1": [
+   [
+    "மரபுச் சொற்கள்",
+    "Traditional idioms / Fixed terms"
+   ],
+   [
+    "இணைமொழிகள்",
+    "Compound words / Binomials"
+   ],
+   [
+    "இரட்டைக்கிளவிகள்",
+    "Onomatopoeic twin words"
+   ],
+   [
+    "விடுகதைகள்",
+    "Riddles"
+   ],
+   [
+    "பழமொழிகள்",
+    "Proverbs"
+   ],
+   [
+    "சேர்த்தெழுதுதல்",
+    "Joining words"
+   ]
+  ],
+  "6.1": [
+   [
+    "வானிலை அறிக்கை",
+    "Weather report"
+   ],
+   [
+    "பண்டப் பொதி ஒட்டிகள்",
+    "Product package labels"
+   ],
+   [
+    "விளம்பரங்கள்",
+    "Advertisements"
+   ],
+   [
+    "அழைப்பிதழ்கள்",
+    "Invitations"
+   ],
+   [
+    "சுவரொட்டிகள்",
+    "Posters"
+   ]
+  ],
+  "7.1": [
+   [
+    "சுயசரிதை",
+    "Autobiography"
+   ],
+   [
+    "மூதுரைப் பாடல்கள்",
+    "Muthuraikkai poems / Ancient moral verses"
+   ],
+   [
+    "பண்பாட்டு விழுமியங்கள்",
+    "Cultural values"
+   ],
+   [
+    "கிராமிய விளையாட்டுக்கள்",
+    "Folk games"
+   ],
+   [
+    "பாரம்பரியப் பண்டிகைகள்",
+    "Traditional festivals"
+   ]
+  ],
+  "8.1": [
+   [
+    "அனுமானித்தல்",
+    "Inferring / Estimating"
+   ],
+   [
+    "தொடர்புபடுத்தல்",
+    "Connecting / Associating"
+   ],
+   [
+    "எதிர்வுகூறல்",
+    "Predicting"
+   ],
+   [
+    "வழிகாட்டற் குறிப்புகள்",
+    "Guideline notes"
+   ],
+   [
+    "தினக்குறிப்பு",
+    "Diary entry"
+   ]
+  ],
+  "9.1": [
+   [
+    "சிறுவர் கதைப்பாடல்கள்",
+    "Children story-songs"
+   ],
+   [
+    "நகைச்சுவைக் கதைகள்",
+    "Humorous stories"
+   ],
+   [
+    "அறிவியல் தகவல்கள்",
+    "Scientific information"
+   ],
+   [
+    "சிறுவர் சஞ்சிகைகள்",
+    "Children magazines"
+   ],
+   [
+    "அறிவியல் பார்வை",
+    "Scientific perspective"
+   ]
+  ],
+  "10.1": [
+   [
+    "நியம மொழிநடை",
+    "Standard literary style / Standard prose"
+   ],
+   [
+    "படிப்பினை",
+    "Moral lesson"
+   ],
+   [
+    "கருத்தறிதல்",
+    "Comprehension"
+   ],
+   [
+    "மொழித் தேர்ச்சிகள்",
+    "Language competencies"
+   ],
+   [
+    "ஆண்டு இறுதி மீட்டல்",
+    "End-year review"
+   ]
+  ]
+ }
+}

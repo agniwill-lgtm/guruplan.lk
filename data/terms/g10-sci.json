@@ -1,0 +1,452 @@
+{
+ "meta": {
+  "scheme": "g10-sci",
+  "grade": "10",
+  "subject": "விஞ்ஞானம்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "காபோ hidrat",
+    "Carbohydrate"
+   ],
+   [
+    "புரதம்",
+    "Protein"
+   ],
+   [
+    "இலிப்பிட்டு",
+    "Lipid"
+   ],
+   [
+    "நியூக்ளிக் அமிலம்",
+    "Nucleic acid"
+   ],
+   [
+    "நொதியம்",
+    "Enzyme"
+   ]
+  ],
+  "3.1": [
+   [
+    "இடப்பெயர்ச்சி",
+    "Displacement"
+   ],
+   [
+    "திசைவேகம்",
+    "Velocity"
+   ],
+   [
+    "ஆர்முடுகல்",
+    "Acceleration"
+   ],
+   [
+    "இயக்க வரைபு",
+    "Motion graph"
+   ],
+   [
+    "சீரான இயக்கம்",
+    "Uniform motion"
+   ]
+  ],
+  "2.1": [
+   [
+    "பரமாணு",
+    "Atom"
+   ],
+   [
+    "மூலக்கூறு",
+    "Molecule"
+   ],
+   [
+    "ஐசோடோப்பு",
+    "Isotope"
+   ],
+   [
+    "இலத்திரன் ஒழுங்கமைப்பு",
+    "Electronic configuration"
+   ],
+   [
+    "இணைதிறன்",
+    "Valency"
+   ]
+  ],
+  "3.2": [
+   [
+    "நியூட்டனின் விதி",
+    "Newton's law"
+   ],
+   [
+    "சமநிலையற்ற விசை",
+    "Unbalanced force"
+   ],
+   [
+    "உந்தம்",
+    "Momentum"
+   ],
+   [
+    "மந்தநிலை",
+    "Inertia"
+   ],
+   [
+    "விசை",
+    "Force"
+   ]
+  ],
+  "3.3": [
+   [
+    "உராய்வு விசை",
+    "Frictional force"
+   ],
+   [
+    "நிலை உராய்வு",
+    "Static friction"
+   ],
+   [
+    "இயங்கு உராய்வு",
+    "Dynamic friction"
+   ],
+   [
+    "உராய்வுக் குணகம்",
+    "Coefficient of friction"
+   ],
+   [
+    "உராய்வுத் தடை",
+    "Frictional resistance"
+   ]
+  ],
+  "1.2": [
+   [
+    "நுணுக்குக்காட்டி",
+    "Microscope"
+   ],
+   [
+    "கல மென்சவ்வு",
+    "Cell membrane"
+   ],
+   [
+    "சைட்டோபிளாசம்",
+    "Cytoplasm"
+   ],
+   [
+    "க்கரு",
+    "Nucleus"
+   ],
+   [
+    "இழைமணி",
+    "Mitochondria"
+   ]
+  ],
+  "2.2": [
+   [
+    "மூல்",
+    "Mole"
+   ],
+   [
+    "மூலக்கூற்றுத் திணிவு",
+    "Molecular mass"
+   ],
+   [
+    "அவகாதரோ மாறிலி",
+    "Avogadro constant"
+   ],
+   [
+    "மோலார் திணிவு",
+    "Molar mass"
+   ],
+   [
+    "அளவறி இரசாயனம்",
+    "Quantitative chemistry"
+   ]
+  ],
+  "1.3": [
+   [
+    "வளர்சிதை மாற்றம்",
+    "Metabolism"
+   ],
+   [
+    "உயிர்ப்பின்மை",
+    "Biotic"
+   ],
+   [
+    "உணர் திறன்",
+    "Irritability"
+   ],
+   [
+    "ஓмеோஸ்ரேசிஸ்",
+    "Homeostasis"
+   ],
+   [
+    "இனப்பெருக்கம்",
+    "Reproduction"
+   ]
+  ],
+  "3.4": [
+   [
+    "விளையுள் விசை",
+    "Resultant force"
+   ],
+   [
+    "திருப்புகை",
+    "Moment"
+   ],
+   [
+    "வேலை",
+    "Work"
+   ],
+   [
+    "திறன்",
+    "Power"
+   ],
+   [
+    "எந்திரவியல் அனுகூலம்",
+    "Mechanical advantage"
+   ]
+  ],
+  "2.3": [
+   [
+    "அயன் பிணைப்பு",
+    "Ionic bond"
+   ],
+   [
+    "கூட்டுப்பினைப்பு",
+    "Covalent bond"
+   ],
+   [
+    "உலோகப் பிணைப்பு",
+    "Metallic bond"
+   ],
+   [
+    "மின்சுமை",
+    "Charge"
+   ],
+   [
+    "படிக வடிவம்",
+    "Crystal lattice"
+   ]
+  ],
+  "3.5": [
+   [
+    "விசையின் திருப்புகை",
+    "Moment of a force"
+   ],
+   [
+    "திருப்புகை அச்சு",
+    "Axis of rotation"
+   ],
+   [
+    "திருப்புத் திறன்",
+    "Torque"
+   ],
+   [
+    "திருப்புக் கதிர்",
+    "Lever arm"
+   ],
+   [
+    "நிகர திருப்புகை",
+    "Net moment"
+   ]
+  ],
+  "3.6": [
+   [
+    "விசைச் சமநிலை",
+    "Equilibrium of forces"
+   ],
+   [
+    "இணைவிசை",
+    "Parallel force"
+   ],
+   [
+    "நிறைமையம்",
+    "Centre of gravity"
+   ],
+   [
+    "முப்பதন சமநிலை",
+    "Conditions of equilibrium"
+   ],
+   [
+    "எதிர்விசை",
+    "Reaction force"
+   ]
+  ],
+  "1.4": [
+   [
+    "பாகுபடுத்துகை",
+    "Classification"
+   ],
+   [
+    "ஈரு பெயரிடல் முறை",
+    "Binomial nomenclature"
+   ],
+   [
+    "இனம்",
+    "Species"
+   ],
+   [
+    "தொகுதி",
+    "Phylum"
+   ],
+   [
+    "பேரினம்",
+    "Genus"
+   ]
+  ],
+  "1.5": [
+   [
+    "பாலிலா இனப்பெருக்கம்",
+    "Asexual reproduction"
+   ],
+   [
+    "பாலின இனப்பெருக்கம்",
+    "Sexual reproduction"
+   ],
+   [
+    "கேமிட்டு",
+    "Gamete"
+   ],
+   [
+    "கருக்கட்டல்",
+    "Fertilization"
+   ],
+   [
+    "வித்து",
+    "Spore"
+   ]
+  ],
+  "3.7": [
+   [
+    "நீர்ம அழுத்தம்",
+    "Hydrostatic pressure"
+   ],
+   [
+    "மிதப்புத்திறன்",
+    "Buoyancy"
+   ],
+   [
+    "ஆர்க்கிமிடீஸ் தத்துவம்",
+    "Archimedes' principle"
+   ],
+   [
+    "அமுக்க ஊடுகடத்துதல்",
+    "Transmission of pressure"
+   ],
+   [
+    "அடர்த்தி",
+    "Density"
+   ]
+  ],
+  "2.4": [
+   [
+    "இரசாயன மாற்றம்",
+    "Chemical change"
+   ],
+   [
+    "ஒட்சேற்றமடைதல்",
+    "Oxidation"
+   ],
+   [
+    "தாழ்த்தலடைதல்",
+    "Reduction"
+   ],
+   [
+    "எரிப்பு",
+    "Combustion"
+   ],
+   [
+    "துருப்பிடித்தல்",
+    "Rusting"
+   ]
+  ],
+  "2.5": [
+   [
+    "தாக்கவீதம்",
+    "Rate of reaction"
+   ],
+   [
+    "பரப்பளவு",
+    "Surface area"
+   ],
+   [
+    "வெப்பநிலை",
+    "Temperature"
+   ],
+   [
+    "ஊக்கி",
+    "Catalyst"
+   ],
+   [
+    "செறிவு",
+    "Concentration"
+   ]
+  ],
+  "3.8": [
+   [
+    "பொறிமுறைச் சக்தி",
+    "Mechanical energy"
+   ],
+   [
+    "இயக்கச் சக்தி",
+    "Kinetic energy"
+   ],
+   [
+    "நிலை ஆற்றல்",
+    "Potential energy"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "திறன் விட்டம்",
+    "Efficiency"
+   ]
+  ],
+  "3.9": [
+   [
+    "மின்னோட்டம்",
+    "Electric current"
+   ],
+   [
+    "विभवांतर",
+    "Potential difference"
+   ],
+   [
+    "மின்தடை",
+    "Resistance"
+   ],
+   [
+    "ஓம் விதி",
+    "Ohm's law"
+   ],
+   [
+    "மின்சுற்று",
+    "Electric circuit"
+   ]
+  ],
+  "1.6": [
+   [
+    "தலைமுறையுரிமை",
+    "Alternation of generations"
+   ],
+   [
+    "வித்தகவுரு",
+    "Sporophyte"
+   ],
+   [
+    "கமிட்டகவுரு",
+    "Gametophyte"
+   ],
+   [
+    "மியாசிஸ்",
+    "Meiosis"
+   ],
+   [
+    "மிற்றோசிஸ்",
+    "Mitosis"
+   ]
+  ]
+ }
+}

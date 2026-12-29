@@ -1,0 +1,386 @@
+{
+ "meta": {
+  "scheme": "g11-ent",
+  "grade": "11",
+  "subject": "தொழில்முனைவுக் கல்வி",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "5.1": [
+   [
+    "வணிகத் திட்டம்",
+    "Business Plan"
+   ],
+   [
+    "செயற்படு திட்டம்",
+    "Operational Plan"
+   ],
+   [
+    "புதிய வணிகம்",
+    "New Business"
+   ],
+   [
+    "வணிக யோசனை",
+    "Business Idea"
+   ],
+   [
+    "செயற்திறன்",
+    "Viability"
+   ]
+  ],
+  "5.2": [
+   [
+    "சந்தைப்படுத்தல் திட்டம்",
+    "Marketing Plan"
+   ],
+   [
+    "இலக்குச் சந்தை",
+    "Target Market"
+   ],
+   [
+    "விலைக் கொள்கை",
+    "Pricing Policy"
+   ],
+   [
+    "விளம்பரப்படுத்தல்",
+    "Promotion"
+   ],
+   [
+    "விநியோக வலையமைப்பு",
+    "Distribution Network"
+   ]
+  ],
+  "5.3": [
+   [
+    "உற்பத்தித் திட்டம்",
+    "Production Plan"
+   ],
+   [
+    "உற்பத்திக் கிரயம்",
+    "Production Cost"
+   ],
+   [
+    "இயந்திர உபகரணங்கள்",
+    "Machinery and Equipment"
+   ],
+   [
+    "மூலப்பொருட்கள்",
+    "Raw Materials"
+   ],
+   [
+    "ஆட்கூறு",
+    "Labor Requirement"
+   ]
+  ],
+  "5.4": [
+   [
+    "நிர்வாகத் திட்டம்",
+    "Administrative Plan"
+   ],
+   [
+    "ஒழுங்கமைப்பு வரைபடம்",
+    "Organizational Chart"
+   ],
+   [
+    "மனித வளம்",
+    "Human Resources"
+   ],
+   [
+    "தொழில்சார் சட்டங்கள்",
+    "Labor Laws"
+   ],
+   [
+    "வேலைப்பகிர்வு",
+    "Division of Labor"
+   ]
+  ],
+  "5.5": [
+   [
+    "முன்னரான செலவுத் திட்டம்",
+    "Pre-operational Budget"
+   ],
+   [
+    "ஆரம்பச் செலவுகள்",
+    "Initial Expenses"
+   ],
+   [
+    "மூலதனச் செலவு",
+    "Capital Expenditure"
+   ],
+   [
+    "நடப்புச் செலவு",
+    "Current Expenditure"
+   ],
+   [
+    "செயற்பாட்டுச் செலவு",
+    "Operating Cost"
+   ]
+  ],
+  "5.6": [
+   [
+    "முதலீட்டுத் திட்டம்",
+    "Investment Plan"
+   ],
+   [
+    "மொத்தச் செலவு",
+    "Total Cost"
+   ],
+   [
+    "நிதியுதவி",
+    "Financial Assistance"
+   ],
+   [
+    "சொத்துக்கள்",
+    "Assets"
+   ],
+   [
+    "கடன் மூலதனம்",
+    "Debt Capital"
+   ]
+  ],
+  "5.7": [
+   [
+    "காசு உட்பாய்ச்சல்",
+    "Cash Inflow"
+   ],
+   [
+    "காசு வெளிப்பாய்ச்சல்",
+    "Cash Outflow"
+   ],
+   [
+    "காசு அட்டவணை",
+    "Cash Schedule"
+   ],
+   [
+    "நிகரக் காசு",
+    "Net Cash"
+   ],
+   [
+    "द्रவிய நிலைமை",
+    "Liquidity Position"
+   ]
+  ],
+  "5.8": [
+   [
+    "உத்தேச வருமானம்",
+    "Estimated Income"
+   ],
+   [
+    "உத்தேச இலாபம்",
+    "Estimated Profit"
+   ],
+   [
+    "இலாப நட்டக் கூற்று",
+    "Income Statement"
+   ],
+   [
+    "பெறுபேறு",
+    "Result"
+   ],
+   [
+    "நிதி நிலைமை",
+    "Financial Position"
+   ]
+  ],
+  "6.1": [
+   [
+    "வணிக அமைப்பு",
+    "Business Organization"
+   ],
+   [
+    "தனியாள் உடைமை",
+    "Sole Proprietorship"
+   ],
+   [
+    "பங்குடைமை",
+    "Partnership"
+   ],
+   [
+    "கூட்டிணைக்கப்பட்ட கம்பனி",
+    "Incorporated Company"
+   ],
+   [
+    "அங்கீகார வணிகம்",
+    "Franchise Business"
+   ]
+  ],
+  "6.2": [
+   [
+    "தனியாள் உடைமை வணிகம்",
+    "Sole Proprietorship Business"
+   ],
+   [
+    "வரையறுக்கப்படாத பொறுப்பு",
+    "Unlimited Liability"
+   ],
+   [
+    "தனி உரிமையாளர்",
+    "Sole Owner"
+   ],
+   [
+    "வணிகப் பதிவு",
+    "Business Registration"
+   ],
+   [
+    "இலாப உரிமை",
+    "Right to Profit"
+   ]
+  ],
+  "6.3": [
+   [
+    "பங்குடைமை வணிகம்",
+    "Partnership Business"
+   ],
+   [
+    "பங்குதாரர்கள்",
+    "Partners"
+   ],
+   [
+    "பங்குடைமை ஒப்பந்தம்",
+    "Partnership Deed"
+   ],
+   [
+    "கூட்டுப் பொறுப்பு",
+    "Joint Liability"
+   ],
+   [
+    "இலாப பகிர்வு",
+    "Profit Sharing"
+   ]
+  ],
+  "6.4": [
+   [
+    "கூட்டிணைக்கப்பட்ட கம்பனி",
+    "Incorporated Company"
+   ],
+   [
+    "பங்குகள்",
+    "Shares"
+   ],
+   [
+    "பங்காளர்",
+    "Shareholder"
+   ],
+   [
+    "இயக்குநர் சபை",
+    "Board of Directors"
+   ],
+   [
+    "வரையறுக்கப்பட்ட பொறுப்பு",
+    "Limited Liability"
+   ]
+  ],
+  "6.5": [
+   [
+    "அங்கீகார வணிகம்",
+    "Franchise"
+   ],
+   [
+    "அங்கீகார வழங்குநர்",
+    "Franchisor"
+   ],
+   [
+    "அங்கீகார பெறுநர்",
+    "Franchisee"
+   ],
+   [
+    "வணிகப் பெயர்",
+    "Brand Name"
+   ],
+   [
+    "அவகாசக் கட்டணம்",
+    "Royalty Fee"
+   ]
+  ],
+  "7.1": [
+   [
+    "முயற்சியாண்மைக் கலாசாரம்",
+    "Entrepreneurial Culture"
+   ],
+   [
+    "சந்தர்ப்பங்கள்",
+    "Opportunities"
+   ],
+   [
+    "வரையறைகள்",
+    "Constraints"
+   ],
+   [
+    "பொருளாதாரச் சூழல்",
+    "Economic Environment"
+   ],
+   [
+    "வணிகச் சூழல்",
+    "Business Environment"
+   ]
+  ],
+  "7.2": [
+   [
+    "பெண்கள் முயற்சியாண்மை",
+    "Women Entrepreneurship"
+   ],
+   [
+    "வகிபங்கு",
+    "Role / Contribution"
+   ],
+   [
+    "சமூகத் தடை",
+    "Social Barrier"
+   ],
+   [
+    "பொருளாதாரப் பங்களிப்பு",
+    "Economic Contribution"
+   ],
+   [
+    "பாலினச் சமத்துவம்",
+    "Gender Equality"
+   ]
+  ],
+  "7.3": [
+   [
+    "சமூகப் பொறுப்பு",
+    "Social Responsibility"
+   ],
+   [
+    "விழுமியங்கள்",
+    "Values"
+   ],
+   [
+    "நற்குணம்",
+    "Ethics"
+   ],
+   [
+    "சுற்றுச்சூழல் பாதுகாப்பு",
+    "Environmental Protection"
+   ],
+   [
+    "நலன்புரிச் செயற்பாடுகள்",
+    "Welfare Activities"
+   ]
+  ],
+  "7.4": [
+   [
+    "ஊக்குவிப்பு நடவடிக்கைகள்",
+    "Promotion Activities"
+   ],
+   [
+    "ஆதரவு நிறுவனங்கள்",
+    "Support Institutions"
+   ],
+   [
+    "வேலைத் திட்டங்கள்",
+    "Action Plans"
+   ],
+   [
+    "தொழில்முனைவோர் பயிற்சி",
+    "Entrepreneurship Training"
+   ],
+   [
+    "நிதி வசதிகள்",
+    "Financial Facilities"
+   ]
+  ]
+ }
+}
