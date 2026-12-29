@@ -68,7 +68,7 @@ var GPNav = (function () {
     var p = key(location.hash).split('/'), p1 = !!(window.GPP && GPP.isOn(st));
     var cur = isHome(location.hash) ? 'h' : p[0] === 'p1' ? P1T[p[1] || ''] : TABS[p[0]];
     var T = [['h', '#/', '🏠', 'முகப்பு'], [0, p1 ? '#/p1' : '#/today', '📆', 'இன்று'], [1, p1 ? '#/p1/lps' : '#/list/lp', '📘', 'பாடக்குறிப்பு'], [2, p1 ? '#/p1/term' : '#/term', '📅', 'தவணை']];
-    if (GPUI.isStudent()) { cur = isHome(location.hash) ? 'h' : { game: 0, viz: 1, papers: 2, potti: 3 }[p[0]]; T = [['h', '#/', '🏠', 'முகப்பு'], [3, '#/potti', '🏆', 'போட்டி'], [0, '#/game', '🎮', 'விளையாட்டு'], [1, '#/viz', '👆', 'காட்சி'], [2, '#/papers' + (GPUI.grade() ? '/' + GPUI.grade() : ''), '📄', 'தாள்கள்']]; }
+    if (GPUI.isStudent()) { cur = isHome(location.hash) ? 'h' : { game: 0, arcade: 0, viz: 1, papers: 2, potti: 3 }[p[0]]; T = [['h', '#/', '🏠', 'முகப்பு'], [3, '#/potti', '🏆', 'போட்டி'], [0, '#/game', '🎮', 'விளையாட்டு'], [1, '#/viz', '👆', 'காட்சி'], [2, '#/papers' + (GPUI.grade() ? '/' + GPUI.grade() : ''), '📄', 'தாள்கள்']]; }
     if (!el) { el = document.createElement('nav'); el.id = 'tabs'; el.className = 'tabs no-print'; document.body.appendChild(el); }
     el.classList.toggle('five', T.length > 4);
     el.innerHTML = T.map(function (t) { return '<button type="button" data-go="' + t[1] + '"' + (t[0] === cur ? ' class="on" aria-current="page"' : '') + '><i>' + t[2] + '</i><span>' + t[3] + '</span></button>'; }).join('');

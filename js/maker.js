@@ -24,7 +24,7 @@ var GPMaker = (function () {
         if (dup || Object.keys(K).length !== tot) return;      // the key must answer every question, once
         (w.parts || []).forEach(function (p) {
           (p.qs || []).forEach(function (q) {
-            n++; var a = K[n], mk = +q.mk; if (!a || !(mk > 0) || q.kind === 'flow' || !q.q) return;
+            n++; var a = K[n], mk = +q.mk; if (!a || !(mk > 0) || q.kind === 'flow' || !q.q || GPGames.BAD.test(q.q) || (q.items || []).some(function (x) { return GPGames.BAD.test(x); })) return;
             if (q.fig && q.fig.type === 'image' && !(typeof GPFig !== 'undefined' && (GPFig.hasArt ? GPFig.hasArt(q.fig) : GPFig.bank[q.fig.id]))) return;   // the picture has not been drawn yet
             if (REF.test(q.q) && !q.fig && !(q.kind === 'table' && /அட்டவணை/.test(q.q) && !/மேலே|மேலுள்ள/.test(q.q))) return;
             var r = { q: q.q, mk: mk, kind: q.kind, a: a, u: unit, t: L.topic_short || L.topic || '' }; ['opts', 'items', 'left', 'right', 'head', 'rows', 'n', 'h', 'fig'].forEach(function (f) { if (q[f] != null) r[f] = q[f]; });

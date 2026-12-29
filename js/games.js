@@ -18,11 +18,12 @@ var GPGames = (function () {
     ['vector-addition', 'காவிகளின் கூட்டல்', 'பௌதிகவியல்', 12, 13], ['gas-properties', 'வாயுக்களின் இயல்பு', 'இரசாயனவியல்', 12, 13], ['membrane-transport', 'மென்சவ்வுக் கடத்தல்', 'உயிரியல்', 12, 13]];
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function mix(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var BAD = /^\s*\(?(கூற்று|வாக்கியம்|வினா)\s*[(\d ivx]+\)?\s*$|சுற்றுப்பாதைத் தளத்திற்கு எத்தனை பாகை/;   // meaningless alone, or a key found wrong (same list in tools/build_daily.py)
   function flat(s) { return String(s == null ? '' : s).replace(/\\text\s*\{([^}]*)\}/g, '$1').replace(/[\s$\\{}«»"'’‘().,:;]/g, '').toLowerCase(); }
 
   /* ---------- questions out of a worksheet: only when the key leaves no doubt ---------- */
   function harvest(file) {
-    var out = { q: [], pair: [] };
+    var out = { q: [], pair: [] }, sane = function (q) { return !BAD.test(q.q); };
     ((file && file.lessons) || []).forEach(function (L) {
       (L.att || []).forEach(function (w) {
         if (w.type !== 'ws' || !Array.isArray(w.key)) return;
@@ -39,7 +40,7 @@ var GPGames = (function () {
         });
       });
     });
-    return out;
+    out.q = out.q.filter(sane); return out;
   }
   function pickOpt(o, a) {
     var f = o.map(flat), x = flat(a), hit = [], i;
@@ -104,7 +105,7 @@ var GPGames = (function () {
       var L = G.filter(function (x) { return x[0] === 'run' ? !it && (C.g < 6 || /கணிதம்/.test(C.s) || !S.length) : x[0] === 'net' || x[0] === 'bin' ? C.g >= 6 : !!C.s; }); if (it) L.sort(function (a, b) { return /net|bin/.test(b[0]) - /net|bin/.test(a[0]); });
       el.innerHTML = (gs ? '<div class="gmsel"><label>தரம் <select id="gmG">' + gs.map(function (g) { return '<option' + (g === C.g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label></div>' : '') +
         (S.length ? '<div class="subs" role="group" aria-label="பாடம்">' + S.map(function (s) { return '<button type="button" data-s="' + esc(s) + '"' + (s === C.s ? ' class="on" aria-pressed="true"' : '') + '>' + esc(s) + '</button>'; }).join('') + '</div>' : '<p class="muted">தரம் ' + C.g + ' பாடங்களுக்கான வினாக்கள் இன்னும் இல்லை. கீழே உள்ளவற்றை முயலுங்கள்.</p>') +
-        '<div class="gml">' + L.map(function (x, i) { var k = x[0] === 'run' ? 'run' + lev(C.g) : /net|bin/.test(x[0]) ? x[0] : x[0] + C.g + C.s, b = best(k); return '<a class="gmk" style="--i:' + i + '" href="' + (x[0] === 'run' ? link('run', lev(C.g)) : /net|bin/.test(x[0]) ? link(x[0]) : link(x[0], C.g, C.s)) + '">' + GPUI.ic(ICO[x[0]]) + '<span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + (b ? '<em>' + b + '</em>' : GPUI.ic('go')) + '</a>'; }).join('') + '</div>' +
+        '<a class="gmk" href="#/arcade">' + GPUI.ic('puz') + '<span><b>புதிர் அரங்கம்</b><small>சுடோகு, சொல் தேடல், எண் நகர்த்தல் … · எல்லோருக்கும்</small></span>' + GPUI.ic('go') + '</a><div class="gml" style="margin-top:.55rem">' + L.map(function (x, i) { var k = x[0] === 'run' ? 'run' + lev(C.g) : /net|bin/.test(x[0]) ? x[0] : x[0] + C.g + C.s, b = best(k); return '<a class="gmk" style="--i:' + i + '" href="' + (x[0] === 'run' ? link('run', lev(C.g)) : /net|bin/.test(x[0]) ? link(x[0]) : link(x[0], C.g, C.s)) + '">' + GPUI.ic(ICO[x[0]]) + '<span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + (b ? '<em>' + b + '</em>' : GPUI.ic('go')) + '</a>'; }).join('') + '</div>' +
         '<h2 class="sech">நகர்த்திக் கற்க</h2><div class="vzg row">' + vz.concat(more).map(GPViz.card).join('') + '</div><a class="btn" href="#/viz">எல்லாக் காட்சிகளும் (' + GPViz.all().length + ')</a>' +
         (ph.length ? '<h2 class="sech">PhET – ' + esc(C.s) + ' (தமிழில்)</h2><div class="chips">' + ph.map(function (x) { return '<a class="chip" target="_blank" rel="noopener" href="https://phet.colorado.edu/ta/simulations/' + x[0] + '">' + x[1] + ' ↗</a>'; }).join('') + '</div>' : '') +
         (gs ? '' : '<a class="gmk pp" href="#/papers/' + C.g + (C.s ? '/' + encodeURIComponent(C.s) : '') + '">' + GPUI.ic('paper') + '<span><b>வினாத்தாள்களும் குறிப்புகளும்</b><small>தரம் ' + C.g + '</small></span>' + GPUI.ic('go') + '</a>') +
@@ -252,6 +253,6 @@ var GPGames = (function () {
     clearInterval(tick); try { s = decodeURIComponent(s || ''); } catch (e) { s = ''; }
     if (k === 'run') return run(env, g); if (k === 'net') return packet(env); if (k === 'bin') return bits(env); if (g && s) { C = { g: +g, s: s }; if (k === 'quiz') return quiz(env, g, s); if (k === 'pair') return pair(env, g, s); if (k === 'mem') return mem(env, g, s); } return menu(env);
   }
-  return { view: view, pickOpt: pickOpt, marks: marks, flat: flat, mix: mix, panel: panel, harvest: harvest, sum: sum, net: net, way: way };
+  return { view: view, pickOpt: pickOpt, marks: marks, BAD: BAD, flat: flat, mix: mix, panel: panel, harvest: harvest, sum: sum, net: net, way: way };
 })();
 if (typeof module !== 'undefined') module.exports = GPGames;

@@ -4481,9 +4481,10 @@
    "grade": "06",
    "subject": "குடியியல் கல்வி",
    "kinds": [
-    "tb"
+    "tb",
+    "tg"
    ],
-   "chars": 30202
+   "chars": 95776
   },
   {
    "file": "data/packs/g06-coc.json",
@@ -4522,6 +4523,24 @@
    "chars": 36138
   },
   {
+   "file": "data/packs/g06-geo.json",
+   "grade": "06",
+   "subject": "புவியியல்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 42862
+  },
+  {
+   "file": "data/packs/g06-his.json",
+   "grade": "06",
+   "subject": "வரலாறு",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 56855
+  },
+  {
    "file": "data/packs/g06-hpe.json",
    "grade": "06",
    "subject": "சுகாதாரமும் உடற்கல்வியும்",
@@ -4530,6 +4549,15 @@
     "tg"
    ],
    "chars": 168521
+  },
+  {
+   "file": "data/packs/g06-ict.json",
+   "grade": "06",
+   "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 43735
   },
   {
    "file": "data/packs/g06-lit.json",
@@ -4555,9 +4583,10 @@
    "grade": "06",
    "subject": "சைவநெறி",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 79583
+   "chars": 122901
   },
   {
    "file": "data/packs/g06-sci.json",
@@ -4568,6 +4597,15 @@
     "tg"
    ],
    "chars": 186021
+  },
+  {
+   "file": "data/packs/g06-sin.json",
+   "grade": "06",
+   "subject": "சிங்களம் (இரண்டாம் தேசிய மொழி)",
+   "kinds": [
+    "tb"
+   ],
+   "chars": 37129
   },
   {
    "file": "data/packs/g06-tam.json",
@@ -4593,9 +4631,10 @@
    "grade": "06",
    "subject": "வாழ்க்கைக்கான தொழினுட்பம்",
    "kinds": [
+    "tb",
     "tg"
    ],
-   "chars": 72286
+   "chars": 175097
   },
   {
    "file": "data/packs/g07-art.json",

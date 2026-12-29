@@ -609,12 +609,13 @@
     document.body.classList.toggle('bw', !st.color);
     window.scrollTo(0, 0);
     if (!p[0]) try { sessionStorage.removeItem('gp.task'); } catch (e) { }   // home: the task is behind us
-    var UE = { app: app, st: st, lib: lib, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast, typeset: typeset, route: route }, stu = !REVIEW && GPUI.isStudent(), OPEN = { viz: 1, game: 1, papers: 1, task: 1, potti: 1, help: 1, feedback: 1 };
+    var UE = { app: app, st: st, lib: lib, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast, typeset: typeset, route: route }, stu = !REVIEW && GPUI.isStudent(), OPEN = { viz: 1, game: 1, papers: 1, task: 1, potti: 1, arcade: 1, help: 1, feedback: 1 };
     document.body.classList.toggle('stu', stu);
     if (!REVIEW) { GPKuru.mount(function () { UE.st = TM.load(); UE.lib = lib; return UE; }); GPKuru.show(!(p[0] === 'start' || p[0] === 'ct' || !stu && !p[0] && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st))); }
     GPNav.tabs(st, stu || !REVIEW && ((st.classes || []).length || GPP.isOn(st)) && p[0] !== 'start' && p[0] !== 'ct' && !(p[0] === 'p1' && p[1] === 'setup'));
     if (p[0] === 'potti' && !GPUI.side() && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st)) { try { localStorage.setItem('gp.side', 's'); } catch (e) { } return route(); }   // a class link opened by a new pupil
     if (p[0] === 'potti') { pageSize('A4'); return GPContest.view(UE, p[1], p[2], p[3]); }
+    if (p[0] === 'arcade') { pageSize('A4'); return GPArcade.view(UE, p[1], p[2]); }
     if (p[0] === 'task') { pageSize('A4'); return GPUI.task(UE, p[1]); }
     if (!REVIEW && !p[0] && !GPUI.side() && !st.onboarded && !(st.classes || []).length && !GPP.isOn(st)) { pageSize('A4'); return GPUI.gate(UE); }
     if (stu && !OPEN[p[0]] && !((p[0] === 'lp' || p[0] === 'ws') && /^lib(:|%3A)/i.test(p[1] || ''))) { pageSize('A4'); return GPUI.student(UE); }

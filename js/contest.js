@@ -15,7 +15,7 @@ var GPContest = (function () {
     if (!on()) return Promise.reject(new Error('off')); var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, 30000);
     return fetch(GPConfig.contestUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ a: a, pid: pid() }, b)), signal: c ? c.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(t); if (j.ok) return j; var e = new Error(j.e || 'x'); e.d = j; throw e; }, function (e) { clearTimeout(t); throw new Error('net'); });
   }
-  var ERR = { off: 'இந்தப் பகுதி விரைவில் திறக்கும்.', net: 'இணைய இணைப்பு இல்லை. சற்றுப் பின் முயலுங்கள்.', done: 'இதில் ஏற்கனவே பங்குபற்றியாயிற்று.', over: 'இந்தப் போட்டி முடிந்துவிட்டது.', code: 'இந்தக் குறியீடு சரியில்லை. ஆசிரியரிடம் மீண்டும் கேளுங்கள்.', late: 'நேரம் கடந்துவிட்டது.', noday: 'இன்றைய வினாக்கள் இன்னும் தயாராகவில்லை.', number: 'சுட்டெண் 1 முதல் 99 வரை இருக்க வேண்டும்.', ticket: 'இந்த முயற்சி செல்லாது. மீண்டும் தொடங்குங்கள்.' };
+  var ERR = { off: 'இந்தப் பகுதி விரைவில் திறக்கும்.', net: 'இணைய இணைப்பு இல்லை. சற்றுப் பின் முயலுங்கள்.', done: 'இதில் ஏற்கனவே பங்குபற்றியாயிற்று.', over: 'இந்தப் போட்டி முடிந்துவிட்டது.', code: 'இந்தக் குறியீடு சரியில்லை. ஆசிரியரிடம் மீண்டும் கேளுங்கள்.', moves: 'இந்த ஆட்டத்தைச் சரிபார்க்க முடியவில்லை.', late: 'நேரம் கடந்துவிட்டது.', noday: 'இன்றைய வினாக்கள் இன்னும் தயாராகவில்லை.', number: 'சுட்டெண் 1 முதல் 99 வரை இருக்க வேண்டும்.', ticket: 'இந்த முயற்சி செல்லாது. மீண்டும் தொடங்குங்கள்.' };
   function why(e) { return ERR[e.message] || 'இப்போது முடியவில்லை. சற்றுப் பின் முயலுங்கள்.'; }
   function today() { return new Date(Date.now() + 198e5).toISOString().slice(0, 10); }   // Colombo, UTC+5:30
   function log() { return ls('gp.potti') || {}; }
@@ -40,12 +40,13 @@ var GPContest = (function () {
   function join(el) { el.querySelector('.ptj').onsubmit = function (e) { e.preventDefault(); var c = document.getElementById('ptK').value.trim().toUpperCase(); if (!/^[A-Z2-9]{6}$/.test(c)) return env.toast('குறியீடு 6 எழுத்துகள் கொண்டது.'); location.hash = '#/potti/' + c; }; }
 
   /* ---------- the leaderboard ---------- */
-  function list(el, g, w, max) {
+  function list(el, g, w, max, game) {   // game = [id, level]: the board of a puzzle game instead of a grade's
+
     el.innerHTML = '<p class="muted">தரவரிசை வருகிறது…</p>';
-    return api('board', { g: g, w: w }).then(function (b) {
+    return api(game ? 'gboard' : 'board', game ? { g: game[0], l: game[1], w: w } : { g: g, w: w }).then(function (b) {
       if (!document.body.contains(el)) return; var top = max ? b.top.slice(0, max) : b.top;
       el.innerHTML = (top.length ? '<ol class="lb">' + top.map(function (x, i) { return '<li class="' + (i < 3 ? 'm' + (i + 1) : '') + (x.me ? ' me' : '') + '" style="--i:' + i + '"><i>' + (i + 1) + '</i><b>' + esc(x.n) + (x.me ? ' (நீங்கள்)' : '') + '</b><span>' + x.p + '</span><small>' + time(x.s) + '</small></li>'; }).join('') + '</ol>' : '<p class="ptq">இன்னும் யாரும் விளையாடவில்லை. முதல் இடம் காத்திருக்கிறது!</p>') +
-        (b.me > top.length ? '<p class="lbm">உங்கள் இடம் <b>' + b.me + '</b> / ' + b.total + ' · ' + b.my.p + ' புள்ளி</p>' : '') + (max ? '<a class="btn" href="#/potti/board/' + g + '/w">முழுத் தரவரிசை</a>' : b.total ? '<p class="small muted">பங்குபற்றியோர் ' + b.total + '</p>' : '');
+        (b.me > top.length ? '<p class="lbm">உங்கள் இடம் <b>' + b.me + '</b> / ' + b.total + ' · ' + b.my.p + ' புள்ளி</p>' : '') + (max && !game ? '<a class="btn" href="#/potti/board/' + g + '/w">முழுத் தரவரிசை</a>' : b.total ? '<p class="small muted">பங்குபற்றியோர் ' + b.total + '</p>' : '');
     }, function (e) { if (document.body.contains(el)) el.innerHTML = '<p class="ptq">' + (e.message === 'off' ? 'இலங்கைத் தரவரிசை விரைவில் திறக்கும். அதுவரை தினமும் விளையாடி உங்கள் தொடர் நாட்களைக் கூட்டுங்கள்.' : why(e)) + '</p>'; });
   }
   function board(g, w) {
@@ -152,5 +153,5 @@ var GPContest = (function () {
     env = e; clearInterval(tick); a = a || ''; if (a === 'play') return play(); if (a === 'board') return board(b, c); if (a === 'new') return GPUI.isStudent() ? home() : make(b);
     if (/^[A-Z2-9]{6}$/i.test(a)) { a = a.toUpperCase(); return mine().some(function (x) { return x.code === a; }) && !GPUI.isStudent() ? control(a) : sit(a); } return home();
   }
-  return { view: view, card: card, streak: streak };
+  return { view: view, card: card, streak: streak, api: api, on: on, why: why, list: list };
 })();

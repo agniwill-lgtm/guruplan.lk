@@ -16,6 +16,11 @@ FAIR = {g: (['தமிழ்', 'கணிதம்', 'சுற்றாடல�
 REF = re.compile(r'படத்|வரிப்பட|அட்டவணை|வரைபில்|மேலே|மேற்குறி|மேலுள்ள|உருவில்|கீழுள்ள (படம்|வரை)|இப்பரிசோதனை')
 
 
+# questions that make no sense alone («கூற்று 1») or whose key has been found wrong when proofreading
+BAD = re.compile(r'^\s*\(?(கூற்று|வாக்கியம்|வினா)\s*[(\d ivx]+\)?\s*$|சுற்றுப்பாதைத் தளத்திற்கு எத்தனை பாகை')
+VER = 2   # raise it to throw away the days already written
+
+
 def flat(s):
     s = re.sub(r'\\text\s*\{([^}]*)\}', r'\1', str(s if s is not None else ''))
     return re.sub(r'[\s$\\{}«»"\'’‘().,:;]', '', s).lower()
@@ -63,6 +68,9 @@ def harvest(d, subject):
     return out
 
 
+def sane(q): return not BAD.search(q['q']) and len(flat(q['q'])) >= 8
+
+
 def qid(q): return hashlib.md5((q['s'] + flat(q['q']) + '|'.join(q['o'])).encode()).hexdigest()[:10]
 
 
@@ -108,7 +116,8 @@ def build(repo, today=None):
         try: d = json.load(open(os.path.join(repo, x['file']), encoding='utf-8'))
         except Exception: continue
         L = B.setdefault(g, {})
-        for q in harvest(d, x['subject']): L.setdefault(qid(q), q)
+        for q in harvest(d, x['subject']):
+            if sane(q): L.setdefault(qid(q), q)
     now = today or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date(); out = os.path.join(repo, 'data', 'daily'); os.makedirs(out, exist_ok=True); opened = []
     for g in range(3, 12):
         bank = list(B.get(g, {}).values()); arith = 3 <= g <= 6
@@ -116,6 +125,7 @@ def build(repo, today=None):
         f = os.path.join(out, 'g%02d.json' % g)
         try: old = json.load(open(f, encoding='utf-8'))
         except Exception: old = {}
+        if old.get('v') != VER: old = {}
         keep = str(now + datetime.timedelta(days=2))      # up to the day after tomorrow is fixed; later days are chosen afresh, so new lessons join in
         days = {k: v for k, v in (old.get('days') or {}).items() if str(now - datetime.timedelta(days=2)) <= k <= keep}
         hist = {k: v for k, v in (old.get('used') or {}).items() if str(now - datetime.timedelta(days=150)) <= k <= keep} if isinstance(old.get('used'), dict) else {}
@@ -127,7 +137,7 @@ def build(repo, today=None):
             if len(bank) >= N * 5: days[d] = choose(bank, used, d, g); hist[d] = [qid(q) for q in days[d]]
             else:
                 R = random.Random('m%s%s' % (g, d)); some = R.sample(bank, min(3, len(bank))) if len(bank) >= 6 else []; days[d] = some + sums(g, d, N - len(some))
-        with open(f, 'w', encoding='utf-8', newline='\n') as h: json.dump({'g': g, 'used': hist, 'days': dict(sorted(days.items()))}, h, ensure_ascii=False, separators=(',', ':'))
+        with open(f, 'w', encoding='utf-8', newline='\n') as h: json.dump({'g': g, 'v': VER, 'used': hist, 'days': dict(sorted(days.items()))}, h, ensure_ascii=False, separators=(',', ':'))
         opened.append(g)
     with open(os.path.join(out, 'index.json'), 'w', encoding='utf-8', newline='\n') as h: json.dump({'grades': opened}, h)
     return opened
