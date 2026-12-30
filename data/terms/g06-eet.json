@@ -1,0 +1,122 @@
+{
+ "meta": {
+  "scheme": "g06-eet",
+  "grade": "06",
+  "subject": "மின் இலத்திரனியல் தொழினுட்பவியல்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "மின்கலம்",
+    "Cell"
+   ],
+   [
+    "மின்கலத் தொகுதியாக இணைத்தல்",
+    "Battery connection"
+   ],
+   [
+    "தொடர் இணைப்பு",
+    "Series connection"
+   ],
+   [
+    "மின்சுற்று",
+    "Electric circuit"
+   ],
+   [
+    "மின்னியக்க விசை",
+    "Electromotive force"
+   ]
+  ],
+  "1.2": [
+   [
+    "மின் கம்பி",
+    "Electric wire"
+   ],
+   [
+    "ஆளி",
+    "Switch"
+   ],
+   [
+    "மின்கடத்தி",
+    "Conductor"
+   ],
+   [
+    "மின் காப்பு",
+    "Insulation"
+   ],
+   [
+    "மின் தொழினுட்பவியல்",
+    "Electrical technology"
+   ]
+  ],
+  "1.3": [
+   [
+    "மாறும் தடையி",
+    "Variable resistor"
+   ],
+   [
+    "வோல்ற்றளவு",
+    "Voltage"
+   ],
+   [
+    "தடையி",
+    "Resistor"
+   ],
+   [
+    "மின் அழுத்த வேறுபாடு",
+    "Potential difference"
+   ],
+   [
+    "மின்சுற்று வரைபு",
+    "Circuit diagram"
+   ]
+  ],
+  "1.4": [
+   [
+    "நேரோட்ட மோட்டர்",
+    "DC Motor"
+   ],
+   [
+    "சுழற்சித் திசை",
+    "Direction of rotation"
+   ],
+   [
+    "முனைமாற்றம்",
+    "Reversal of terminals"
+   ],
+   [
+    "கடத்துத் தண்டு",
+    "Drive shaft"
+   ],
+   [
+    "மின் காந்தவியல்",
+    "Electromagnetism"
+   ]
+  ],
+  "1.5": [
+   [
+    "ஒருங்கு சேர்த்தல்",
+    "Assembly"
+   ],
+   [
+    "விளையாட்டுப் பொருள்",
+    "Toy"
+   ],
+   [
+    "கட்டமைப்பு",
+    "Structure"
+   ],
+   [
+    "இணைப்பு நுட்பமுறை",
+    "Joining technique"
+   ],
+   [
+    "இயக்கப் பொறிமுறை",
+    "Drive mechanism"
+   ]
+  ]
+ }
+}

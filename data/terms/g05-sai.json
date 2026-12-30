@@ -3,7 +3,7 @@
   "scheme": "g05-sai",
   "grade": "05",
   "subject": "சைவநெறி",
-  "made": "2026-12-29",
+  "made": "2026-12-31",
   "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
@@ -222,6 +222,358 @@
    [
     "மதகுரு",
     "Religious preceptor"
+   ]
+  ],
+  "1.3": [
+   [
+    "தடாதகைப் பிராட்டியார்",
+    "Tadathakai Pratiyar"
+   ],
+   [
+    "மதுராபதி",
+    "Mathurapathi"
+   ],
+   [
+    "மீனாட்சி",
+    "Meenakshi"
+   ],
+   [
+    "பாண்டிய மன்னன்",
+    "Pandyan King"
+   ],
+   [
+    "அபிடேகம்",
+    "Abishekam"
+   ]
+  ],
+  "1.4": [
+   [
+    "துயர் துடைத்த கண்ணன்",
+    "Lord Krishna who removed sorrow"
+   ],
+   [
+    "மகாவிஷ்ணு",
+    "Maha Vishnu"
+   ],
+   [
+    "பக்தர்கள்",
+    "Devotees"
+   ],
+   [
+    "கருணை",
+    "Compassion"
+   ],
+   [
+    "பாதுகாப்பு",
+    "Protection"
+   ]
+  ],
+  "1.5": [
+   [
+    "சிவம்",
+    "Sivam"
+   ],
+   [
+    "பரம்பொருள்",
+    "Supreme Reality"
+   ],
+   [
+    "சச்சிதானந்தம்",
+    "Satchidanantham"
+   ],
+   [
+    "சத்தியம்",
+    "Truth"
+   ],
+   [
+    "பேரின்பம்",
+    "Supreme Bliss"
+   ]
+  ],
+  "1.6": [
+   [
+    "இயற்கை",
+    "Nature"
+   ],
+   [
+    "இறை சிந்தனை",
+    "Divine Contemplation"
+   ],
+   [
+    "பஞ்சபூதம்",
+    "Five Elements"
+   ],
+   [
+    "சூரியன்",
+    "Sun"
+   ],
+   [
+    "சந்திரன்",
+    "Moon"
+   ]
+  ],
+  "3.2": [
+   [
+    "நாமகரணம்",
+    "Namakaranam"
+   ],
+   [
+    "புதிருண்ணல்",
+    "First feeding of new rice"
+   ],
+   [
+    "வீட்டுச் சடங்குகள்",
+    "Domestic Rituals"
+   ],
+   [
+    "நற்செயல்",
+    "Good Deed"
+   ],
+   [
+    "மங்கள நிகழ்வு",
+    "Auspicious Event"
+   ]
+  ],
+  "3.3": [
+   [
+    "புதுவருடப் பிறப்பு",
+    "New Year"
+   ],
+   [
+    "விசேட வழிபாடு",
+    "Special Worship"
+   ],
+   [
+    "கணிசாங்கம்",
+    "Almanac"
+   ],
+   [
+    "புண்ணிய காலம்",
+    "Punya Kaalam"
+   ],
+   [
+    "பண்டிகை",
+    "Festival"
+   ]
+  ],
+  "3.4": [
+   [
+    "அட்டாங்க வழிபாடு",
+    "Ashtanga Worship"
+   ],
+   [
+    "பஞ்சாங்க வழிபாடு",
+    "Panchanga Worship"
+   ],
+   [
+    "ஆலய வழிபாடு",
+    "Temple Worship"
+   ],
+   [
+    "வணக்கமுறை",
+    "Method of Worship"
+   ],
+   [
+    "உடல் வணக்கம்",
+    "Physical Prostration"
+   ]
+  ],
+  "3.5": [
+   [
+    "ஆராதனை",
+    "Aarathanai"
+   ],
+   [
+    "பிரார்த்தனை",
+    "Prayer"
+   ],
+   [
+    "தீபாராதனை",
+    "Deeparathanai"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ]
+  ],
+  "3.6": [
+   [
+    "சரியைத் தொண்டு",
+    "Chariya Service"
+   ],
+   [
+    "ஆலயத் தொண்டு",
+    "Temple Service"
+   ],
+   [
+    "உழவாரப் பணி",
+    "Uzhavara Pani"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ],
+   [
+    "தூய்மைப்படுத்தல்",
+    "Cleaning"
+   ]
+  ],
+  "3.7": [
+   [
+    "முன்னேஸ்வரம்",
+    "Muneswaram"
+   ],
+   [
+    "ஆலய வரலாறு",
+    "Temple History"
+   ],
+   [
+    "புராதன தளம்",
+    "Ancient Site"
+   ],
+   [
+    "சிலாபம்",
+    "Chilaw"
+   ],
+   [
+    "மூர்த்தி",
+    "Deity"
+   ]
+  ],
+  "3.8": [
+   [
+    "கொக்கட்டிச்சோலை",
+    "Kokkadichcholai"
+   ],
+   [
+    "தான்தோன்றீஸ்வரர்",
+    "Thanthondreeswarar"
+   ],
+   [
+    "மட்டக்களப்பு",
+    "Batticaloa"
+   ],
+   [
+    "நாதஸ்வரம்",
+    "Nadaswaram"
+   ],
+   [
+    "விசேட ஆலயம்",
+    "Special Temple"
+   ]
+  ],
+  "3.9": [
+   [
+    "காலைப் பிரார்த்தனை",
+    "Morning Prayer"
+   ],
+   [
+    "பாடசாலைப் பிரார்த்தனை",
+    "School Prayer"
+   ],
+   [
+    "சமய வழிபாடு",
+    "Religious Worship"
+   ],
+   [
+    "இறைவணக்கம்",
+    "Invocation"
+   ],
+   [
+    "பக்திப் பாடல்",
+    "Devotional Song"
+   ]
+  ],
+  "3.10": [
+   [
+    "சமய குரவர்",
+    "Samaya Kuravar"
+   ],
+   [
+    "குருபூசை",
+    "Gurupuja"
+   ],
+   [
+    "நால்வர்",
+    "The Four Saints"
+   ],
+   [
+    "குரு வணக்கம்",
+    "Worship of Guru"
+   ],
+   [
+    "பூசை விழா",
+    "Puja Festival"
+   ]
+  ],
+  "6.2": [
+   [
+    "அப்பூதியடிகள்",
+    "Appoothi Adigal"
+   ],
+   [
+    "நாயன்மார்",
+    "Nayanmar"
+   ],
+   [
+    "திங்களூர்",
+    "Thingallur"
+   ],
+   [
+    "அருள்நெறி",
+    "Path of Grace"
+   ],
+   [
+    "தொண்டு",
+    "Service"
+   ]
+  ],
+  "6.3": [
+   [
+    "பூசல நாயனார்",
+    "Poosala Nayanar"
+   ],
+   [
+    "மனக்கோயில்",
+    "Temple in Mind"
+   ],
+   [
+    "நின்றவூர்",
+    "Nindravur"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ],
+   [
+    "இறைப்பணி",
+    "Divine Service"
+   ]
+  ],
+  "6.4": [
+   [
+    "மங்கையற்கரசியார்",
+    "Mangayarkarasiyar"
+   ],
+   [
+    "பாண்டியமாதேவி",
+    "Pandyan Queen"
+   ],
+   [
+    "சைவ சமயம்",
+    "Saiva Religion"
+   ],
+   [
+    "தொண்டுகள்",
+    "Services"
+   ],
+   [
+    "மாதரசி",
+    "Queen"
    ]
   ]
  }

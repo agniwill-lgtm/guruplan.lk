@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "scheme": "g06-bha",
+  "grade": "06",
+  "subject": "நடனம்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "இயற்கை அசைவுகள்",
+    "Natural Movements"
+   ],
+   [
+    "மரங்களின் அசைவு",
+    "Tree Movements"
+   ],
+   [
+    "உடல் அசைவுகள்",
+    "Body Movements"
+   ],
+   [
+    "பாத அசைவுகள்",
+    "Foot Movements"
+   ],
+   [
+    "முத்திரைகள்",
+    "Mudras"
+   ]
+  ],
+  "1.2": [
+   [
+    "ஆரம்ப யோகாசனம்",
+    "Elementary Yogasanas"
+   ],
+   [
+    "தசைநார்ப் பயிற்சி",
+    "Flexibility Exercises"
+   ],
+   [
+    "யோகாசனப் பயிற்சி",
+    "Yoga Practice"
+   ],
+   [
+    "உடல் நன்மைகள்",
+    "Physical Benefits"
+   ],
+   [
+    "தொடர் பயிற்சிகள்",
+    "Continuous Exercises"
+   ]
+  ],
+  "1.3": [
+   [
+    "பரத நாட்டியம்",
+    "Bharata Natyam"
+   ],
+   [
+    "குரு வணக்கம்",
+    "Guru Vanakkam"
+   ],
+   [
+    "மகத்துவம்",
+    "Significance"
+   ],
+   [
+    "நாட்டிய நன்மைகள்",
+    "Benefits of Dancing"
+   ],
+   [
+    "குரு வந்தனை",
+    "Guru Vandana"
+   ]
+  ],
+  "1.4": [
+   [
+    "நடன வணக்கம்",
+    "Dance Salutation"
+   ],
+   [
+    "பாத நிலைகள்",
+    "Foot Positions"
+   ],
+   [
+    "முத்திரைகள்",
+    "Mudras"
+   ],
+   [
+    "அபிநயம்",
+    "Abhinaya"
+   ],
+   [
+    "முக்கியத்துவம்",
+    "Importance"
+   ]
+  ],
+  "1.5": [
+   [
+    "தட்டடைவுகள்",
+    "Thattadavus"
+   ],
+   [
+    "சொற்கட்டு",
+    "Sorkattu"
+   ],
+   [
+    "தாளங்கள்",
+    "Rhythms"
+   ],
+   [
+    "முதல் நடை",
+    "Muthal Nadai"
+   ],
+   [
+    "ஆதி தாளம்",
+    "Adi Talam"
+   ]
+  ],
+  "2.1": [
+   [
+    "தட்டடைவுகள்",
+    "Thattadavus"
+   ],
+   [
+    "வார நடை",
+    "Vara Nadai"
+   ],
+   [
+    "கூடை நடை",
+    "Koodai Nadai"
+   ],
+   [
+    "தாள உறுப்புகள்",
+    "Tala Angas"
+   ],
+   [
+    "சொற்கட்டுக்கள்",
+    "Sorkattus"
+   ]
+  ],
+  "2.2": [
+   [
+    "பிண்டிக் கைகள்",
+    "Pindi Hands"
+   ],
+   [
+    "பாக்கள்",
+    "Verses"
+   ],
+   [
+    "மனனம்",
+    "Memorization"
+   ],
+   [
+    "உச்சரிப்பு",
+    "Pronunciation"
+   ],
+   [
+    "அபிநயித்தல்",
+    "Depicting"
+   ]
+  ],
+  "2.3": [
+   [
+    "நாட்டடைவுகள்",
+    "Nattadavus"
+   ],
+   [
+    "காற் பயிற்சி",
+    "Foot Practice"
+   ],
+   [
+    "கைப்பயிற்சி",
+    "Hand Practice"
+   ],
+   [
+    "ஆதி தாளம்",
+    "Adi Talam"
+   ],
+   [
+    "தாள நடை",
+    "Tala Pace"
+   ]
+  ],
+  "2.4": [
+   [
+    "நடன வரலாறு",
+    "History of Dance"
+   ],
+   [
+    "ஆதி கால மனிதன்",
+    "Primitive Man"
+   ],
+   [
+    "செயற்பாடுகள்",
+    "Activities"
+   ],
+   [
+    "இசை",
+    "Music"
+   ],
+   [
+    "விபரித்தல்",
+    "Explanation"
+   ]
+  ]
+ }
+}

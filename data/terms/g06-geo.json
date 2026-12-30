@@ -1,0 +1,166 @@
+{
+ "meta": {
+  "scheme": "g06-geo",
+  "grade": "06",
+  "subject": "புவியியல்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "அயற்சூழல்",
+    "Immediate environment"
+   ],
+   [
+    "பல்வகைமை",
+    "Diversity"
+   ],
+   [
+    "இயற்கைச் சூழல்",
+    "Natural environment"
+   ],
+   [
+    "கட்டப்பட்ட சூழல்",
+    "Built environment"
+   ],
+   [
+    "அவதானிப்பு",
+    "Observation"
+   ]
+  ],
+  "1.2": [
+   [
+    "சூழல் மண்டலம்",
+    "Eco-system"
+   ],
+   [
+    "உயிரியற் பல்வகைமை",
+    "Biodiversity"
+   ],
+   [
+    "ஈரவளவலயம்",
+    "Wet zone"
+   ],
+   [
+    "உலர் வலயம்",
+    "Dry zone"
+   ],
+   [
+    "இடைவலயம்",
+    "Intermediate zone"
+   ]
+  ],
+  "1.3": [
+   [
+    "பூகோளம்",
+    "Globe"
+   ],
+   [
+    "புவியியல்",
+    "Geography"
+   ],
+   [
+    "காலநிலை வலயம்",
+    "Climatic zone"
+   ],
+   [
+    "இயற்கைத் தாவரங்கள்",
+    "Natural vegetation"
+   ],
+   [
+    "புவி மேற்பரப்பு",
+    "Earth surface"
+   ]
+  ],
+  "2.1": [
+   [
+    "புவியியல் பின்னணி",
+    "Geographical background"
+   ],
+   [
+    "இடப்பெயர்",
+    "Place name"
+   ],
+   [
+    "குடியேற்றம்",
+    "Settlement"
+   ],
+   [
+    "நிலத்தோற்றம்",
+    "Landform"
+   ],
+   [
+    "வரலாற்று மூலம்",
+    "Historical source"
+   ]
+  ],
+  "3.1": [
+   [
+    "அமைவிடம்",
+    "Location"
+   ],
+   [
+    "படவரைகலை",
+    "Cartography"
+   ],
+   [
+    "வரைபடம்",
+    "Map"
+   ],
+   [
+    "எல்லை",
+    "Boundary"
+   ],
+   [
+    "திசைகாட்டி",
+    "Compass"
+   ]
+  ],
+  "4.1": [
+   [
+    "சார்பமைவு",
+    "Relative location"
+   ],
+   [
+    "முதன்மைத் திசைகள்",
+    "Cardinal directions"
+   ],
+   [
+    "இடைத்திகதிகள்",
+    "Intermediate directions"
+   ],
+   [
+    "திசைகாட்டும் விளிம்பு",
+    "Guiding edge"
+   ],
+   [
+    "அனுமானித்தல்",
+    "Estimation"
+   ]
+  ],
+  "4.2": [
+   [
+    "மாதிரித் திட்டப்படம்",
+    "Model plan"
+   ],
+   [
+    "குறியீடுகள்",
+    "Symbols"
+   ],
+   [
+    "வர்ணப் பயன்பாடு",
+    "Colour usage"
+   ],
+   [
+    "திட்டப்பட வரைகலை",
+    "Plan drawing"
+   ],
+   [
+    "பாடசாலை வளாகம்",
+    "School premises"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "meta": {
+  "scheme": "g06-aqr",
+  "grade": "06",
+  "subject": "நீரியல் வளங்கள்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "முற்கணிப்பீடு",
+    "Pre-evaluation"
+   ],
+   [
+    "சுயகணிப்பீடு",
+    "Self-evaluation"
+   ],
+   [
+    "நீரியல் வளங்கள்",
+    "Hydrological resources"
+   ],
+   [
+    "முன்னறிவு",
+    "Prior knowledge"
+   ],
+   [
+    "மனப்பாங்கு",
+    "Attitude"
+   ]
+  ],
+  "1.2": [
+   [
+    "நீர்நிலைகள்",
+    "Water bodies"
+   ],
+   [
+    "உயிருள்ள கூறுகள்",
+    "Biotic components"
+   ],
+   [
+    "உயிரற்ற கூறுகள்",
+    "Abiotic components"
+   ],
+   [
+    "பண்புகள்",
+    "Characteristics"
+   ],
+   [
+    "நன்னீர்",
+    "Freshwater"
+   ],
+   [
+    "உவர்நீர்",
+    "Brackish water"
+   ]
+  ],
+  "1.3": [
+   [
+    "மாதிரி உருவாக்கம்",
+    "Model creation"
+   ],
+   [
+    "ஆக்கத்திறன்",
+    "Creativity"
+   ],
+   [
+    "வடிவமைப்பு",
+    "Design"
+   ],
+   [
+    "செயற்கை நீர்நிலை",
+    "Artificial water body"
+   ],
+   [
+    "சூழற்தொகுதி மாதிரி",
+    "Ecosystem model"
+   ]
+  ],
+  "1.4": [
+   [
+    "நீருயிரின வளங்கள்",
+    "Aquatic resources"
+   ],
+   [
+    "அச்சுறுத்தல்கள்",
+    "Threats"
+   ],
+   [
+    "பகுப்பாய்வு",
+    "Analysis"
+   ],
+   [
+    "அதிகப்படியான மீன்பிடித்தல்",
+    "Overfishing"
+   ],
+   [
+    "நீர்மசுக்கீடு",
+    "Water pollution"
+   ],
+   [
+    "சவால்கள்",
+    "Challenges"
+   ]
+  ],
+  "1.5": [
+   [
+    "வளப் பாதுகாப்பு",
+    "Resource conservation"
+   ],
+   [
+    "பொருளாதார மேம்பாடு",
+    "Economic development"
+   ],
+   [
+    "நீடித்த பயன்பாடு",
+    "Sustainable utilization"
+   ],
+   [
+    "பொருளாதார சாத்தியம்",
+    "Economic viability"
+   ],
+   [
+    "மதிப்பீடு",
+    "Assessment"
+   ]
+  ],
+  "1.6": [
+   [
+    "பிற்கணிப்பீடு",
+    "Post-evaluation"
+   ],
+   [
+    "மொடியூல்",
+    "Module"
+   ],
+   [
+    "கற்றல் பேறுகள்",
+    "Learning outcomes"
+   ],
+   [
+    "உறுதிப்படுத்துதல்",
+    "Confirmation"
+   ],
+   [
+    "மதிப்பீட்டுத் பரீட்சை",
+    "Evaluation test"
+   ]
+  ]
+ }
+}

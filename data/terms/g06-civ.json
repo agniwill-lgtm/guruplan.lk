@@ -1,0 +1,144 @@
+{
+ "meta": {
+  "scheme": "g06-civ",
+  "grade": "06",
+  "subject": "குடியியல் கல்வி",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "சுயவிபரம்",
+    "Profile"
+   ],
+   [
+    "பின்னணித் தகவல்",
+    "Background information"
+   ],
+   [
+    "பாடசாலைச் சரித்திரம்",
+    "School history"
+   ],
+   [
+    "விசுவாசம்",
+    "Loyalty"
+   ],
+   [
+    "பாடசாலைச் சின்னம்",
+    "School emblem"
+   ]
+  ],
+  "1.2": [
+   [
+    "பாடசாலைக் கலாசாரம்",
+    "School culture"
+   ],
+   [
+    "இயைபடைதல்",
+    "Adaptation"
+   ],
+   [
+    "மாணவர் வகிபாகம்",
+    "Student role"
+   ],
+   [
+    "விசேட பண்புகள்",
+    "Special characteristics"
+   ],
+   [
+    "சமூக உறவு",
+    "Social relationship"
+   ]
+  ],
+  "1.3": [
+   [
+    "ஒழுங்கமைப்புக் கட்டமைப்பு",
+    "Organizational structure"
+   ],
+   [
+    "பிரதான வகிபாகம்",
+    "Main role"
+   ],
+   [
+    "பொறுப்புகள்",
+    "Responsibilities"
+   ],
+   [
+    "கடமைகள்",
+    "Duties"
+   ],
+   [
+    "நிர்வாக அமைப்பு",
+    "Administrative system"
+   ]
+  ],
+  "1.4": [
+   [
+    "உள்ளகச் சமூகம்",
+    "Internal community"
+   ],
+   [
+    "வெளிச்சமூகம்",
+    "External community"
+   ],
+   [
+    "பாடசாலை அபிவிருத்தி",
+    "School development"
+   ],
+   [
+    "பங்களிப்பு",
+    "Contribution"
+   ],
+   [
+    "சமூக உறவுகள்",
+    "Community relations"
+   ]
+  ],
+  "1.5": [
+   [
+    "எதிர்காலப் பிரதிமை",
+    "Future vision"
+   ],
+   [
+    "கற்பனைப் பிரதிமை",
+    "Mental image"
+   ],
+   [
+    "புதுdவாக்கம்",
+    "Innovation"
+   ],
+   [
+    "வিকাசம்",
+    "Development"
+   ],
+   [
+    "இலக்குகள்",
+    "Goals"
+   ]
+  ],
+  "1.6": [
+   [
+    "இயல்பு",
+    "Nature / Personality"
+   ],
+   [
+    "எதிர்வுகூறல்",
+    "Prediction"
+   ],
+   [
+    "எதிர்கால இலக்கு",
+    "Future goal"
+   ],
+   [
+    "திறமைகள்",
+    "Talents"
+   ],
+   [
+    "சுயமதியீடு",
+    "Self-evaluation"
+   ]
+  ]
+ }
+}

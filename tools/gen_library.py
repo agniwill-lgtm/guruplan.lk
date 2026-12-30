@@ -61,8 +61,29 @@ def comp_of(levels, l):
     return l.get('comp', ''), ''
 
 
+def tg_obj(t):
+    """new-curriculum schemes carry the guide note as ONE text («கற்றற்பேறு: … படிமுறைகள்: …»); everything else expects {pages, lo, raw}"""
+    if isinstance(t, dict): return t
+    t = ' '.join(str(x) for x in t) if isinstance(t, list) else str(t or '')
+    if not t.strip(): return {}
+    o = {'pages': 'NIE மொடியூல் / ஆ.வ.', 'raw': t.strip()}
+    m = re.search(r'கற்றற்\s*பேறு(?:கள்)?\s*:\s*(.+?)(?=(?:படிமுறைகள்|வளங்கள்|கணிப்பீ\S*(?: நியதிகள்)?|செயற்பாடுகள்)\s*:|$)', o['raw'], re.S)
+    if m:
+        lo = [x.strip(' .') for x in m.group(1).split(';')]
+        o['lo'] = [x for x in lo if len(x) > 8]
+    return o
+
+
+def fix_tg(levels):
+    """True when something changed"""
+    ch = False
+    for l in levels:
+        if 'tg' in l and not isinstance(l['tg'], dict): l['tg'] = tg_obj(l['tg']); ch = True
+    return ch
+
+
 def tg_block(l):
-    tg = l.get('tg') or {}
+    tg = tg_obj(l.get('tg'))
     out = ['--- ஆசிரியர் வழிகாட்டிப் பகுதி (' + tg.get('pages', 'ஆ.வ.') + ') – இதையே மூலமாகக் கொள்க ---',
            '(PDF இலிருந்து எடுத்த உரை: ஆங்கில எழுத்துகள், கணிதக் குறியீடுகள், பின்னங்கள் சிதைந்திருக்கலாம் – எ.கா. «ய» = a, «ஐ» = I; பொருளுக்கேற்பச் சரியாக $…$ LaTeX இல் எழுதுக.)']
     if tg.get('lo'): out += ['கற்றல் பேறுகள் (முழு மட்டத்துக்கு):'] + ['- ' + x for x in tg['lo']]
@@ -202,7 +223,7 @@ def scheme_obj(j):
     j['levels'] = [x for x in (j.get('levels') or []) if isinstance(x, dict) and x.get('lvl')]
     if not isinstance(j.get('meta'), dict): j['meta'] = {}
     for l in j['levels']: l['lvl'] = str(l['lvl']).strip()
-    uniq_levels(j['levels'])
+    uniq_levels(j['levels']); fix_tg(j['levels'])
     return j
 
 
@@ -759,8 +780,8 @@ def main():
     if sch.get('meta', {}).get('format') == 'module': sys.exit('module schemes இன்னும் ஆதரிக்கப்படவில்லை')
     m0, levels = sch['meta'], sch['levels']
     rules = read_text(a, 'data/prompt/rules-full.txt') + source_note(m0.get('subject'))
-    if uniq_levels(levels) and a.repo and not (a.check or a.dry):
-        save_json(os.path.join(a.repo, ent[0]['file']), sch); print('%s: மீண்டும் வந்த மட்ட இலக்கங்கள் தனித்தனியாக்கப்பட்டன' % a.scheme)
+    if any([uniq_levels(levels), fix_tg(levels)]) and a.repo and not (a.check or a.dry):
+        save_json(os.path.join(a.repo, ent[0]['file']), sch); print('%s: பாடத்திட்டக் கோப்பின் வடிவம் சீராக்கப்பட்டது' % a.scheme)
     pmin = 40  # circular 32/2026: 40-minute periods from 2027, reform grades included
     out = a.out or (os.path.join(a.repo, 'data', 'lessons', a.scheme) if a.repo else os.path.join('GuruPlan_library', a.scheme))
     os.makedirs(os.path.join(out, '_outline'), exist_ok=True)

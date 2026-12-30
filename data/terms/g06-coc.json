@@ -1,0 +1,148 @@
+{
+ "meta": {
+  "scheme": "g06-coc",
+  "grade": "06",
+  "subject": "தென்னைக் கைத்தொழில்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "தென்னை மரம்",
+    "Coconut tree"
+   ],
+   [
+    "இளநீர்",
+    "Tender coconut"
+   ],
+   [
+    "மட்டைகள்",
+    "Fronds"
+   ],
+   [
+    "தேங்காய் நார்",
+    "Coir"
+   ],
+   [
+    "தென்னங்காய்",
+    "Coconut"
+   ],
+   [
+    "பாளை",
+    "Inflorescence"
+   ]
+  ],
+  "1.2": [
+   [
+    "வீட்டுத் தோட்டம்",
+    "Home garden"
+   ],
+   [
+    "பொருளாதாரப் பிரதிபலன்",
+    "Economic return"
+   ],
+   [
+    "தேங்காய்த் தேவை",
+    "Coconut requirement"
+   ],
+   [
+    "மகசூல்",
+    "Yield"
+   ],
+   [
+    "பராமரிப்பு",
+    "Maintenance"
+   ]
+  ],
+  "1.3": [
+   [
+    "தேங்காய்ப்பூச் சக்கை",
+    "Coconut residue"
+   ],
+   [
+    "தேங்காய் மா",
+    "Coconut flour"
+   ],
+   [
+    "கழிக்கப்படும் பகுதிகள்",
+    "Wasted parts"
+   ],
+   [
+    "பயன்பெறும் வழி",
+    "Utilization method"
+   ],
+   [
+    "உலர் தேங்காய்",
+    "Desiccated coconut"
+   ]
+  ],
+  "1.4": [
+   [
+    "மரங்களைப் பராமரித்தல்",
+    "Tree maintenance"
+   ],
+   [
+    "அவதானிப்பு",
+    "Observation"
+   ],
+   [
+    "தென்னை நாற்று",
+    "Coconut seedling"
+   ],
+   [
+    "இலைப்புள்ளி நோய்",
+    "Leaf spot disease"
+   ],
+   [
+    "பூச்சத்தாக்குதல்",
+    "Pest attack"
+   ]
+  ],
+  "1.5": [
+   [
+    "சேதனப் பசளை",
+    "Organic manure"
+   ],
+   [
+    "பசளையிடல்",
+    "Fertilization"
+   ],
+   [
+    "சுவரேட்டு அறிக்கை",
+    "Wall poster report"
+   ],
+   [
+    "போசாக்கு மட்டம்",
+    "Nutrient level"
+   ],
+   [
+    "வளையப் பாத்தி",
+    "Circular basin"
+   ]
+  ],
+  "1.6": [
+   [
+    "தென்னோலைக் கீற்று",
+    "Coconut palm frond leaflet"
+   ],
+   [
+    "மூலப்பொருள்",
+    "Raw material"
+   ],
+   [
+    "கைத்தொழில் ஆக்கம்",
+    "Craft creation"
+   ],
+   [
+    "பின்னல் வேலை",
+    "Weaving work"
+   ],
+   [
+    "ஓலை முடைதல்",
+    "Palm frond weaving"
+   ]
+  ]
+ }
+}
