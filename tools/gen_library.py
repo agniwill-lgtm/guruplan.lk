@@ -509,6 +509,12 @@ def check(L, pmin):
         mk = sum(int(q.get('mk') or 0) for q in qs if isinstance(q, dict))
         if len(qs) < 3: w.append('பயிற்சித் தாள் சிறியது (%d வினாக்கள்)' % len(qs))
         if ws[0].get('total') and mk and int(ws[0]['total']) != mk: w.append('புள்ளிகள்: வினாக்கள் %d ≠ மொத்தம் %s' % (mk, ws[0]['total']))
+        for i, q in enumerate(qs):   # faults found when proofreading 198 lessons (30.12.2026)
+            if not isinstance(q, dict): continue
+            op = [str(x).strip() for x in q.get('opts') or []]
+            if len(set(op)) < len(op): w.append('வினா %d: ஒரே தெரிவு இருமுறை' % (i + 1))
+            if q.get('kind') == 'table' and not (q.get('head') or q.get('table')): w.append('வினா %d: அட்டவணை இல்லை' % (i + 1))
+            if re.search(r'(பின்வரும்|கீழே உள்ள|கீழே தரப்பட்டுள்ள) (பந்தி|பத்தி(?!ரி)|செய்தி)|அடிக்கோடிட்ட சொல்', q.get('q', '')) and '«' not in q['q'] and '<u>' not in json.dumps(q, ensure_ascii=False) and '\n' not in q['q'] and not q.get('items'): w.append('வினா %d: பந்தி / வாக்கியம் வினாவில் இல்லை' % (i + 1))
     figs = len(re.findall(r'"fig":\s*\{', json.dumps(L, ensure_ascii=False)))
     if figs > 6: w.append('படங்கள் %d (அதிகபட்சம் 6)' % figs)
     elif figs < 2: w.append('படங்கள் %d (குறைந்தது 3 வேண்டும்)' % figs)

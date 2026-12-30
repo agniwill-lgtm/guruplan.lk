@@ -177,6 +177,7 @@ var GPRender = (function () {
         for (var i = 0; i < m; i++) r += '<tr><td>' + (lf[i] != null ? (i + 1) + '. ' + rich(lf[i]) : '') + '</td><td class="mb">…………</td><td>' + (rt[i] != null ? 'abcdefgh'[i] + '. ' + rich(rt[i]) : '') + '</td></tr>';
         h += '<table class="match"><thead><tr><th>A</th><th></th><th>B</th></tr></thead><tbody>' + r + '</tbody></table>'; break;
       case 'table':
+        if (!q.head && q.table) { q.head = q.table.head; q.rows = q.table.rows; }   // some lessons nest them
         var head = q.head || [];
         h += '<table class="grid qtab"><thead><tr>' + head.map(function (x) { return '<th>' + rich(x) + '</th>'; }).join('') + '</tr></thead><tbody>' +
           (q.rows || []).map(function (row) { return '<tr>' + head.map(function (x, c) { return '<td>' + rich(row[c] || '') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>'; break;

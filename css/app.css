@@ -196,7 +196,9 @@ body.bw .fig svg.figsvg { color: #000; }
 figcaption { font-size: 8.4pt; color: var(--mut); margin-top: 1mm; }
 .fig-labels { font-size: 8pt; color: var(--mut); }
 .fig-missing, .img-ph { border: 1pt dashed var(--line); border-radius: 2mm; padding: 4mm; color: var(--mut); font-size: 8.4pt; min-height: 30mm; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1mm; }
-.img-ph-id { font-weight: 700; } .img-ph-labs b { display: inline-block; border: .8pt solid var(--ink); border-radius: 50%; width: 6mm; height: 6mm; line-height: 6mm; margin: 0 1mm; color: var(--ink); }
+.img-ph-id { font-weight: 700; } .img-ph-say { display: none; }
+@media print { .q .img-ph .img-ph-id { display: none; } .q .img-ph .img-ph-say { display: block; opacity: .55; min-height: 26mm; } }
+.img-ph-labs b { display: inline-block; border: .8pt solid var(--ink); border-radius: 50%; width: 6mm; height: 6mm; line-height: 6mm; margin: 0 1mm; color: var(--ink); }
 .img-wrap { position: relative; display: inline-block; } .img-wrap img { max-width: 100%; max-height: 70mm; }
 .img-lab { position: absolute; transform: translate(-50%, -50%); background: #fff; border: .8pt solid #000; border-radius: 50%; width: 6mm; height: 6mm; line-height: 6mm; font-weight: 700; font-size: 8pt; }
 .tb-ref { display: inline-flex; align-items: center; gap: 3mm; border: .8pt solid var(--line); border-radius: 2mm; padding: 2mm 3mm; text-align: left; } .tb-ic { font-size: 14pt; }

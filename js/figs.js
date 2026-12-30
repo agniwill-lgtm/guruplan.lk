@@ -462,7 +462,7 @@ var GPFig = (function () {
       (lo && lo.ai ? '<div class="fig-labels no-print">✨ AI வரைந்தது – பாடநூல் படத்துடன் ஒப்பிட்டுச் சரிபார்க்க</div>' : ''), fig, 'f-image');
     if (fig.id) pend[fig.id] = fig;
     return wrapFig('<div class="img-ph" data-imgid="' + esc(fig.id || '') + '"><div class="img-ph-id">🖼 ' + esc(fig.desc || fig.id || '') + '</div>' +
-      (labs.length ? '<div class="img-ph-labs">' + labs.map(function (l) { return '<b>' + esc(l) + '</b>'; }).join(' ') + '</div>' : '') +
+      '<div class="img-ph-say">படத்தை இங்கே ஒட்டுக / வரைக</div>' + (labs.length && labs.every(function (l) { return String(l).length < 3; }) ? '<div class="img-ph-labs">' + labs.map(function (l) { return '<b>' + esc(l) + '</b>'; }).join(' ') + '</div>' : '') +
       (fig.id ? '<div class="figbtns no-print"><button class="figbtn" type="button" data-figai="' + esc(fig.id) + '">✨ AI வரை</button>' +
         '<label class="figbtn">📷 படம் சேர்<input type="file" accept="image/*" data-figup="' + esc(fig.id) + '" hidden></label></div>' +
         '<div class="small no-print figmsg"></div>' : '') + '</div>', fig, 'f-image');
