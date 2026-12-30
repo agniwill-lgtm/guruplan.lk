@@ -6,7 +6,7 @@
    on a new phone: «☁ Drive இலிருந்து மீள ஏற்று» brings everything back. */
 var GPDrive = (function () {
   'use strict';
-  var KEYS = ['gp.settings', 'gp.files', 'gp.schemes', 'gp.imgs', 'gp.lang'], STATE = 'gp.drive';
+  var KEYS = ['gp.settings', 'gp.files', 'gp.schemes', 'gp.imgs', 'gp.lang', 'gp.marks', 'gp.rem', 'gp.papers', 'gp.mycon', 'gp.pid'], NEW = { 'gp.marks': 1, 'gp.rem': 1, 'gp.papers': 1, 'gp.mycon': 1, 'gp.pid': 1 }, STATE = 'gp.drive';
   var SCOPE = 'https://www.googleapis.com/auth/drive.file', API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
   var tok = null, tokExp = 0, gisP = null;
   function cfg() { return window.GPConfig || {}; }
@@ -30,7 +30,7 @@ var GPDrive = (function () {
   }
   function apply(b) {
     if (!b || b.app !== 'GuruPlan' || !b.data) throw new Error('இது GuruPlan backup கோப்பு அல்ல');
-    KEYS.forEach(function (k) { if (b.data[k] != null) localStorage.setItem(k, b.data[k]); else localStorage.removeItem(k); });
+    KEYS.forEach(function (k) { if (b.data[k] != null) localStorage.setItem(k, b.data[k]); else if (!NEW[k]) localStorage.removeItem(k); });   // an older backup knows nothing of these: keep what is here
     setSt({ sig: sig() });
   }
   function saveFile() {

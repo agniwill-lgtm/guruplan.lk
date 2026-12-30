@@ -8,7 +8,7 @@
    No names, no accounts; only the best score is kept on this device (gp.best). A link opens for a student without set-up. */
 var GPGames = (function () {
   'use strict';
-  var G = [['quiz', '⚡', 'விரைவு வினாவிடை', '10 வினா · தனியாக அல்லது 2 அணி'], ['pair', '🔗', 'சோடி சேர்', 'பொருத்தமானதைத் தொடுக'], ['mem', '🃏', 'நினைவு அட்டை', 'தமிழ் ↔ ஆங்கிலக் கலைச்சொல்'], ['run', '🧮', 'கணித ஓட்டம்', '60 விநாடி · 4 நிலை'], ['net', '🌐', 'தரவுப் பயணம்', 'வலையமைப்பு · விரைவான பாதை'], ['bin', '🔢', 'இரும வேட்டை', '0, 1 மட்டும் · 60 விநாடி']];
+  var G = [['quiz', '⚡', 'மின்னல் வினா', '10 வினா · தனியாக அல்லது 2 அணி'], ['pair', '🔗', 'ஜோடி சேர்!', 'பொருத்தமானதைத் தொடுக'], ['mem', '🃏', 'மறக்காதே!', 'தமிழ் ↔ ஆங்கிலக் கலைச்சொல்'], ['run', '🧮', 'கணக்கு ஓட்டம்', '60 விநாடி · 4 நிலை'], ['net', '🌐', 'தரவுப் பயணம்', 'வலையமைப்பு · விரைவான பாதை'], ['bin', '🔢', '0-1 வேட்டை', '0, 1 மட்டும் · 60 விநாடி']];
   var ICT = 'தகவல் தொடர்பாடல் தொழினுட்பம்', ICO = { quiz: 'bolt', pair: 'link', mem: 'cards', run: 'sum', net: 'net', bin: 'bits' };
   var SITES = [['https://blockly.games/', '🧩', 'Blockly Games', 'நிரலாக்கம்: கட்டங்களை இணைத்து · ஆரம்பநிலை'], ['https://www.csunplugged.org/', '📦', 'CS Unplugged', 'கணினி இன்றியே கணினி அறிவியல் · ஆசிரியருக்கு · ஆங்கிலம்'], ['https://phet.colorado.edu/ta/simulations/filter?type=html', '🔬', 'PhET உருவகங்கள்', 'விஞ்ஞானம், கணிதம் · பல தமிழில் · இலவசம்'], ['https://www.geogebra.org/', '📐', 'GeoGebra', 'கேத்திரகணிதம், வரைபு · தரம் 6–13'], ['https://polypad.amplify.com/p', '🧩', 'Polypad', 'பின்னம், எண், வடிவம் · பதிவு தேவையில்லை'],
     ['https://toytheater.com/', '🧸', 'Toy Theater', 'ஆரம்பப் பிரிவு · ஆங்கிலம் · விளம்பரம் உண்டு'], ['https://academy.tamilcube.com/games-arcade/', '🔤', 'Tamilcube', 'தமிழ் எழுத்து, சொல் விளையாட்டு · சிறுவர்']];
@@ -105,7 +105,7 @@ var GPGames = (function () {
       var L = G.filter(function (x) { return x[0] === 'run' ? !it && (C.g < 6 || /கணிதம்/.test(C.s) || !S.length) : x[0] === 'net' || x[0] === 'bin' ? C.g >= 6 : !!C.s; }); if (it) L.sort(function (a, b) { return /net|bin/.test(b[0]) - /net|bin/.test(a[0]); });
       el.innerHTML = (gs ? '<div class="gmsel"><label>தரம் <select id="gmG">' + gs.map(function (g) { return '<option' + (g === C.g ? ' selected' : '') + '>' + g + '</option>'; }).join('') + '</select></label></div>' : '') +
         (S.length ? '<div class="subs" role="group" aria-label="பாடம்">' + S.map(function (s) { return '<button type="button" data-s="' + esc(s) + '"' + (s === C.s ? ' class="on" aria-pressed="true"' : '') + '>' + esc(s) + '</button>'; }).join('') + '</div>' : '<p class="muted">தரம் ' + C.g + ' பாடங்களுக்கான வினாக்கள் இன்னும் இல்லை. கீழே உள்ளவற்றை முயலுங்கள்.</p>') +
-        '<a class="gmk" href="#/arcade">' + GPUI.ic('puz') + '<span><b>புதிர் அரங்கம்</b><small>சுடோகு, சொல் தேடல், எண் நகர்த்தல் … · எல்லோருக்கும்</small></span>' + GPUI.ic('go') + '</a><div class="gml" style="margin-top:.55rem">' + L.map(function (x, i) { var k = x[0] === 'run' ? 'run' + lev(C.g) : /net|bin/.test(x[0]) ? x[0] : x[0] + C.g + C.s, b = best(k); return '<a class="gmk" style="--i:' + i + '" href="' + (x[0] === 'run' ? link('run', lev(C.g)) : /net|bin/.test(x[0]) ? link(x[0]) : link(x[0], C.g, C.s)) + '">' + GPUI.ic(ICO[x[0]]) + '<span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + (b ? '<em>' + b + '</em>' : GPUI.ic('go')) + '</a>'; }).join('') + '</div>' +
+        '<a class="ptl" href="#/arcade">' + GPArt.island(GPKuru.bird('big')) + '<span><b>மூளைத் தீவு</b><small>8 புதிர் விளையாட்டுகள் · எல்லா வயதினருக்கும்</small></span></a><div class="gml" style="margin-top:.55rem">' + L.map(function (x, i) { var k = x[0] === 'run' ? 'run' + lev(C.g) : /net|bin/.test(x[0]) ? x[0] : x[0] + C.g + C.s, b = best(k); return '<a class="gmk" style="--i:' + i + '" href="' + (x[0] === 'run' ? link('run', lev(C.g)) : /net|bin/.test(x[0]) ? link(x[0]) : link(x[0], C.g, C.s)) + '"><span class="gmi">' + GPArt.scene(x[0]) + '</span><span><b>' + x[2] + '</b><small>' + x[3] + '</small></span>' + (b ? '<em>' + b + '</em>' : GPUI.ic('go')) + '</a>'; }).join('') + '</div>' +
         '<h2 class="sech">நகர்த்திக் கற்க</h2><div class="vzg row">' + vz.concat(more).map(GPViz.card).join('') + '</div><a class="btn" href="#/viz">எல்லாக் காட்சிகளும் (' + GPViz.all().length + ')</a>' +
         (ph.length ? '<h2 class="sech">PhET – ' + esc(C.s) + ' (தமிழில்)</h2><div class="chips">' + ph.map(function (x) { return '<a class="chip" target="_blank" rel="noopener" href="https://phet.colorado.edu/ta/simulations/' + x[0] + '">' + x[1] + ' ↗</a>'; }).join('') + '</div>' : '') +
         (gs ? '' : '<a class="gmk pp" href="#/papers/' + C.g + (C.s ? '/' + encodeURIComponent(C.s) : '') + '">' + GPUI.ic('paper') + '<span><b>வினாத்தாள்களும் குறிப்புகளும்</b><small>தரம் ' + C.g + '</small></span>' + GPUI.ic('go') + '</a>') +
@@ -148,7 +148,7 @@ var GPGames = (function () {
   }
   /* ---------- bits ---------- */
   function bits(env) {
-    var el = head(env, 'இரும வேட்டை', link('bin'));
+    var el = head(env, '0-1 வேட்டை', link('bin'));
     (function start() {
       clearInterval(tick); el.innerHTML = '<div class="gmend"><p>தசம எண்ணைக் காட்டும்படி பிட்டுகளைத் தொட்டு <b>1</b> ஆக்குங்கள். 60 விநாடிகள்.</p><p class="small muted">உ-ம்: 5 = 4 + 1 = 101</p><button class="bigbtn gem" id="gmA">தொடங்கு</button></div>'; el.onclick = null;
       document.getElementById('gmA').onclick = function () {
@@ -237,7 +237,7 @@ var GPGames = (function () {
   }
   function n(x) { return x < 0 ? '−' + -x : String(x); }
   function run(env, l) {
-    l = Math.min(4, Math.max(1, +l || 1)); var el = head(env, 'கணித ஓட்டம் – நிலை ' + l, link('run', l));
+    l = Math.min(4, Math.max(1, +l || 1)); var el = head(env, 'கணக்கு ஓட்டம் – நிலை ' + l, link('run', l));
     (function start() {
       clearInterval(tick); el.innerHTML = '<div class="chips">' + [1, 2, 3, 4].map(function (i) { return '<a class="chip' + (i === l ? ' on' : '') + '" href="#/game/run/' + i + '">நிலை ' + i + '</a>'; }).join('') + '</div><div class="gmend"><p>60 விநாடிகளில் எத்தனை சரி?</p><button class="bigbtn gem" id="gmA">தொடங்கு</button></div>';
       document.getElementById('gmA').onclick = function () {

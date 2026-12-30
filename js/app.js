@@ -162,7 +162,7 @@
       '<div class="homer">' + GPI18N.button() + GPNews.bell(st) + '<a class="ib gear" href="#/help" aria-label="உதவி">❓</a><a class="ib gear" href="#/settings" aria-label="அமைப்புகள்">⚙</a></div></div>' +
       '<div class="cnchips">' + (GPAI.hasKey() ? '<a href="#/connect" class="ok">✨ AI ✓</a>' : '') +
       '<a href="' + (GPDrive.configured() ? '#/connect' : '#/backup') + '" class="' + (GPDrive.connected() ? 'ok' : 'warn') + '">' + (GPDrive.connected() ? '☁ Backup ✓' : '💾 Backup இல்லை') + '</a>' + GPInstall.pill() + '</div>' +
-      '<div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
+      '<div id="remC"></div><div class="tcard" id="tcard"><p class="small muted">ஏற்றுகிறது…</p></div><div class="autoline" id="autoLine" hidden></div>' +
       (GPP.isOn(st) ? (function () {   // Grade 1–2 class teacher (reform): their own tiles
         var t1 = GPTerm.iso(new Date()), tn = (function () { for (var k = 0; k < 3; k++) if (GPTerm.ranges(st.terms[k]).some(function (r) { return t1 <= GPTerm.iso(r[1]); })) return k + 1; return 1; })();
         return '<p class="tgh">வகுப்பாசிரியர் – தரம் ' + esc(st.p1.cls) + '</p><div class="tiles t3col">' +
@@ -183,7 +183,7 @@
       '<a class="tile t6" href="#/week/0"><span class="ti">🗓</span><b>இந்த வாரம்</b><small>வாராந்தத் திட்டம்</small></a>' +
       '<a class="tile t3" href="#/term"><span class="ti">📅</span><b>தவணைத் திட்டம்</b><small>A3 · தானாக</small></a>' +
       '<a class="tile t4 wide" href="#/bulk"><span class="ti">📦</span><b>தவணைப் பாடக்குறிப்புகள் – மொத்தமாக</b><small>ஒரு வகுப்பு · ஒரு தவணை · ஒரே PDF / Word</small></a>' +
-      '</div>') + '<p class="tgh">வளங்களும் மாணவரும்</p><div class="tiles"><a class="tile t2" href="#/papers"><span class="ti">📄</span><b>வினாத்தாள் & வளங்கள்</b><small>தாள் · விடை · குறிப்பு · நூல்</small></a><a class="tile t5" href="#/game"><span class="ti">🎮</span><b>விளையாட்டு & காட்சிகள்</b><small>வினாவிடை · 3D · நகர்த்திக் கற்க</small></a><a class="tile t1" href="#/assign"><span class="ti">📤</span><b>மாணவருக்குப் பணி</b><small>WhatsApp / QR மூலம்</small></a><a class="tile t4" href="#/potti"><span class="ti">🏆</span><b>வகுப்புப் போட்டி</b><small>குறியீடு · தானாகப் புள்ளி</small></a></div>' +
+      '</div>') + '<p class="tgh">வகுப்பும் மாணவரும்</p><div class="tiles"><a class="tile t3" href="#/marks"><span class="ti">📊</span><b>புள்ளிப் பதிவேடு</b><small>சராசரி, இடம், அறிக்கை</small></a><a class="tile t6" href="#/rem"><span class="ti">⏰</span><b>நினைவூட்டல்</b><small>செய்ய வேண்டியவை</small></a><a class="tile t1" href="#/assign"><span class="ti">📤</span><b>மாணவருக்குப் பணி</b><small>WhatsApp / QR மூலம்</small></a><a class="tile t4" href="#/potti"><span class="ti">🏆</span><b>வகுப்புப் போட்டி</b><small>குறியீடு · தானாகப் புள்ளி</small></a></div><p class="tgh">வளங்கள்</p><div class="tiles"><a class="tile t2" href="#/papers"><span class="ti">📄</span><b>வினாத்தாள் & வளங்கள்</b><small>தாள் · விடை · குறிப்பு · நூல்</small></a><a class="tile t5" href="#/game"><span class="ti">🎮</span><b>விளையாட்டு & காட்சிகள்</b><small>வினாவிடை · 3D · நகர்த்திக் கற்க</small></a></div>' +
       '<details class="hmore"><summary>⋯ மேலும்</summary><div class="hlinks">' +
       '<a href="#/paste">📋 Gemini பதிலை ஒட்டு</a>' +
       '<label><input type="file" id="fileIn" accept=".json,application/json,text/plain" multiple hidden>📁 கோப்பைத் திற</label>' +
@@ -191,6 +191,7 @@
       '<footer class="foot">எஸ். ஹுஸ்னி பாரிஜ் · 075 064 7358</footer></div>';
     GPUI.wireToggle({ app: app, route: route }); GPUI.icons(app);
     $('#fileIn').onchange = function (e) { importFiles(e.target.files).then(function (n) { if (n) location.hash = '#/list/lp'; }); };
+    GPMarks.card({ st: st, app: app, toast: toast }, $('#remC'));
     autoLine(GPTT.prefillState());
     GPNews.card({ st: st, getJSON: getJSON, toast: toast });
     if (has || GPP.isOn(st)) GPInstall.nudge(function () { if (has && !GPP.isOn(st) && window.GPTour) GPTour.maybe(); });
@@ -659,6 +660,8 @@
       case 'viz': pageSize('A4'); return GPViz.view({ app: app, bar: bar, wireBar: wireBar, toast: toast }, p[1]);
       case 'game': pageSize('A4'); return GPGames.view({ app: app, st: st, lib: lib, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast, typeset: typeset }, p[1], p[2], p[3]);
       case 'maker': pageSize('A4'); return GPMaker.view(Object.assign(UE, { printBtns: printBtns, wirePrint: wirePrint, toWord: toWord }), p[1]);
+      case 'marks': pageSize('A4'); return GPMarks.view(Object.assign(UE, { printBtns: printBtns, wirePrint: wirePrint, pageSize: pageSize }), p[1], p[2], p[3]);
+      case 'rem': pageSize('A4'); return GPMarks.rem(UE);
       case 'assign': pageSize('A4'); return GPUI.assign(UE, p[1], p[2]);
       case 'papers': pageSize('A4'); return GPPapers.view({ app: app, st: st, bar: bar, wireBar: wireBar, getJSON: getJSON, toast: toast }, p[1], p[2]);
       case 'tools': pageSize('A4'); return GPNews.tools(Object.assign(ttEnv(), { getJSON: getJSON }));

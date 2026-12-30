@@ -3,8 +3,8 @@
 var GPArcade = (function () {
   'use strict';
   var C = GPCore.G, env = null, tick = 0;
-  var L = [['sud', 'சுடோகு', 'ஒவ்வொரு வரிசையிலும் ஓர் எண் ஒருமுறை', 0], ['dbl', 'இரட்டிப்பு', 'ஒரே எண்களை மோதி இரட்டியுங்கள்', 0], ['sld', 'எண் நகர்த்தல்', 'எண்களை வரிசைப்படுத்துங்கள்', 0], ['lit', 'விளக்கணை', 'எல்லா விளக்குகளையும் அணையுங்கள்', 0],
-    ['wrd', 'சொல் தேடல்', 'குறிப்பைக் கொண்டு 6 தமிழ்ச் சொற்கள்', 1], ['jum', 'எழுத்துக் கலவை', 'கலைந்த எழுத்துகளைச் சொல்லாக்குங்கள்', 1], ['bal', 'தராசுச் சமன்பாடு', 'இரு தட்டும் சமமாக x ஐக் காணுங்கள்', 1], ['ord', 'எது முதலில்?', 'வரலாற்று நிகழ்வுகளை வரிசைப்படுத்துங்கள்', 1]];
+  var L = [['sud', 'எண் கோட்டை', 'சுடோகு: ஒவ்வொரு வரிசையிலும் ஓர் எண் ஒருமுறை', 0], ['dbl', 'டபுள் டமால்!', 'ஒரே எண்களை மோதி இரட்டியுங்கள்', 0], ['sld', 'நழுவும் நம்பர்', 'எண்களை வரிசைப்படுத்துங்கள்', 0], ['lit', 'லைட் ஆஃப்!', 'எல்லா விளக்குகளையும் அணையுங்கள்', 0],
+    ['wrd', 'சொல் வேட்டை', 'குறிப்பைக் கொண்டு 6 தமிழ்ச் சொற்கள்', 1], ['jum', 'எழுத்துக் கூத்து', 'கலைந்த எழுத்துகளைச் சொல்லாக்குங்கள்', 1], ['bal', 'தராசு மாயம்', 'சமன்பாடு: பெட்டிக்குள் மறைந்த x எவ்வளவு?', 1], ['ord', 'காலப் பயணம்', 'வரலாற்று நிகழ்வுகளை வரிசைப்படுத்துங்கள்', 1]];
   var LN = { sud: { 6: 'எளிது 6×6', 9: 'முழு 9×9' }, sld: { 3: '3×3', 4: '4×4' }, lit: { 4: '4×4', 5: '5×5' } };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function best(k, v) { var b = {}; try { b = JSON.parse(localStorage.getItem('gp.best') || '{}'); if (v > (b[k] || 0)) { b[k] = v; localStorage.setItem('gp.best', JSON.stringify(b)); } } catch (e) { } return b[k] || 0; }
@@ -12,13 +12,13 @@ var GPArcade = (function () {
   function page(t, x) { clearInterval(tick); document.onkeydown = null; env.app.innerHTML = env.bar(t, x || '') + '<div class="settings gm ar" id="ar"></div>'; env.wireBar(); return document.getElementById('ar'); }
   function time(s) { return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2); }
   function hall() {
-    var el = page('புதிர் அரங்கம்'); function part(k) { return '<div class="arg">' + L.filter(function (x) { return x[3] === k; }).map(function (x, i) { var b = bestOf(x[0]); return '<a class="arc c' + (k * 4 + i) + '" href="#/arcade/' + x[0] + '">' + GPUI.ic(x[0]) + '<b>' + x[1] + '</b><small>' + (b ? 'சிறந்த புள்ளி ' + b : x[2]) + '</small></a>'; }).join('') + '</div>'; }
-    el.innerHTML = '<h2 class="sech" style="margin-top:.2rem">எல்லோருக்கும்</h2>' + part(0) + '<h2 class="sech">கற்றுக்கொண்டே விளையாட</h2>' + part(1);
+    var el = page('மூளைத் தீவு'); function part(k) { return '<div class="arg">' + L.filter(function (x) { return x[3] === k; }).map(function (x, i) { var b = bestOf(x[0]); return '<a class="arc c' + (k * 4 + i) + '" href="#/arcade/' + x[0] + '" style="--i:' + (k * 4 + i) + '">' + GPArt.scene(x[0]) + '<b>' + x[1] + '</b><small>' + (b ? 'சிறந்த புள்ளி ' + b : x[2]) + '</small></a>'; }).join('') + '</div>'; }
+    el.innerHTML = GPArt.island(GPKuru.bird('big')) + '<h2 class="sech">எல்லோருக்கும்</h2>' + part(0) + '<h2 class="sech">கற்றுக்கொண்டே விளையாட</h2>' + part(1);
   }
   function game(id, lv) {
     var x = L.filter(function (y) { return y[0] === id; })[0]; if (!x) return hall(); var LV = GPCore.LV[id], l = LV.indexOf(+lv) >= 0 ? +lv : LV[0], key = 'a_' + id + l, el = page(x[1], '<button class="ib" id="arS">' + GPUI.ic('send') + ' நண்பருக்கு</button>');
     document.getElementById('arS').onclick = function () { GPNav.send('GuruPlan – ' + x[1], x[1] + ': என் புள்ளியை முறியடிக்க முடியுமா?' + (best(key) ? ' (' + best(key) + ')' : ''), GPNav.LINK + '#/arcade/' + id + '/' + l, env.toast); };
-    el.innerHTML = '<div class="gmend">' + GPKuru.bird('big') + '<p>' + x[2] + '.</p></div>' + (LV.length > 1 ? '<div class="mkt two">' + LV.map(function (v) { return '<button type="button" data-l="' + v + '"' + (v === l ? ' class="on"' : '') + '><b>' + LN[id][v] + '</b></button>'; }).join('') + '</div>' : '') + '<button class="bigbtn gem" id="gmA" style="width:100%;margin-top:.8rem">தொடங்கு</button><p class="small muted">' + HELP[id] + '</p><h2 class="sech">இந்த வாரம் முன்னணியில்</h2><div id="arB"></div>';
+    el.innerHTML = '<div class="gaw">' + GPArt.scene(id, 1) + '</div><p class="gat">' + x[2] + '</p>' + (LV.length > 1 ? '<div class="mkt two">' + LV.map(function (v) { return '<button type="button" data-l="' + v + '"' + (v === l ? ' class="on"' : '') + '><b>' + LN[id][v] + '</b></button>'; }).join('') + '</div>' : '') + '<button class="bigbtn gem" id="gmA" style="width:100%;margin-top:.8rem">தொடங்கு</button><p class="small muted">' + HELP[id] + '</p><h2 class="sech">இந்த வாரம் முன்னணியில்</h2><div id="arB"></div>';
     el.onclick = function (e) { var b = e.target.closest('[data-l]'); if (b && +b.dataset.l !== l) location.replace('#/arcade/' + id + '/' + b.dataset.l); };
     GPContest.list(document.getElementById('arB'), 0, 'w', 10, [id, l]);
     document.getElementById('gmA').onclick = function () {
@@ -32,7 +32,7 @@ var GPArcade = (function () {
       });
     };
     function finish(sc, secs, nw, tk, log, extra) {
-      el.innerHTML = '<div class="gmend' + (nw ? ' best' : '') + '">' + (nw && !GPUI.calm() ? '<div class="bits-fly" aria-hidden="true">' + Array(14).join('<i></i>') + '</div>' : '') + '<div class="' + (nw ? 'm-star' : 'm-happy') + '">' + GPKuru.bird('big hop') + '</div><p class="pts">' + Math.max(0, sc) + '</p><p>' + (nw ? 'உங்கள் புதிய சிறந்த புள்ளி!' : 'சிறந்த புள்ளி ' + best(key)) + ' · ' + time(secs) + '</p><p class="small" id="arN"></p></div>' + extra + '<button class="bigbtn gem" id="gmA" style="width:100%">மீண்டும் விளையாடு</button> <a class="btn" href="#/arcade">மற்ற புதிர்கள்</a><h2 class="sech">இந்த வாரம் முன்னணியில்</h2><div id="arB"></div>';
+      el.innerHTML = '<div class="gmend' + (nw ? ' best' : '') + '">' + (nw && !GPUI.calm() ? '<div class="bits-fly" aria-hidden="true">' + Array(14).join('<i></i>') + '</div>' : '') + '<div class="' + (nw ? 'm-star' : 'm-happy') + '">' + GPKuru.bird('big hop') + '</div><p class="pts">' + Math.max(0, sc) + '</p><p>' + (nw ? 'உங்கள் புதிய சிறந்த புள்ளி!' : 'சிறந்த புள்ளி ' + best(key)) + ' · ' + time(secs) + '</p><p class="small" id="arN"></p></div>' + extra + '<button class="bigbtn gem" id="gmA" style="width:100%">மீண்டும் விளையாடு</button> <a class="btn" href="#/arcade">தீவுக்குத் திரும்பு</a><h2 class="sech">இந்த வாரம் முன்னணியில்</h2><div id="arB"></div>';
       document.getElementById('gmA').onclick = function () { game(id, l); }; var B = document.getElementById('arB'), N = document.getElementById('arN'); window.scrollTo(0, 0);
       if (!tk) { N.textContent = GPContest.on() ? 'இணையம் இல்லாமல் விளையாடியது; தரவரிசையில் சேராது.' : ''; return GPContest.list(B, 0, 'w', 10, [id, l]); }
       GPContest.api('gend', { tk: tk, log: log }).then(function (r) { if (r.score >= 0) el.querySelector('.pts').textContent = r.score; N.innerHTML = r.flag ? 'மிக மிக வேகம்; இது தரவரிசையில் சேராது.' : 'உங்கள் போட்டிப் பெயர் <b>' + esc(r.nick) + '</b>'; }, function (e) { N.textContent = GPContest.why(e); }).then(function () { if (document.body.contains(B)) GPContest.list(B, 0, 'w', 10, [id, l]); });
