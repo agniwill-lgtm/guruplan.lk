@@ -1,0 +1,188 @@
+{
+ "meta": {
+  "scheme": "g12-cmt",
+  "grade": "12",
+  "subject": "இணைந்த கணிதம்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "தொடை",
+    "Set"
+   ],
+   [
+    "மெய்யெண்",
+    "Real number"
+   ],
+   [
+    "வنگம்",
+    "Interval"
+   ],
+   [
+    "எல்லை",
+    "Bound"
+   ],
+   [
+    "மீப்பெரு கீழ் எல்லை",
+    "Infimum"
+   ]
+  ],
+  "2.1": [
+   [
+    "சார்பு",
+    "Function"
+   ],
+   [
+    "சாரதியின் களம்",
+    "Domain"
+   ],
+   [
+    "வீச்சு",
+    "Range"
+   ],
+   [
+    "ஒன்றிற்கு ஒன்று",
+    "One-to-one"
+   ],
+   [
+    "மேற்கோடு",
+    "Onto"
+   ]
+  ],
+  "3.1": [
+   [
+    "இருபடிச் சார்பு",
+    "Quadratic function"
+   ],
+   [
+    "பூச்சியமாக்கி",
+    "Discriminant"
+   ],
+   [
+    "முழுவர்க்கம்",
+    "Complete square"
+   ],
+   [
+    "மீச்சிறு மதிப்பு",
+    "Minimum value"
+   ],
+   [
+    "வரைபு",
+    "Graph"
+   ]
+  ],
+  "13.1": [
+   [
+    "எல்லை",
+    "Limit"
+   ],
+   [
+    "இடது எல்லை",
+    "Left-hand limit"
+   ],
+   [
+    "வலது எல்லை",
+    "Right-hand limit"
+   ],
+   [
+    "தொடர்ச்சியற்றது",
+    "Discontinuous"
+   ],
+   [
+    "அணுகுகோடு",
+    "Asymptote"
+   ]
+  ],
+  "14.1": [
+   [
+    "வகையீடு",
+    "Differentiation"
+   ],
+   [
+    "பெறுதி",
+    "Derivative"
+   ],
+   [
+    "முதற் கொள்கை",
+    "First principle"
+   ],
+   [
+    "சங்கிலி விதி",
+    "Chain rule"
+   ],
+   [
+    "உmபொருத்தம்",
+    "Implicit"
+   ]
+  ],
+  "15.1": [
+   [
+    "திரும்பற்புள்ளி",
+    "Turning point"
+   ],
+   [
+    "ஏறுஞ்சார்பு",
+    "Increasing function"
+   ],
+   [
+    "இறங்குஞ்சார்பு",
+    "Decreasing function"
+   ],
+   [
+    "உள்ளக வளையளவு",
+    "Concave down"
+   ],
+   [
+    "சுழியப்புள்ளி",
+    "Inflection point"
+   ]
+  ],
+  "3.7": [
+   [
+    "எறியம்",
+    "Projectile"
+   ],
+   [
+    "கிடைத்தள எறிபாய்ச்சல்",
+    "Horizontal projection"
+   ],
+   [
+    "பறப்புக்காலம்",
+    "Time of flight"
+   ],
+   [
+    "வீச்சு",
+    "Range"
+   ],
+   [
+    "மீப்பெரு உயரம்",
+    "Maximum height"
+   ]
+  ],
+  "2.9": [
+   [
+    "உராய்வு",
+    "Friction"
+   ],
+   [
+    "எல்லை உராய்வு",
+    "Limiting friction"
+   ],
+   [
+    "உராய்வுக்கு குணகம்",
+    "Coefficient of friction"
+   ],
+   [
+    "செங்குத்துத் தாக்கம்",
+    "Normal reaction"
+   ],
+   [
+    "நழுவுதல்",
+    "Sliding"
+   ]
+  ]
+ }
+}

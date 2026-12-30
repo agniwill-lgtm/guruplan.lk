@@ -1774,5 +1774,357 @@
  "lan-action-drink": {
   "src": "data/images/lan-action-drink.svg",
   "ai": "gemini-3-flash-preview"
+ },
+ "lan-actions-doll": {
+  "src": "data/images/lan-actions-doll.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-applause-hands": {
+  "src": "data/images/lan-applause-hands.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-big-tree": {
+  "src": "data/images/lan-big-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-bird-fly": {
+  "src": "data/images/lan-bird-fly.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-bird-flying": {
+  "src": "data/images/lan-bird-flying.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-book-read": {
+  "src": "data/images/lan-book-read.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-boy-girl": {
+  "src": "data/images/lan-boy-girl.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-boy-playing": {
+  "src": "data/images/lan-boy-playing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-boy-reading": {
+  "src": "data/images/lan-boy-reading.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-bull-cow": {
+  "src": "data/images/lan-bull-cow.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-butterfly-flower": {
+  "src": "data/images/lan-butterfly-flower.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-card-slot": {
+  "src": "data/images/lan-card-slot.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-cat-milk": {
+  "src": "data/images/lan-cat-milk.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-child-flower": {
+  "src": "data/images/lan-child-flower.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-acting-masks": {
+  "src": "data/images/lan-children-acting-masks.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-group-masks": {
+  "src": "data/images/lan-children-group-masks.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-comma-period": {
+  "src": "data/images/lan-comma-period.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-crocodile-water": {
+  "src": "data/images/lan-crocodile-water.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-crow": {
+  "src": "data/images/lan-crow.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-crow-pitcher": {
+  "src": "data/images/lan-crow-pitcher.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-day-night": {
+  "src": "data/images/lan-day-night.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-deer-forest": {
+  "src": "data/images/lan-deer-forest.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-dice-game": {
+  "src": "data/images/lan-dice-game.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-doll-dress": {
+  "src": "data/images/lan-doll-dress.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-doll-face": {
+  "src": "data/images/lan-doll-face.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-doll-small": {
+  "src": "data/images/lan-doll-small.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-doll-toy": {
+  "src": "data/images/lan-doll-toy.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-ears": {
+  "src": "data/images/lan-elephant-ears.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-move": {
+  "src": "data/images/lan-elephant-move.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-trunk": {
+  "src": "data/images/lan-elephant-trunk.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-walk": {
+  "src": "data/images/lan-elephant-walk.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-walking": {
+  "src": "data/images/lan-elephant-walking.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-forest-pond-animals": {
+  "src": "data/images/lan-forest-pond-animals.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-forest-scene": {
+  "src": "data/images/lan-forest-scene.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-forest-tree": {
+  "src": "data/images/lan-forest-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-forest-trees": {
+  "src": "data/images/lan-forest-trees.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-fox-and-crow": {
+  "src": "data/images/lan-fox-and-crow.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-frog-jumping": {
+  "src": "data/images/lan-frog-jumping.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-frogs-jumping": {
+  "src": "data/images/lan-frogs-jumping.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-fullstop-box": {
+  "src": "data/images/lan-fullstop-box.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-fullstop-concept": {
+  "src": "data/images/lan-fullstop-concept.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-girl-reading": {
+  "src": "data/images/lan-girl-reading.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-girl-watering": {
+  "src": "data/images/lan-girl-watering.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-good-habits": {
+  "src": "data/images/lan-good-habits.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-grammar-wheel": {
+  "src": "data/images/lan-grammar-wheel.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-grandparents": {
+  "src": "data/images/lan-grandparents.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-hare-tortoise": {
+  "src": "data/images/lan-hare-tortoise.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-horse-and-sparrow": {
+  "src": "data/images/lan-horse-and-sparrow.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-horse-face-sad": {
+  "src": "data/images/lan-horse-face-sad.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-horse-run": {
+  "src": "data/images/lan-horse-run.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-jungle-animals": {
+  "src": "data/images/lan-jungle-animals.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-king-crown": {
+  "src": "data/images/lan-king-crown.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-lamp-light": {
+  "src": "data/images/lan-lamp-light.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-line-patterns": {
+  "src": "data/images/lan-line-patterns.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-lion-resting": {
+  "src": "data/images/lan-lion-resting.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-mask-horse": {
+  "src": "data/images/lan-mask-horse.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-mask-monkey": {
+  "src": "data/images/lan-mask-monkey.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-monkey-jumping": {
+  "src": "data/images/lan-monkey-jumping.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-monkey-mask": {
+  "src": "data/images/lan-monkey-mask.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-morning-routine": {
+  "src": "data/images/lan-morning-routine.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-nature-sun": {
+  "src": "data/images/lan-nature-sun.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-paragraph-box": {
+  "src": "data/images/lan-paragraph-box.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-parrot-beak": {
+  "src": "data/images/lan-parrot-beak.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-pencil-grip": {
+  "src": "data/images/lan-pencil-grip.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-pencil-write": {
+  "src": "data/images/lan-pencil-write.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-plant-seed": {
+  "src": "data/images/lan-plant-seed.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-planting-tree": {
+  "src": "data/images/lan-planting-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-posture-compare": {
+  "src": "data/images/lan-posture-compare.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-posture-correct": {
+  "src": "data/images/lan-posture-correct.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-posture-pencil": {
+  "src": "data/images/lan-posture-pencil.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-puppet-chat": {
+  "src": "data/images/lan-puppet-chat.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-question-mark": {
+  "src": "data/images/lan-question-mark.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "art-ananda-samarakoon": {
+  "src": "data/images/art-ananda-samarakoon.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "art-leaf-animal": {
+  "src": "data/images/art-leaf-animal.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-animal-poster": {
+  "src": "data/images/env-animal-poster.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-anthill": {
+  "src": "data/images/env-anthill.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-bird-beak": {
+  "src": "data/images/env-bird-beak.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-bird-nest": {
+  "src": "data/images/env-bird-nest.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-butterfly-caterpillar": {
+  "src": "data/images/env-butterfly-caterpillar.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-cat-dog": {
+  "src": "data/images/env-cat-dog.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-child-dog": {
+  "src": "data/images/env-child-dog.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-classroom-order": {
+  "src": "data/images/env-classroom-order.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-cow-grass": {
+  "src": "data/images/env-cow-grass.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-dog-sniffing": {
+  "src": "data/images/env-dog-sniffing.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-dustbin": {
+  "src": "data/images/env-dustbin.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-eagle": {
+  "src": "data/images/env-eagle.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-eagle-eye": {
+  "src": "data/images/env-eagle-eye.svg",
+  "ai": "gemini-3-flash-preview"
+ },
+ "env-elephant-trunk": {
+  "src": "data/images/env-elephant-trunk.svg",
+  "ai": "gemini-3-flash-preview"
  }
 }

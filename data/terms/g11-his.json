@@ -1,0 +1,364 @@
+{
+ "meta": {
+  "scheme": "g11-his",
+  "grade": "11",
+  "subject": "வரலாறு",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "கைத்தொழிற் புரட்சி",
+    "Industrial Revolution"
+   ],
+   [
+    "நீராவி இயந்திரம்",
+    "Steam Engine"
+   ],
+   [
+    "ஆடைத்தொழில்",
+    "Textile Industry"
+   ],
+   [
+    "தொழிற்சாலை முறை",
+    "Factory System"
+   ],
+   [
+    "நிலக்கரிச்சுரங்கம்",
+    "Coal Mine"
+   ]
+  ],
+  "1.2": [
+   [
+    "நகரமயமாக்கல்",
+    "Urbanization"
+   ],
+   [
+    "முதலாளித்துவம்",
+    "Capitalism"
+   ],
+   [
+    "தொழிலாளர் வர்க்கம்",
+    "Working Class"
+   ],
+   [
+    "தொழிற்சங்கம்",
+    "Trade Union"
+   ],
+   [
+    "ஏகாதிபத்தியம்",
+    "Imperialism"
+   ]
+  ],
+  "1.3": [
+   [
+    "பெருந்தோட்டப் பயிர்ச்செய்கை",
+    "Plantation Agriculture"
+   ],
+   [
+    "காபிப் பயிர்ச்செய்கை",
+    "Coffee Cultivation"
+   ],
+   [
+    "தேயிலைப் பயிர்ச்செய்கை",
+    "Tea Cultivation"
+   ],
+   [
+    "போக்குவரத்து வலைப்பின்னல்",
+    "Transport Network"
+   ],
+   [
+    "துறைமுக அபிவிருத்தி",
+    "Port Development"
+   ]
+  ],
+  "2.1": [
+   [
+    "உள்நாட்டு ஒப்பந்தம்",
+    "Kandyan Convention"
+   ],
+   [
+    "நிர்வாகச் சீர்திருத்தம்",
+    "Administrative Reform"
+   ],
+   [
+    "கோல்ப்ரூக் - கேமரன் சீர்திருத்தங்கள்",
+    "Colebrooke - Cameron Reforms"
+   ],
+   [
+    "மக்காணி முறை",
+    "Rojak / Rajakariya System"
+   ],
+   [
+    "சுதேச அதிகாரி",
+    "Native Officer"
+   ]
+  ],
+  "2.2": [
+   [
+    "சுதேச எதிர்ப்பு",
+    "Indigenous Resistance"
+   ],
+   [
+    "1818 ஆம் ஆண்டு கிளர்ச்சி",
+    "1818 Rebellion"
+   ],
+   [
+    "1848 ஆம் ஆண்டு சுதந்திரப் போராட்டம்",
+    "1848 Rebellion"
+   ],
+   [
+    "ஒப்பந்த மீறல்",
+    "Breach of Treaty"
+   ],
+   [
+    "தேசத்துரோகம்",
+    "Treason"
+   ]
+  ],
+  "3.1": [
+   [
+    "சமய மறுமலர்ச்சி",
+    "Religious Renaissance"
+   ],
+   [
+    "பௌத்த கல்வி",
+    "Buddhist Education"
+   ],
+   [
+    "பத்திரிகைத் துறை",
+    "Journalism"
+   ],
+   [
+    "பண்நாடுகளுக்கிடையிலான வாதப்பிரதிவாதம்",
+    "Panadura Debate"
+   ],
+   [
+    "தேசிய விழிப்புணர்வு",
+    "National Awakening"
+   ]
+  ],
+  "4.1": [
+   [
+    "அரசியலமைப்புச் சீர்திருத்தம்",
+    "Constitutional Reform"
+   ],
+   [
+    "நிறைவேற்றுப் பேரழிவு",
+    "Executive Council"
+   ],
+   [
+    "சட்டவாக்கப் பேரழிவு",
+    "Legislative Council"
+   ],
+   [
+    "டோனிமூர் சீர்திருத்தங்கள்",
+    "Donoughmore Reforms"
+   ],
+   [
+    "சல்பியரி - கோம்ஸ் சீர்திருத்தங்கள்",
+    "Soulbury Reforms"
+   ]
+  ],
+  "5.1": [
+   [
+    "பொருளாதார மாற்றம்",
+    "Economic Transformation"
+   ],
+   [
+    "நாணய முறை",
+    "Currency System"
+   ],
+   [
+    "ஏற்றுமதிப் பொருளாதாரம்",
+    "Export Economy"
+   ],
+   [
+    "உள்நாட்டு வர்த்தகம்",
+    "Internal Trade"
+   ],
+   [
+    "சேவைத்துறை",
+    "Service Sector"
+   ]
+  ],
+  "5.2": [
+   [
+    "சமூக மாற்றம்",
+    "Social Change"
+   ],
+   [
+    "சமூகப் படுகை",
+    "Social Stratification"
+   ],
+   [
+    "மேற்கத்தேயப் பண்பாடு",
+    "Western Culture"
+   ],
+   [
+    "நவீன கல்வி",
+    "Modern Education"
+   ],
+   [
+    "சுகாதார வசதிகள்",
+    "Health Facilities"
+   ]
+  ],
+  "6.1": [
+   [
+    "சுதந்திர இலங்கை",
+    "Independent Sri Lanka"
+   ],
+   [
+    "அரசியலமைப்புப் பேரவை",
+    "Constitutional Assembly"
+   ],
+   [
+    "குடியரசு அரசியலமைப்பு",
+    "Republican Constitution"
+   ],
+   [
+    "பாராளுமன்ற மக்களாட்சி",
+    "Parliamentary Democracy"
+   ],
+   [
+    "தேசியக் கட்சி",
+    "National Party"
+   ]
+  ],
+  "6.2": [
+   [
+    "சமூக நலனோம்பல்",
+    "Social Welfare"
+   ],
+   [
+    "இலவசக் கல்வி",
+    "Free Education"
+   ],
+   [
+    "இலவசச் சுகாதாரம்",
+    "Free Health"
+   ],
+   [
+    "உணவுச் சוב்பிடி",
+    "Food Subsidy"
+   ],
+   [
+    "அபிவிருத்தித் திட்டம்",
+    "Development Project"
+   ]
+  ],
+  "7.1": [
+   [
+    "அமெரிக்கச் சுதந்திரப் போராட்டம்",
+    "American War of Independence"
+   ],
+   [
+    "பதினமூன்று குடியேற்ற நாடுகள்",
+    "Thirteen Colonies"
+   ],
+   [
+    "பாஸ்டன் தேநீர்க் கலகம்",
+    "Boston Tea Party"
+   ],
+   [
+    "மனித உரிமைகள் பிரகடனம்",
+    "Declaration of Human Rights"
+   ],
+   [
+    "குடியரசுத் தலைவர்",
+    "President"
+   ]
+  ],
+  "7.2": [
+   [
+    "பிரான்சியப் புரட்சி",
+    "French Revolution"
+   ],
+   [
+    "பஸ்தீல் சிறைத்தகர்ப்பு",
+    "Fall of the Bastille"
+   ],
+   [
+    "மூன்று estates",
+    "Three Estates"
+   ],
+   [
+    "சுதந்திரம், சமத்துவம், சகோதத்துவம்",
+    "Liberty, Equality, Fraternity"
+   ],
+   [
+    "கில்லட்டின்",
+    "Guillotine"
+   ]
+  ],
+  "7.3": [
+   [
+    "ரஷ்யப் புரட்சி",
+    "Russian Revolution"
+   ],
+   [
+    "போல்ஷிவிக் கட்சி",
+    "Bolshevik Party"
+   ],
+   [
+    "சோவியத் ஒன்றியம்",
+    "Soviet Union"
+   ],
+   [
+    "இராச்சிய ஆட்சி",
+    "Tsarist Autocracy"
+   ],
+   [
+    "கம்யூனிசம்",
+    "Communism"
+   ]
+  ],
+  "8.1": [
+   [
+    "முதலாம் உலக மகா யுத்தம்",
+    "First World War"
+   ],
+   [
+    "இரண்டாம் உலக மகா யுத்தம்",
+    "Second World War"
+   ],
+   [
+    "நேச நாடுகள்",
+    "Allied Powers"
+   ],
+   [
+    "அச்சு நாடுகள்",
+    "Axis Powers"
+   ],
+   [
+    "வர்செய் ஒப்பந்தம்",
+    "Treaty of Versailles"
+   ]
+  ],
+  "8.2": [
+   [
+    "ஐக்கிய நாடுகள் அமைப்பு",
+    "United Nations Organization"
+   ],
+   [
+    "சர்வதேச சமாதானம்",
+    "International Peace"
+   ],
+   [
+    "பாதுகாப்புப் பேரவை",
+    "Security Council"
+   ],
+   [
+    "சர்வதேச நீதிமன்றம்",
+    "International Court of Justice"
+   ],
+   [
+    "பொதுச் சபை",
+    "General Assembly"
+   ]
+  ]
+ }
+}

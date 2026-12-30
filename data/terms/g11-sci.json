@@ -1,0 +1,694 @@
+{
+ "meta": {
+  "scheme": "g11-sci",
+  "grade": "11",
+  "subject": "விஞ்ஞானம்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "ஆக்க இழையம்",
+    "Meristematic tissue"
+   ],
+   [
+    "புறத்தோல்",
+    "Epidermis"
+   ],
+   [
+    "दारु",
+    "Xylem"
+   ],
+   [
+    "போசாக்கு",
+    "Phloem"
+   ],
+   [
+    "பரன்கைமா",
+    "Parenchyma"
+   ]
+  ],
+  "1.2": [
+   [
+    "பற்றை இழையம்",
+    "Epithelial tissue"
+   ],
+   [
+    "தசை இழையம்",
+    "Muscular tissue"
+   ],
+   [
+    "நரம்பு இழையம்",
+    "Nervous tissue"
+   ],
+   [
+    "இணைப்பு இழையம்",
+    "Connective tissue"
+   ],
+   [
+    "குருத்தெலும்பு",
+    "Cartilage"
+   ]
+  ],
+  "1.3": [
+   [
+    "ஒளித்தொகுப்பு",
+    "Photosynthesis"
+   ],
+   [
+    "பச்சையம்",
+    "Chlorophyll"
+   ],
+   [
+    "கற்பூரம்",
+    "Starch"
+   ],
+   [
+    "கார்பனுdioxide",
+    "Carbon dioxide"
+   ],
+   [
+    "இலைத்துளை",
+    "Stomata"
+   ]
+  ],
+  "2.1": [
+   [
+    "கலவை",
+    "Mixture"
+   ],
+   [
+    "கரைசல்",
+    "Solution"
+   ],
+   [
+    "பல்வகைமை",
+    "Heterogeneous"
+   ],
+   [
+    "ஒருவகைமை",
+    "Homogeneous"
+   ],
+   [
+    "தொங்கல்",
+    "Suspension"
+   ]
+  ],
+  "2.2": [
+   [
+    "மூலக்கூறு",
+    "Molecule"
+   ],
+   [
+    "மூலப்பொருள்",
+    "Element"
+   ],
+   [
+    "சே்கை",
+    "Compound"
+   ],
+   [
+    "இரசாயனச் சூத்திரம்",
+    "Chemical formula"
+   ],
+   [
+    "இணைதிறன்",
+    "Valency"
+   ]
+  ],
+  "2.3": [
+   [
+    "வடிகட்டுதல்",
+    "Filtration"
+   ],
+   [
+    "படிகமாக்கல்",
+    "Crystallization"
+   ],
+   [
+    "ஆலம்பனம்",
+    "Distillation"
+   ],
+   [
+    "क्रोமடோகிராபி",
+    "Chromatography"
+   ],
+   [
+    "மையவிலக்கல்",
+    "Centrifugation"
+   ]
+  ],
+  "3.1": [
+   [
+    "பொறிமுறை அலை",
+    "Mechanical wave"
+   ],
+   [
+    "மின்காந்த அலை",
+    "Electromagnetic wave"
+   ],
+   [
+    "அலைநீளம்",
+    "Wavelength"
+   ],
+   [
+    "அதிர்வெண்",
+    "Frequency"
+   ],
+   [
+    "வீச்சு",
+    "Amplitude"
+   ]
+  ],
+  "3.2": [
+   [
+    "எதிரொழிப்பு",
+    "Reflection"
+   ],
+   [
+    "எதிரொலி",
+    "Echo"
+   ],
+   [
+    "அதிர்வு",
+    "Vibration"
+   ],
+   [
+    "மீயொளி",
+    "Ultrasound"
+   ],
+   [
+    "சுருதி",
+    "Pitch"
+   ]
+  ],
+  "3.3": [
+   [
+    "படுகதிர்",
+    "Incident ray"
+   ],
+   [
+    "விலகல்",
+    "Refraction"
+   ],
+   [
+    "குவியதூரம்",
+    "Focal length"
+   ],
+   [
+    "வில்லை",
+    "Lens"
+   ],
+   [
+    "ஆடியின் மையம்",
+    "Optical centre"
+   ]
+  ],
+  "1.4": [
+   [
+    "சமிபாட்டுத் தொகுதி",
+    "Digestive system"
+   ],
+   [
+    "அரைவை",
+    "Peristalsis"
+   ],
+   [
+    "சிறுகுடல்",
+    "Small intestine"
+   ],
+   [
+    "நீர்ப்பை",
+    "Gall bladder"
+   ],
+   [
+    "உறிஞ்சுகை",
+    "Absorption"
+   ]
+  ],
+  "1.5": [
+   [
+    "சுவாசத் தொகுதி",
+    "Respiratory system"
+   ],
+   [
+    "நுரையீரல்",
+    "Lung"
+   ],
+   [
+    "மூச்சுக்கிளைக்குழாய்",
+    "Bronchus"
+   ],
+   [
+    "அல்வியோலை",
+    "Alveoli"
+   ],
+   [
+    "உட்சுவாசம்",
+    "Inhalation"
+   ]
+  ],
+  "1.6": [
+   [
+    "கழிவகற்றல்",
+    "Excretion"
+   ],
+   [
+    "சிறுநீரகம்",
+    "Kidney"
+   ],
+   [
+    "நெஃபுரோன்",
+    "Nephron"
+   ],
+   [
+    "யூரியா",
+    "Urea"
+   ],
+   [
+    "கட்டமைப்பு",
+    "Homeostasis"
+   ]
+  ],
+  "1.7": [
+   [
+    "சுற்றோட்டத் தொகுதி",
+    "Circulatory system"
+   ],
+   [
+    "இதயம்",
+    "Heart"
+   ],
+   [
+    "தமனி",
+    "Artery"
+   ],
+   [
+    "சிறை",
+    "Vein"
+   ],
+   [
+    "தந்துகி",
+    "Capillary"
+   ]
+  ],
+  "1.8": [
+   [
+    "இயைபாக்கம்",
+    "Coordination"
+   ],
+   [
+    "ஓர்சீர்த்திட நிலை",
+    "Homeostasis"
+   ],
+   [
+    "நரம்பு மண்டலம்",
+    "Nervous system"
+   ],
+   [
+    "ஹோர்மோன்",
+    "Hormone"
+   ],
+   [
+    "உணர் உறுப்பு",
+    "Sense organ"
+   ]
+  ],
+  "2.4": [
+   [
+    "அமிலம்",
+    "Acid"
+   ],
+   [
+    "காரங்கள்",
+    "Bases"
+   ],
+   [
+    "உப்பு",
+    "Salt"
+   ],
+   [
+    "நிறங்காட்டி",
+    "Indicator"
+   ],
+   [
+    "நடுநிலையாக்கல்",
+    "Neutralization"
+   ]
+  ],
+  "2.5": [
+   [
+    "வெப்பவீச்சுத் தாக்கம்",
+    "Exothermic reaction"
+   ],
+   [
+    "வெப்பக்கொள் தாக்கம்",
+    "Endothermic reaction"
+   ],
+   [
+    "தாக்க வெப்பம்",
+    "Heat of reaction"
+   ],
+   [
+    "இரசாயனச் சக்தி",
+    "Chemical energy"
+   ],
+   [
+    "வெப்பநிலை மாற்றம்",
+    "Temperature change"
+   ]
+  ],
+  "3.4": [
+   [
+    "வெப்பநிலை",
+    "Temperature"
+   ],
+   [
+    "வெப்பக் கொள்ளளவு",
+    "Heat capacity"
+   ],
+   [
+    "தன்வெப்பக் கொள்ளளவு",
+    "Specific heat capacity"
+   ],
+   [
+    "வெப்ப விரிவு",
+    "Thermal expansion"
+   ],
+   [
+    "நிலைமாற்றம்",
+    "Phase change"
+   ]
+  ],
+  "3.5": [
+   [
+    "மின்சக்தி",
+    "Electrical power"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "மின்னோட்டம்",
+    "Electric current"
+   ],
+   [
+    "மின்னழுத்தம்",
+    "Voltage"
+   ],
+   [
+    "கிலோவாற் மணி",
+    "Kilowatt-hour"
+   ]
+  ],
+  "3.6": [
+   [
+    "இலத்திரனியல்",
+    "Electronics"
+   ],
+   [
+    "டையோட்",
+    "Diode"
+   ],
+   [
+    "டிரான்சிஸ்டர்",
+    "Transistor"
+   ],
+   [
+    "மடக்கி",
+    "Amplifier"
+   ],
+   [
+    "பொருத்துமானம்",
+    "Logic gate"
+   ]
+  ],
+  "2.6": [
+   [
+    "மின்னிரசாயனக் கலம்",
+    "Electrochemical cell"
+   ],
+   [
+    "மின்னோடி",
+    "Electrode"
+   ],
+   [
+    "அனோட்",
+    "Anode"
+   ],
+   [
+    "கத்தோட்",
+    "Cathode"
+   ],
+   [
+    "ஒடுக்கம்",
+    "Reduction"
+   ]
+  ],
+  "2.7": [
+   [
+    "மின்பகுப்பு",
+    "Electrolysis"
+   ],
+   [
+    "மின்பகுளி",
+    "Electrolyte"
+   ],
+   [
+    "முலாம் பூசுதல்",
+    "Electroplating"
+   ],
+   [
+    "அயன்",
+    "Ion"
+   ],
+   [
+    "மின்னார்ந்த பகுப்பு",
+    "Electrolytic dissociation"
+   ]
+  ],
+  "3.7": [
+   [
+    "மின்காந்த விசை",
+    "Electromagnetic force"
+   ],
+   [
+    "பாய்கை",
+    "Magnetic flux"
+   ],
+   [
+    "சுருள்",
+    "Coil"
+   ],
+   [
+    "கால்வனோமீட்டர்",
+    "Galvanometer"
+   ],
+   [
+    "புலச் சுழற்சி",
+    "Magnetic field"
+   ]
+  ],
+  "2.8": [
+   [
+    "அரிப்பு",
+    "Corrosion"
+   ],
+   [
+    "துருப்பிடித்தல்",
+    "Rusting"
+   ],
+   [
+    "நவஸ்தரம்",
+    "Galvanization"
+   ],
+   [
+    "தியாக அனோட்",
+    "Sacrificial anode"
+   ],
+   [
+    "ஆக்சிசனேற்றம்",
+    "Oxidation"
+   ]
+  ],
+  "3.8": [
+   [
+    "மின்காந்தத் தூண்டல்",
+    "Electromagnetic induction"
+   ],
+   [
+    "தூண்டப்பட்ட மின்னியக்க விசை",
+    "Induced EMF"
+   ],
+   [
+    "மாறிமின்னோட்ட இயக்கி",
+    "AC generator"
+   ],
+   [
+    "மின்மாற்றி",
+    "Transformer"
+   ],
+   [
+    "சுழல்வோட்டம்",
+    "Eddy current"
+   ]
+  ],
+  "2.9": [
+   [
+    "ஐதரோகாபன்",
+    "Hydrocarbon"
+   ],
+   [
+    "அல்க்கேன்",
+    "Alkane"
+   ],
+   [
+    "அல்க்கீன்",
+    "Alkene"
+   ],
+   [
+    "அல்க்கைன்",
+    "Alkyne"
+   ],
+   [
+    "பெறுதி",
+    "Derivative"
+   ]
+  ],
+  "2.10": [
+   [
+    "பல்பகுதியம்",
+    "Polymer"
+   ],
+   [
+    "ஒருபகுதியம்",
+    "Monomer"
+   ],
+   [
+    "இழையப் பல்பகுதியம்",
+    "Synthetic polymer"
+   ],
+   [
+    "இயற்கைப் பல்பகுதியம்",
+    "Natural polymer"
+   ],
+   [
+    "பல்கூட்டுப்பாடு",
+    "Polymerization"
+   ]
+  ],
+  "4.1": [
+   [
+    "உயிர்க்கோளம்",
+    "Biosphere"
+   ],
+   [
+    "சூழற் தொகுதி",
+    "Ecosystem"
+   ],
+   [
+    "சமூக அமைப்பு",
+    "Community"
+   ],
+   [
+    "சனத்தொகை",
+    "Population"
+   ],
+   [
+    "உயிர்ப்பல்வகைமை",
+    "Biodiversity"
+   ]
+  ],
+  "4.2": [
+   [
+    "சமநிலை",
+    "Balance"
+   ],
+   [
+    "உணவுச் சங்கிலி",
+    "Food chain"
+   ],
+   [
+    "உணவுவலை",
+    "Food web"
+   ],
+   [
+    "சக்தி ஓட்டம்",
+    "Energy flow"
+   ],
+   [
+    "மறுசுழற்சி",
+    "Recycling"
+   ]
+  ],
+  "4.3": [
+   [
+    "மாசுடைதல்",
+    "Pollution"
+   ],
+   [
+    "பசுமைக்குடில் விளைவு",
+    "Greenhouse effect"
+   ],
+   [
+    "புவி வெப்பமாதல்",
+    "Global warming"
+   ],
+   [
+    "அமில மழை",
+    "Acid rain"
+   ],
+   [
+    "ஓசோன் மெலிவு",
+    "Ozone depletion"
+   ]
+  ],
+  "4.4": [
+   [
+    "வாழ்க்கை முறைமை",
+    "Lifestyle"
+   ],
+   [
+    "தொற்றா நோய்",
+    "Non-communicable disease"
+   ],
+   [
+    "நுகர்வுப் பண்பாடு",
+    "Consumer culture"
+   ],
+   [
+    "மன அழுத்தம்",
+    "Stress"
+   ],
+   [
+    "உணவு முறை",
+    "Dietary habit"
+   ]
+  ],
+  "4.5": [
+   [
+    "பேண்தகு அபிவிருத்தி",
+    "Sustainable development"
+   ],
+   [
+    "புதுப்பிக்கத்தக்க சக்தி",
+    "Renewable energy"
+   ],
+   [
+    "கழிவு முகாமைத்துவம்",
+    "Waste management"
+   ],
+   [
+    "சுற்றுச்சூழல் பாதுகாப்பு",
+    "Environmental conservation"
+   ],
+   [
+    "மறுபயன்பாடு",
+    "Reuse"
+   ]
+  ]
+ }
+}

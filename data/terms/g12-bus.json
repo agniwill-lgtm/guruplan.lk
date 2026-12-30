@@ -1,0 +1,342 @@
+{
+ "meta": {
+  "scheme": "g12-bus",
+  "grade": "12",
+  "subject": "வணிகக் கல்வி",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "வணிகம்",
+    "Business"
+   ],
+   [
+    "இலாப நோக்கம்",
+    "Profit Motive"
+   ],
+   [
+    "தேவைகள்",
+    "Needs"
+   ],
+   [
+    "விருப்பங்கள்",
+    "Wants"
+   ],
+   [
+    "பொருளாதாரப் பொருட்கள்",
+    "Economic Goods"
+   ]
+  ],
+  "1.2": [
+   [
+    "வணிகப் பரம்பல்",
+    "Business Distribution"
+   ],
+   [
+    "உலகமயமாக்கல்",
+    "Globalization"
+   ],
+   [
+    "மின்னணு வணிகம்",
+    "E-Commerce"
+   ],
+   [
+    "நிகழ்நிலை வணிகம்",
+    "Online Business"
+   ],
+   [
+    "வணிகப் போக்குகள்",
+    "Business Trends"
+   ]
+  ],
+  "1.3": [
+   [
+    "உடைமை அடிப்படையில்",
+    "Based on Ownership"
+   ],
+   [
+    "அளவு அடிப்படையில்",
+    "Based on Scale"
+   ],
+   [
+    "தொழில்சார் அடிப்படையில்",
+    "Based on Sector"
+   ],
+   [
+    "தனியுடைமை",
+    "Sole Proprietorship"
+   ],
+   [
+    "கூட்டுத்தாபனம்",
+    "Corporation"
+   ]
+  ],
+  "1.4": [
+   [
+    "உள்ளீடுகள்",
+    "Inputs"
+   ],
+   [
+    "வெளியீடுகள்",
+    "Outputs"
+   ],
+   [
+    "செயன்முறை",
+    "Process"
+   ],
+   [
+    "பெறுபேறு",
+    "Outcome"
+   ],
+   [
+    "பெறுமதி சேர்ப்பு",
+    "Value Addition"
+   ]
+  ],
+  "1.5": [
+   [
+    "அக்கறை செலுத்தும் பிரிவினர்",
+    "Stakeholders"
+   ],
+   [
+    "பங்குதாரர்கள்",
+    "Shareholders"
+   ],
+   [
+    "ஊழியர்கள்",
+    "Employees"
+   ],
+   [
+    "நுகர்வோர்",
+    "Consumers"
+   ],
+   [
+    "கடன் வழங்குநர்கள்",
+    "Creditors"
+   ]
+  ],
+  "1.6": [
+   [
+    "வணிகச் சூழல்",
+    "Business Environment"
+   ],
+   [
+    "நுண் சூழல்",
+    "Micro Environment"
+   ],
+   [
+    "பேரினச் சூழல்",
+    "Macro Environment"
+   ],
+   [
+    "உள் சூழல்",
+    "Internal Environment"
+   ],
+   [
+    "வெளியைச் சூழல்",
+    "External Environment"
+   ]
+  ],
+  "1.9": [
+   [
+    "பொருளாதாரச் சூழல்",
+    "Economic Environment"
+   ],
+   [
+    "சமூகப் பண்பாட்டுச் சூழல்",
+    "Socio-Cultural Environment"
+   ],
+   [
+    "தொழில்நுட்பச் சூழல்",
+    "Technological Environment"
+   ],
+   [
+    "அரசியல் சட்டச் சூழல்",
+    "Political and Legal Environment"
+   ],
+   [
+    "இயற்கைச் சூழல்",
+    "Natural Environment"
+   ]
+  ],
+  "2.1": [
+   [
+    "சமூகப் பொறுப்பு",
+    "Social Responsibility"
+   ],
+   [
+    "நன்னடத்தை",
+    "Ethics"
+   ],
+   [
+    "வணிக நன்னடத்தை",
+    "Business Ethics"
+   ],
+   [
+    "நன்கொடை",
+    "Philanthropy"
+   ],
+   [
+    "சமூகக் கணக்காய்வு",
+    "Social Audit"
+   ]
+  ],
+  "2.2": [
+   [
+    "நிலைபேறான அபிவிருத்தி",
+    "Sustainable Development"
+   ],
+   [
+    "சுற்றுச்சூழல் தாக்கம்",
+    "Environmental Impact"
+   ],
+   [
+    "பசுமை வணிகம்",
+    "Green Business"
+   ],
+   [
+    "சுற்றுச்சூழல் பாதுகாப்பு",
+    "Environmental Protection"
+   ],
+   [
+    "வள முகாமைத்துவம்",
+    "Resource Management"
+   ]
+  ],
+  "3.3": [
+   [
+    "இிறக்கொள்கை",
+    "Fiscal Policy"
+   ],
+   [
+    "நேரடி வரி",
+    "Direct Tax"
+   ],
+   [
+    "மறைமுக வரி",
+    "Indirect Tax"
+   ],
+   [
+    "அரசு செலவு",
+    "Government Expenditure"
+   ],
+   [
+    "மானியங்கள்",
+    "Subsidies"
+   ]
+  ],
+  "6.1": [
+   [
+    "சிறிய நடுத்தர வணிகங்கள்",
+    "Small and Medium Enterprises (SMEs)"
+   ],
+   [
+    "தொழில்முயற்சி",
+    "Entrepreneurship"
+   ],
+   [
+    "வேலைவாய்ப்பு உருவாக்கம்",
+    "Employment Generation"
+   ],
+   [
+    "மூலதனம்",
+    "Capital"
+   ],
+   [
+    "உள்ளூர் வளங்கள்",
+    "Local Resources"
+   ]
+  ],
+  "7.2": [
+   [
+    "நிதி நிறுவனங்கள்",
+    "Financial Institutions"
+   ],
+   [
+    "மத்திய வங்கி",
+    "Central Bank"
+   ],
+   [
+    "வணிக வங்கிகள்",
+    "Commercial Banks"
+   ],
+   [
+    "বিশেষ நிதி நிறுவனங்கள்",
+    "Specialized Financial Institutions"
+   ],
+   [
+    "நிதிக் சந்தை",
+    "Financial Market"
+   ]
+  ],
+  "7.4": [
+   [
+    "சேமிப்பு வைப்பு",
+    "Savings Deposit"
+   ],
+   [
+    "நடப்பு வைப்பு",
+    "Current Deposit"
+   ],
+   [
+    "கால வைப்பு",
+    "Fixed Deposit"
+   ],
+   [
+    "மேலதிக பற்று",
+    "Overdraft"
+   ],
+   [
+    "கடன்கள்",
+    "Loans"
+   ]
+  ],
+  "9.1": [
+   [
+    "தொடர்பாடல்",
+    "Communication"
+   ],
+   [
+    "அனுப்புநர்",
+    "Sender"
+   ],
+   [
+    "பெறுநர்",
+    "Receiver"
+   ],
+   [
+    "வாய்க்கால்",
+    "Channel"
+   ],
+   [
+    "கருத்துருவாக்கம்",
+    "Encoding"
+   ]
+  ],
+  "10.1": [
+   [
+    "போக்குவரத்து",
+    "Transportation"
+   ],
+   [
+    "விநியோகச் சங்கிலி",
+    "Supply Chain"
+   ],
+   [
+    "சரக்குக் போக்குவரத்து",
+    "Freight Transport"
+   ],
+   [
+    "சேமிப்புக்கிடங்கு",
+    "Warehouse"
+   ],
+   [
+    "தளபாடவியல்",
+    "Logistics"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,1068 @@
+{
+ "meta": {
+  "scheme": "g12-che",
+  "grade": "12",
+  "subject": "இரசாயனவியல்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "நியூக்ளியஸ்",
+    "Nucleus"
+   ],
+   [
+    "ஐசோடோப்புக்கள்",
+    "Isotopes"
+   ],
+   [
+    "திணிவு எண்",
+    "Mass number"
+   ],
+   [
+    "புரோற்றோன்",
+    "Proton"
+   ],
+   [
+    "நைட்றோன்",
+    "Neutron"
+   ]
+  ],
+  "1.2": [
+   [
+    "மின்காந்தக் கதிர்ப்பு",
+    "Electromagnetic radiation"
+   ],
+   [
+    "அலைநீளம்",
+    "Wavelength"
+   ],
+   [
+    "மீடிறன்",
+    "Frequency"
+   ],
+   [
+    "ஒளியன்",
+    "Photon"
+   ],
+   [
+    "நிறமாலை",
+    "Spectrum"
+   ]
+  ],
+  "1.3": [
+   [
+    "சக்தி மட்டம்",
+    "Energy level"
+   ],
+   [
+    "ஓபிற்றல்",
+    "Orbital"
+   ],
+   [
+    "ஐதரசன் நிறமாலை",
+    "Hydrogen spectrum"
+   ],
+   [
+    "றீட்பே மாறிலி",
+    "Rydberg constant"
+   ],
+   [
+    "பிரதான குவாந்த எண்",
+    "Principal quantum number"
+   ]
+  ],
+  "1.4": [
+   [
+    "இலத்திரன் நிலையமைப்பு",
+    "Electronic configuration"
+   ],
+   [
+    "தரைநிலை",
+    "Ground state"
+   ],
+   [
+    "பௌலியின் தவிர்த்தன்மைக் கொள்கை",
+    "Pauli exclusion principle"
+   ],
+   [
+    "ஹ_ண்டின் விதி",
+    "Hund's rule"
+   ],
+   [
+    "ஒள_பாப்புக் தத்துவம்",
+    "Aufbau principle"
+   ]
+  ],
+  "1.5": [
+   [
+    "ஆவர்த்தன அட்டவணை",
+    "Periodic table"
+   ],
+   [
+    "இணைதிறன்",
+    "Valency"
+   ],
+   [
+    "அயனாக்கற் சக்தி",
+    "Ionization energy"
+   ],
+   [
+    "இலத்திரன் ஓட்டம்",
+    "Electron affinity"
+   ],
+   [
+    "தொகுதி",
+    "Group"
+   ]
+  ],
+  "2.1": [
+   [
+    "அயன் பிணைப்பு",
+    "Ionic bond"
+   ],
+   [
+    "பங்கீட்டுப் பிணைப்பு",
+    "Covalent bond"
+   ],
+   [
+    "ஈதற் பங்கீட்டுப் பிணைப்பு",
+    "Dative covalent bond"
+   ],
+   [
+    "மூலக்கூற்றிடை விசை",
+    "Intermolecular force"
+   ],
+   [
+    "இருமுனைத் திருப்புத்திறன்",
+    "Dipole moment"
+   ]
+  ],
+  "2.2": [
+   [
+    "வலுவளவு ஓட்டு இலத்திரன் சோடித் தள்ளுகைக் கொள்கை",
+    "VSEPR theory"
+   ],
+   [
+    "மூலக்கூற்று வடிவம்",
+    "Molecular shape"
+   ],
+   [
+    "தள முக்கோணம்",
+    "Trigonal planar"
+   ],
+   [
+    "நான்முகி",
+    "Tetrahedral"
+   ],
+   [
+    "கோண வடிவம்",
+    "Angular shape"
+   ]
+  ],
+  "2.3": [
+   [
+    "கலப்பாக்கம்",
+    "Hybridization"
+   ],
+   [
+    "சிக்மா பிணைப்பு",
+    "Sigma bond"
+   ],
+   [
+    "பை பிணைப்பு",
+    "Pi bond"
+   ],
+   [
+    "sp கலப்பாக்கம்",
+    "sp hybridization"
+   ],
+   [
+    "sp3 கலப்பாக்கம்",
+    "sp3 hybridization"
+   ]
+  ],
+  "2.4": [
+   [
+    "வந்தர் வ_ல்ஸ் விசை",
+    "Van der Waals forces"
+   ],
+   [
+    "ஐதரசன் பிணைப்பு",
+    "Hydrogen bonding"
+   ],
+   [
+    "கற்பவூட்டு விசை",
+    "London dispersion force"
+   ],
+   [
+    "கொதிநிலை",
+    "Boiling point"
+   ],
+   [
+    "பாகுநிலை",
+    "Viscosity"
+   ]
+  ],
+  "2.5": [
+   [
+    "சாலகக் கட்டமைப்பு",
+    "Lattice structure"
+   ],
+   [
+    "வைரம்",
+    "Diamond"
+   ],
+   [
+    "கிரா_பைட்",
+    "Graphite"
+   ],
+   [
+    "அயன் சாலகம்",
+    "Ionic lattice"
+   ],
+   [
+    "உலோகப் பிணைப்பு",
+    "Metallic bonding"
+   ]
+  ],
+  "3.1": [
+   [
+    "மூல்",
+    "Mole"
+   ],
+   [
+    "அவகாதறோ மாறிலி",
+    "Avogadro constant"
+   ],
+   [
+    "திணிவு விகிதசமம்",
+    "Mass fraction"
+   ],
+   [
+    "மூலக்கூற்றுத் திணிவு",
+    "Molecular mass"
+   ],
+   [
+    "நியமக் கரைசல்",
+    "Standard solution"
+   ]
+  ],
+  "3.2": [
+   [
+    "இரசாயனச் சமன்பாடு",
+    "Chemical equation"
+   ],
+   [
+    "இலத்திரன் மாற்றுச் சமன்பாடு",
+    "Redox equation"
+   ],
+   [
+    "ஸ்டோக்கியோமெற்றி",
+    "Stoichiometry"
+   ],
+   [
+    "வரையறுக்கப்பட்ட தாக்கி",
+    "Limiting reactant"
+   ],
+   [
+    "விளைதிறன்",
+    "Yield"
+   ]
+  ],
+  "3.3": [
+   [
+    "பீசமானம",
+    "Titration"
+   ],
+   [
+    "நியமிப்பு",
+    "Standardization"
+   ],
+   [
+    "நிறங்காட்டி",
+    "Indicator"
+   ],
+   [
+    "సமநிலை புள்ளி",
+    "Equivalence point"
+   ],
+   [
+    "விபரம்",
+    "Endpoint"
+   ]
+  ],
+  "4.1": [
+   [
+    "இலட்சிய வாயு",
+    "Ideal gas"
+   ],
+   [
+    "பொது வாயுச் சமன்பாடு",
+    "General gas equation"
+   ],
+   [
+    "பொய்யற் விதி",
+    "Boyle's law"
+   ],
+   [
+    "சாள்_ஸ் விதி",
+    "Charles's law"
+   ],
+   [
+    "அவகாதறோ விதி",
+    "Avogadro's law"
+   ]
+  ],
+  "4.2": [
+   [
+    "மூலர்க் கனவளவு",
+    "Molar volume"
+   ],
+   [
+    "நற்சூழ்நிலை",
+    "STP"
+   ],
+   [
+    "அமுக்கமானி",
+    "Manometer"
+   ],
+   [
+    "வெப்பநிலை",
+    "Temperature"
+   ],
+   [
+    "பரிசோதனைத் திணிவு",
+    "Experimental mass"
+   ]
+  ],
+  "4.3": [
+   [
+    "மெய்வாயு",
+    "Real gas"
+   ],
+   [
+    "மூலக்கூற்று இயக்கக் கொள்கை",
+    "Kinetic theory of gases"
+   ],
+   [
+    "இயக்கச் சக்தி",
+    "Kinetic energy"
+   ],
+   [
+    "அமுக்கக் காரணி",
+    "Compressibility factor"
+   ],
+   [
+    "பாயில் வெப்பநிலை",
+    "Boyle temperature"
+   ]
+  ],
+  "4.4": [
+   [
+    "தாற்றனின் பகுதியமுக்க விதி",
+    "Dalton's law of partial pressures"
+   ],
+   [
+    "பகுதியமுக்கம்",
+    "Partial pressure"
+   ],
+   [
+    "மூலப்பங்கு",
+    "Mole fraction"
+   ],
+   [
+    "மொத்த அமுக்கம்",
+    "Total pressure"
+   ],
+   [
+    "ஈர வாயு",
+    "Moist gas"
+   ]
+  ],
+  "4.5": [
+   [
+    "வ_ன் தர் வால்ஸ் சமன்பாடு",
+    "Van der Waals equation"
+   ],
+   [
+    "திருத்தக் காரணி",
+    "Correction factor"
+   ],
+   [
+    "இலட்சியமற்ற தன்மை",
+    "Non-ideality"
+   ],
+   [
+    "மாறுநிலை வெப்பநிலை",
+    "Critical temperature"
+   ],
+   [
+    "மாறுநிலை அமுக்கம்",
+    "Critical pressure"
+   ]
+  ],
+  "5.1": [
+   [
+    "வெப்பவுள்ளுறை",
+    "Enthalpy"
+   ],
+   [
+    "அகவெப்பத் தாக்கம்",
+    "Endothermic reaction"
+   ],
+   [
+    "புறவெப்பத் தாக்கம்",
+    "Exothermic reaction"
+   ],
+   [
+    "தி, உ, மா",
+    "Internal energy"
+   ],
+   [
+    "தரநிலை நிலை",
+    "Standard state"
+   ]
+  ],
+  "5.2": [
+   [
+    "தோன்றல் வெப்பவுள்ளுறை",
+    "Enthalpy of formation"
+   ],
+   [
+    "எரி வெப்பவுள்ளுறை",
+    "Enthalpy of combustion"
+   ],
+   [
+    "நடுநிலவக்கல் வெப்பவுள்ளுறை",
+    "Enthalpy of neutralization"
+   ],
+   [
+    "ஹெஸ் விதி",
+    "Hess's law"
+   ],
+   [
+    "பிணைப்புச் சக்தி",
+    "Bond energy"
+   ]
+  ],
+  "5.3": [
+   [
+    "போ_ன்-ஏபர் சக்கரம்",
+    "Born-Haber cycle"
+   ],
+   [
+    "சாலக வெப்பவுள்ளுறை",
+    "Lattice enthalpy"
+   ],
+   [
+    "அயனாக்கல் சக்தி",
+    "Ionization energy"
+   ],
+   [
+    "இலத்திரன் ஓட்டம்",
+    "Electron affinity"
+   ],
+   [
+    "பதங்கமாதல் வெப்பவுள்ளுறை",
+    "Enthalpy of sublimation"
+   ]
+  ],
+  "5.4": [
+   [
+    "Эন্ট্রபி",
+    "Entropy"
+   ],
+   [
+    "சுயமான தாக்கம்",
+    "Spontaneous reaction"
+   ],
+   [
+    "கி_ப்ஸின் இலவச சக்தி",
+    "Gibbs free energy"
+   ],
+   [
+    "சமநிலை மாறிலி",
+    "Equilibrium constant"
+   ],
+   [
+    "அங்குலத் தாக்கம்",
+    "Feasible reaction"
+   ]
+  ],
+  "6.1": [
+   [
+    "s-தொகுப்பு மூலகம்",
+    "s-block element"
+   ],
+   [
+    "கார உலோகம்",
+    "Alkali metal"
+   ],
+   [
+    "காரமண் உலோகம்",
+    "Alkaline earth metal"
+   ],
+   [
+    "சுடர்ப் பரிசோதனை",
+    "Flame test"
+   ],
+   [
+    "நீரேற்றம்",
+    "Hydration"
+   ]
+  ],
+  "6.2": [
+   [
+    "p-தொகுப்பு மூலகம்",
+    "p-block element"
+   ],
+   [
+    "ஒலகப்போலி",
+    "Metalloid"
+   ],
+   [
+    "ஹலோஜன்",
+    "Halogen"
+   ],
+   [
+    "மந்த வாயு",
+    "Noble gas"
+   ],
+   [
+    "கற்றிரகம்",
+    "Allotrope"
+   ]
+  ],
+  "6.3": [
+   [
+    "கரைதிறன்",
+    "Solubility"
+   ],
+   [
+    "வெப்ப உறுதித்தன்மை",
+    "Thermal stability"
+   ],
+   [
+    "நீராற்பகுப்பு",
+    "Hydrolysis"
+   ],
+   [
+    "அயன் ஆரம்",
+    "Ionic radius"
+   ],
+   [
+    "நீரேற்ற ஆற்றல்",
+    "Hydration energy"
+   ]
+  ],
+  "6.4": [
+   [
+    "d-தொகுப்பு மூலகம்",
+    "d-block element"
+   ],
+   [
+    "இடைநிலை உலோகம்",
+    "Transition metal"
+   ],
+   [
+    "ஒக்சேற்ற நிலை",
+    "Oxidation state"
+   ],
+   [
+    "நிறமுள்ள அயன்",
+    "Colored ion"
+   ],
+   [
+    "பரப்பு ஊக்கி",
+    "Catalyst"
+   ]
+  ],
+  "6.5": [
+   [
+    "d-தொகுப்புச் சேர்வை",
+    "d-block compound"
+   ],
+   [
+    "ஒக்சேற்றி",
+    "Oxidizing agent"
+   ],
+   [
+    "ஒடுக்கி",
+    "Reducing agent"
+   ],
+   [
+    "பொட்டாசியம் பெ_மாங்கனேற்று",
+    "Potassium permanganate"
+   ],
+   [
+    "பொட்டாசியம் டைக்ரோமேற்று",
+    "Potassium dichromate"
+   ]
+  ],
+  "6.6": [
+   [
+    "சிக்கற் சேர்வை",
+    "Complex compound"
+   ],
+   [
+    "லிகண்டு",
+    "Ligand"
+   ],
+   [
+    "ஒருங்கிணைப்பு எண்",
+    "Coordination number"
+   ],
+   [
+    "அகச் சேர்வை",
+    "Coordination complex"
+   ],
+   [
+    "நிறப்பிரிகை",
+    "Color splitting"
+   ]
+  ],
+  "7.1": [
+   [
+    "சேதன இரசாயனம்",
+    "Organic chemistry"
+   ],
+   [
+    "மூலக்கூற்றுச் சூத்திரம்",
+    "Molecular formula"
+   ],
+   [
+    "கட்டமைப்புச் சூத்திரம்",
+    "Structural formula"
+   ],
+   [
+    "பண்பவளம்",
+    "Homologous series"
+   ],
+   [
+    "மூலமூலகம்",
+    "Parent hydrocarbon"
+   ]
+  ],
+  "7.2": [
+   [
+    "தொழிற்பாட்டுக் கூட்டம்",
+    "Functional group"
+   ],
+   [
+    "அல்க்கேன்",
+    "Alkane"
+   ],
+   [
+    "அல்க்கீன்",
+    "Alkene"
+   ],
+   [
+    "அல்க்கைன்",
+    "Alkyne"
+   ],
+   [
+    "காபொட்சிலிக் அமிலம்",
+    "Carboxylic acid"
+   ]
+  ],
+  "7.3": [
+   [
+    "IUPAC பெயரிடல்",
+    "IUPAC nomenclature"
+   ],
+   [
+    "கிளைச் சங்கிலி",
+    "Branched chain"
+   ],
+   [
+    "அலிபற்றிக்",
+    "Aliphatic"
+   ],
+   [
+    "அல்கைல் தொகுதி",
+    "Alkyl group"
+   ],
+   [
+    "முதனிலை கார்பன்",
+    "Primary carbon"
+   ]
+  ],
+  "7.4": [
+   [
+    "சமபகுதி",
+    "Isomer"
+   ],
+   [
+    "கட்டமைப்புச் சமபகுதியியம்",
+    "Structural isomerism"
+   ],
+   [
+    "பரிமாணச் சமபகுதியியம்",
+    "Stereoisomerism"
+   ],
+   [
+    "வளையச் சமபகுதியியம்",
+    "Ring isomerism"
+   ],
+   [
+    "ஒளியைச் சமபகுதியியம்",
+    "Optical isomerism"
+   ]
+  ],
+  "8.1": [
+   [
+    "ஐதரோகாபன்",
+    "Hydrocarbon"
+   ],
+   [
+    "அல்க்கேன் கட்டமைப்பு",
+    "Alkane structure"
+   ],
+   [
+    "சுழற்சி",
+    "Rotation"
+   ],
+   [
+    "முனைவற்ற தன்மை",
+    "Non-polarity"
+   ],
+   [
+    "பௌதிக இயல்பு",
+    "Physical property"
+   ]
+  ],
+  "8.2": [
+   [
+    "பிரதியீட்டுத் தாக்கம்",
+    "Substitution reaction"
+   ],
+   [
+    "சேர்க்கைத் தாக்கம்",
+    "Addition reaction"
+   ],
+   [
+    "மார்க்கோனிக்கொவ் விதி",
+    "Markovnikov's rule"
+   ],
+   [
+    "கார்பு நேருரு",
+    "Carbocation"
+   ],
+   [
+    "இலத்திரனுகப்பி",
+    "Electrophile"
+   ]
+  ],
+  "8.3": [
+   [
+    "பென்சீன்",
+    "Benzene"
+   ],
+   [
+    "அறோமட்டிக் தன்மை",
+    "Aromaticity"
+   ],
+   [
+    "இடவமைவுத் தன்மின்",
+    "Delocalization"
+   ],
+   [
+    "கெக்குலே கட்டமைப்பு",
+    "Kekule structure"
+   ],
+   [
+    "பிணைப்பு நீளம்",
+    "Bond length"
+   ]
+  ],
+  "8.4": [
+   [
+    "இலத்திரனுகப்புப் பிரதியீடு",
+    "Electrophilic substitution"
+   ],
+   [
+    "நைத்திரேற்றல்",
+    "Nitration"
+   ],
+   [
+    "சல்போனேற்றல்",
+    "Sulfonation"
+   ],
+   [
+    "பிரிடல்-காப்ட்ஸ் தாக்கம்",
+    "Friedel-Crafts reaction"
+   ],
+   [
+    "நிலைபேறு",
+    "Stability"
+   ]
+  ],
+  "8.5": [
+   [
+    "திசைப்படுத்தல்",
+    "Directing group"
+   ],
+   [
+    "ஒ-பிரதியீடு",
+    "Ortho-substitution"
+   ],
+   [
+    "ப-பிரதியீடு",
+    "Para-substitution"
+   ],
+   [
+    "ம-பிரதியீடு",
+    "Meta-substitution"
+   ],
+   [
+    "தூண்டுதற் திறமை",
+    "Activating group"
+   ]
+  ],
+  "8.6": [
+   [
+    "அல்கைல் ஏலைட்டு",
+    "Alkyl halide"
+   ],
+   [
+    "முனைவுள்ள பிணைப்பு",
+    "Polar bond"
+   ],
+   [
+    "கருநாடி",
+    "Nucleophile"
+   ],
+   [
+    "C-X பிணைப்பு",
+    "C-X bond"
+   ],
+   [
+    "தாக்கத்திறன்",
+    "Reactivity"
+   ]
+  ],
+  "8.7": [
+   [
+    "SN1 தாக்கம்",
+    "SN1 reaction"
+   ],
+   [
+    "SN2 தாக்கம்",
+    "SN2 reaction"
+   ],
+   [
+    "இடைநிலை நிலை",
+    "Transition state"
+   ],
+   [
+    "தலைகீழாக்கல்",
+    "Inversion"
+   ],
+   [
+    "இரசாயனப் பொறிமுறை",
+    "Reaction mechanism"
+   ]
+  ],
+  "9.1": [
+   [
+    "அற்ககோல்",
+    "Alcohol"
+   ],
+   [
+    "C-O பிணைப்பு",
+    "C-O bond"
+   ],
+   [
+    "O-H பிணைப்பு",
+    "O-H bond"
+   ],
+   [
+    "ஒட்சிப்பேற்றம்",
+    "Oxidation"
+   ],
+   [
+    "நீக்கல் தாக்கம்",
+    "Elimination reaction"
+   ]
+  ],
+  "9.2": [
+   [
+    "பீனோல்",
+    "Phenol"
+   ],
+   [
+    "அமிலத் தன்மை",
+    "Acidity"
+   ],
+   [
+    "பீனோவ்சைட் அயன்",
+    "Phenoxide ion"
+   ],
+   [
+    "சோடியம் ஐ_றொக்சைட்",
+    "Sodium hydroxide"
+   ],
+   [
+    "இரும்பு(III) குளோரைட்டு",
+    "Iron(III) chloride test"
+   ]
+  ],
+  "9.3": [
+   [
+    "வளையத் தாக்கம்",
+    "Ring reaction"
+   ],
+   [
+    "2,4,6-டிரைபிரோமோபீனோல்",
+    "2,4,6-tribromophenol"
+   ],
+   [
+    "நைத்திரேற்றத் தாக்கம்",
+    "Nitration of phenol"
+   ],
+   [
+    "இயல்பூக்கி",
+    "Activating effect"
+   ],
+   [
+    "முனைவுறுத்தல்",
+    "Polarization"
+   ]
+  ],
+  "9.4": [
+   [
+    "அல்டிகைட்டு",
+    "Aldehyde"
+   ],
+   [
+    "கீற்றோன்",
+    "Ketone"
+   ],
+   [
+    "C=O பிணைப்பு",
+    "Carbonyl group"
+   ],
+   [
+    "கருநாட்டச் சேர்க்கை",
+    "Nucleophilic addition"
+   ],
+   [
+    "தொலன்சு சோதனை",
+    "Tollens' test"
+   ]
+  ],
+  "9.5": [
+   [
+    "காபொட்சிலிக் அமிலம்",
+    "Carboxylic acid"
+   ],
+   [
+    "இருபடியாதல்",
+    "Dimerization"
+   ],
+   [
+    "அமிலப் வலிமை",
+    "Acid strength"
+   ],
+   [
+    "ஈதராக்கல்",
+    "Esterification"
+   ],
+   [
+    "பதமாக்கல்",
+    "Decarboxylation"
+   ]
+  ],
+  "9.6": [
+   [
+    "அமிலப் பெறுதி",
+    "Acid derivative"
+   ],
+   [
+    "அசைல் குளோரைட்டு",
+    "Acyl chloride"
+   ],
+   [
+    "ஏசுதர்",
+    "Ester"
+   ],
+   [
+    "அமைடு",
+    "Amide"
+   ],
+   [
+    "நீராற்பகுப்பு",
+    "Hydrolysis"
+   ]
+  ],
+  "10.1": [
+   [
+    "அமீன்",
+    "Amine"
+   ],
+   [
+    "அனிலீன்",
+    "Aniline"
+   ],
+   [
+    "முதனிலை அமீன்",
+    "Primary amine"
+   ],
+   [
+    "ஈரிலை அமீன்",
+    "Secondary amine"
+   ],
+   [
+    "மூவிலை அமீன்",
+    "Tertiary amine"
+   ]
+  ],
+  "10.2": [
+   [
+    "மூலத் தன்மை",
+    "Basic strength"
+   ],
+   [
+    "கார மாறிலி",
+    "Base dissociation constant"
+   ],
+   [
+    "அல்கைலேற்றம்",
+    "Alkylation"
+   ],
+   [
+    "அலிபாட்டிக் அமீன்",
+    "Aliphatic amine"
+   ],
+   [
+    "புரோற்றோனேற்றம்",
+    "Protonation"
+   ]
+  ],
+  "10.3": [
+   [
+    "ஈரசோனியம் உப்பு",
+    "Diazonium salt"
+   ],
+   [
+    "டயசோவாக்கல்",
+    "Diazotization"
+   ],
+   [
+    "இணைப்புத் தாக்கம்",
+    "Coupling reaction"
+   ],
+   [
+    "அசோ சாயம்",
+    "Azo dye"
+   ],
+   [
+    "வெப்ப நிலை தாக்கம்",
+    "Temperature effect"
+   ]
+  ]
+ }
+}

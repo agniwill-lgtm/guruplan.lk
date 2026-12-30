@@ -1,0 +1,496 @@
+{
+ "meta": {
+  "scheme": "g12-acc",
+  "grade": "12",
+  "subject": "கணக்கீடு",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "பங்காளர்கள்",
+    "Stakeholders"
+   ],
+   [
+    "கணக்கீட்டுத் தகவல்கள்",
+    "Accounting Information"
+   ],
+   [
+    "உள்சார் பயனாளர்கள்",
+    "Internal Users"
+   ],
+   [
+    "வெளிசார் பயனாளர்கள்",
+    "External Users"
+   ],
+   [
+    "நிதிக்கூற்றுக்கள்",
+    "Financial Statements"
+   ]
+  ],
+  "1.2": [
+   [
+    "கணக்கீட்டுச் சூழல்",
+    "Accounting Environment"
+   ],
+   [
+    "வணிகச் சூழல்",
+    "Business Environment"
+   ],
+   [
+    "சட்டக் கட்டமைப்பு",
+    "Legal Framework"
+   ],
+   [
+    "தொழில்நுட்ப மாற்றம்",
+    "Technological Change"
+   ],
+   [
+    "பொருளாதாரக் காரணிகள்",
+    "Economic Factors"
+   ]
+  ],
+  "1.3": [
+   [
+    "கணக்கீட்டுச் செயன்முறை",
+    "Accounting Process"
+   ],
+   [
+    "மூல ஆவணங்கள்",
+    "Source Documents"
+   ],
+   [
+    "முதன்மை ஏடுகள்",
+    "Books of Prime Entry"
+   ],
+   [
+    "பேரேடு",
+    "Ledger"
+   ],
+   [
+    "பரீட்சை மீதி",
+    "Trial Balance"
+   ]
+  ],
+  "2.1": [
+   [
+    "கணக்கீட்டுச் சமன்பாடு",
+    "Accounting Equation"
+   ],
+   [
+    "சொத்துக்கள்",
+    "Assets"
+   ],
+   [
+    "பொறுப்புக்கள்",
+    "Liabilities"
+   ],
+   [
+    "உரிமை",
+    "Equity"
+   ],
+   [
+    "நிகரச் சொத்துக்கள்",
+    "Net Assets"
+   ]
+  ],
+  "2.2": [
+   [
+    "உரிமை மாற்றங்கள்",
+    "Changes in Equity"
+   ],
+   [
+    "பரிகாரம்",
+    "Capital Contribution"
+   ],
+   [
+    "எடுப்புகள்",
+    "Drawings"
+   ],
+   [
+    "வருமானங்கள்",
+    "Revenues"
+   ],
+   [
+    "செலவுகள்",
+    "Expenses"
+   ]
+  ],
+  "2.3": [
+   [
+    "வருமானக் கூற்று",
+    "Income Statement"
+   ],
+   [
+    "நிதி நிலைமைக் கூற்று",
+    "Statement of Financial Position"
+   ],
+   [
+    "லாப நட்டங்கள்",
+    "Profits and Losses"
+   ],
+   [
+    "மூலதன அசைவு",
+    "Capital Movement"
+   ],
+   [
+    "சொத்துடமை",
+    "Properties"
+   ]
+  ],
+  "3.1": [
+   [
+    "இரட்டைப் பதிவுத் தத்துவம்",
+    "Double Entry Principle"
+   ],
+   [
+    "பற்று",
+    "Debit"
+   ],
+   [
+    "வரவு",
+    "Credit"
+   ],
+   [
+    "இரட்டைப் பதிவு விதி",
+    "Rule of Double Entry"
+   ],
+   [
+    "கணக்கின் இரு பக்கங்கள்",
+    "Two Aspects of an Account"
+   ]
+  ],
+  "3.2": [
+   [
+    "பேரேடு",
+    "Ledger"
+   ],
+   [
+    "பேரேட்டுக் கணக்குகள்",
+    "Ledger Accounts"
+   ],
+   [
+    "மீதியிடல்",
+    "Balancing off"
+   ],
+   [
+    "கணக்கைத் திறத்தல்",
+    "Opening an Account"
+   ],
+   [
+    "மீதி இறக்கல்",
+    "Balance Brought Down"
+   ]
+  ],
+  "4.1": [
+   [
+    "மூல ஆவணங்கள்",
+    "Source Documents"
+   ],
+   [
+    "முதன்மை ஏடுகள்",
+    "Books of Prime Entry"
+   ],
+   [
+    "பட்டியல்",
+    "Invoice"
+   ],
+   [
+    "பற்றுச் சீட்டு",
+    "Debit Note"
+   ],
+   [
+    "வரவுச் சீட்டு",
+    "Credit Note"
+   ]
+  ],
+  "4.2": [
+   [
+    "காசுப் பதிவேடு",
+    "Cash Book"
+   ],
+   [
+    "தள்ளுபடி",
+    "Discount"
+   ],
+   [
+    "காசுத் தள்ளுபடி",
+    "Cash Discount"
+   ],
+   [
+    "வியாபாரத் தள்ளுபடி",
+    "Trade Discount"
+   ],
+   [
+    "வங்கிக் காசுப் பதிவேடு",
+    "Three Column Cash Book"
+   ]
+  ],
+  "4.3": [
+   [
+    "சில்லறைக் காசேடு",
+    "Petty Cash Book"
+   ],
+   [
+    "இம்பிறெற் முறை",
+    "Imprest System"
+   ],
+   [
+    "சில்லறைச் செலவுகள்",
+    "Petty Expenses"
+   ],
+   [
+    "பிரதான காசாளர்",
+    "Head Cashier"
+   ],
+   [
+    "சில்லறைக் காசாளர்",
+    "Petty Cashier"
+   ]
+  ],
+  "4.4": [
+   [
+    "வங்கி இணக்கக்கூற்று",
+    "Bank Reconciliation Statement"
+   ],
+   [
+    "வங்கி அறிக்கை",
+    "Bank Statement"
+   ],
+   [
+    "நிகழாத காசோலைகள்",
+    "Unpresented Cheques"
+   ],
+   [
+    "வரவு வக்கப்பட்ட காசோலைகள்",
+    "Uncredited Cheques"
+   ],
+   [
+    "வங்கிட்டுக் கட்டளை",
+    "Bank Standing Order"
+   ]
+  ],
+  "4.5": [
+   [
+    "கொள்வனவு நாட்குறிப்பேடு",
+    "Purchases Journal"
+   ],
+   [
+    "கடன் கொள்வனவு",
+    "Credit Purchases"
+   ],
+   [
+    "வியாபாரப் பொருட்கள்",
+    "Goods"
+   ],
+   [
+    "கொள்வனவுத் திருப்பம்",
+    "Purchases Return"
+   ],
+   [
+    "கொள்வனவுத் திருப்ப நாட்குறிப்பேடு",
+    "Purchases Return Journal"
+   ]
+  ],
+  "4.6": [
+   [
+    "விற்பனை நாட்குறிப்பேடு",
+    "Sales Journal"
+   ],
+   [
+    "கடன் விற்பனை",
+    "Credit Sales"
+   ],
+   [
+    "விற்பனைத் திருப்பம்",
+    "Sales Return"
+   ],
+   [
+    "விற்பனைத் திருப்ப நாட்குறிப்பேடு",
+    "Sales Return Journal"
+   ],
+   [
+    "வெளியேற்றுப் பட்டியல்",
+    "Outward Invoice"
+   ]
+  ],
+  "4.7": [
+   [
+    "பொது நாட்குறிப்பேடு",
+    "General Journal"
+   ],
+   [
+    "தொடக்கப் பதிவுகள்",
+    "Opening Entries"
+   ],
+   [
+    "இடமாற்றப் பதிவுகள்",
+    "Transfer Entries"
+   ],
+   [
+    "சீராக்கப் பதிவுகள்",
+    "Adjusting Entries"
+   ],
+   [
+    "நடுகை இடுகைகள்",
+    "Narration"
+   ]
+  ],
+  "4.8": [
+   [
+    "கட்டுப்பாட்டுக் கணக்குகள்",
+    "Control Accounts"
+   ],
+   [
+    "துணைப் பேரேடு",
+    "Subsidiary Ledger"
+   ],
+   [
+    "கொள்வனவுக் கட்டுப்பாட்டுக் கணக்கு",
+    "Purchases Ledger Control Account"
+   ],
+   [
+    "விற்பனைக் கட்டுப்பாட்டுக் கணக்கு",
+    "Sales Ledger Control Account"
+   ],
+   [
+    "கோருநர் பேரேடு",
+    "Debtors Ledger"
+   ]
+  ],
+  "4.9": [
+   [
+    "பரீட்சை மீதி",
+    "Trial Balance"
+   ],
+   [
+    "இறுதி மீதிகள்",
+    "Closing Balances"
+   ],
+   [
+    "வருமானக் கூற்று",
+    "Income Statement"
+   ],
+   [
+    "நிதி நிலைமைக் கூற்று",
+    "Statement of Financial Position"
+   ],
+   [
+    "கால எல்லையின் இறுதி",
+    "End of the Period"
+   ]
+  ],
+  "4.10": [
+   [
+    "வழுத்திருத்தம்",
+    "Error Correction"
+   ],
+   [
+    "கோட்பாட்டு வழுக்கள்",
+    "Errors of Principle"
+   ],
+   [
+    "தவறவிடல் வழுக்கள்",
+    "Errors of Omission"
+   ],
+   [
+    "ஆட்புல வழுக்கள்",
+    "Errors of Commission"
+   ],
+   [
+    "இடைக்காலக் கணக்கு",
+    "Suspense Account"
+   ]
+  ],
+  "5.1": [
+   [
+    "கணக்கீட்டு எண்ணக்கருக்கள்",
+    "Accounting Concepts"
+   ],
+   [
+    "வியாபாரத் தனித்துவ எண்ணக்கரு",
+    "Business Entity Concept"
+   ],
+   [
+    "பொருண்மைக் கோள் எண்ணக்கரு",
+    "Monetary Measurement Concept"
+   ],
+   [
+    "தொடர்ச்சியான வியாபார எண்ணக்கரு",
+    "Going Concern Concept"
+   ],
+   [
+    "கால எல்லை எண்ணக்கரு",
+    "Periodicity Concept"
+   ]
+  ],
+  "6.2": [
+   [
+    "தனியுரிமை வணிகம்",
+    "Sole Proprietorship"
+   ],
+   [
+    "சீராக்கங்கள்",
+    "Adjustments"
+   ],
+   [
+    "செலுத்த வேண்டிய செலவுகள்",
+    "Accrued Expenses"
+   ],
+   [
+    "முற்கூட்டிய செலுத்தல்கள்",
+    "Prepaid Expenses"
+   ],
+   [
+    "இறுதிச் சரக்கு இருப்பு",
+    "Closing Inventory"
+   ]
+  ],
+  "7.1": [
+   [
+    "உற்பத்திக் கணக்கு",
+    "Manufacturing Account"
+   ],
+   [
+    "உற்பத்திக் கிரயம்",
+    "Cost of Production"
+   ],
+   [
+    "நேரடிக் கிரயம்",
+    "Direct Cost"
+   ],
+   [
+    "மறைமுகக் கிரயம்",
+    "Indirect Cost"
+   ],
+   [
+    "தொழிற்சாலை மேல்வളவுக் கிரயம்",
+    "Factory Overheads"
+   ]
+  ],
+  "10.4": [
+   [
+    "பங்குடைமை வணிகம்",
+    "Partnership"
+   ],
+   [
+    "பங்காளர்கள்",
+    "Partners"
+   ],
+   [
+    "பங்குடைமை ஒப்பந்தம்",
+    "Partnership Deed"
+   ],
+   [
+    "மூலதனக் கணக்கு",
+    "Capital Account"
+   ],
+   [
+    "நடப்புக் கணக்கு",
+    "Current Account"
+   ]
+  ]
+ }
+}

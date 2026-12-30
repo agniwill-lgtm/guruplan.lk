@@ -1,0 +1,742 @@
+{
+ "meta": {
+  "scheme": "g11-ict",
+  "grade": "11",
+  "subject": "தகவல் தொடர்பாடல் தொழினுட்பம்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "10.1": [
+   [
+    "பிரச்சினைப் பகுப்பாய்வு",
+    "Problem Analysis"
+   ],
+   [
+    "உள்ளீடு",
+    "Input"
+   ],
+   [
+    "வெளியீடு",
+    "Output"
+   ],
+   [
+    "செயன்முறை",
+    "Process"
+   ],
+   [
+    "செய்நிறல்",
+    "Program"
+   ]
+  ],
+  "10.2": [
+   [
+    "நெறிமுறை",
+    "Algorithm"
+   ],
+   [
+    "கட்டுப்பாட்டுக் கட்டமைப்பு",
+    "Control Structure"
+   ],
+   [
+    "வரிசைமுறை",
+    "Sequence"
+   ],
+   [
+    "தெரிவு",
+    "Selection"
+   ],
+   [
+    "மீள்செயல்",
+    "Iteration"
+   ]
+  ],
+  "10.3": [
+   [
+    "போலிநிரல்",
+    "Pseudocode"
+   ],
+   [
+    "பாய்வுப்படம்",
+    "Flowchart"
+   ],
+   [
+    "பாய்வுக்குறிகள்",
+    "Flowlines"
+   ],
+   [
+    "செயன்முறைச் சின்னம்",
+    "Process Symbol"
+   ],
+   [
+    "தீர்மானச் சின்னம்",
+    "Decision Symbol"
+   ]
+  ],
+  "10.4": [
+   [
+    "தரவு வகை",
+    "Data Type"
+   ],
+   [
+    "முழு எண்",
+    "Integer"
+   ],
+   [
+    "மிதப்புப் புள்ளி",
+    "Floating Point"
+   ],
+   [
+    "எழுத்துரு",
+    "Character"
+   ],
+   [
+    "மாறி",
+    "Variable"
+   ],
+   [
+    "மாிலி",
+    "Constant"
+   ]
+  ],
+  "10.5": [
+   [
+    "வினைக்குறி",
+    "Operator"
+   ],
+   [
+    "எண்கணித வினைக்குறி",
+    "Arithmetic Operator"
+   ],
+   [
+    "ஒப்பீட்டு வினைக்குறி",
+    "Relational Operator"
+   ],
+   [
+    "தர்க்க வினைக்குறி",
+    "Logical Operator"
+   ],
+   [
+    "ஒதுக்கீட்டு வினைக்குறி",
+    "Assignment Operator"
+   ]
+  ],
+  "10.6": [
+   [
+    "தெரிவுக் கட்டமைப்பு",
+    "Selection Structure"
+   ],
+   [
+    "நிபந்தனை",
+    "Condition"
+   ],
+   [
+    "எனில்",
+    "If"
+   ],
+   [
+    "இல்லைவிட்டால்",
+    "Else"
+   ],
+   [
+    "பல்லடுக்குத் தெரிவு",
+    "Nested If"
+   ]
+  ],
+  "10.7": [
+   [
+    "மீள்செயல் கட்டமைப்பு",
+    "Iteration Structure"
+   ],
+   [
+    "மடக்கு",
+    "Loop"
+   ],
+   [
+    "எண்ணும் மடக்கு",
+    "Counter Controlled Loop"
+   ],
+   [
+    "நிபந்தனை மடக்கு",
+    "Condition Controlled Loop"
+   ],
+   [
+    "எண்ணி",
+    "Counter"
+   ]
+  ],
+  "10.8": [
+   [
+    "உள்ளமை",
+    "Nested"
+   ],
+   [
+    "உள்ளமை மடக்கு",
+    "Nested Loop"
+   ],
+   [
+    "உள்ளமைத் தெரிவு",
+    "Nested Selection"
+   ],
+   [
+    "வெளிமடக்கு",
+    "Outer Loop"
+   ],
+   [
+    "உள்மடக்கு",
+    "Inner Loop"
+   ]
+  ],
+  "10.9": [
+   [
+    "அணி",
+    "Array"
+   ],
+   [
+    "ஒரு பரிமாண அணி",
+    "One Dimensional Array"
+   ],
+   [
+    "சுட்டெண்",
+    "Index"
+   ],
+   [
+    "மூலகம்",
+    "Element"
+   ],
+   [
+    "வரிசை",
+    "Matrix"
+   ]
+  ],
+  "10.10": [
+   [
+    "உपசெயல்நிரல்",
+    "Subprogram"
+   ],
+   [
+    "சார்பு",
+    "Function"
+   ],
+   [
+    "செயற்பாடு",
+    "Procedure"
+   ],
+   [
+    "அளவுத்தருக்கம்",
+    "Argument"
+   ],
+   [
+    "அளவுஅருகு",
+    "Parameter"
+   ]
+  ],
+  "10.11": [
+   [
+    "இயந்திர மொழி",
+    "Machine Language"
+   ],
+   [
+    "நிறைமொழி",
+    "Assembly Language"
+   ],
+   [
+    "உயர் நிலை மொழி",
+    "High Level Language"
+   ],
+   [
+    "தொகுப்பி",
+    "Compiler"
+   ],
+   [
+    "இடைமாற்றி",
+    "Interpreter"
+   ]
+  ],
+  "11.1": [
+   [
+    "தகவல் முறைமை",
+    "Information System"
+   ],
+   [
+    "முறைமை",
+    "System"
+   ],
+   [
+    "முறைமை எல்லை",
+    "System Boundary"
+   ],
+   [
+    "முறைமைச் சூழல்",
+    "System Environment"
+   ],
+   [
+    "உள்ளீட்டாளர்",
+    "Stakeholder"
+   ]
+  ],
+  "11.2": [
+   [
+    "முறைமை அபிவிருத்தி வட்டச் செயன்முறை",
+    "System Development Life Cycle"
+   ],
+   [
+    "முறைமைப் பகுப்பாய்வு",
+    "System Analysis"
+   ],
+   [
+    "முறைமை வடிவமைப்பு",
+    "System Design"
+   ],
+   [
+    "நடைமுறைப்படுத்தல்",
+    "Implementation"
+   ],
+   [
+    "பேணுகை",
+    "Maintenance"
+   ]
+  ],
+  "12.1": [
+   [
+    "இணையம்",
+    "Internet"
+   ],
+   [
+    "உலகளாவிய வலை",
+    "World Wide Web"
+   ],
+   [
+    "உலாவி",
+    "Browser"
+   ],
+   [
+    "தேடு பொறி",
+    "Search Engine"
+   ],
+   [
+    "இணைய முகவரி",
+    "URL"
+   ]
+  ],
+  "12.2": [
+   [
+    "மின்னஞ்சல்",
+    "Email"
+   ],
+   [
+    "மின்னஞ்சல் முகவரி",
+    "Email Address"
+   ],
+   [
+    "இணையவழி அரட்டை",
+    "Online Chat"
+   ],
+   [
+    "காணொளி மாநாடு",
+    "Video Conferencing"
+   ],
+   [
+    "சமூக வலைத்தளம்",
+    "Social Media"
+   ]
+  ],
+  "13.1": [
+   [
+    "பல்லூடகம்",
+    "Multimedia"
+   ],
+   [
+    "அசையா வரையங்கள்",
+    "Still Graphics"
+   ],
+   [
+    "ஒளிப்படம்",
+    "Raster Image"
+   ],
+   [
+    "நெதி வரையங்கள்",
+    "Vector Graphics"
+   ],
+   [
+    "படத்துணுக்கு",
+    "Pixel"
+   ]
+  ],
+  "13.2": [
+   [
+    "அசைவூட்டம்",
+    "Animation"
+   ],
+   [
+    "சட்டகம்",
+    "Frame"
+   ],
+   [
+    "சட்டக விகிதம்",
+    "Frame Rate"
+   ],
+   [
+    "காலக்கோடு",
+    "Timeline"
+   ],
+   [
+    "விசைச்சட்டகம்",
+    "Keyframe"
+   ]
+  ],
+  "13.3": [
+   [
+    "ஒலித் பதிப்பு",
+    "Audio Editing"
+   ],
+   [
+    "காணொளிப் பதிப்பு",
+    "Video Editing"
+   ],
+   [
+    "மாதிரி வீதம்",
+    "Sample Rate"
+   ],
+   [
+    "அமுக்கம்",
+    "Compression"
+   ],
+   [
+    "இழை",
+    "Timeline Track"
+   ]
+  ],
+  "13.4": [
+   [
+    "பல்லூடகக் கலவை",
+    "Multimedia Authoring"
+   ],
+   [
+    "திரைக்கதை",
+    "Storyboard"
+   ],
+   [
+    "ஊடாட்டம்",
+    "Interactivity"
+   ],
+   [
+    "வெளியீடு",
+    "Publishing"
+   ],
+   [
+    "ஊடகக் கூறு",
+    "Media Element"
+   ]
+  ],
+  "14.1": [
+   [
+    "இணையத்தள வடிவமைப்பு",
+    "Web Design"
+   ],
+   [
+    "தள வரைபடம்",
+    "Site Map"
+   ],
+   [
+    "முகப்புப் பக்கம்",
+    "Home Page"
+   ],
+   [
+    "உள்ளடக்கக் கட்டமைப்பு",
+    "Content Structure"
+   ],
+   [
+    "இணைப்புக்கட்டமைப்பு",
+    "Navigation Structure"
+   ]
+  ],
+  "14.2": [
+   [
+    "ஹெற்றில்",
+    "HTML"
+   ],
+   [
+    "ஒட்டு",
+    "Tag"
+   ],
+   [
+    "கூறு",
+    "Element"
+   ],
+   [
+    "பண்பு",
+    "Attribute"
+   ],
+   [
+    "மீத்தொடர் இணைப்பு",
+    "Hyperlink"
+   ]
+  ],
+  "14.3": [
+   [
+    "இணைய விருத்தி கருவி",
+    "Web Authoring Tool"
+   ],
+   [
+    "காட்சிமுறை வடிவமைப்பு",
+    "WYSIWYG Editor"
+   ],
+   [
+    "மூல நிரல்",
+    "Source Code"
+   ],
+   [
+    "வார்ப்புரு",
+    "Template"
+   ],
+   [
+    "உள்சேர்ப்பு",
+    "Embedding"
+   ]
+  ],
+  "14.4": [
+   [
+    "இணைய வெளியீடு",
+    "Web Publishing"
+   ],
+   [
+    "புரவலன்",
+    "Hosting"
+   ],
+   [
+    "இணைய வழங்கன்",
+    "Web Server"
+   ],
+   [
+    "களப்பெயர்",
+    "Domain Name"
+   ],
+   [
+    "பதிவேற்றம்",
+    "Uploading"
+   ]
+  ],
+  "15.1": [
+   [
+    "தொலை மருத்துவம்",
+    "Telemedicine"
+   ],
+   [
+    "மின் சுகாதாரம்",
+    "E-Health"
+   ],
+   [
+    "மருத்துவப் பதிவேடு",
+    "Electronic Health Record"
+   ],
+   [
+    "சுகாதார முறைமை",
+    "Healthcare System"
+   ],
+   [
+    "மருத்துவப் பரிசோதனை",
+    "Medical Diagnosis"
+   ]
+  ],
+  "15.2": [
+   [
+    "மின் கற்றல்",
+    "E-Learning"
+   ],
+   [
+    "மெய்நிகர் வகுப்பு",
+    "Virtual Classroom"
+   ],
+   [
+    "கல்விக் களஞ்சியம்",
+    "Educational Repository"
+   ],
+   [
+    "தொலைக்கல்வி",
+    "Distance Education"
+   ],
+   [
+    "அறிவு மேலாண்மை",
+    "Knowledge Management"
+   ]
+  ],
+  "15.3": [
+   [
+    "நுண்ணறிவு விவசாயம்",
+    "Smart Farming"
+   ],
+   [
+    "துல்லிய விவசாயம்",
+    "Precision Agriculture"
+   ],
+   [
+    "வானிலை எதிர்வுக்கூறல்",
+    "Weather Forecasting"
+   ],
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food Security"
+   ],
+   [
+    "தானியங்கி நீர்ப்பாசனம்",
+    "Automated Irrigation"
+   ]
+  ],
+  "15.4": [
+   [
+    "தானியக்கம்",
+    "Automation"
+   ],
+   [
+    "கைத்தொழில் ரோபோ",
+    "Industrial Robot"
+   ],
+   [
+    "கணினி உதவி வடிவமைப்பு",
+    "Computer Aided Design"
+   ],
+   [
+    "சரக்குக் கட்டுப்பாடு",
+    "Inventory Control"
+   ],
+   [
+    "উৎপাদন முறைமை",
+    "Manufacturing System"
+   ]
+  ],
+  "15.5": [
+   [
+    "மின்னணு வணிகம்",
+    "E-Commerce"
+   ],
+   [
+    "மின்னணு வர்த்தகம்",
+    "E-Business"
+   ],
+   [
+    "இணைய வங்கி",
+    "Online Banking"
+   ],
+   [
+    "சில்லறை விற்பனை",
+    "Retail Management"
+   ],
+   [
+    "பணம் செலுத்துகை",
+    "Payment Gateway"
+   ]
+  ],
+  "15.6": [
+   [
+    "மின் பொழுதுபோக்கு",
+    "Digital Entertainment"
+   ],
+   [
+    "கணினி விளையாட்டு",
+    "Computer Game"
+   ],
+   [
+    "மெய்நிகர் உண்மை",
+    "Virtual Reality"
+   ],
+   [
+    "ஸ்ட்ரீமிங்",
+    "Streaming"
+   ],
+   [
+    "டிஜிட்டல் ஊடகம்",
+    "Digital Media"
+   ]
+  ],
+  "15.7": [
+   [
+    "நீதிநெறி",
+    "Ethics"
+   ],
+   [
+    "அறிவுசார் சொத்துரிமை",
+    "Intellectual Property"
+   ],
+   [
+    "பதிப்புரிமை",
+    "Copyright"
+   ],
+   [
+    "மென்பொருள் திருட்டு",
+    "Software Piracy"
+   ],
+   [
+    "தரவுப் பாதுகாப்பு",
+    "Data Privacy"
+   ]
+  ],
+  "15.8": [
+   [
+    "உட்கட்டமைப்புப் பாதுகாப்பு",
+    "Infrastructure Security"
+   ],
+   [
+    "தீச்சுவர்",
+    "Firewall"
+   ],
+   [
+    "நிகழழி",
+    "Malware"
+   ],
+   [
+    "தீநிகழ்ச்சி",
+    "Virus"
+   ],
+   [
+    "கடவுச்சொல்",
+    "Password"
+   ]
+  ],
+  "15.9": [
+   [
+    "ergonomics",
+    "எர்கோனோமிக்ஸ்"
+   ],
+   [
+    "கண்ணீர்ச் சோர்வு",
+    "Eye Strain"
+   ],
+   [
+    "மீள்வளக் காயங்கள்",
+    "Repetitive Strain Injury"
+   ],
+   [
+    "தோரணை",
+    "Posture"
+   ],
+   [
+    "மின் கழிவு",
+    "E-Waste"
+   ]
+  ],
+  "15.10": [
+   [
+    "சமூகப் பிரச்சினை",
+    "Social Issue"
+   ],
+   [
+    "சைபர் மிரட்டல்",
+    "Cyberbullying"
+   ],
+   [
+    "தகவல் இடைவெளி",
+    "Digital Divide"
+   ],
+   [
+    "தவறான தகவல்",
+    "Misinformation"
+   ],
+   [
+    "போலிச் செய்தி",
+    "Fake News"
+   ]
+  ]
+ }
+}

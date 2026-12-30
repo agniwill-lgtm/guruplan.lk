@@ -1,0 +1,426 @@
+{
+ "meta": {
+  "scheme": "g11-isl",
+  "grade": "11",
+  "subject": "இஸ்லாம்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "அகீதா",
+    "Aqeedah"
+   ],
+   [
+    "பிரிவுகள்",
+    "Sects"
+   ],
+   [
+    "காரணங்கள்",
+    "Causes"
+   ],
+   [
+    "கொள்கைகள்",
+    "Dogmas"
+   ]
+  ],
+  "1.2": [
+   [
+    "அஹ்லுஸ்ஸுன்னா வல் ஜமாஆ",
+    "Ahlus Sunnah wal Jama'ah"
+   ],
+   [
+    "நம்பிக்கை",
+    "Belief"
+   ],
+   [
+    "ஒப்புநோக்கல்",
+    "Comparison"
+   ],
+   [
+    "சுன்னத்",
+    "Sunnah"
+   ]
+  ],
+  "1.3": [
+   [
+    "தௌஹீத்",
+    "Tawhid"
+   ],
+   [
+    "ஈமான்",
+    "Iman"
+   ],
+   [
+    "முரணானவை",
+    "Contradictions"
+   ],
+   [
+    "விளைவுகள்",
+    "Consequences"
+   ]
+  ],
+  "1.4": [
+   [
+    "இறுதி நபித்துவம்",
+    "Finality of Prophethood"
+   ],
+   [
+    "கோட்பாடு",
+    "Doctrine"
+   ],
+   [
+    "ஆதாரங்கள்",
+    "Evidences"
+   ],
+   [
+    "நபித்துவம்",
+    "Prophethood"
+   ]
+  ],
+  "1.5": [
+   [
+    "அல் கழா வல் கத்ர்",
+    "Al-Qada wal-Qadr"
+   ],
+   [
+    "பிரபஞ்ச விதிகள்",
+    "Universal Laws"
+   ],
+   [
+    "விதி",
+    "Destiny"
+   ],
+   [
+    "ஏற்பு",
+    "Acceptance"
+   ]
+  ],
+  "2.1": [
+   [
+    "ஸகாத்",
+    "Zakat"
+   ],
+   [
+    "முக்கியத்துவம்",
+    "Significance"
+   ],
+   [
+    "வழிமுறைகள்",
+    "Methods"
+   ],
+   [
+    "நிறைவேற்றுதல்",
+    "Fulfillment"
+   ]
+  ],
+  "2.2": [
+   [
+    "ஸகாத் நடைமுறை",
+    "Zakat Implementation"
+   ],
+   [
+    "பயன்கள்",
+    "Benefits"
+   ],
+   [
+    "நிசாப்",
+    "Nisab"
+   ],
+   [
+    "வழங்கல்",
+    "Distribution"
+   ]
+  ],
+  "2.3": [
+   [
+    "நோன்பின் தாற்பரியங்கள்",
+    "Significance of Fasting"
+   ],
+   [
+    "நோன்பு",
+    "Fasting"
+   ],
+   [
+    "கடைப்பிடித்தல்",
+    "Observance"
+   ],
+   [
+    "ஒழுக்கம்",
+    "Discipline"
+   ]
+  ],
+  "2.4": [
+   [
+    "ஹஜ்",
+    "Hajj"
+   ],
+   [
+    "உம்ரா",
+    "Umrah"
+   ],
+   [
+    "புனித கடமைகள்",
+    "Sacred Obligations"
+   ],
+   [
+    "கிரிகைகள்",
+    "Rituals"
+   ]
+  ],
+  "2.5": [
+   [
+    "புனிதஸ்தலங்கள்",
+    "Holy Shrines"
+   ],
+   [
+    "சிறப்புக்கள்",
+    "Specialities"
+   ],
+   [
+    "கண்ணியப்படுத்துதல்",
+    "Veneration"
+   ],
+   [
+    "மஸ்ஜித்",
+    "Masjid"
+   ]
+  ],
+  "3.1": [
+   [
+    "நற்பண்புகள்",
+    "Virtues"
+   ],
+   [
+    "நன்னடத்தை",
+    "Good Conduct"
+   ],
+   [
+    "வாழ்க்கை முறை",
+    "Way of Life"
+   ],
+   [
+    "பண்பாடுகள்",
+    "Morals"
+   ]
+  ],
+  "3.2": [
+   [
+    "ஒழுக்க மேம்பாடு",
+    "Moral Development"
+   ],
+   [
+    "வழிமுறைகள்",
+    "Methods"
+   ],
+   [
+    "நடைமுறைப்படுத்தல்",
+    "Implementation"
+   ],
+   [
+    "நடத்தை",
+    "Behavior"
+   ]
+  ],
+  "3.3": [
+   [
+    "ஆன்மீக மேம்பாடு",
+    "Spiritual Development"
+   ],
+   [
+    "இபாதத்",
+    "Worship"
+   ],
+   [
+    "நெருக்கம்",
+    "Proximity"
+   ],
+   [
+    "செயற்பாடு",
+    "Activity"
+   ]
+  ],
+  "4.1": [
+   [
+    "அல் குர்ஆன்",
+    "Al-Quran"
+   ],
+   [
+    "சட்ட மூலாதாரம்",
+    "Source of Law"
+   ],
+   [
+    "இறைமறை",
+    "Divine Scripture"
+   ],
+   [
+    "வழிகாட்டல்",
+    "Guidance"
+   ]
+  ],
+  "4.2": [
+   [
+    "அஸ் ஸுன்னா",
+    "As-Sunnah"
+   ],
+   [
+    "தொகுப்பு",
+    "Compilation"
+   ],
+   [
+    "ஹதீஸ்",
+    "Hadith"
+   ],
+   [
+    "வரலாறு",
+    "History"
+   ]
+  ],
+  "4.4": [
+   [
+    "பிக்ஹ் கலை",
+    "Islamic Jurisprudence"
+   ],
+   [
+    "சட்டத்துறை",
+    "Jurisprudence"
+   ],
+   [
+    "வளர்ச்சி",
+    "Development"
+   ],
+   [
+    "இமாம்கள்",
+    "Imams"
+   ]
+  ],
+  "5.1": [
+   [
+    "கலீபா அபு பக்ர் (ரழி)",
+    "Caliph Abu Bakr (RA)"
+   ],
+   [
+    "அரசியல் பங்களிப்பு",
+    "Political Contribution"
+   ],
+   [
+    "கிலாபத்",
+    "Khilafah"
+   ],
+   [
+    "தனிப்பட்ட வாழ்க்கை",
+    "Personal Life"
+   ]
+  ],
+  "5.2": [
+   [
+    "கலீபா உமர் (ரழி)",
+    "Caliph Umar (RA)"
+   ],
+   [
+    "நிர்வாகம்",
+    "Administration"
+   ],
+   [
+    "சீர்திருத்தங்கள்",
+    "Reforms"
+   ],
+   [
+    "நீதி",
+    "Justice"
+   ]
+  ],
+  "5.3": [
+   [
+    "கலீபா உஸ்மான் (ரழி)",
+    "Caliph Uthman (RA)"
+   ],
+   [
+    "குர்ஆன் தொகுப்பு",
+    "Compilation of Quran"
+   ],
+   [
+    "சேவைகள்",
+    "Services"
+   ],
+   [
+    "தியாகம்",
+    "Sacrifice"
+   ]
+  ],
+  "5.4": [
+   [
+    "கலீபா அலி (ரழி)",
+    "Caliph Ali (RA)"
+   ],
+   [
+    "அறிவு",
+    "Knowledge"
+   ],
+   [
+    "தீரச்செயல்கள்",
+    "Heroic Deeds"
+   ],
+   [
+    "ஆளுமை",
+    "Personality"
+   ]
+  ],
+  "5.5": [
+   [
+    "இலங்கை முஸ்லிம்கள்",
+    "Sri Lankan Muslims"
+   ],
+   [
+    "அறிமுகம்",
+    "Introduction"
+   ],
+   [
+    "வரலாறு",
+    "History"
+   ],
+   [
+    "பங்களிப்பு",
+    "Contribution"
+   ]
+  ],
+  "6.5": [
+   [
+    "தலாக்",
+    "Divorce"
+   ],
+   [
+    "சட்டவிதிகள்",
+    "Legal Rules"
+   ],
+   [
+    "மணவிலக்கு",
+    "Dissolution of Marriage"
+   ],
+   [
+    "காரணங்கள்",
+    "Grounds"
+   ]
+  ],
+  "6.6": [
+   [
+    "இத்தா",
+    "Waiting Period"
+   ],
+   [
+    "கால எல்லை",
+    "Time Frame"
+   ],
+   [
+    "சட்டங்கள்",
+    "Laws"
+   ],
+   [
+    "கடமைகள்",
+    "Obligations"
+   ]
+  ]
+ }
+}

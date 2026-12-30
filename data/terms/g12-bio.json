@@ -1,0 +1,804 @@
+{
+ "meta": {
+  "scheme": "g12-bio",
+  "grade": "12",
+  "subject": "உயிரியல்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1.1": [
+   [
+    "வியாபகம்",
+    "Scope"
+   ],
+   [
+    "உயிரியல்",
+    "Biology"
+   ],
+   [
+    "அறைகூவல்கள்",
+    "Challenges"
+   ],
+   [
+    "தன்மை",
+    "Nature"
+   ]
+  ],
+  "1.1.2": [
+   [
+    "ஒழுங்கமைப்புக் கோலங்கள்",
+    "Patterns of organization"
+   ],
+   [
+    "உயிருலகம்",
+    "Living world"
+   ],
+   [
+    "மீளநோக்குதல்",
+    "Reviewing"
+   ],
+   [
+    "கட்டமைப்பு",
+    "Structure"
+   ]
+  ],
+  "2.1.1": [
+   [
+    "மூலக ஆக்கக்கூறுகள்",
+    "Elemental components"
+   ],
+   [
+    "அங்கிகள்",
+    "Organisms"
+   ],
+   [
+    "பேரிடமூலகங்கள்",
+    "Macronutrients"
+   ],
+   [
+    "நுண்ணிடமூலகங்கள்",
+    "Micronutrients"
+   ]
+  ],
+  "2.1.2": [
+   [
+    "பௌதிகப் பண்புகள்",
+    "Physical properties"
+   ],
+   [
+    "இரசாயனப் பண்புகள்",
+    "Chemical properties"
+   ],
+   [
+    "நீரிறைப்பு",
+    "Hydrophobic"
+   ],
+   [
+    "நீரன்பு",
+    "Hydrophilic"
+   ]
+  ],
+  "2.1.3": [
+   [
+    "சேதனச் சேர்வைகள்",
+    "Organic compounds"
+   ],
+   [
+    "ஒற்றைச்சக்கரை",
+    "Monosaccharide"
+   ],
+   [
+    "அமினோ அமிலம்",
+    "Amino acid"
+   ],
+   [
+    "நியூக்ளியோடைடு",
+    "Nucleotide"
+   ]
+  ],
+  "2.2.1": [
+   [
+    "நுணுக்குக்காட்டி",
+    "Microscope"
+   ],
+   [
+    "கல ஒழுங்கமைப்பு",
+    "Cellular organization"
+   ],
+   [
+    "ஒளிநுணுக்குக்காட்டி",
+    "Light microscope"
+   ],
+   [
+    "האלקטרון நுண்ணுக்குக்காட்டி",
+    "Electron microscope"
+   ]
+  ],
+  "2.2.2": [
+   [
+    "உப கல அலகுகள்",
+    "Subcellular organelles"
+   ],
+   [
+    "மென்சவலை",
+    "Membrane"
+   ],
+   [
+    "இழைமணி",
+    "Mitochondrion"
+   ],
+   [
+    "இரைபோசோம்",
+    "Ribosome"
+   ]
+  ],
+  "2.3.1": [
+   [
+    "கல வட்டம்",
+    "Cell cycle"
+   ],
+   [
+    "கலப்பிரிவு",
+    "Cell division"
+   ],
+   [
+    "மைத்தோசிஸ்",
+    "Mitosis"
+   ],
+   [
+    "மயாசிஸ்",
+    "Meiosis"
+   ]
+  ],
+  "2.4.1": [
+   [
+    "அனுசேபம்",
+    "Metabolism"
+   ],
+   [
+    "சக்தித் தொடர்புகள்",
+    "Energy relationships"
+   ],
+   [
+    "ஒளித்தொகுப்பு",
+    "Photosynthesis"
+   ],
+   [
+    "கலச் சுவாசம்",
+    "Cellular respiration"
+   ]
+  ],
+  "2.4.2": [
+   [
+    "நொதியங்கள்",
+    "Enzymes"
+   ],
+   [
+    "தாக்கங்கள்",
+    "Reactions"
+   ],
+   [
+    "क्रियाக்கி",
+    "Substrate"
+   ],
+   [
+    "فعלה",
+    "Active site"
+   ]
+  ],
+  "2.4.4": [
+   [
+    "கலச் சுவாசம்",
+    "Cellular respiration"
+   ],
+   [
+    "காற்றிடைச் சுவாசம்",
+    "Aerobic respiration"
+   ],
+   [
+    "காற்றில்லாச் சுவாசம்",
+    "Anaerobic respiration"
+   ],
+   [
+    "கிளைகோகுடைவு",
+    "Glycolysis"
+   ]
+  ],
+  "3.1.1": [
+   [
+    "கூர்ப்பு",
+    "Evolution"
+   ],
+   [
+    "இயற்கைத் தேர்வு",
+    "Natural selection"
+   ],
+   [
+    "புதைபடிவங்கள்",
+    "Fossils"
+   ],
+   [
+    "சிற்றினமாதல்",
+    "Speciation"
+   ]
+  ],
+  "3.2.1": [
+   [
+    "பாகுபாட்டு மட்டங்கள்",
+    "Taxonomic levels"
+   ],
+   [
+    "ஆட்சி நிரை",
+    "Hierarchy"
+   ],
+   [
+    "பேரிராச்சியம்",
+    "Domain"
+   ],
+   [
+    "இராச்சியம்",
+    "Kingdom"
+   ]
+  ],
+  "3.2.2": [
+   [
+    "பேரிராச்சியம் Bacteria",
+    "Domain Bacteria"
+   ],
+   [
+    "நயத்திரங்கள்",
+    "Bacteria"
+   ],
+   [
+    "நீலப்பச்சைப்பாசி",
+    "Cyanobacteria"
+   ],
+   [
+    "கலச்சுவர்",
+    "Cell wall"
+   ]
+  ],
+  "3.2.3": [
+   [
+    "இராச்சியம் Protista",
+    "Kingdom Protista"
+   ],
+   [
+    "பிராட்டொசோவா",
+    "Protozoa"
+   ],
+   [
+    "அமீபா",
+    "Amoeba"
+   ],
+   [
+    "யூக்ளினா",
+    "Euglena"
+   ]
+  ],
+  "3.2.4": [
+   [
+    "இராச்சியம் Plantae",
+    "Kingdom Plantae"
+   ],
+   [
+    "பிரையோபைட்டா",
+    "Bryophyta"
+   ],
+   [
+    "டெரிடோபைட்டா",
+    "Pteridophyta"
+   ],
+   [
+    "ஆஞ்சியோஸ்பேம்",
+    "Angiosperm"
+   ]
+  ],
+  "3.2.5": [
+   [
+    "இராச்சியம் Fungi",
+    "Kingdom Fungi"
+   ],
+   [
+    "ஹைபா",
+    "Hypha"
+   ],
+   [
+    "மைசீலியம்",
+    "Mycelium"
+   ],
+   [
+    "ஈஸ்ட்",
+    "Yeast"
+   ]
+  ],
+  "3.2.6": [
+   [
+    "இராச்சியம் Animalia",
+    "Kingdom Animalia"
+   ],
+   [
+    "ஸ்பொஞ்சியங்கள்",
+    "Sponges"
+   ],
+   [
+    "நிடேரியா",
+    "Cnidaria"
+   ],
+   [
+    "ஆர்ச்சொபொடா",
+    "Arthropoda"
+   ]
+  ],
+  "3.2.7": [
+   [
+    "கணம் Chordata",
+    "Phylum Chordata"
+   ],
+   [
+    "நரம்புநாண்",
+    "Nerve cord"
+   ],
+   [
+    "செவுத்துத்துளைகள்",
+    "Gill slits"
+   ],
+   [
+    "முதுகுநாண்",
+    "Notochord"
+   ]
+  ],
+  "4.1.1": [
+   [
+    "தாவர இழையங்கள்",
+    "Plant tissues"
+   ],
+   [
+    "ஆக்குத்திசு",
+    "Meristem"
+   ],
+   [
+    "காழ்க்கலன்",
+    "Xylem"
+   ],
+   [
+    "உரியம்",
+    "Phloem"
+   ]
+  ],
+  "4.2.1": [
+   [
+    "அங்குர வடிமைப்பு",
+    "Shoot system"
+   ],
+   [
+    "ஒளியின் கைப்பற்றுகை",
+    "Light interception"
+   ],
+   [
+    "இலை",
+    "Leaf"
+   ],
+   [
+    "ஒளித்தொகுப்புத் திறன்",
+    "Photosynthetic efficiency"
+   ]
+  ],
+  "4.2.2": [
+   [
+    "வாயுப் பரிமாற்றம்",
+    "Gas exchange"
+   ],
+   [
+    "இலைத்துளை",
+    "Stoma"
+   ],
+   [
+    "வாயுப்பரிமாற்றத் துளை",
+    "Stomatal pore"
+   ],
+   [
+    "காசரோமங்கள்",
+    "Lenticels"
+   ]
+  ],
+  "4.2.3": [
+   [
+    "கனிப்பொருட்கள்",
+    "Mineral nutrients"
+   ],
+   [
+    "வேர்த்தூவி",
+    "Root hair"
+   ],
+   [
+    "அப்போபிளாஸ்ட்",
+    "Apoplast"
+   ],
+   [
+    "சிம்பில்லாஸ்ட்",
+    "Symplast"
+   ]
+  ],
+  "4.2.4": [
+   [
+    "உரியம்",
+    "Phloem"
+   ],
+   [
+    "பதார்த்தக் கொண்டுசெல்லுகை",
+    "Translocation"
+   ],
+   [
+    "அமுக்க ஓட்டக் கொள்கை",
+    "Pressure flow hypothesis"
+   ],
+   [
+    "மூலமும் சேருமிடமும்",
+    "Source and sink"
+   ]
+  ],
+  "4.2.5": [
+   [
+    "நீரிழப்பு",
+    "Transpiration"
+   ],
+   [
+    "நீராவிப்போக்கு",
+    "Transpiration"
+   ],
+   [
+    "வேரமுக்கம்",
+    "Root pressure"
+   ],
+   [
+    "உறிஞ்சல் இழுவை",
+    "Transpirational pull"
+   ]
+  ],
+  "4.3.1": [
+   [
+    "போசணை முறைகள்",
+    "Modes of nutrition"
+   ],
+   [
+    "தன்மயமாக்கல்",
+    "Assimilation"
+   ],
+   [
+    "ஒட்டுண்ணித்தாவரங்கள்",
+    "Parasitic plants"
+   ],
+   [
+    "பூச்சியுண்ணும் தாவரங்கள்",
+    "Insectivorous plants"
+   ]
+  ],
+  "4.3.2": [
+   [
+    "போசணைத் தேவைகள்",
+    "Nutritional requirements"
+   ],
+   [
+    "குறைபாட்டு அறிகுறிகள்",
+    "Deficiency symptoms"
+   ],
+   [
+    "பேரிடமூலகங்கள்",
+    "Macronutrients"
+   ],
+   [
+    "நுண்ணிடமூலகங்கள்",
+    "Micronutrients"
+   ]
+  ],
+  "4.4.1": [
+   [
+    "தரை வாழ்க்கை",
+    "Terrestrial life"
+   ],
+   [
+    "இசைவாக்கம்",
+    "Adaptation"
+   ],
+   [
+    "வாழ்க்கை வட்டம்",
+    "Life cycle"
+   ],
+   [
+    "சந்ததிமாற்றம்",
+    "Alternation of generations"
+   ]
+  ],
+  "4.4.2": [
+   [
+    "இலிங்கமுறை இனப்பெருக்கம்",
+    "Sexual reproduction"
+   ],
+   [
+    "மகரந்தச்சேர்க்கை",
+    "Pollination"
+   ],
+   [
+    "கருத்தரித்தல்",
+    "Fertilization"
+   ],
+   [
+    "விதையுருவாக்கம்",
+    "Seed formation"
+   ]
+  ],
+  "4.5.1": [
+   [
+    "தூண்டல்",
+    "Stimulus"
+   ],
+   [
+    "தூண்டற்பேறு",
+    "Response"
+   ],
+   [
+    "திசைசார் தூண்டற்பேறு",
+    "Tropism"
+   ],
+   [
+    "திசையற்ற தூண்டற்பேறு",
+    "Nastic movement"
+   ]
+  ],
+  "4.5.2": [
+   [
+    "வளர்ச்சிப் பதார்த்தங்கள்",
+    "Growth substances"
+   ],
+   [
+    "ஓமோன்கள்",
+    "Hormones"
+   ],
+   [
+    "ஒக்சைன்",
+    "Auxin"
+   ],
+   [
+    "சிபரேலின்",
+    "Gibberellin"
+   ]
+  ],
+  "4.5.3": [
+   [
+    "உயிருக்குரிய தகைப்பு",
+    "Biotic stress"
+   ],
+   [
+    "உயிரிலித் தகைப்பு",
+    "Abiotic stress"
+   ],
+   [
+    "வறட்சித் தகைப்பு",
+    "Drought stress"
+   ],
+   [
+    "உப்புத் தகைப்பு",
+    "Salinity stress"
+   ]
+  ],
+  "5.1.1": [
+   [
+    "விலங்கிழையங்கள்",
+    "Animal tissues"
+   ],
+   [
+    "எபிசீலிய இழையம்",
+    "Epithelial tissue"
+   ],
+   [
+    "தசை இழையம்",
+    "Muscular tissue"
+   ],
+   [
+    "நரம்பு இழையம்",
+    "Nervous tissue"
+   ]
+  ],
+  "5.2.1": [
+   [
+    "பிறபோசணை",
+    "Heterotrophic nutrition"
+   ],
+   [
+    "சமிபாடு",
+    "Digestion"
+   ],
+   [
+    "உறிஞ்சுகை",
+    "Absorption"
+   ],
+   [
+    "தன்மயமாக்கல்",
+    "Assimilation"
+   ]
+  ],
+  "5.2.2": [
+   [
+    "சமிபாட்டுத் தொகுதி",
+    "Digestive system"
+   ],
+   [
+    "உணவுக்குழாய்",
+    "Alimentary canal"
+   ],
+   [
+    "இரைப்பை",
+    "Stomach"
+   ],
+   [
+    "சிறுகுடல்",
+    "Small intestine"
+   ]
+  ],
+  "5.3.1": [
+   [
+    "சுற்றோட்டத் தொகுதி",
+    "Circulatory system"
+   ],
+   [
+    "திறந்த சுற்றோட்டம்",
+    "Open circulation"
+   ],
+   [
+    "மூடிய சுற்றோட்டம்",
+    "Closed circulation"
+   ],
+   [
+    "இதயம்",
+    "Heart"
+   ]
+  ],
+  "5.3.2": [
+   [
+    "இதயம்",
+    "Heart"
+   ],
+   [
+    "நாடி",
+    "Artery"
+   ],
+   [
+    "சிரை",
+    "Vein"
+   ],
+   [
+    "மயிர்த்துளைக்குழாய்",
+    "Capillary"
+   ]
+  ],
+  "5.3.3": [
+   [
+    "குருதி",
+    "Blood"
+   ],
+   [
+    "செங்குருதிக்கூழ்",
+    "Plasma"
+   ],
+   [
+    "வெண்குருதியுருவக்கலங்கள்",
+    "White blood cells"
+   ],
+   [
+    "platelets",
+    "Platelets"
+   ]
+  ],
+  "5.3.4": [
+   [
+    "சுவாசக் கட்டமைப்புகள்",
+    "Respiratory structures"
+   ],
+   [
+    "செவுள்கள்",
+    "Gills"
+   ],
+   [
+    "நுரையீரல்",
+    "Lung"
+   ],
+   [
+    "மூச்சுக்குழாய்க்கிளைகள்",
+    "Tracheae"
+   ]
+  ],
+  "5.3.5": [
+   [
+    "சுவாசத் தொகுதி",
+    "Respiratory system"
+   ],
+   [
+    "மூச்சுக்குழாய்",
+    "Trachea"
+   ],
+   [
+    "அல்வியோலஸ்",
+    "Alveolus"
+   ],
+   [
+    "உதரவிதானம்",
+    "Diaphragm"
+   ]
+  ],
+  "5.4.1": [
+   [
+    "நிர்ப்பீடனம்",
+    "Immunity"
+   ],
+   [
+    "இயற்கை நிர்ப்பீடனம்",
+    "Natural immunity"
+   ],
+   [
+    "செயற்கை நிர்ப்பீடனம்",
+    "Artificial immunity"
+   ],
+   [
+    "प्रतिपिंड",
+    "Antibody"
+   ]
+  ],
+  "5.5.1": [
+   [
+    "அனுசேபம்",
+    "Metabolism"
+   ],
+   [
+    "கழிவுப் பதார்த்தங்கள்",
+    "Waste products"
+   ],
+   [
+    "நைட்ரசன் கழிவுகள்",
+    "Nitrogenous wastes"
+   ],
+   [
+    "ஹோமியோஸ்ரேசிஸ்",
+    "Homeostasis"
+   ]
+  ],
+  "5.5.2": [
+   [
+    "கழித்தல் கட்டமைப்புகள்",
+    "Excretory structures"
+   ],
+   [
+    "மல்பீக்கியன் குழாய்கள்",
+    "Malpighian tubules"
+   ],
+   [
+    "சிறுநீரகங்கள்",
+    "Kidneys"
+   ],
+   [
+    "நெப்ரீடியா",
+    "Nephridia"
+   ]
+  ],
+  "5.5.3": [
+   [
+    "சிறுநீர்த்தொகுதி",
+    "Urinary system"
+   ],
+   [
+    "நெфроன்",
+    "Nephron"
+   ],
+   [
+    "சுருள்நாளம்",
+    "Tubule"
+   ],
+   [
+    "பௌமனின் காப்சூல்",
+    "Bowman's capsule"
+   ]
+  ]
+ }
+}

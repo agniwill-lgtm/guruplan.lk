@@ -1,0 +1,342 @@
+{
+ "meta": {
+  "scheme": "g11-hec",
+  "grade": "11",
+  "subject": "மனைப் பொருளியல்",
+  "made": "2026-12-30",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.4": [
+   [
+    "உள்ளக அலங்காரம்",
+    "Interior Decoration"
+   ],
+   [
+    "வண்ணக் கலவை",
+    "Color Scheme"
+   ],
+   [
+    "தளபாட ஒழுங்கமைப்பு",
+    "Furniture Arrangement"
+   ],
+   [
+    "வீட்டுத்தோட்ட அமைப்பு",
+    "Home Gardening Layout"
+   ],
+   [
+    "கதிரொளிப் பிரவேசம்",
+    "Lighting and Ventilation"
+   ]
+  ],
+  "2.3": [
+   [
+    "மனை வளங்கள்",
+    "Home Resources"
+   ],
+   [
+    "முகாமைத்துவச் செயலொழுங்கு",
+    "Management Process"
+   ],
+   [
+    "நேர முகாமைத்துவம்",
+    "Time Management"
+   ],
+   [
+    "சக்தி முகாமைத்துவம்",
+    "Energy Management"
+   ],
+   [
+    "செயற்பாட்டுத் திட்டம்",
+    "Action Plan"
+   ]
+  ],
+  "3.3": [
+   [
+    "சமிபாட்டுத் தொகுதி",
+    "Digestive System"
+   ],
+   [
+    "பெரும் போசணைகள்",
+    "Macronutrients"
+   ],
+   [
+    "உறிஞ்சுகை",
+    "Absorption"
+   ],
+   [
+    "நொதியங்கள்",
+    "Enzymes"
+   ],
+   [
+    "கணையச் சாறு",
+    "Pancreatic Juice"
+   ]
+  ],
+  "4.2": [
+   [
+    "விசேட போசணை",
+    "Special Nutrition"
+   ],
+   [
+    "கர்ப்பகாலம்",
+    "Pregnancy Period"
+   ],
+   [
+    "தாய்ப்பாலூட்டுதல்",
+    "Breastfeeding"
+   ],
+   [
+    "முதுமைப் பருவம்",
+    "Old Age Period"
+   ],
+   [
+    "ஊட்டச்சட்டகம்",
+    "Nutritional Dietary Allowance"
+   ]
+  ],
+  "5.3": [
+   [
+    "தரப் பண்பு",
+    "Quality Attribute"
+   ],
+   [
+    "உணவு களஞ்சியப்படுத்தல்",
+    "Food Storage"
+   ],
+   [
+    "போசணை இழப்பு",
+    "Nutrient Loss"
+   ],
+   [
+    "உணவுப் பழுதடைதல்",
+    "Food Spoilage"
+   ],
+   [
+    "நுண்ணங்கிகள்",
+    "Microorganisms"
+   ]
+  ],
+  "6.3": [
+   [
+    "உணவுத் திட்டம்",
+    "Meal Plan"
+   ],
+   [
+    "சமவிகித உணவு",
+    "Balanced Diet"
+   ],
+   [
+    "உணவுத் தயாரிப்பு",
+    "Food Preparation"
+   ],
+   [
+    "சமையல் முறைகள்",
+    "Cooking Methods"
+   ],
+   [
+    "குடும்பச் செலவுத் திட்டம்",
+    "Family Budget"
+   ]
+  ],
+  "7.2": [
+   [
+    "உணவு பரிமாறல்",
+    "Food Service"
+   ],
+   [
+    "மேசை ஒழுங்கமைப்பு",
+    "Table Setting"
+   ],
+   [
+    "புபே முறை",
+    "Buffet Service"
+   ],
+   [
+    "மேசை விரிப்பு",
+    "Tablecloth"
+   ],
+   [
+    "உணவுக் கலன்கள்",
+    "Tableware"
+   ]
+  ],
+  "8.2": [
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food Safety"
+   ],
+   [
+    "உணவு நற்காப்பு",
+    "Food Preservation"
+   ],
+   [
+    "பதப்படுத்தல்",
+    "Processing"
+   ],
+   [
+    "உறைவித்தல்",
+    "Freezing"
+   ],
+   [
+    "போத்தலிலிடல்",
+    "Bottling"
+   ]
+  ],
+  "9.2": [
+   [
+    "போசணைச் சிக்கல்கள்",
+    "Nutritional Problems"
+   ],
+   [
+    "போசாக்கின்மை",
+    "Malnutrition"
+   ],
+   [
+    "குறும்பிறப்பு",
+    "Stunting"
+   ],
+   [
+    "மெலிவுப்பிறப்பு",
+    "Wasting"
+   ],
+   [
+    "இரத்தச் சோகை",
+    "Anemia"
+   ]
+  ],
+  "10.2": [
+   [
+    "மனைத் துணையணிகள்",
+    "Household Linens"
+   ],
+   [
+    "தையல் முறைகள்",
+    "Stitching Methods"
+   ],
+   [
+    "தையற்கோலம்",
+    "Embroidery"
+   ],
+   [
+    "விளிம்போரம்",
+    "Hemming"
+   ],
+   [
+    "அளவுத் துணி",
+    "Fabric Measurement"
+   ]
+  ],
+  "11.5": [
+   [
+    "மாதிரியுரு நிர்மாணம்",
+    "Pattern Making"
+   ],
+   [
+    "முன்பிள்ளைப் பருவம்",
+    "Early Childhood"
+   ],
+   [
+    "அளவு எடுத்தல்",
+    "Taking Measurements"
+   ],
+   [
+    "ஆடைப் பாங்கு",
+    "Garment Style"
+   ],
+   [
+    "காகித மாதிரியுரு",
+    "Paper Pattern"
+   ]
+  ],
+  "11.6": [
+   [
+    "துணி வெட்டுதல்",
+    "Fabric Cutting"
+   ],
+   [
+    "தையல் இயந்திரம்",
+    "Sewing Machine"
+   ],
+   [
+    "தையற் தையல்",
+    "Seam Construction"
+   ],
+   [
+    "மடிப்புகள்",
+    "Pleats"
+   ],
+   [
+    "கழுத்துப்பட்டி",
+    "Neckband"
+   ]
+  ],
+  "12.2": [
+   [
+    "கட்டிளமைப் பருவம்",
+    "Adolescence"
+   ],
+   [
+    "உடல் வளர்ச்சி",
+    "Physical Development"
+   ],
+   [
+    "ஹேமோமோன்கள்",
+    "Hormones"
+   ],
+   [
+    "உளவியல் மாற்றம்",
+    "Psychological Change"
+   ],
+   [
+    "பால் அடையாளங்கள்",
+    "Secondary Sexual Characteristics"
+   ]
+  ],
+  "12.3": [
+   [
+    "இனப்பெருக்கச் சுகாதாரம்",
+    "Reproductive Health"
+   ],
+   [
+    "சுய சுகாதாரம்",
+    "Personal Hygiene"
+   ],
+   [
+    "பாலியல் கல்வி",
+    "Sex Education"
+   ],
+   [
+    "இனப்பெருக்கத் தொகுதி",
+    "Reproductive System"
+   ],
+   [
+    "சமூக நல்வாழ்வு",
+    "Social Wellbeing"
+   ]
+  ],
+  "13.4": [
+   [
+    "குழந்தைப் பருவம்",
+    "Infancy"
+   ],
+   [
+    "குழந்தை பராமரிப்பு",
+    "Child Care"
+   ],
+   [
+    "தடுப்பூசி",
+    "Vaccination"
+   ],
+   [
+    "מווோசிய வளர்ச்சி",
+    "Motor Development"
+   ],
+   [
+    "தாய்ப்பாலூட்டுதல்",
+    "Breastfeeding"
+   ]
+  ]
+ }
+}
