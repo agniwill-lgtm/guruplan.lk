@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "scheme": "g06-tfl",
+  "grade": "06",
+  "subject": "வாழ்க்கைக்கான தொழினுட்பம்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "சூழற்தொகுதி",
+    "Ecosystem"
+   ],
+   [
+    "நல்லியல்புகள்",
+    "Characteristics"
+   ],
+   [
+    "உயிரினங்கள்",
+    "Organisms"
+   ],
+   [
+    "நடத்தைகள்",
+    "Behaviours"
+   ],
+   [
+    "தொடர்புகள்",
+    "Interactions"
+   ]
+  ],
+  "1.2": [
+   [
+    "வீட்டுத்தோட்டம்",
+    "Home garden"
+   ],
+   [
+    "பயிர்ச்செய்கை",
+    "Cultivation"
+   ],
+   [
+    "சூழல்நேயப்",
+    "Eco-friendly"
+   ],
+   [
+    "ஒழுங்கமைப்பினால்",
+    "Arrangement"
+   ],
+   [
+    "உணவுத் தேவை",
+    "Food requirement"
+   ]
+  ],
+  "2.1": [
+   [
+    "வேலைத்தளம்",
+    "Workplace"
+   ],
+   [
+    "பாதுகாப்பு",
+    "Safety"
+   ],
+   [
+    "5S எண்ணக்கரு",
+    "5S Concept"
+   ],
+   [
+    "தொழினுட்ப திரவியங்கள்",
+    "Technical materials"
+   ],
+   [
+    "பொறியியல் உத்திகள்",
+    "Engineering techniques"
+   ]
+  ],
+  "2.2": [
+   [
+    "கைவினைப் பொருட்கள்",
+    "Handicrafts"
+   ],
+   [
+    "வரைவியல் நுட்பங்கள்",
+    "Graphical techniques"
+   ],
+   [
+    "புள்ளித்தாயத் தாள்",
+    "Dot grid paper"
+   ],
+   [
+    "சாதா நெசவு",
+    "Plain weaving"
+   ],
+   [
+    "3R எண்ணக்கரு",
+    "3R Concept"
+   ]
+  ]
+ }
+}

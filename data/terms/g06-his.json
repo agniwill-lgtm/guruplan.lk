@@ -1,0 +1,166 @@
+{
+ "meta": {
+  "scheme": "g06-his",
+  "grade": "06",
+  "subject": "வரலாறு",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "வரலாறு",
+    "History"
+   ],
+   [
+    "மூலாதாரம்",
+    "Source"
+   ],
+   [
+    "அகழ்வாராய்ச்சி",
+    "Excavation"
+   ],
+   [
+    "காலக்கோடு",
+    "Timeline"
+   ],
+   [
+    "சான்று",
+    "Evidence"
+   ]
+  ],
+  "1.2": [
+   [
+    "தேசிய ஒருமைப்பாடு",
+    "National Integration"
+   ],
+   [
+    "பண்பாடு",
+    "Culture"
+   ],
+   [
+    "பாரம்பரியம்",
+    "Heritage"
+   ],
+   [
+    "குடிமைப்பண்பு",
+    "Civic Consciousness"
+   ],
+   [
+    "மத நல்லிணக்கம்",
+    "Religious Harmony"
+   ]
+  ],
+  "1.3": [
+   [
+    "লিখিত மூலாதாரங்கள்",
+    "Written Sources"
+   ],
+   [
+    "வாய்வழி மூலாதாரம்",
+    "Oral Tradition"
+   ],
+   [
+    "நாணயவியல்",
+    "Numismatics"
+   ],
+   [
+    "தொல்பொருள் எச்சங்கள்",
+    "Archaeological Remains"
+   ],
+   [
+    "நினைவுச்சின்னங்கள்",
+    "Monuments"
+   ]
+  ],
+  "1.4": [
+   [
+    "நினைவுக் குறிப்பு",
+    "Memoir"
+   ],
+   [
+    "ஆவணங்கள்",
+    "Documents"
+   ],
+   [
+    "கால வரிசை",
+    "Chronology"
+   ],
+   [
+    "பாடசாலை வரலாறு",
+    "School History"
+   ],
+   [
+    "நேர்காணல்",
+    "Interview"
+   ]
+  ],
+  "2.1": [
+   [
+    "பரிணாமம்",
+    "Evolution"
+   ],
+   [
+    "ஆதி மனிதன்",
+    "Primitive Man"
+   ],
+   [
+    "புதைபடிவங்கள்",
+    "Fossils"
+   ],
+   [
+    "ஹோமோ எரக்டஸ்",
+    "Homo Erectus"
+   ],
+   [
+    "ஆஸ்திரலோபித்தகஸ்",
+    "Australopithecus"
+   ]
+  ],
+  "2.2": [
+   [
+    "தீக் கண்டுபிடிப்பு",
+    "Discovery of Fire"
+   ],
+   [
+    "கல் ஆயுதங்கள்",
+    "Stone Tools"
+   ],
+   [
+    "வேட்டையாடுதல்",
+    "Hunting"
+   ],
+   [
+    "நாடுகாண் பயணம்",
+    "Nomadic Life"
+   ],
+   [
+    "குகை ஓவியங்கள்",
+    "Cave Paintings"
+   ]
+  ],
+  "2.3": [
+   [
+    "ஹோமோ சேப்பியன்",
+    "Homo Sapiens"
+   ],
+   [
+    "உயிரியல் தோற்றம்",
+    "Biological Origin"
+   ],
+   [
+    "மானுடவியல்",
+    "Anthropology"
+   ],
+   [
+    "மனித இனம்",
+    "Human Race"
+   ],
+   [
+    "சமூக உறவுகள்",
+    "Social Relations"
+   ]
+  ]
+ }
+}

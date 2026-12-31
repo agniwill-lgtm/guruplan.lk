@@ -1,0 +1,144 @@
+{
+ "meta": {
+  "scheme": "g06-tea",
+  "grade": "06",
+  "subject": "தேயிலைக் கைத்தொழில்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "தேயிலைக் கொழுந்து",
+    "Tea bud and leaves"
+   ],
+   [
+    "உருவவியல் இயல்புகள்",
+    "Morphological characteristics"
+   ],
+   [
+    "தாவரவியல் இயல்புகள்",
+    "Botanical characteristics"
+   ],
+   [
+    "மீன்மூக்கு",
+    "Fish leaf"
+   ],
+   [
+    "தாவர வேறுபடுத்தல்",
+    "Plant differentiation"
+   ]
+  ],
+  "1.2": [
+   [
+    "விஞ்ஞானப் பெயர்",
+    "Scientific name"
+   ],
+   [
+    "கமிலியா சினென்சிஸ்",
+    "Camellia sinensis"
+   ],
+   [
+    "தேசிய இனம்",
+    "Family (Theaceae)"
+   ],
+   [
+    "தோற்றம் பெற்ற நாடு",
+    "Country of origin"
+   ],
+   [
+    "தாவரவியல் வகைப்பாடு",
+    "Botanical classification"
+   ]
+  ],
+  "2.1": [
+   [
+    "கருந்தேயிலை",
+    "Black tea"
+   ],
+   [
+    "தேநீர் தயாரிப்பு",
+    "Tea brewing"
+   ],
+   [
+    "தொழினுட்பம்",
+    "Technology"
+   ],
+   [
+    "தேநீர் உபகரணங்கள்",
+    "Tea utensils"
+   ],
+   [
+    "நீரின் கொதிநிலை",
+    "Boiling point of water"
+   ]
+  ],
+  "2.2": [
+   [
+    "பெறுமதி கூட்டிய தேநீர்",
+    "Value-added tea"
+   ],
+   [
+    "சேர்க்கைப் பொருட்கள்",
+    "Additives / Ingredients"
+   ],
+   [
+    "மணமூட்டிகள்",
+    "Flavorings"
+   ],
+   [
+    "பெறுமதி சேர்த்தல்",
+    "Value addition"
+   ],
+   [
+    "நுகர்வோர் விருப்பம்",
+    "Consumer preference"
+   ]
+  ],
+  "2.3": [
+   [
+    "சுகாதாரப் பயன்கள்",
+    "Health benefits"
+   ],
+   [
+    "ஆன்டிஆக்சிடென்ட்",
+    "Antioxidant"
+   ],
+   [
+    "போசாக்குக் கூறுகள்",
+    "Nutritional components"
+   ],
+   [
+    "உடலியல் தாக்கங்கள்",
+    "Physiological effects"
+   ],
+   [
+    "ஆரோக்கிய வாழ்வு",
+    "Healthy living"
+   ]
+  ],
+  "3.1": [
+   [
+    "பயிர்ச் செய்கைப்பிரதேசம்",
+    "Cultivation region"
+   ],
+   [
+    "மலையகப் பிரதேசம்",
+    "Upcountry region"
+   ],
+   [
+    "மத்திய மலைநாடு",
+    "Central highlands"
+   ],
+   [
+    "புவியியல் பரம்பல்",
+    "Geographical distribution"
+   ],
+   [
+    "காலநிலை வலயங்கள்",
+    "Climatic zones"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "meta": {
+  "scheme": "g06-sai",
+  "grade": "06",
+  "subject": "சைவநெறி",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "சைவசமயம்",
+    "Saivism"
+   ],
+   [
+    "சிவசம்பந்தம்",
+    "Siva-sambandha"
+   ],
+   [
+    "சனாதன தர்மம்",
+    "Sanatana Dharma"
+   ],
+   [
+    "அடிப்படை அம்சங்கள்",
+    "Basic features"
+   ],
+   [
+    "சிவம்",
+    "Sivam"
+   ]
+  ],
+  "1.2": [
+   [
+    "சகோதர சமயங்கள்",
+    "Brother religions"
+   ],
+   [
+    "தோற்றுவிப்பாளர்",
+    "Founder"
+   ],
+   [
+    "மூலநூல்கள்",
+    "Source texts"
+   ],
+   [
+    "வழிபாட்டுத் தலங்கள்",
+    "Places of worship"
+   ],
+   [
+    "பட்டியற்படுத்துதல்",
+    "Listing"
+   ]
+  ],
+  "1.3": [
+   [
+    "பல்சமயக் கருத்துகள்",
+    "Multi-religious concepts"
+   ],
+   [
+    "நற்பண்புகள்",
+    "Good virtues"
+   ],
+   [
+    "புரிந்துணர்வு",
+    "Understanding"
+   ],
+   [
+    "சமய நல்லிணக்கம்",
+    "Religious harmony"
+   ],
+   [
+    "ஏற்புடைமை",
+    "Acceptance"
+   ]
+  ],
+  "2.1": [
+   [
+    "பெருங்கருணையாளன்",
+    "The Merciful"
+   ],
+   [
+    "ஆன்மாக்கள்",
+    "Souls"
+   ],
+   [
+    "நல்வழிப்படுத்தல்",
+    "Guiding properly"
+   ],
+   [
+    "திருமேனி",
+    "Divine form"
+   ],
+   [
+    "அருட்செயல்கள்",
+    "Divine acts"
+   ]
+  ],
+  "2.2": [
+   [
+    "பேரறிவு",
+    "Supreme omniscience"
+   ],
+   [
+    "எங்கும் நிறைந்துள்ள தன்மை",
+    "Omnipresence"
+   ],
+   [
+    "மூவகைத் திருமேனி",
+    "Threefold divine forms"
+   ],
+   [
+    "இறைவனின் இயல்புகள்",
+    "Attributes of God"
+   ],
+   [
+    "வழிபாடு",
+    "Worship"
+   ]
+  ],
+  "3.1": [
+   [
+    "நால்வேதங்கள்",
+    "Four Vedas"
+   ],
+   [
+    "இருக்கு வேதம்",
+    "Rig Veda"
+   ],
+   [
+    "யசுர் வேதம்",
+    "Yajur Veda"
+   ],
+   [
+    "சாம வேதம்",
+    "Sama Veda"
+   ],
+   [
+    "அதர்வண வேதம்",
+    "Atharvana Veda"
+   ]
+  ],
+  "3.2": [
+   [
+    "வேதகால இறைவழிபாடு",
+    "Vedic worship"
+   ],
+   [
+    "ரிதம்",
+    "Ritha"
+   ],
+   [
+    "அறக்கருத்துகள்",
+    "Moral concepts"
+   ],
+   [
+    "யாகங்கள்",
+    "Yajas / Sacrifices"
+   ],
+   [
+    "வேதகால முனிவர்கள்",
+    "Vedic sages"
+   ]
+  ],
+  "4.1": [
+   [
+    "பன்னிரு திருமுறைகள்",
+    "Twelve Thirumurai"
+   ],
+   [
+    "பஞ்சபுராணத் தொகுதி",
+    "Pancha-purana collection"
+   ],
+   [
+    "பண்",
+    "Pan / Pann"
+   ],
+   [
+    "பக்தி",
+    "Devotion"
+   ],
+   [
+    "ஓதும் முறை",
+    "Recitation method"
+   ]
+  ],
+  "4.2": [
+   [
+    "பாடியவர்",
+    "Composer"
+   ],
+   [
+    "இராகம்",
+    "Raga"
+   ],
+   [
+    "தலம்",
+    "Shrine / Temple"
+   ],
+   [
+    "அடிப்படைத் தகவல்கள்",
+    "Basic information"
+   ],
+   [
+    "அட்டவணைப்படுத்துதல்",
+    "Tabulation"
+   ]
+  ],
+  "4.3": [
+   [
+    "திருமுறைப்பாடல்கள்",
+    "Thirumurai hymns"
+   ],
+   [
+    "மனநிறைவு",
+    "Mental satisfaction"
+   ],
+   [
+    "நல்லொழுக்கப் பண்புகள்",
+    "Moral virtues"
+   ],
+   [
+    "வாழ்வில் கடைப்பிடித்தல்",
+    "Practicing in life"
+   ],
+   [
+    "இனங்காணல்",
+    "Identification"
+   ]
+  ],
+  "5.1": [
+   [
+    "திருஞானசம்பந்தர்",
+    "Thirugnanasambandhar"
+   ],
+   [
+    "இளமைப் பருவம்",
+    "Childhood"
+   ],
+   [
+    "இறையருள்",
+    "Divine grace"
+   ],
+   [
+    "அற்புதங்கள்",
+    "Miracles"
+   ],
+   [
+    "தேவாரப் பாடல்கள்",
+    "Tevaram hymns"
+   ]
+  ],
+  "5.2": [
+   [
+    "தலைமைத்துவப் பண்புகள்",
+    "Leadership qualities"
+   ],
+   [
+    "அடியார்கள்",
+    "Devotees"
+   ],
+   [
+    "வழிநடத்துதல்",
+    "Guiding"
+   ],
+   [
+    "திறன்",
+    "Skill"
+   ],
+   [
+    "முன்மாதிரி",
+    "Role model"
+   ]
+  ],
+  "5.3": [
+   [
+    "ஆளுமைப் பண்புகள்",
+    "Personality traits"
+   ],
+   [
+    "நாடகம்",
+    "Drama"
+   ],
+   [
+    "கவிதை",
+    "Poetry"
+   ],
+   [
+    "கட்டுரை",
+    "Essay"
+   ],
+   [
+    "செயற்பாடு",
+    "Activity"
+   ]
+  ],
+  "6.1": [
+   [
+    "இருவினைகள்",
+    "Two karmas (Good and Bad)"
+   ],
+   [
+    "சைவசித்தாந்தம்",
+    "Saiva Siddhanta"
+   ],
+   [
+    "முப்பொருள்கள்",
+    "Three realities (Pati, Pasa, Pasu)"
+   ],
+   [
+    "கன்ம மலம்",
+    "Karma mala"
+   ],
+   [
+    "நல்வினை தீவினை",
+    "Good and bad deeds"
+   ]
+  ],
+  "6.2": [
+   [
+    "திரிகரணங்கள்",
+    "Three instruments (Mind, Speech, Body)"
+   ],
+   [
+    "நற்செயல்கள்",
+    "Good deeds"
+   ],
+   [
+    "தீச்செயல்கள்",
+    "Bad deeds"
+   ],
+   [
+    "ஆன்மீகப் பணிகள்",
+    "Spiritual services"
+   ],
+   [
+    "அன்றாட வாழ்வு",
+    "Daily life"
+   ]
+  ],
+  "7.1": [
+   [
+    "சைவ இல்லம்",
+    "Saiva household"
+   ],
+   [
+    "நாளாந்தக் கடமைகள்",
+    "Daily duties"
+   ],
+   [
+    "விசேட தினக் கடமைகள்",
+    "Special day duties"
+   ],
+   [
+    "கலாசாரப் பழக்கவழக்கங்கள்",
+    "Cultural customs"
+   ],
+   [
+    "இல்லச் செயற்பாடுகள்",
+    "Household activities"
+   ]
+  ],
+  "7.2": [
+   [
+    "காலை மாலை வேளை",
+    "Morning and evening times"
+   ],
+   [
+    "சைவ விழுமியங்கள்",
+    "Saiva values"
+   ],
+   [
+    "நன்மைகள்",
+    "Benefits"
+   ],
+   [
+    "கடைப்பிடித்தல்",
+    "Observance"
+   ],
+   [
+    "விளக்குதல்",
+    "Explaining"
+   ]
+  ],
+  "7.3": [
+   [
+    "சிவசின்னங்கள்",
+    "Sacred symbols of Siva"
+   ],
+   [
+    "கூட்டுப் பிரார்த்தனை",
+    "Group prayer"
+   ],
+   [
+    "வ விருந்தோம்பல்",
+    "Hospitality"
+   ],
+   [
+    "ஆரோக்கியம்",
+    "Health / Wellness"
+   ],
+   [
+    "கையேடு",
+    "Handbook"
+   ]
+  ],
+  "8.1": [
+   [
+    "தியானம்",
+    "Meditation"
+   ],
+   [
+    "மன வசியம்",
+    "Mind control"
+   ],
+   [
+    "மன ஒருமைப்பாடு",
+    "Concentration"
+   ],
+   [
+    "மன அமைதி",
+    "Mental peace"
+   ],
+   [
+    "உளவிழிப்பு நிலை",
+    "Mindfulness state"
+   ]
+  ],
+  "8.2": [
+   [
+    "தியானப் பயிற்சிகள்",
+    "Meditation practices"
+   ],
+   [
+    "அமைதிப் பயிற்சிகள்",
+    "Relaxation exercises"
+   ],
+   [
+    "பயன்கள்",
+    "Benefits"
+   ],
+   [
+    "பக்கப் புரட்டி",
+    "Flip chart"
+   ],
+   [
+    "தயாரித்தல்",
+    "Preparation"
+   ]
+  ]
+ }
+}

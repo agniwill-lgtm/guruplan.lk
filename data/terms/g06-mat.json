@@ -1,0 +1,290 @@
+{
+ "meta": {
+  "scheme": "g06-mat",
+  "grade": "06",
+  "subject": "கணிதம்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "இடப்பெறுமானம்",
+    "Place value"
+   ],
+   [
+    "எண் வலயம்",
+    "Number period"
+   ],
+   [
+    "நியம வடிவு",
+    "Standard form"
+   ],
+   [
+    "பில்லியன் வலயம்",
+    "Billion period"
+   ],
+   [
+    "இலக்கம்",
+    "Digit"
+   ]
+  ],
+  "1.2": [
+   [
+    "நான்கு அடிப்படைச் செய்கைகள்",
+    "Four fundamental operations"
+   ],
+   [
+    "முழு எண்",
+    "Whole number"
+   ],
+   [
+    "வாழ்வியல் பிரசினை",
+    "Life problem"
+   ],
+   [
+    "கணிதச் செய்கை",
+    "Mathematical operation"
+   ],
+   [
+    "விவசாயப் பண்ணை",
+    "Agricultural farm"
+   ]
+  ],
+  "1.3": [
+   [
+    "எண் கோடு",
+    "Number line"
+   ],
+   [
+    "நிறைவெண்",
+    "Integer"
+   ],
+   [
+    "ஒப்பிடுதல்",
+    "Comparing"
+   ],
+   [
+    "வரிசைப்படுத்துதல்",
+    "Ordering"
+   ],
+   [
+    "குறித்தல்",
+    "Marking"
+   ]
+  ],
+  "2.1": [
+   [
+    "கோணம்",
+    "Angle"
+   ],
+   [
+    "செங்கோணம்",
+    "Right angle"
+   ],
+   [
+    "கூர்ங்கோணம்",
+    "Acute angle"
+   ],
+   [
+    "விரிகோணம்",
+    "Obtuse angle"
+   ],
+   [
+    "பின்வளைகோணம்",
+    "Reflex angle"
+   ],
+   [
+    "நேர்கோணம்",
+    "Straight angle"
+   ]
+  ],
+  "2.2": [
+   [
+    "காலம்",
+    "Time"
+   ],
+   [
+    "மணித்தியாலம்",
+    "Hour"
+   ],
+   [
+    "கடிகார நேரம்",
+    "Clock time"
+   ],
+   [
+    "நியம வடிவு",
+    "Standard form"
+   ],
+   [
+    "திகதி",
+    "Date"
+   ]
+  ],
+  "3.1": [
+   [
+    "மதிப்பிடுதல்",
+    "Estimation"
+   ],
+   [
+    "மட்டந்தட்டல்",
+    "Rounding off"
+   ],
+   [
+    "மூலகம்",
+    "Element"
+   ],
+   [
+    "கிட்டிய இடம்",
+    "Nearest place"
+   ],
+   [
+    "தொகுதி",
+    "Set"
+   ]
+  ],
+  "3.2": [
+   [
+    "காரணி",
+    "Factor"
+   ],
+   [
+    "மடங்கு",
+    "Multiple"
+   ],
+   [
+    "வகுபடுதன்மை",
+    "Divisibility"
+   ],
+   [
+    "வகுபடுதன்மை விதி",
+    "Divisibility rule"
+   ],
+   [
+    "எண்ணொன்று",
+    "A number"
+   ]
+  ],
+  "3.3": [
+   [
+    "ஒற்றை எண்",
+    "Odd number"
+   ],
+   [
+    "இரட்டை எண்",
+    "Even number"
+   ],
+   [
+    "முதன்மை எண்",
+    "Prime number"
+   ],
+   [
+    "சேர்த்தி எண்",
+    "Composite number"
+   ],
+   [
+    "சதுர எண்",
+    "Square number"
+   ],
+   [
+    "முக்கோண எண்",
+    "Triangular number"
+   ]
+  ],
+  "4.1": [
+   [
+    "மாயச் சதுரம்",
+    "Magic square"
+   ],
+   [
+    "நிரை",
+    "Row"
+   ],
+   [
+    "நிரல்",
+    "Column"
+   ],
+   [
+    "மூலைவிட்டம்",
+    "Diagonal"
+   ],
+   [
+    "பூரணப்படுத்துதல்",
+    "Completing"
+   ]
+  ],
+  "4.2": [
+   [
+    "மாலைமாற்று எண்",
+    "Palindrome number"
+   ],
+   [
+    "மாலைமாற்றுச் சொல்",
+    "Palindrome word"
+   ],
+   [
+    "இயல்பு",
+    "Property"
+   ],
+   [
+    "எண்களின் இயல்புகள்",
+    "Number properties"
+   ]
+  ],
+  "4.3": [
+   [
+    "கழித்தல்",
+    "Subtraction"
+   ],
+   [
+    "டாசியாப் புதிர்",
+    "Dasiap puzzle"
+   ],
+   [
+    "பயிற்சி",
+    "Exercise"
+   ],
+   [
+    "தேர்ச்சி",
+    "Mastery"
+   ]
+  ],
+  "4.4": [
+   [
+    "பெருக்கல்",
+    "Multiplication"
+   ],
+   [
+    "யப்பானிய பெருக்கல் முறை",
+    "Japanese multiplication method"
+   ],
+   [
+    "சீன பெருக்கல் முறை",
+    "Chinese multiplication method"
+   ],
+   [
+    "முறை",
+    "Method"
+   ]
+  ],
+  "4.5": [
+   [
+    "பாய்ச்சற்கோட்டுப் படம்",
+    "Flowchart"
+   ],
+   [
+    "வகுபடுதன்மை விதி",
+    "Divisibility rule"
+   ],
+   [
+    "பரிசோதித்தல்",
+    "Testing"
+   ],
+   [
+    "மேலதிகம்",
+    "Additional"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,364 @@
+{
+ "meta": {
+  "scheme": "g04-env",
+  "grade": "04",
+  "subject": "சுற்றாடல் சார்ந்த செயற்பாடுகள்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "நல்வாழ்வு",
+    "Well-being"
+   ],
+   [
+    "கால அட்டவணை",
+    "Time table"
+   ],
+   [
+    "உடல் நல்வாழ்வு",
+    "Physical health"
+   ],
+   [
+    "உள நல்வாழ்வு",
+    "Mental health"
+   ],
+   [
+    "ஒழுங்கமைப்பு",
+    "Organization"
+   ]
+  ],
+  "2.1": [
+   [
+    "தேசிய சின்னங்கள்",
+    "National symbols"
+   ],
+   [
+    "மரபுரிமைகள்",
+    "Heritages"
+   ],
+   [
+    "சகவாழ்வு",
+    "Co-existence"
+   ],
+   [
+    "பண்பாடு",
+    "Culture"
+   ],
+   [
+    "தேசியக் கொடி",
+    "National flag"
+   ]
+  ],
+  "3.1": [
+   [
+    "பூக்கும் தாவரங்கள்",
+    "Flowering plants"
+   ],
+   [
+    "தாவரப் பாகங்கள்",
+    "Plant parts"
+   ],
+   [
+    "மரஞ்செடிகொடிகள்",
+    "Trees, shrubs and herbs"
+   ],
+   [
+    "பூக்கும் காலம்",
+    "Flowering season"
+   ],
+   [
+    "அறிக்கைப்படுத்துதல்",
+    "Reporting"
+   ]
+  ],
+  "4.1": [
+   [
+    "அயற் சூழல்",
+    "Immediate environment"
+   ],
+   [
+    "நடத்தைக் கோலங்கள்",
+    "Behavioral patterns"
+   ],
+   [
+    "பிராணிகள்",
+    "Animals"
+   ],
+   [
+    "விசேட இயல்புகள்",
+    "Special characteristics"
+   ],
+   [
+    "பிராணிப் பயன்பாடு",
+    "Utility of animals"
+   ]
+  ],
+  "5.1": [
+   [
+    "உபகரணங்கள்",
+    "Equipment"
+   ],
+   [
+    "தொழிற்பாடு",
+    "Function / Operation"
+   ],
+   [
+    "புத்தளிப்புப் பொருட்கள்",
+    "Upcycled / Innovative items"
+   ],
+   [
+    "கழிவுப் பொருட்கள்",
+    "Waste materials"
+   ],
+   [
+    "பராமரிப்பு",
+    "Maintenance"
+   ]
+  ],
+  "6.1": [
+   [
+    "உணவுப் பாதுகாப்பு",
+    "Food preservation / Food safety"
+   ],
+   [
+    "ஆரோக்கிய வாழ்வு",
+    "Healthy living"
+   ],
+   [
+    "உணவுப் பரிமாறுதல்",
+    "Serving food"
+   ],
+   [
+    "நற்பழக்கங்கள்",
+    "Good habits"
+   ],
+   [
+    "உணவு உட்கொள்ளல்",
+    "Food intake / Consumption"
+   ]
+  ],
+  "7.1": [
+   [
+    "தொற்று நோய்கள்",
+    "Communicable diseases"
+   ],
+   [
+    "தொற்றா நோய்கள்",
+    "Non-communicable diseases"
+   ],
+   [
+    "பாதுகாப்பு முறைகள்",
+    "Safety methods"
+   ],
+   [
+    "விபத்துக்கள்",
+    "Accidents"
+   ],
+   [
+    "நோய் தடுப்பு",
+    "Disease prevention"
+   ]
+  ],
+  "8.1": [
+   [
+    "நீரோட்ட சக்தி",
+    "Flowing water power / Hydro power"
+   ],
+   [
+    "நீரின் இயல்புகள்",
+    "Properties of water"
+   ],
+   [
+    "நீர் தூய்மை",
+    "Water purity"
+   ],
+   [
+    "பரிசோதனை",
+    "Experiment"
+   ],
+   [
+    "நீர் பாதுகாப்பு",
+    "Water conservation"
+   ]
+  ],
+  "9.1": [
+   [
+    "பாதசாரிகள்",
+    "Pedestrians"
+   ],
+   [
+    "வீதி ஒழுங்குகள்",
+    "Road rules / Traffic regulations"
+   ],
+   [
+    "சமிக்ஞைகள்",
+    "Signals"
+   ],
+   [
+    "போக்குவரத்து",
+    "Traffic / Transportation"
+   ],
+   [
+    "பயணிகள்",
+    "Passengers"
+   ]
+  ],
+  "10.1": [
+   [
+    "வித்து முளைத்தல்",
+    "Seed germination"
+   ],
+   [
+    "வீட்டுத்தோட்டம்",
+    "Home garden"
+   ],
+   [
+    "உணவுற்பத்தி",
+    "Food production"
+   ],
+   [
+    "இயற்கை முறை",
+    "Organic method"
+   ],
+   [
+    "பயிர் பாதுகாப்பு",
+    "Crop protection"
+   ]
+  ],
+  "11.1": [
+   [
+    "எளிய பொறிகள்",
+    "Simple machines"
+   ],
+   [
+    "காந்தவியல்",
+    "Magnetism"
+   ],
+   [
+    "எளிய மின்சுற்று",
+    "Simple electric circuit"
+   ],
+   [
+    "வேலைகளை இலகுபடுத்தல்",
+    "Facilitating work"
+   ],
+   [
+    "முற்கால, தற்கால உத்திகள்",
+    "Ancient and modern techniques"
+   ]
+  ],
+  "12.1": [
+   [
+    "மனித நடத்தைகள்",
+    "Human behaviors"
+   ],
+   [
+    "பரஸ்பர கரிசனை",
+    "Mutual concern"
+   ],
+   [
+    "நல்லுறவுகள்",
+    "Good relations"
+   ],
+   [
+    "கருத்துக்களை மதித்தல்",
+    "Respecting opinions"
+   ],
+   [
+    "சமூக உறவு",
+    "Social relationship"
+   ]
+  ],
+  "13.1": [
+   [
+    "மண்ணின் பல்வகைமை",
+    "Soil diversity"
+   ],
+   [
+    "புவிச்சுழற்சி",
+    "Earth rotation"
+   ],
+   [
+    "தேசப்பட அமைவிடம்",
+    "Map location"
+   ],
+   [
+    "மழை",
+    "Rain"
+   ],
+   [
+    "காற்று",
+    "Wind"
+   ]
+  ],
+  "14.1": [
+   [
+    "சுற்றாடல் மாற்றங்கள்",
+    "Environmental changes"
+   ],
+   [
+    "குறைபாடுகள்",
+    "Deficiencies / Faults"
+   ],
+   [
+    "திட்டமிடல்",
+    "Planning"
+   ],
+   [
+    "நேர்மறையான மாற்றம்",
+    "Positive change"
+   ],
+   [
+    "சூழல் பாதுகாப்பு",
+    "Environmental protection"
+   ]
+  ],
+  "15.1": [
+   [
+    "தகவல் தொடர்பாடல்",
+    "Information and Communication"
+   ],
+   [
+    "தொடர்பாடல் சாதனங்கள்",
+    "Communication devices"
+   ],
+   [
+    "பண்டைய சாதனங்கள்",
+    "Ancient devices"
+   ],
+   [
+    "நவீன சாதனங்கள்",
+    "Modern devices"
+   ],
+   [
+    "தகவல் தெரிவு",
+    "Selection of information"
+   ]
+  ],
+  "16.1": [
+   [
+    "வரலாற்று இடங்கள்",
+    "Historical sites"
+   ],
+   [
+    "கலை ஆக்கங்கள்",
+    "Artistic creations"
+   ],
+   [
+    "பிரதேச வரலாறு",
+    "Regional history"
+   ],
+   [
+    "தேசிய வரலாறு",
+    "National history"
+   ],
+   [
+    "முன்னோரின் தியாகங்கள்",
+    "Sacrifices of ancestors"
+   ]
+  ]
+ }
+}

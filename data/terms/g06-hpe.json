@@ -1,0 +1,452 @@
+{
+ "meta": {
+  "scheme": "g06-hpe",
+  "grade": "06",
+  "subject": "சுகாதாரமும் உடற்கல்வியும்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "9.2": [
+   [
+    "வெளியக கிராமிய விளையாட்டுக்கள்",
+    "Outdoor folk games"
+   ],
+   [
+    "கிராமிய விளையாட்டு",
+    "Folk game"
+   ],
+   [
+    "விளையாட்டு விதிகள்",
+    "Game rules"
+   ],
+   [
+    "குழு விளையாட்டு",
+    "Group game"
+   ],
+   [
+    "பாரம்பரிய விளையாட்டு",
+    "Traditional game"
+   ]
+  ],
+  "1.1": [
+   [
+    "உடல் நலம்",
+    "Physical health"
+   ],
+   [
+    "உடற்கூற்று நலம்",
+    "Morphological health"
+   ],
+   [
+    "சமச்சீரான உணவு",
+    "Balanced diet"
+   ],
+   [
+    "உடற்பயிற்சி",
+    "Physical exercise"
+   ],
+   [
+    "ஆரோக்கியமான வாழ்க்கை முறை",
+    "Healthy lifestyle"
+   ]
+  ],
+  "9.1": [
+   [
+    "உள்ளக கிராமிய விளையாட்டுக்கள்",
+    "Indoor folk games"
+   ],
+   [
+    "அறைக் விளையாட்டு",
+    "Indoor game"
+   ],
+   [
+    "புத்தி கூர்மை விளையாட்டு",
+    "Intellectual game"
+   ],
+   [
+    "பாரம்பரிய உள்ளக விளையாட்டு",
+    "Traditional indoor game"
+   ],
+   [
+    "விளையாட்டு உபகரணம்",
+    "Game equipment"
+   ]
+  ],
+  "1.2": [
+   [
+    "உள நலம்",
+    "Mental health"
+   ],
+   [
+    "மன அழுத்தம்",
+    "Stress"
+   ],
+   [
+    "உணர்ச்சி நிலை",
+    "Emotional state"
+   ],
+   [
+    "ஆளுமை வளர்ச்சி",
+    "Personality development"
+   ],
+   [
+    "மன அமைதி",
+    "Mental peace"
+   ]
+  ],
+  "6.4": [
+   [
+    "சுழற்றுதல்",
+    "Rotation"
+   ],
+   [
+    "புரளுதல்",
+    "Rolling"
+   ],
+   [
+    "உடல் அசைவு",
+    "Body movement"
+   ],
+   [
+    "நிலைக்குத்துச் சுழற்சி",
+    "Vertical rotation"
+   ],
+   [
+    "கிடைமட்டப் புரளுதல்",
+    "Horizontal rolling"
+   ]
+  ],
+  "1.3": [
+   [
+    "சமூக நலம்",
+    "Social health"
+   ],
+   [
+    "சமூக உறவுகள்",
+    "Social relationships"
+   ],
+   [
+    "interpersonal தொடர்பு",
+    "Interpersonal communication"
+   ],
+   [
+    "சமூகத் தகவமைப்பு",
+    "Social adaptation"
+   ],
+   [
+    "கூட்டுவாழ்வு",
+    "Coexistence"
+   ]
+  ],
+  "4.1": [
+   [
+    "நெகிழும்தன்மை",
+    "Flexibility"
+   ],
+   [
+    "மூட்டு அசைவு",
+    "Joint movement"
+   ],
+   [
+    "தசை நீட்சி",
+    "Muscle stretching"
+   ],
+   [
+    "உடல் வளைவு",
+    "Body bending"
+   ],
+   [
+    "அசைவீட்டு வீச்சு",
+    "Range of motion"
+   ]
+  ],
+  "1.4": [
+   [
+    "பூரண சுகாதாரம்",
+    "Complete health"
+   ],
+   [
+    "சுகாதாரத் தடைகள்",
+    "Health barriers"
+   ],
+   [
+    "ஆரோக்கிய ஆபத்துகள்",
+    "Health hazards"
+   ],
+   [
+    "வாழ்க்கைச் சூழல்",
+    "Living environment"
+   ],
+   [
+    "சுகாதார மேம்பாடு",
+    "Health promotion"
+   ]
+  ],
+  "4.2": [
+   [
+    "தசைகளின் சக்தி",
+    "Muscle strength"
+   ],
+   [
+    "விசை வெளிப்பாடு",
+    "Force production"
+   ],
+   [
+    "உடற் பருமன் சக்தி",
+    "Body power"
+   ],
+   [
+    "இழுவைச் சக்தி",
+    "Tension strength"
+   ],
+   [
+    "தசைச் சுருக்கம்",
+    "Muscle contraction"
+   ]
+  ],
+  "5.1": [
+   [
+    "தொற்று நோய்கள்",
+    "Communicable diseases"
+   ],
+   [
+    "நோய்க்காரணி",
+    "Pathogen"
+   ],
+   [
+    "பரம்பல் காரணிகள்",
+    "Transmission factors"
+   ],
+   [
+    "நுண்ணுயிரி",
+    "Microorganism"
+   ],
+   [
+    "தொற்று மூலம்",
+    "Source of infection"
+   ]
+  ],
+  "4.3": [
+   [
+    "தசைகளின் தாங்குதிறன்",
+    "Muscular endurance"
+   ],
+   [
+    "சோர்வைத் தாங்குதல்",
+    "Fatigue resistance"
+   ],
+   [
+    "தசைத் திறனுழைப்பு",
+    "Muscular stamina"
+   ],
+   [
+    "தொடர் அசைவு",
+    "Repetitive movement"
+   ],
+   [
+    "ஆற்றல் வெளிப்பாடு",
+    "Energy output"
+   ]
+  ],
+  "5.2": [
+   [
+    "பாதகமான விளைவுகள்",
+    "Adverse effects"
+   ],
+   [
+    "நோய் அறிகுறி",
+    "Disease symptom"
+   ],
+   [
+    "சிக்கலான நிலை",
+    "Complication"
+   ],
+   [
+    "உடல் நலிவு",
+    "Physical debilitation"
+   ],
+   [
+    "தொற்றுத் தாக்கம்",
+    "Infection impact"
+   ]
+  ],
+  "4.4": [
+   [
+    "இதய தாங்குதிறன்",
+    "Cardiovascular endurance"
+   ],
+   [
+    "குருதிக்கலன் தாங்குதிறன்",
+    "Circulatory endurance"
+   ],
+   [
+    "காற்றோட்டத் திறன்",
+    "Aerobic capacity"
+   ],
+   [
+    "இதயத் துடிப்பு",
+    "Heart rate"
+   ],
+   [
+    "மூச்சுத் திணறல்",
+    "Shortness of breath"
+   ]
+  ],
+  "5.3": [
+   [
+    "நோய் தடுப்பு",
+    "Disease prevention"
+   ],
+   [
+    "தடுப்பூசி",
+    "Vaccination"
+   ],
+   [
+    "சுகாதாரப் பாதுகாப்பு",
+    "Health protection"
+   ],
+   [
+    "தொற்று நீக்கம்",
+    "Disinfection"
+   ],
+   [
+    "தடுப்பு நடவடிக்கைகள்",
+    "Preventive measures"
+   ]
+  ],
+  "6.1": [
+   [
+    "கொண்ணிலை",
+    "Posture"
+   ],
+   [
+    "நிலையுக் கொண்ணிலை",
+    "Static posture"
+   ],
+   [
+    "இயக்கக் கொண்ணிலை",
+    "Dynamic posture"
+   ],
+   [
+    "உடல் சமநிலை",
+    "Body balance"
+   ],
+   [
+    "முதுகெலும்புச் சீரமைப்பு",
+    "Spinal alignment"
+   ]
+  ],
+  "2.1": [
+   [
+    "கண்களின் மகோன்னதம்",
+    "Eye health"
+   ],
+   [
+    "பார்வைக் கூர்மை",
+    "Visual acuity"
+   ],
+   [
+    "விழித்திரை",
+    "Retina"
+   ],
+   [
+    "கண் பாதுகாப்பு",
+    "Eye protection"
+   ],
+   [
+    "ஒளி விலகல்",
+    "Light refraction"
+   ]
+  ],
+  "6.2": [
+   [
+    "அணிவகுப்பு",
+    "Parade"
+   ],
+   [
+    "கட்டளை",
+    "Command"
+   ],
+   [
+    "அடிப்படை அணிவகுப்பு",
+    "Basic marching"
+   ],
+   [
+    "வரிசைப்படுத்தல்",
+    "Alignment"
+   ],
+   [
+    "தடநடை",
+    "Marching pace"
+   ]
+  ],
+  "2.2": [
+   [
+    "காதினதும் மூக்கினதும் மகோன்னதம்",
+    "Ear and nose health"
+   ],
+   [
+    "கேட்டல் திறன்",
+    "Auditory capacity"
+   ],
+   [
+    "சுவாசப் பாதை",
+    "Respiratory tract"
+   ],
+   [
+    "ஒலி அலை",
+    "Sound wave"
+   ],
+   [
+    "ঘ্রாண சக்தி",
+    "Olfactory sense"
+   ]
+  ],
+  "6.3": [
+   [
+    "திரும்புதல் செயற்பாடு",
+    "Turning movement"
+   ],
+   [
+    "வலது திரும்பு",
+    "Turn right"
+   ],
+   [
+    "இடது திரும்பு",
+    "Turn left"
+   ],
+   [
+    "பின்னால் திரும்பு",
+    "About turn"
+   ],
+   [
+    "அங்குசம்",
+    "Pivot"
+   ]
+  ],
+  "2.3": [
+   [
+    "உணவுச் சமிபாட்டுத் தொகுதி",
+    "Digestive system"
+   ],
+   [
+    "சமிபாடு",
+    "Digestion"
+   ],
+   [
+    "ஊட்டச்சத்து",
+    "Nutrient"
+   ],
+   [
+    "இரைப்பை",
+    "Stomach"
+   ],
+   [
+    "குடல் உறிஞ்சுதல்",
+    "Intestinal absorption"
+   ]
+  ]
+ }
+}

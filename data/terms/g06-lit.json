@@ -1,0 +1,452 @@
+{
+ "meta": {
+  "scheme": "g06-lit",
+  "grade": "06",
+  "subject": "தமிழ் இலக்கிய நயம்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "படைப்பாளி",
+    "Creator"
+   ],
+   [
+    "அறிமுகக் குறிப்பு",
+    "Introductory note"
+   ],
+   [
+    "கவிதை ஆசிரியர்",
+    "Poet"
+   ],
+   [
+    "இலக்கியப் பணி",
+    "Literary work"
+   ],
+   [
+    "வாழ்க்கைக் குறிப்பு",
+    "Biography"
+   ]
+  ],
+  "1.2": [
+   [
+    "அரும்பத விளக்கம்",
+    "Glossary / Explanation of difficult words"
+   ],
+   [
+    "உரத்து வாசித்தல்",
+    "Reading aloud"
+   ],
+   [
+    "செவிமடுத்தல்",
+    "Listening"
+   ],
+   [
+    "இரசனையுடன்",
+    "With appreciation"
+   ],
+   [
+    "அருஞ்சொல்",
+    "Difficult word"
+   ]
+  ],
+  "1.3": [
+   [
+    "மையக்கருத்து",
+    "Central theme"
+   ],
+   [
+    "உவமை அணி",
+    "Simile / Figure of comparison"
+   ],
+   [
+    "ஓசைநயம்",
+    "Rhythm / Sound beauty"
+   ],
+   [
+    "கவிதை நயம்",
+    "Poetic appreciation"
+   ],
+   [
+    "அணிநயம்",
+    "Poetic embellishment"
+   ]
+  ],
+  "1.4": [
+   [
+    "நயந்த அம்சங்கள்",
+    "Appreciated features"
+   ],
+   [
+    "ஒழுங்குபடுத்துதல்",
+    "Ordering / Sequencing"
+   ],
+   [
+    "எடுத்துரைத்தல்",
+    "Exposition / Narration"
+   ],
+   [
+    "கருத்து வெளிப்பாடு",
+    "Expression of ideas"
+   ],
+   [
+    "விளக்கக் கூற்று",
+    "Explanatory statement"
+   ]
+  ],
+  "2.1": [
+   [
+    "சிறுவர் கவிஞர்",
+    "Children's poet"
+   ],
+   [
+    "படைப்பாளி",
+    "Author"
+   ],
+   [
+    "அறிமுகக் குறிப்பு",
+    "Introductory note"
+   ],
+   [
+    "இலக்கிய ஆக்கம்",
+    "Literary creation"
+   ],
+   [
+    "நூல் பட்டியல்",
+    "Bibliography"
+   ]
+  ],
+  "2.2": [
+   [
+    "பதப்பிரிப்பு",
+    "Word division / Segmentation"
+   ],
+   [
+    "பொருள் விளக்கம்",
+    "Explanation of meaning"
+   ],
+   [
+    "வாசிப்புத் திறன்",
+    "Reading skill"
+   ],
+   [
+    "அரும்பதப் பொருள்",
+    "Meaning of difficult words"
+   ],
+   [
+    "நூல்நிலையம்",
+    "Library"
+   ]
+  ],
+  "2.3": [
+   [
+    "நயந்த வரிகள்",
+    "Appreciated lines"
+   ],
+   [
+    "காரண காரியம்",
+    "Cause and effect"
+   ],
+   [
+    "கவிதை நயம்",
+    "Poetic beauty"
+   ],
+   [
+    "உள்ளடக்க நயம்",
+    "Content appreciation"
+   ],
+   [
+    "தொடர் விளக்கம்",
+    "Explanation of phrases"
+   ]
+  ],
+  "2.4": [
+   [
+    "ஆக்கச் செயற்பாடு",
+    "Creative activity"
+   ],
+   [
+    "நூல்நிலையப் பயன்பாடு",
+    "Library utilization"
+   ],
+   [
+    "அனுபவப் பகிர்வு",
+    "Sharing of experience"
+   ],
+   [
+    "படைப்பாற்றல்",
+    "Creativity"
+   ],
+   [
+    "செயற்றிட்டம்",
+    "Project"
+   ]
+  ],
+  "3.1": [
+   [
+    "மஹாகவி",
+    "Mahakavi (Great poet)"
+   ],
+   [
+    "கவிஞன்",
+    "Poet"
+   ],
+   [
+    "படைப்பாளி அறிமுகம்",
+    "Introduction of creator"
+   ],
+   [
+    "கவிதைத் தொகுப்பு",
+    "Poetic collection"
+   ],
+   [
+    "இலக்கியப் பங்களிப்பு",
+    "Literary contribution"
+   ]
+  ],
+  "3.2": [
+   [
+    "பொருள் விளக்கம்",
+    "Explanation of meaning"
+   ],
+   [
+    "இரசித்துப் படித்தல்",
+    "Appreciative reading"
+   ],
+   [
+    "உரத்து வாசித்தல்",
+    "Loud reading"
+   ],
+   [
+    "அரும்பதப் பொருள்",
+    "Meaning of difficult words"
+   ],
+   [
+    "செவிமடுக்கும் திறன்",
+    "Listening skill"
+   ]
+  ],
+  "3.3": [
+   [
+    "ஒத்த ஓசைச் சொற்கள்",
+    "Rhyming words"
+   ],
+   [
+    "நயந்த தொடர்கள்",
+    "Appreciated phrases"
+   ],
+   [
+    "ஓசைநயம்",
+    "Rhythm / Euphony"
+   ],
+   [
+    "சொல்லாட்சி",
+    "Diction / Word usage"
+   ],
+   [
+    "இனங்காணல்",
+    "Identification"
+   ]
+  ],
+  "3.4": [
+   [
+    "வாழ்க்கைக்கான படிப்பினை",
+    "Moral for life"
+   ],
+   [
+    "ஆக்கச் செயற்பாடு",
+    "Creative activity"
+   ],
+   [
+    "வாழ்வியல் அனுபவம்",
+    "Life experience"
+   ],
+   [
+    "பண்பாட்டு வெளிப்பாடு",
+    "Cultural expression"
+   ],
+   [
+    "நடத்தை மாற்றம்",
+    "Behavioral change"
+   ]
+  ],
+  "4.1": [
+   [
+    "கதை ஆசிரியர்",
+    "Story writer"
+   ],
+   [
+    "மற்றைய ஆக்கங்கள்",
+    "Other creations"
+   ],
+   [
+    "நூல் அறிமுகம்",
+    "Book introduction"
+   ],
+   [
+    "எழுத்தாளர்",
+    "Writer"
+   ],
+   [
+    "கதை வடிவம்",
+    "Narrative form"
+   ]
+  ],
+  "4.2": [
+   [
+    "பாத்திரப் பகுப்பாய்வு",
+    "Character analysis"
+   ],
+   [
+    "கதை வாசிப்பு",
+    "Story reading"
+   ],
+   [
+    "அருஞ்சொற்பொருள்",
+    "Meaning of difficult words"
+   ],
+   [
+    "பாத்திரப் பண்பு",
+    "Character trait"
+   ],
+   [
+    "சூழல் விளக்கம்",
+    "Contextual explanation"
+   ]
+  ],
+  "4.3": [
+   [
+    "உவமைத் தொடர்",
+    "Simile phrase"
+   ],
+   [
+    "கதை நயம்",
+    "Narrative appreciation"
+   ],
+   [
+    "உவமேயம்",
+    "Object compared"
+   ],
+   [
+    "உவமானம்",
+    "Standard of comparison"
+   ],
+   [
+    "அணிப் பொருத்தம்",
+    "Suitability of figure of speech"
+   ]
+  ],
+  "4.4": [
+   [
+    "வாழ்வியல் நெறிகள்",
+    "Ethical norms of life"
+   ],
+   [
+    "ஆக்கச் செயற்பாடு",
+    "Creative activity"
+   ],
+   [
+    "கதை வெளிப்பாடு",
+    "Narrative expression"
+   ],
+   [
+    "ஒழுக்க விழுமியம்",
+    "Moral value"
+   ],
+   [
+    "படிப்பினை",
+    "Moral lesson"
+   ]
+  ],
+  "5.1": [
+   [
+    "நாட்டார் கதை",
+    "Folk tale"
+   ],
+   [
+    "நாட்டார் வழக்காறு",
+    "Folklore"
+   ],
+   [
+    "வாய்மொழி இலக்கியம்",
+    "Oral literature"
+   ],
+   [
+    "மரபுவழி இயல்பு",
+    "Traditional feature"
+   ],
+   [
+    "கதைக்கூறு",
+    "Narrative element"
+   ]
+  ],
+  "5.2": [
+   [
+    "பேச்சுவழக்கு",
+    "Colloquial speech / Spoken dialect"
+   ],
+   [
+    "பேச்சுவழக்கு மாற்றம்",
+    "Shift in colloquial usage"
+   ],
+   [
+    "மௌன வாசிப்பு",
+    "Silent reading"
+   ],
+   [
+    "மையக்கருத்து",
+    "Central theme"
+   ],
+   [
+    "அருஞ்சொற்பொருள்",
+    "Meaning of difficult words"
+   ]
+  ],
+  "5.3": [
+   [
+    "பாத்திர ஆய்வு",
+    "Character study"
+   ],
+   [
+    "எண்ணப் பகுப்பாய்வு",
+    "Analysis of thoughts"
+   ],
+   [
+    "நயந்த பகுதி",
+    "Appreciated segment"
+   ],
+   [
+    "கதைப்போக்கு",
+    "Plot progression"
+   ],
+   [
+    "உளவியல் ஆய்வு",
+    "Psychological analysis"
+   ]
+  ],
+  "5.4": [
+   [
+    "புத்தாக்கச் செயற்பாடு",
+    "Innovative activity"
+   ],
+   [
+    "நற்பண்புகள்",
+    "Good virtues / Moral qualities"
+   ],
+   [
+    "வாழ்வியல் அனுபவம்",
+    "Life experience"
+   ],
+   [
+    "பண்பாட்டுப் பேணுதல்",
+    "Preservation of culture"
+   ],
+   [
+    "நடத்தை வெளிப்பாடு",
+    "Behavioral expression"
+   ]
+  ]
+ }
+}

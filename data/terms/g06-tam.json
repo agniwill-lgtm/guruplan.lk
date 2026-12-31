@@ -1,0 +1,298 @@
+{
+ "meta": {
+  "scheme": "g06-tam",
+  "grade": "06",
+  "subject": "தமிழ் மொழியும் இலக்கியமும்",
+  "made": "2026-12-31",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "சுமுகமான உரையாடல்",
+    "Smooth conversation"
+   ],
+   [
+    "கலந்துரையாடல்",
+    "Discussion"
+   ],
+   [
+    "செவிமடுத்தல்",
+    "Listening"
+   ],
+   [
+    "துலங்குதல்",
+    "Responding"
+   ],
+   [
+    "பண்பான மொழிப்பிரயோகம்",
+    "Polite language use"
+   ]
+  ],
+  "1.2": [
+   [
+    "தொலைபேசி உரையாடல்",
+    "Telephone conversation"
+   ],
+   [
+    "செவிமடுப்பு",
+    "Aural comprehension"
+   ],
+   [
+    "தொலைபேசி நெறிமுறைகள்",
+    "Telephone etiquette"
+   ],
+   [
+    "அழைப்பாளர்",
+    "Caller"
+   ],
+   [
+    "பதிலளிப்பவர்",
+    "Respondent"
+   ]
+  ],
+  "1.3": [
+   [
+    "தலைப்புக்கேற்ப பேசுதல்",
+    "Spontaneous speech on a topic"
+   ],
+   [
+    "அவையஞ்சாமை",
+    "Confidence before an audience"
+   ],
+   [
+    "மேடைப் பேச்சு",
+    "Stage speech"
+   ],
+   [
+    "உச்சரிப்பு",
+    "Pronunciation"
+   ],
+   [
+    "குரல்வளம்",
+    "Voice modulation"
+   ]
+  ],
+  "1.4": [
+   [
+    "பல்வகை ஊடக முன்வைப்பு",
+    "Multi-media presentation"
+   ],
+   [
+    "ஊடகப் பயன்பாடு",
+    "Media utilization"
+   ],
+   [
+    "காட்சிப் பொருள்",
+    "Visual aid"
+   ],
+   [
+    "முன்வைப்பாளர்",
+    "Presenter"
+   ],
+   [
+    "தொழில்நுட்பப் பிரயோகம்",
+    "Technological application"
+   ]
+  ],
+  "2.1": [
+   [
+    "வாழ்த்துமடல்",
+    "Greeting card"
+   ],
+   [
+    "ஆக்கத்திறன்",
+    "Creativity"
+   ],
+   [
+    "செய்தி மடல்",
+    "Message card"
+   ],
+   [
+    "வாழ்த்துச் செய்தி",
+    "Congratulatory message"
+   ],
+   [
+    "வடிவமைப்பு",
+    "Design"
+   ]
+  ],
+  "2.2": [
+   [
+    "அழைப்பிதழ்",
+    "Invitation"
+   ],
+   [
+    "விருந்தினர்",
+    "Guest"
+   ],
+   [
+    "நிகழ்ச்சி நிரல்",
+    "Agenda"
+   ],
+   [
+    "இடம்",
+    "Venue"
+   ],
+   [
+    "காலம்",
+    "Time"
+   ]
+  ],
+  "2.3": [
+   [
+    "சுவரொட்டி",
+    "Poster"
+   ],
+   [
+    "கோஷம்",
+    "Slogan"
+   ],
+   [
+    "விளம்பரப் பலகை",
+    "Billboard"
+   ],
+   [
+    "படத்தொகுப்பு",
+    "Image compilation"
+   ],
+   [
+    "எச்சரிக்கை வாசகம்",
+    "Warning text"
+   ]
+  ],
+  "2.4": [
+   [
+    "ஒத்தகருத்துச் சொற்கள்",
+    "Synonyms"
+   ],
+   [
+    "சொற்களஞ்சியம்",
+    "Vocabulary"
+   ],
+   [
+    "பரியாயப் பதங்கள்",
+    "Synonymous terms"
+   ],
+   [
+    "பொருத்தமான பிரயோகம்",
+    "Appropriate usage"
+   ],
+   [
+    "சொல் வளம்",
+    "Word richness"
+   ]
+  ],
+  "2.5": [
+   [
+    "கலைச்சொற்கள்",
+    "Technical terms"
+   ],
+   [
+    "பாடத்தொகுப்பு",
+    "Subject curriculum"
+   ],
+   [
+    "மொழிப்பிரயோகம்",
+    "Language application"
+   ],
+   [
+    "கல்விச் செயற்பாடு",
+    "Educational activity"
+   ],
+   [
+    "விசடச் சொற்கள்",
+    "Specialized vocabulary"
+   ]
+  ],
+  "3.1": [
+   [
+    "திருக்குறள்",
+    "Thirukkural"
+   ],
+   [
+    "அதிகாரம்",
+    "Chapter"
+   ],
+   [
+    "குறள் வெண்பா",
+    "Kural verse"
+   ],
+   [
+    "அருளுரை",
+    "Moral teaching"
+   ],
+   [
+    "பொருளுரை",
+    "Explantation of meaning"
+   ]
+  ],
+  "3.2": [
+   [
+    "கவிதை",
+    "Poetry"
+   ],
+   [
+    "இலக்கிய ஆக்கம்",
+    "Literary creation"
+   ],
+   [
+    "சுவைத்தல்",
+    "Appreciation"
+   ],
+   [
+    "ஈகை உணர்வு",
+    "Sense of generosity"
+   ],
+   [
+    "கவித்துவ நயம்",
+    "Poetic beauty"
+   ]
+  ],
+  "3.3": [
+   [
+    "நாட்டார்பாடல்கள்",
+    "Folk songs"
+   ],
+   [
+    "வாய்மொழி இலக்கியம்",
+    "Oral literature"
+   ],
+   [
+    "பாரம்பரியப் பாடல்",
+    "Traditional song"
+   ],
+   [
+    "கிராமியப் பாணி",
+    "Folk style"
+   ],
+   [
+    "சமூகப் பின்னணி",
+    "Social background"
+   ]
+  ],
+  "3.4": [
+   [
+    "வரிக்குதிரை",
+    "Zebra"
+   ],
+   [
+    "சமூக உணர்வு",
+    "Social consciousness"
+   ],
+   [
+    "கதை மாந்தர்கள்",
+    "Characters"
+   ],
+   [
+    "ஒழுக்க விழுமியம்",
+    "Moral value"
+   ],
+   [
+    "கற்பனைத் திறன்",
+    "Imaginative skill"
+   ]
+  ]
+ }
+}
