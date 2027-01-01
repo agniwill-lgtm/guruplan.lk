@@ -3,7 +3,7 @@
   "scheme": "g11-mat",
   "grade": "11",
   "subject": "கணிதம்",
-  "made": "2027-01-01",
+  "made": "2027-01-02",
   "model": "gemini-3.5-flash-lite",
   "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
  },
@@ -270,6 +270,292 @@
    [
     "நிகழ்ச்சி",
     "Event"
+   ]
+  ],
+  "1.1 / 1.2 / 1.3": [
+   [
+    "விகிதமுறு எண்",
+    "Rational number"
+   ],
+   [
+    "விகிதமுறா எண்",
+    "Irrational number"
+   ],
+   [
+    "மெய்யெண்",
+    "Real number"
+   ],
+   [
+    "சேடு",
+    "Surd"
+   ],
+   [
+    "சுருக்குக",
+    "Simplify"
+   ]
+  ],
+  "6.1 / 6.2": [
+   [
+    "விகிதமுறு சுட்டி",
+    "Rational index"
+   ],
+   [
+    "மடக்கை",
+    "Logarithm"
+   ],
+   [
+    "சுட்டிச் சமன்பாடு",
+    "Index equation"
+   ],
+   [
+    "அடிப்படை",
+    "Base"
+   ],
+   [
+    "சுட்டெண்",
+    "Exponent"
+   ]
+  ],
+  "6.3 / 6.4": [
+   [
+    "மடக்கை அட்டவணை",
+    "Logarithm table"
+   ],
+   [
+    "கண்ணாடி வாசிப்பு",
+    "Mantissa"
+   ],
+   [
+    "சிறப்பு",
+    "Characteristic"
+   ],
+   [
+    "எதிர்மடக்கை",
+    "Antilogarithm"
+   ],
+   [
+    "திசைகாட்டி",
+    "Compass"
+   ]
+  ],
+  "23.1 / 23.2": [
+   [
+    "இணைகரம்",
+    "Parallelogram"
+   ],
+   [
+    "பரப்பளவு",
+    "Area"
+   ],
+   [
+    "சமாந்தரக் கோடு",
+    "Parallel line"
+   ],
+   [
+    "ஒரே அடி",
+    "Same base"
+   ],
+   [
+    "உயரம்",
+    "Height"
+   ]
+  ],
+  "5.1 / 5.2": [
+   [
+    "தவணைக் கட்டணம்",
+    "Installment payment"
+   ],
+   [
+    "கூட்டு வட்டி",
+    "Compound interest"
+   ],
+   [
+    "தனி வட்டி",
+    "Simple interest"
+   ],
+   [
+    "சதவீதம்",
+    "Percentage"
+   ],
+   [
+    "கொடுக்கல் வாங்கல்",
+    "Transaction"
+   ]
+  ],
+  "20.1 / 20.2 / 20.3": [
+   [
+    "இருபடிச் சார்பு",
+    "Quadratic function"
+   ],
+   [
+    "வரைபு",
+    "Graph"
+   ],
+   [
+    "சமச்சீர் அச்சு",
+    "Axis of symmetry"
+   ],
+   [
+    "ியங்கு புள்ளி",
+    "Turning point"
+   ],
+   [
+    "பரவளைவு",
+    "Parabola"
+   ]
+  ],
+  "17.1 / 17.2": [
+   [
+    "ஒருங்கமை சமன்பாடு",
+    "Simultaneous equation"
+   ],
+   [
+    "இருபடிச் சமன்பாடு",
+    "Quadratic equation"
+   ],
+   [
+    "בער",
+    "Coefficient"
+   ],
+   [
+    "வர்க்கப் பூர்த்தி",
+    "Completing the square"
+   ],
+   [
+    "மூலம்",
+    "Root"
+   ]
+  ],
+  "23.3 / 23.4": [
+   [
+    "சம முக்கோணி",
+    "Congruent triangle"
+   ],
+   [
+    "ஒத்த பக்கம்",
+    "Corresponding side"
+   ],
+   [
+    "பரப்பளவு",
+    "Area"
+   ],
+   [
+    "முக்கோணி",
+    "Triangle"
+   ],
+   [
+    "செங்கோணம்",
+    "Right angle"
+   ]
+  ],
+  "28.1 / 28.2 / 28.3 / 29.1": [
+   [
+    "திரள்frequency",
+    "Cumulative frequency"
+   ],
+   [
+    "மீடெண்",
+    "Frequency"
+   ],
+   [
+    "செவ்வகம்",
+    "Histogram"
+   ],
+   [
+    "நடுகோடு",
+    "Median"
+   ],
+   [
+    "நிகழ்தகவு",
+    "Probability"
+   ]
+  ],
+  "13.1 / 13.2 / 6.4": [
+   [
+    "செங்கோண முக்கோணி",
+    "Right-angled triangle"
+   ],
+   [
+    "செம்பக்கம்",
+    "Hypotenuse"
+   ],
+   [
+    "நாண்",
+    "Tangent"
+   ],
+   [
+    "எதிர்ப்பக்கம்",
+    "Opposite side"
+   ],
+   [
+    "அயற்பக்கம்",
+    "Adjacent side"
+   ]
+  ],
+  "24.1 / 24.2": [
+   [
+    "வட்ட நாற்பக்கல்",
+    "Cyclic quadrilateral"
+   ],
+   [
+    "புறக்கோணம்",
+    "Exterior angle"
+   ],
+   [
+    "அகக்கோணம்",
+    "Interior angle"
+   ],
+   [
+    "எதிர்கோணம்",
+    "Opposite angle"
+   ],
+   [
+    "நாற்பக்கல்",
+    "Quadrilateral"
+   ]
+  ],
+  "24.3 / 24.4 / 24.5": [
+   [
+    "தொடலி",
+    "Tangent"
+   ],
+   [
+    "தொடுபுள்ளி",
+    "Point of contact"
+   ],
+   [
+    "நாண்",
+    "Chord"
+   ],
+   [
+    "ஒட்டுக் கோணம்",
+    "Alternate segment"
+   ],
+   [
+    "மையம்",
+    "Center"
+   ]
+  ],
+  "27.1 / 27.2": [
+   [
+    "சுருக்கு வட்டம்",
+    "Circumcircle"
+   ],
+   [
+    "அகவட்டம்",
+    "Incircle"
+   ],
+   [
+    "அமைப்பு",
+    "Construction"
+   ],
+   [
+    "நடுக்குத்து வெட்டி",
+    "Perpendicular bisector"
+   ],
+   [
+    "கோண இருகூட்ட வெட்டி",
+    "Angle bisector"
    ]
   ]
  }
