@@ -1,0 +1,502 @@
+{
+ "meta": {
+  "scheme": "g12-phy",
+  "grade": "12",
+  "subject": "பௌதிகவியல்",
+  "made": "2027-01-01",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "1.1": [
+   [
+    "வியாபகம்",
+    "Scope"
+   ],
+   [
+    "அவதானிப்பு",
+    "Observation"
+   ],
+   [
+    "கருதுகோள்",
+    "Hypothesis"
+   ],
+   [
+    "விஞ்ஞான முறைமை",
+    "Scientific method"
+   ],
+   [
+    "பரிசோதனை",
+    "Experiment"
+   ]
+  ],
+  "1.2": [
+   [
+    "அடிப்படைக்கணியம்",
+    "Fundamental quantity"
+   ],
+   [
+    "உற்பன்னக்கணியம்",
+    "Derived quantity"
+   ],
+   [
+    "SI அலகுகள்",
+    "SI units"
+   ],
+   [
+    "பரிமாணம்",
+    "Dimension"
+   ],
+   [
+    "ஒழுக்கு",
+    "Order of magnitude"
+   ]
+  ],
+  "1.3": [
+   [
+    "பரிமாணப் பகுப்பாய்வு",
+    "Dimensional analysis"
+   ],
+   [
+    "பரிமாண ஒருங்கமைவு",
+    "Dimensional homogeneity"
+   ],
+   [
+    "பரிமாணமற்ற கணியம்",
+    "Dimensionless quantity"
+   ],
+   [
+    "உற்பன்ன அலகு",
+    "Derived unit"
+   ]
+  ],
+  "1.4": [
+   [
+    "சுழிப்பிழை",
+    "Zero error"
+   ],
+   [
+    "மீமீதி",
+    "Vernier caliper"
+   ],
+   [
+    "திருகாணி",
+    "Micrometer screw gauge"
+   ],
+   [
+    "ஏற்படும் பிழை",
+    "Experimental error"
+   ],
+   [
+    "தற்செயற்பிழை",
+    "Random error"
+   ]
+  ],
+  "1.5": [
+   [
+    "காவி",
+    "Vector"
+   ],
+   [
+    "அதிசயிக்கத்தக்க கணியம்",
+    "Scalar"
+   ],
+   [
+    "விளையுள்",
+    "Resultant"
+   ],
+   [
+    "காவிப் பிரிக்கை",
+    "Resolution of vectors"
+   ],
+   [
+    "இணைநயரச்சட்டம்",
+    "Parallelogram law"
+   ]
+  ],
+  "2.1": [
+   [
+    "இடப்பெயர்ச்சி",
+    "Displacement"
+   ],
+   [
+    "திசைவேகம்",
+    "Velocity"
+   ],
+   [
+    "ஆர்முடுகல்",
+    "Acceleration"
+   ],
+   [
+    "எறிபொருள் இயக்கம்",
+    "Projectile motion"
+   ],
+   [
+    "ஒட்டகம்",
+    "Trajectory"
+   ]
+  ],
+  "2.2": [
+   [
+    "விசைத்திருப்பம்",
+    "Torque"
+   ],
+   [
+    "திருப்பத்தத்துவம்",
+    "Principle of moments"
+   ],
+   [
+    "நிறைமையம்",
+    "Centre of mass"
+   ],
+   [
+    "ஈர்ப்புமையம்",
+    "Centre of gravity"
+   ],
+   [
+    "இரட்டை",
+    "Couple"
+   ]
+  ],
+  "2.3": [
+   [
+    "சடமம்",
+    "Inertia"
+   ],
+   [
+    "உந்தம்",
+    "Momentum"
+   ],
+   [
+    "விசை",
+    "Force"
+   ],
+   [
+    "உந்தக்காப்பு விதி",
+    "Conservation of momentum"
+   ],
+   [
+    "உராய்வு",
+    "Friction"
+   ]
+  ],
+  "2.4": [
+   [
+    "சமநிலை",
+    "Equilibrium"
+   ],
+   [
+    "நிலைத்த சமநிலை",
+    "Stable equilibrium"
+   ],
+   [
+    "நிலையற்ற சமநிலை",
+    "Unstable equilibrium"
+   ],
+   [
+    "நடுநிலையான சமநிலை",
+    "Neutral equilibrium"
+   ]
+  ],
+  "2.5": [
+   [
+    "வேலை",
+    "Work"
+   ],
+   [
+    "சக்தி",
+    "Energy"
+   ],
+   [
+    "வலு",
+    "Power"
+   ],
+   [
+    "இயக்கச்சிவப்பு",
+    "Kinetic energy"
+   ],
+   [
+    "நிலைச்சக்தி",
+    "Potential energy"
+   ]
+  ],
+  "2.6": [
+   [
+    "மையநோக்கு ஆர்முடுகல்",
+    "Centripetal acceleration"
+   ],
+   [
+    "மையநோக்கு விசை",
+    "Centripetal force"
+   ],
+   [
+    "கோணத் திசைவேகம்",
+    "Angular velocity"
+   ],
+   [
+    "ஜடமத் திருப்புத்திறன்",
+    "Moment of inertia"
+   ],
+   [
+    "கோண உந்தம்",
+    "Angular momentum"
+   ]
+  ],
+  "2.7": [
+   [
+    "அமுக்கம்",
+    "Pressure"
+   ],
+   [
+    "பாஸ்கலின் விதி",
+    "Pascal's law"
+   ],
+   [
+    "ஆர்க்கிமிடீசின் தத்துவம்",
+    "Archimedes' principle"
+   ],
+   [
+    "மேலுதவு விசை",
+    "Upthrust"
+   ],
+   [
+    "நீர்தstaticfiles",
+    "Hydrostatic pressure"
+   ]
+  ],
+  "2.8": [
+   [
+    "பாயி",
+    "Fluid"
+   ],
+   [
+    "பாகுநிலை",
+    "Viscosity"
+   ],
+   [
+    "ஓட்டவீதம்",
+    "Flow rate"
+   ],
+   [
+    "பெர்னுலியின் தேற்றம்",
+    "Bernoulli's theorem"
+   ],
+   [
+    "முனையுடைவு",
+    "Terminal velocity"
+   ]
+  ],
+  "3.1": [
+   [
+    "எளிய அவর্ত இயக்கம்",
+    "Simple harmonic motion"
+   ],
+   [
+    "வீச்சு",
+    "Amplitude"
+   ],
+   [
+    "ஆவர்த்தன காலம்",
+    "Period"
+   ],
+   [
+    "அதிர்வெண்",
+    "Frequency"
+   ],
+   [
+    "கட்டக்கோணம்",
+    "Phase angle"
+   ]
+  ],
+  "3.2": [
+   [
+    "குறுக்கவலை",
+    "Transverse wave"
+   ],
+   [
+    "நெட்டவலை",
+    "Longitudinal wave"
+   ],
+   [
+    "அலைநீளம்",
+    "Wavelength"
+   ],
+   [
+    "அலைவேகம்",
+    "Wave speed"
+   ],
+   [
+    "அலைமுககம்",
+    "Wavefront"
+   ]
+  ],
+  "3.3": [
+   [
+    "எதிரொளிப்பு",
+    "Reflection"
+   ],
+   [
+    "முறிவு",
+    "Refraction"
+   ],
+   [
+    "விளிம்புவிளைவு",
+    "Diffraction"
+   ],
+   [
+    "குறுக்கீடு",
+    "Interference"
+   ],
+   [
+    "மீயொலி",
+    "Supersonic"
+   ]
+  ],
+  "3.4": [
+   [
+    "மூன்று கணுக்கள்",
+    "Nodes"
+   ],
+   [
+    "எதிர்முனைகள்",
+    "Antinodes"
+   ],
+   [
+    "அடிப்படை அதிர்வெண்",
+    "Fundamental frequency"
+   ],
+   [
+    "மேற்சுரங்கள்",
+    "Overtones"
+   ],
+   [
+    "சுருதி",
+    "Harmonics"
+   ]
+  ],
+  "3.5": [
+   [
+    "மூடிய குழாய்",
+    "Closed pipe"
+   ],
+   [
+    "திறந்த குழாய்",
+    "Open pipe"
+   ],
+   [
+    "இடைவெளிப்பிழை",
+    "End correction"
+   ],
+   [
+    "ஒதிர்வு",
+    "Resonance"
+   ]
+  ],
+  "3.6": [
+   [
+    "டொப்ளரின் விளைவு",
+    "Doppler effect"
+   ],
+   [
+    "மெய்யான அதிர்வெண்",
+    "Apparent frequency"
+   ],
+   [
+    "மூலவேகம்",
+    "Source velocity"
+   ],
+   [
+    "ஏற்பி",
+    "Observer"
+   ]
+  ],
+  "3.9": [
+   [
+    "முறிவு எண்",
+    "Refractive index"
+   ],
+   [
+    "முழு அக எதிரொளிப்பு",
+    "Total internal reflection"
+   ],
+   [
+    "பயங்கரக் கோணம்",
+    "Critical angle"
+   ],
+   [
+    "காட்சியாக்கம்",
+    "Apparent depth"
+   ],
+   [
+    "ஒளி நார்கள்",
+    "Optical fibres"
+   ]
+  ],
+  "4.1": [
+   [
+    "வெப்பநிலை",
+    "Temperature"
+   ],
+   [
+    "வெப்பநிலைமானி",
+    "Thermometer"
+   ],
+   [
+    "வெப்பநிலை அளவி",
+    "Temperature scale"
+   ],
+   [
+    "திரவ வெப்பமாணி",
+    "Liquid-in-glass thermometer"
+   ],
+   [
+    "மூலத்திரவநிலை",
+    "Triple point of water"
+   ]
+  ],
+  "4.3": [
+   [
+    "நல்லியல்பு வாயு",
+    "Ideal gas"
+   ],
+   [
+    "பாயிலின் விதி",
+    "Boyle's law"
+   ],
+   [
+    "சார்ள்ஸின் விதி",
+    "Charles's law"
+   ],
+   [
+    "அவகாட்ரோ விதி",
+    "Avogadro's law"
+   ],
+   [
+    "அகச்சக்தி",
+    "Internal energy"
+   ]
+  ],
+  "4.8": [
+   [
+    "வெப்ப இயக்கவியல்",
+    "Thermodynamics"
+   ],
+   [
+    "வெப்ப இயக்கவியலின் முதலாம் விதி",
+    "First law of thermodynamics"
+   ],
+   [
+    "வெப்ப இயக்கவியலின் இரண்டாம் விதி",
+    "Second law of thermodynamics"
+   ],
+   [
+    "வெப்பக் கொள்ளளவு",
+    "Heat capacity"
+   ],
+   [
+    "தன்வெப்பக் கொள்ளளவு",
+    "Specific heat capacity"
+   ]
+  ]
+ }
+}

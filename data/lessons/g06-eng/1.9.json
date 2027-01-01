@@ -1,0 +1,1532 @@
+{
+ "meta": {
+  "subject": "ஆங்கிலம்",
+  "grade": "06",
+  "year": "2027",
+  "term": "முதலாம் தவணை",
+  "medium": "தமிழ்",
+  "period_min": 40,
+  "source": "GuruPlan நூலகம் · NIE மொடியூல் / ஆ.வ."
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "போர்ட்ஃபோலியோ ஆக்கங்களின் மீளாய்வும் ஒழுங்கமைப்பும் (Task 9.A)",
+   "topic_short": "போர்ட்ஃபோலியோ மீளாய்வு",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.A; பக். சரிபார்க்க",
+   "lo": [
+    "தமது போர்ட்ஃபோலியோக் கோப்பிலுள்ள ஆக்கங்களை மீளாய்வு செய்து அவற்றின் தலைப்புகளை ஆங்கிலத்தில் சரியாகப் பட்டியலிடுவர்.",
+    "ஆக்கங்களை வகைகளுக்கேற்ப (Essays, Poems, Drawings, Projects) அட்டவணையில் வகைப்படுத்துவர்.",
+    "குழுவில் தமது ஆக்கங்களைப் பகிர்ந்துகொள்வதில் ஆர்வத்துடனும் ஒத்துழைப்புடனும் ஈடுபடுவர்."
+   ],
+   "act": "«Portfolio Speed Hunt» – தரப்பட்ட போர்ட்ஃபோலியோக் கோப்புகளிலிருந்து குறிப்பிட்ட ஆக்கங்களை விரைவாகத் தேடி எடுத்து அட்டவணைப்படுத்தும் வேக விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செயற்பாட்டு முறை, குழுச் செயற்பாடு, வினாக்கட்டல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> மூளைச்சலவை, சிந்தி–இணை–பகிர்.",
+   "res": [
+    "மாணவர்களின் போர்ட்ஃபோலியோ கோப்புகள் (Portfolio folders)",
+    "அட்டவணைத்தாள்கள், மார்க்கர் பேனாக்கள்",
+    "கரும்பலகை, உதவிப் பெட்டிச் சொற்கள் (Word bank cards)"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "போர்ட்ஃபோலியோ மாதிரி அட்டை",
+     "t": [
+      "மாதிரி போர்ட்ஃபோலியோ கோப்பொன்றைக் காட்டி, «What is inside this folder?» என வினவுவார்.",
+      "மாணவர்களின் விடைகளை ஆங்கிலத்தில் கூற ஊக்குவித்து, இன்றைய தலைப்பை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "மாதிரிக் கோப்பை அவதானிப்பர்.",
+      "«Drawings», «Poems», «Stories» என ஆங்கிலத்தில் துலங்குவர்."
+     ],
+     "a": "முன்னறிவின் வெளிப்பாடு.",
+     "fig": {
+      "type": "image",
+      "id": "lan-portfolio-folder",
+      "desc": "போர்ட்ஃபோலியோ கோப்பு – முன்பக்கத் தோற்றம்; A = பெயர் அட்டை, B = உள்ளடக்க ஆவணங்கள்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: Portfolio Folder"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "விளக்கமும் வழிகாட்டலும்",
+     "min": 8,
+     "meth": "செயற்பாட்டு முறை; கலந்துரையாடல்",
+     "res": "கரும்பலகை, உதவிச் சொற்கள்",
+     "t": [
+      "Task 9.A இற்கேற்ப ஆக்கங்களை வகைப்படுத்தும் முறையை (Writing, Art, Poems, Crafts) கரும்பலகையில் விளக்குவார்.",
+      "ஆக்கங்களின் தலைப்புகளைக் குறித்துக்கொள்ள வழிகாட்டுவார்."
+     ],
+     "s": [
+      "விளக்கத்தைக் கவனிப்பர்.",
+      "தமது கோப்பிலுள்ள ஆக்கங்களை ஒவ்வொன்றாக எடுத்துப் பார்வையிடுவர்."
+     ],
+     "a": "வகைப்படுத்தல் முறைமையைப் பின்பற்றுதல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Portfolio Speed Hunt»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; குழுச் செயற்பாடு",
+     "res": "குழுச் செயற்பாட்டுப் படிவம், போர்ட்ஃபோலியோ ஆக்கங்கள்",
+     "t": [
+      "«Portfolio Speed Hunt» விளையாட்டின் விதிகளைக் கூறுவார் (ஒவ்வொருவரும் தமக்குரிய 4 வகை ஆக்கங்களை 3 நிமிடத்தில் எடுத்து அட்டவணையில் பட்டியலிட வேண்டும்).",
+      "குழுக்களின் செயற்பாட்டைக் கண்காணித்து உதவுவார்."
+     ],
+     "s": [
+      "விறுவிறுப்பாகத் தமது கோப்பிலுள்ள ஆக்கங்களைத் தேடி எடுப்பர்.",
+      "குழு உறுப்பினர்களுடன் தலைப்புகளைச் சரிபார்த்து அட்டவணையில் ஆங்கிலத்தில் எழுதுவர்."
+     ],
+     "a": "ஆக்கங்களை இனங்கண்டு பட்டியலிடும் வேகம் மற்றும் துல்லியம்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Select Folder",
+        "Categorize Items",
+        "List Titles"
+       ]
+      },
+      "caption": "உரு 2: ஒழுங்கமைப்புப் படிமுறைகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "மாணவர்களின் அட்டவணைகளைச் சுருக்கமாகப் பார்வையிட்டுப் பாராட்டுவார்.",
+      "அடுத்த பாடவேளையில் கண்காட்சி அமைக்கத் தயாராக இருக்குமாறு நினைவூட்டுவார்."
+     ],
+     "s": [
+      "தமது ஆக்கங்களின் மொத்த எண்ணிக்கையை வகுப்பிற்கு முன்வைப்பர்.",
+      "ஆக்கங்களைப் பாதுகாப்பாகக் கோப்பில் மீண்டும் அடுக்கி வைப்பர்."
+     ],
+     "a": "ஆக்கங்களின் முழுமை."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்களைத் தனியாகச் செய்து முடிப்பர்; தலைப்புகளின் எழுத்துக்கூட்டல் சரிபார்க்கப்படும்.",
+    "fb": "வகைப்படுத்தலில் தவறவிட்ட மாணவர்களுக்குச் சொல் அட்டைகளைக் காட்டி மீண்டும் வகைப்படுத்த வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு உதவிச் சொற்பட்டியல் வழங்குதல்; விரைந்து கற்போருக்கு ஆக்கங்களின் திகதிகளைச் சேர்க்கும் பணி."
+   },
+   "crit": [
+    "போர்ட்ஃபோலியோ ஆக்கங்களைச் சரியாக வகைப்படுத்துவார்.",
+    "ஆக்கங்களின் தலைப்புகளை ஆங்கிலத்தில் பிழையின்றிப் பட்டியலிடுவார்.",
+    "குழுவினருடன் ஆர்வமுடன் ஒத்துழைப்பார்."
+   ],
+   "hw": [
+    "காட்சிப்படுத்துவதற்காகத் தெரிவுசெய்த 3 சிறந்த ஆக்கங்களுக்கு அழகிய தலைப்பு அட்டைகளை (Name tags) எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்படிவம் – Portfolio Indexing",
+     "instr": [
+      "குழுவில் ஒவ்வொரு மாணவரும் தமது போர்ட்ஃபோலியோ ஆக்கங்களை எடுத்து வகைப்படுத்துக.",
+      "கீழுள்ள அட்டவணையில் ஆக்கங்களின் தலைப்புகளையும் வகைகளையும் ஆங்கிலத்தில் எழுதுக."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Portfolio Items Record Sheet",
+       [
+        "Student Name",
+        "Category (Poem / Story / Art)",
+        "Title of the Work"
+       ],
+       4,
+       [
+        [
+         "",
+         "Poem",
+         ""
+        ],
+        [
+         "",
+         "Drawing / Art",
+         ""
+        ],
+        [
+         "",
+         "Short Story / Essay",
+         ""
+        ],
+        [
+         "",
+         "Project / Craft",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 01 – Organizing Portfolio Items",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Knowledge and Categorization",
+       "qs": [
+        {
+         "q": "Match the portfolio item to its correct category.",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "My Favourite Pet (Essay)",
+          "A Rainbow in the Sky (Drawing)",
+          "Twinkle Little Star (Poem)",
+          "A Paper Boat (Handicraft)"
+         ],
+         "right": [
+          "Poetry",
+          "Art & Craft",
+          "Visual Art",
+          "Writing"
+         ]
+        },
+        {
+         "q": "Which of the following is NOT usually kept in a learning portfolio?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "Creative drawing",
+          "Waste sweet wrapper",
+          "English poem copy",
+          "Short story draft"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – Application",
+       "qs": [
+        {
+         "q": "Fill in the blanks using the given words: [ <u>title</u>, <u>folder</u>, <u>exhibition</u>, <u>category</u> ].",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "We store our best work inside a learning ______.",
+          "Every story or poem must have a clear ______.",
+          "We sort our work into each specific ______.",
+          "We will display our work in the portfolio ______."
+         ]
+        },
+        {
+         "q": "Write any one title of an English poem or story from your Grade 6 portfolio.",
+         "mk": 1,
+         "kind": "lines",
+         "n": 1,
+         "fig": {
+          "type": "image",
+          "id": "lan-writing-note",
+          "desc": "மாணவரின் கையெழுத்துப் பிரதித் தாள் – வரிகளுடன் கூடிய மாதிரி ஏடு",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Title Note"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "My Favourite Pet – Writing; A Rainbow in the Sky – Visual Art; Twinkle Little Star – Poetry; A Paper Boat – Art & Craft"
+      ],
+      [
+       "2",
+       "Waste sweet wrapper"
+      ],
+      [
+       "3",
+       "(i) folder, (ii) title, (iii) category, (iv) exhibition"
+      ],
+      [
+       "4",
+       "ஏற்புடைய தலைப்பு (எ.கா. 'My Best Friend' / 'The Clever Crow')"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "போர்ட்ஃபோலியோ கண்காட்சி ஒழுங்கமைப்பு (Task 9.1)",
+   "topic_short": "கண்காட்சி ஒழுங்கமைப்பு",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.1; பக். சரிபார்க்க",
+   "lo": [
+    "வகுப்பறையில் போர்ட்ஃபோலியோ ஆக்கங்களைக் கவர்ச்சிகரமாகக் காட்சிப்படுத்தும் படிமுறைகளை ஆங்கிலத்தில் விவரிப்பர்.",
+    "ஒதுக்கப்பட்ட இடங்களில் ஆக்கங்களை உதவிச் சொல் அட்டைகளுடன் பிழையின்றி ஒழுங்கமைத்துக் காட்சிப்படுத்துவர்.",
+    "வகுப்பறையை ஒழுங்குபடுத்துவதிலும் குழுவாகக் காட்சிப்படுத்துவதிலும் பொறுப்புடன் செயலாற்றுவர்."
+   ],
+   "act": "«Display Stall Setup Relay» – ஒவ்வொரு குழுவினரும் தமக்கு ஒதுக்கப்பட்ட காட்சி மேசையில் ஆக்கங்களை அழகாகவும் விரைவாகவும் ஒழுங்கமைக்கும் கூட்டு விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> குழுச் செயற்பாடு, செயற்பாட்டு முறை, செய்துகாட்டல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> இணைந்து கற்றல், மூளைச்சலவை.",
+   "res": [
+    "மாணவர்களின் போர்ட்ஃபோலியோ ஆக்கங்கள்",
+    "ஒட்டுநாடா (Tape), கத்தரிக்கோல், மார்க்கர் பேனாக்கள், பலவண்ண அட்டைகள்",
+    "உதவிப் பெட்டிச் சொற்கள் (Welcome, My Portfolio, Grade 6, Creative Corner)"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "கலந்துரையாடல்; வினாக்கட்டல்",
+     "res": "மாதிரிக் காட்சி அட்டை",
+     "t": [
+      "வகுப்பறையின் சுவரில் அழகாகத் தொங்கவிடப்பட்ட ஒரு போர்ட்ஃபோலியோ அட்டையைக் காட்டுவார்.",
+      "«How can we arrange our works attractively for an exhibition?» எனக் கேட்டு மாணவர்களின் யோசனைகளைப் பெறுவார்."
+     ],
+     "s": [
+      "மாதிரியை அவதானிப்பர்.",
+      "«Use colours», «Put titles», «Clean arrangement» என ஆங்கிலத்தில் யோசனைகளைக் கூறுவர்."
+     ],
+     "a": "யோசனைகளின் தரம்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-display-board",
+      "desc": "கண்காட்சிப் பலகை – ஆக்கங்கள் வரிசையாக ஒட்டப்பட்ட தோற்றம்; A = தலைப்பு, B = ஆக்கங்கள்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: Display Board"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "ஆசிரியர் செய்துகாட்டலும் சொற்களஞ்சிய அறிமுகமும்",
+     "min": 8,
+     "meth": "செய்துகாட்டல்",
+     "res": "உதவிச் சொல் அட்டைகள்",
+     "t": [
+      "Task 9.1 இற்கேற்ப ஆக்கங்களைக் காட்சிப்படுத்துவதற்கான சொற்களை அறிமுகப்படுத்துவார் (Corner, Table, Wall, Label, Caption).",
+      "தலைப்பு அட்டைகளை ஒட்டும் சரியான முறையைச் செய்து காட்டுவார்."
+     ],
+     "s": [
+      "அவதானிப்பர்.",
+      "சொற்களைச் சரியான உச்சரிப்புடன் திரும்பக் கூறுவர்."
+     ],
+     "a": "சொற்களின் சரியான உச்சரிப்பு."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Display Stall Setup Relay»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; குழுச் செயற்பாடு",
+     "res": "மேசைகள், காட்சிப் பொருட்கள், ஒட்டுநாடாக்கள்",
+     "t": [
+      "வகுப்பை 4 குழுக்களாக்கி, ஒவ்வொரு குழுவுக்கும் ஒரு மூலையை / மேசையை ஒதுக்குவார்.",
+      "«Display Stall Setup Relay» விளையாட்டின்படி குழு உறுப்பினர்கள் வரிசையாக வந்து தத்தமது ஆக்கங்களையும் தலைப்பு அட்டைகளையும் காட்சிப்படுத்த வழிப்படுத்துவார்."
+     ],
+     "s": [
+      "ஒத்துழைப்புடன் இணைந்து தமது ஆக்கங்களை மேசைகளிலும் சுவர்களிலும் அழகாக ஒழுங்குபடுத்துவர்.",
+      "உதவிச் சொற்களைப் பயன்படுத்தி மேசைக்குரிய வரவேற்பு அட்டைகளை வைப்பர்."
+     ],
+     "a": "காட்சிப்படுத்தலின் நேர்த்தியும் அழகும்.",
+     "fig": {
+      "type": "diagram",
+      "template": "grid",
+      "params": {
+       "cols": 4,
+       "rows": 2
+      },
+      "caption": "உரு 2: காட்சி மேசைகள் ஒழுங்கு"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "கலந்துரையாடல்",
+     "res": "காட்சிப்படுத்தப்பட்ட மேசைகள்",
+     "t": [
+      "அமைக்கப்பட்ட 4 காட்சிக் கூடங்களையும் விரைவாகப் பார்வையிட்டுப் பாராட்டுவார்.",
+      "கண்காட்சிக்குத் தேவையான இறுதிச் சீரமைப்புகளைச் செய்யப் பணிப்பார்."
+     ],
+     "s": [
+      "பிற குழுக்களின் காட்சி அமைப்பை ஒருமுறை சுற்றிப் பார்ப்பர்.",
+      "தமது காட்சிப் பகுதியைத் தூய்மையாக ஒழுங்கமைப்பர்."
+     ],
+     "a": "இறுதி ஒழுங்கமைப்பின் நேர்த்தி."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்களைச் செய்வர்; காட்சி ஒழுங்கமைப்புச் சொற்கள் பரிசோதிக்கப்படும்.",
+    "fb": "காட்சிப்படுத்தலில் தலைப்புகள் விடுபட்டிருப்பின் உடனடியாக எழுதி ஒட்டுவதற்கு வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்குத் தயார்நிலை அட்டைகள் (pre-made tags) தருதல்; விரைந்து கற்போருக்கு வழிகாட்டல் அறிவிப்பு பலகைகளைத் தயார் செய்யப் பணித்தல்."
+   },
+   "crit": [
+    "காட்சிப்படுத்தலுக்குரிய ஆங்கிலச் சொற்களைச் சரியாகப் பயன்படுத்துவார்.",
+    "ஆக்கங்களை ஒழுங்காகவும் அழகாகவும் காட்சிப்படுத்துவார்.",
+    "குழுப் பணிகளில் சுறுசுறுப்புடன் ஈடுபடுவார்."
+   ],
+   "hw": [
+    "கண்காட்சியில் உங்கள் ஆக்கத்தைப் பார்வையிட வருபவரை வரவேற்கும் 2 ஆங்கில வாக்கியங்களை எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்படிவம் – Exhibition Stall Setup",
+     "instr": [
+      "தமது குழுவுக்குரிய மேசையை ஒழுங்குபடுத்துக.",
+      "ஒவ்வொரு ஆக்கத்துக்கும் உரிய பெயர், ஆக்கியோன் பெயர் மற்றும் வகை அட்டைகளை ஒட்டுக."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Stall Checklist",
+       [
+        "Item Checklist",
+        "Assigned Member",
+        "Completed? (Yes / No)"
+       ],
+       3,
+       [
+        [
+         "Welcome Sign & Group Name",
+         "",
+         ""
+        ],
+        [
+         "Writing Works & Poems Displayed",
+         "",
+         ""
+        ],
+        [
+         "Drawings & Crafts Labeled",
+         "",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 02 – Exhibition Organization",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Vocabulary Identification",
+       "qs": [
+        {
+         "q": "Choose the best word to complete the sentence: We paste our works on the ______ board.",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "display",
+          "floor",
+          "ceiling",
+          "playground"
+         ]
+        },
+        {
+         "q": "Match the exhibition items with their proper use.",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Name Tag",
+          "Welcome Sign",
+          "Tape / Clip",
+          "Word Bank"
+         ],
+         "right": [
+          "Greets the visitors",
+          "Shows who made the work",
+          "Provides useful English words",
+          "Holds the papers firmly"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – Arrangement Steps",
+       "qs": [
+        {
+         "q": "Number the steps (1 to 3) in the correct order to set up an exhibition stall.",
+         "mk": 3,
+         "kind": "subl",
+         "items": [
+          "[   ] Fix the name tags and labels neatly.",
+          "[   ] Clean and arrange the exhibition table.",
+          "[   ] Place your best portfolio works on the table/wall."
+         ]
+        },
+        {
+         "q": "Write two polite greeting phrases you can display at your stall (e.g., 'Welcome to our stall!').",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "image",
+          "id": "lan-welcome-sign",
+          "desc": "வரவேற்பு அட்டைப் படம் – 'Welcome' என்ற சொல்லுடன் கூடிய செவ்வக அட்டை",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Welcome Sign"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "display"
+      ],
+      [
+       "2",
+       "Name Tag – Shows who made the work; Welcome Sign – Greets the visitors; Tape / Clip – Holds the papers firmly; Word Bank – Provides useful English words"
+      ],
+      [
+       "3",
+       "வரிசை: 3, 1, 2 (Clean and arrange table = 1, Place works = 2, Fix tags = 3)"
+      ],
+      [
+       "4",
+       "(i) Welcome to our stall! / Welcome everyone! (ii) Please look at our work! / Have a nice visit!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "கண்காட்சி சார்ந்த எளிய உரையாடல் பயிற்சி (Task 9.2)",
+   "topic_short": "கண்காட்சி உரையாடல்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.2; பக். சரிபார்க்க",
+   "lo": [
+    "கண்காட்சியில் ஆக்கங்களை விபரிக்க உதவும் மாதிரி உரையாடல்களைப் பிழையின்றி வாசிப்பர்.",
+    "பார்வையாளர் மற்றும் கண்காட்சியாளராகப் பாத்திரமேற்று எளிய ஆங்கில உரையாடலைச் சோடியாக நிகழ்த்துவர்.",
+    "நண்பர்களுடன் மரியாதையுடனும் நம்பிக்கையுடனும் ஆங்கிலத்தில் உரையாட முன்வருவர்."
+   ],
+   "act": "«Visitor and Guide Role Play» – சோடிகளாக இணைந்து ஒருவர் கண்காட்சி வழிகாட்டியாகவும் மற்றவர் பார்வையாளராகவும் மாறி வினா-விடை உரையாடலை நிகழ்த்தும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> நடிப்பு / பாத்திரமேற்றல், கலந்துரையாடல், செயற்பாட்டு முறை, விளையாட்டு முறை. <b>நுட்பங்கள்:</b> சிந்தி–இணை–பகிர், இணைந்து கற்றல்.",
+   "res": [
+    "உரையாடல் அட்டைகள் (Dialogue cards)",
+    "கண்காட்சி மேசைகள், உதவிப் பெட்டிச் சொற்கள் (Welcome, What is this?, This is my...)",
+    "பாடநூல் மாதிரி உரையாடல் படிவங்கள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "உரையாடல் அட்டை",
+     "t": [
+      "ஒரு மாணவரை அழைத்து, கண்காட்சிச் சூழலில் எளிய உரையாடலைச் செய்து காட்டுவார்: «Teacher: Good morning! Student: Good morning, sir! Teacher: What is this? Student: This is my drawing.»",
+      "இன்றைய உரையாடல் பாத்திரமேற்றல் பயிற்சியை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியர்-மாணவர் மாதிரி உரையாடலைக் கூர்ந்து அவதானிப்பர்.",
+      "உரையாடலில் உள்ள எளிய வினாக்களை இனங்காண்பர்."
+     ],
+     "a": "செவிமடுத்தலின் துல்லியம்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-two-students-dialogue",
+      "desc": "இரு மாணவர்கள் உரையாடும் தோற்றம்; A = வழிகாட்டி (Exhibitor), B = பார்வையாளர் (Visitor)",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: Role-Play"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "உரையாடல் மாதிரி வழிகாட்டல்",
+     "min": 8,
+     "meth": "விரிவுரை கலந்த கலந்துரையாடல்",
+     "res": "கரும்பலகை, உரையாடல் வாசகங்கள்",
+     "t": [
+      "Task 9.2 உரையாடல் வரிகளைக் கரும்பலகையில் எழுதி வாசித்துக் காட்டுவார்:\n- Visitor: «Hello! What is this?»\n- Exhibitor: «Hello! This is my portfolio. Look at this poem.»\n- Visitor: «It is very nice! Who drew this picture?»\n- Exhibitor: «I drew it myself. Thank you!»",
+      "உச்சரிப்பு, குரல் ஏற்ற இறக்கம் ஆகியவற்றை வழிகாட்டுவார்."
+     ],
+     "s": [
+      "வரிகளை ஆசிரியருடன் சேர்ந்து வாசிப்பர்.",
+      "முக்கிய சொற்களை உச்சரித்துப் பழகுவர்."
+     ],
+     "a": "சரியான உச்சரிப்பும் குரல் தொனியும்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Visitor and Guide Role Play»",
+     "min": 15,
+     "meth": "நடிப்பு / பாத்திரமேற்றல்; விளையாட்டு முறை",
+     "res": "உரையாடல் வழிகாட்டல் அட்டைகள்",
+     "t": [
+      "மாணவர்களைச் சோடிகளாகப் பிரிப்பார் (A = Visitor, B = Exhibitor).",
+      "2 நிமிடங்களுக்குப் பின் பாத்திரங்களை மாற்றி உரையாடச் செய்வார் (Role reversal).",
+      "வகுப்பைச் சுற்றி வந்து மாணவர்களின் உரையாடலைக் கேட்டு ஊக்கப்படுத்துவார்."
+     ],
+     "s": [
+      "சோடியாக நின்று தத்தமது போர்ட்ஃபோலியோ ஆக்கங்களைச் சுட்டிக்காட்டி ஆங்கிலத்தில் பேசுவர்.",
+      "பாத்திரங்களை மாற்றி மீண்டும் உரையாடிப் பயிற்சி பெறுவர்."
+     ],
+     "a": "பாத்திரமேற்று ஆங்கிலத்தில் பேசும் சரளமும் தன்னம்பிக்கையும்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Greeting",
+        "Asking Question",
+        "Explaining Work",
+        "Saying Thanks"
+       ]
+      },
+      "caption": "உரு 2: உரையாடல் படிமுறைகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "செய்துகாட்டல்",
+     "res": "வகுப்பறை மேடை",
+     "t": [
+      "சிறப்பாக உரையாடிய ஒரு சோடியை வகுப்பின் முன் அழைத்து நடித்துக் காட்டச் சொல்வார்.",
+      "முக்கிய உரையாடல் வாக்கியங்களை மீள நினைவுபடுத்துவார்."
+     ],
+     "s": [
+      "முன்மாதிரிச் சோடியின் உரையாடலைக் கேட்டுப் பாராட்டுவர்.",
+      "பிரதான வாக்கியங்களைத் தமது குறிப்பேட்டில் பதிவு செய்வர்."
+     ],
+     "a": "முன்வைப்பின் தரம்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்கள் மூலம் உரையாடல் ஒழுங்கமைப்புத் திறன் சோதிக்கப்படும்.",
+    "fb": "வினா எழுப்புவதில் தடுமாறும் மாணவர்களுக்கு எளிய வினா அமைப்புகளை (What is this? / Do you like it?) மீண்டும் பயிற்றுவித்தல்.",
+    "diff": "மெல்லக் கற்போருக்கு விடை தெரிந்த வினாத்தாள்கள்; விரைந்து கற்போருக்கு மேலதிக வினாக்களை (Why did you choose this colour?) சேர்க்கும் பணி."
+   },
+   "crit": [
+    "கண்காட்சி உரையாடல் வரிகளைச் சரியாகப் பயன்படுத்துவார்.",
+    "சோடியுடன் இணைந்து பாத்திரமேற்று சரளமாகப் பேசுவார்.",
+    "நயத்தகு சொற்களைப் (Thank you, Please) பயன்படுத்துவார்."
+   ],
+   "hw": [
+    "உங்கள் நண்பனுடன் உரையாடிய மாதிரி உரையாடலை 4 வரிகளில் உங்கள் ஆங்கிலக் கொப்பியில் எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்படிவம் – Role Play Script Checklist",
+     "instr": [
+      "சோடியாக அமர்ந்து ஆளுக்கு ஒரு பாத்திரத்தை எடுக்க (Student A / Student B).",
+      "கீழுள்ள உரையாடல் படிகளைப் பேசிவிட்டு சரிபார்க்கும் குறி இடுக."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Dialogue Practice Checklist",
+       [
+        "Step",
+        "Dialogue Line",
+        "Practiced? (✓)"
+       ],
+       4,
+       [
+        [
+         "1. Greet",
+         "Hello / Good morning! Welcome to my stall.",
+         ""
+        ],
+        [
+         "2. Inquire",
+         "What is this work about?",
+         ""
+        ],
+        [
+         "3. Describe",
+         "This is my drawing / poem about nature.",
+         ""
+        ],
+        [
+         "4. Appreciate & Close",
+         "It looks very nice! - Thank you very much!",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 03 – Simple Conversations",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Dialogue Ordering",
+       "qs": [
+        {
+         "q": "Rearrange the scrambled conversation in the correct order (1, 2, 3, 4).",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "[   ] Exhibitor: Thank you! I am glad you liked it.",
+          "[   ] Visitor: Good morning! What is this project?",
+          "[   ] Visitor: Wow, it is wonderful!",
+          "[   ] Exhibitor: Good morning! This is my science craft."
+         ]
+        },
+        {
+         "q": "What is the polite reply when a visitor says 'Your drawing is very beautiful!'?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "Thank you very much!",
+          "No, it is not.",
+          "Go away.",
+          "Give me money."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – Fill in the Dialogue",
+       "qs": [
+        {
+         "q": "Fill in the blanks using the words: [ <u>poem</u>, <u>Welcome</u>, <u>favourite</u>, <u>drew</u> ].",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "Exhibitor: ______ to our Grade 6 exhibition!",
+          "Visitor: Did you write this ______?",
+          "Exhibitor: Yes, and I also ______ the picture beside it.",
+          "Visitor: It is my ______ item in this stall!"
+         ]
+        },
+        {
+         "q": "Write one question you can ask a friend about his/her portfolio work.",
+         "mk": 1,
+         "kind": "lines",
+         "n": 1,
+         "fig": {
+          "type": "image",
+          "id": "lan-speech-bubble",
+          "desc": "பேச்சுக்குமிழி – வினாக்குறியுடன் கூடிய உரையாடல் குறியீடு",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Question Bubble"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "வரிசை: 4, 1, 3, 2 (Visitor: Good morning... = 1; Exhibitor: Good morning... = 2; Visitor: Wow... = 3; Exhibitor: Thank you... = 4)"
+      ],
+      [
+       "2",
+       "Thank you very much!"
+      ],
+      [
+       "3",
+       "(i) Welcome, (ii) poem, (iii) drew, (iv) favourite"
+      ],
+      [
+       "4",
+       "What is this? / Did you draw this? / Who helped you with this project?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "கண்காட்சி உலாவலும் ஆக்கபூர்வப் பின்னூட்டம் வழங்கலும் (Task 9.3)",
+   "topic_short": "கண்காட்சி உலாவலும் பின்னூட்டமும்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.3; பக். சரிபார்க்க",
+   "lo": [
+    "'Sandwich Feedback' (பாராட்டு - ஆலோசனை - பாராட்டு) உத்தியை இனங்கண்டு கூறுவர்.",
+    "Gallery Walk மூலம் வகுப்பறைக் கண்காட்சியைப் பார்வையிட்டு நண்பர்களின் ஆக்கங்களுக்குக் குறுகிய பின்னூட்டக் குறிப்புகளை ஆங்கிலத்தில் எழுதுவர்.",
+    "நண்பர்களின் திறமைகளைப் பாராட்டுவதிலும் ஆலோசனைகளை நயத்தகு முறையில் வழங்குவதிலும் நேர்மறையான மனப்பான்மையைக் காட்டுவர்."
+   ],
+   "act": "«Gallery Walk & Sticky Praise Relay» – மாணவர்கள் கண்காட்சியைச் சுற்றி உலாவி, நண்பர்களின் சிறந்த ஆக்கங்களுக்கு வண்ணக் குறிப்புத் தாள்களில் (Sticky notes) 'Sandwich Feedback' ஒட்டும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செயற்பாட்டு முறை, கள ஆய்வு, கலந்துரையாடல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> சக மதிப்பீடு, நிலையச் சுழற்சி (Station rotation).",
+   "res": [
+    "வண்ண ஒட்டுத்தாள்கள் (Sticky notes), மார்க்கர் பேனாக்கள்",
+    "கண்காட்சி மேசைகள் மற்றும் போர்ட்ஃபோலியோ ஆக்கங்கள்",
+    "Sandwich Feedback மாதிரிப் பலகை"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "Sandwich மாதிரிப் படம்",
+     "t": [
+      "ஒரு சாண்ட்விச் (Sandwich) ரொட்டியின் படத்தைக் காட்டி, «What is inside a sandwich? Bread - Filling - Bread» என விளக்குவார்.",
+      "அதேபோல் பின்னூட்டம் வழங்கும் முறையை (Praise - Suggestion - Praise) அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "படத்தை அவதானிப்பர்.",
+      "கருத்தை ஆர்வத்துடன் கேட்டுப் புரிந்து துலங்குவர்."
+     ],
+     "a": "எண்ணக்கருவை உள்வாங்குதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Praise: Good point",
+        "Suggestion: Can improve",
+        "Praise: Encouraging word"
+       ]
+      },
+      "caption": "உரு 1: Sandwich Feedback Structure"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "பின்னூட்ட வாக்கிய அமைப்புகள்",
+     "min": 8,
+     "meth": "விரிவுரை கலந்த கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "கரும்பலகையில் மாதிரி பின்னூட்ட வாக்கியங்களை எழுதுவார்:\n1. Positive: «I like your neat handwriting.»\n2. Suggestion: «You can add more colours.»\n3. Positive: «Great effort overall!»",
+      "மாணவர்களுக்கு ஒட்டுத்தாள்களைப் பகிர்ந்தளிப்பார்."
+     ],
+     "s": [
+      "வாக்கிய அமைப்புகளை வாசித்துப் பழகுவர்.",
+      "ஒட்டுத்தாள்களைப் பெற்றுக்கொள்வர்."
+     ],
+     "a": "வாக்கிய அமைப்புகளைப் புரிந்து கொள்ளுதல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Gallery Walk & Sticky Praise Relay»",
+     "min": 15,
+     "meth": "செயற்பாட்டு முறை; விளையாட்டு முறை",
+     "res": "ஒட்டுத்தாள்கள், காட்சி மேசைகள்",
+     "t": [
+      "மாணவர்களை அமைதியாக வகுப்பறையைச் சுற்றி நடக்கச் செய்வார் (Gallery Walk).",
+      "குறைந்தது 2 நண்பர்களின் ஆக்கங்களுக்கு 'Sandwich Feedback' ஒட்டுத்தாளை எழுதி ஒட்டுமாறு வழிப்படுத்துவார்.",
+      "நேர்மறையான சொற்களைப் பயன்படுத்துவதை உறுதிசெய்வார்."
+     ],
+     "s": [
+      "அமைதியாக உலாவி நண்பர்களின் ஆக்கங்களைப் பார்வையிடுவர்.",
+      "ஒட்டுத்தாள்களில் எளிய ஆங்கிலத்தில் பின்னூட்டம் எழுதி அந்தந்த ஆக்கங்களின் அருகே ஒட்டுவர்."
+     ],
+     "a": "பின்னூட்டம் எழுதும் திறன்; சக மாணவர் மரியாதை.",
+     "fig": {
+      "type": "image",
+      "id": "lan-sticky-note",
+      "desc": "ஒட்டுத்தாள் குறிப்பு – 'Good job! Add more colours. Well done!' என்ற சொற்களுடன் கூடிய குறிப்புத் தாள்",
+      "labels": [
+       "A"
+      ],
+      "caption": "உரு 2: Sticky Note Feedback"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "கலந்துரையாடல்",
+     "res": "ஒட்டுத்தாள்கள்",
+     "t": [
+      "மாணவர்களைத் தமது ஆக்கங்களுக்கு வந்துள்ள ஒட்டுத்தாள்களை வாசிக்கச் சொல்வார்.",
+      "பின்னூட்டம் எவ்வாறு ஒருவரை முன்னேற்ற உதவுகிறது என்பதைத் தொகுத்துக் கூறுவார்."
+     ],
+     "s": [
+      "தமக்குக் கிடைத்த ஆக்கபூர்வமான கருத்துகளை வாசித்து மகிழ்வர்.",
+      "நண்பர்களுக்கு நன்றி தெரிவிப்பர்."
+     ],
+     "a": "பின்னூட்டத்தை ஏற்றுக்கொள்ளும் மனப்பாங்கு."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்கள் மூலம் 'Sandwich Feedback' முறையைச் சரியாக இனங்காண்பர்.",
+    "fb": "எதிர்மறையான சொற்களைப் பயன்படுத்திய மாணவர்களுக்கு, மென்மையான மாற்றுச் சொற்களைப் பரிந்துரைத்தல்.",
+    "diff": "மெல்லக் கற்போருக்கு மாதிரி வாக்கிய அட்டைகள்; விரைந்து கற்போருக்கு விரிவான ஆலோசனைக் குறிப்புகள் எழுதும் பணி."
+   },
+   "crit": [
+    "Sandwich பின்னூட்ட முறையைச் சரியாகப் பின்பற்றுவார்.",
+    "ஆங்கிலத்தில் நயத்தகு சொற்களைப் பயன்படுத்திப் பின்னூட்டம் எழுதுவார்.",
+    "கண்காட்சி உலாவலில் ஒழுக்கத்துடன் கலந்துகொள்வார்."
+   ],
+   "hw": [
+    "உங்களுக்குக் கிடைத்த ஒரு நல்ல பின்னூட்டக் குறிப்பை உங்கள் கொப்பியில் எழுதி, அதற்கான உங்கள் நன்றியுரையை 1 வரியில் எழுதுக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்படிவம் – Gallery Walk Feedback Log",
+     "instr": [
+      "வகுப்பறைக் கண்காட்சியைச் சுற்றி வருக.",
+      "ஏதேனும் இரு நண்பர்களின் ஆக்கங்களைத் தெரிவுசெய்து கீழுள்ளவாறு பின்னூட்டம் பதிக."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Peer Feedback Sheet",
+       [
+        "Friend's Name",
+        "Item Viewed",
+        "Praise (+)",
+        "Suggestion (*)"
+       ],
+       2,
+       [
+        [
+         "",
+         "",
+         "I like...",
+         "You can..."
+        ],
+        [
+         "",
+         "",
+         "Nice work on...",
+         "Next time, try to..."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 04 – Constructive Feedback",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Identifying Sandwich Feedback",
+       "qs": [
+        {
+         "q": "In 'Sandwich Feedback', what comes in the middle?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "A polite suggestion for improvement",
+          "An angry complaint",
+          "A funny joke",
+          "Nothing"
+         ]
+        },
+        {
+         "q": "Classify the following statements as [ Praise ] or [ Suggestion ].",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Your handwriting is very neat.",
+          "You can make the letters a bit bigger.",
+          "Lovely bright colours!",
+          "Try to draw a border line next time."
+         ],
+         "right": [
+          "Praise",
+          "Suggestion",
+          "Praise",
+          "Suggestion"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – Writing Feedback",
+       "qs": [
+        {
+         "q": "Complete the 'Sandwich Feedback' note using words from the box: [ <u>effort</u>, <u>colourful</u>, <u>capital</u> ].",
+         "mk": 3,
+         "kind": "subl",
+         "items": [
+          "Top slice (Praise): Your drawing is very ______!",
+          "Middle (Suggestion): Remember to start sentences with a ______ letter.",
+          "Bottom slice (Praise): Overall, it is a wonderful ______!"
+         ]
+        },
+        {
+         "q": "Write one short positive word to praise a friend's craft (e.g., 'Excellent!', 'Creative!').",
+         "mk": 2,
+         "kind": "lines",
+         "n": 1,
+         "fig": {
+          "type": "image",
+          "id": "lan-star-badge",
+          "desc": "நட்சத்திரப் பாராட்டுப் பதக்கம் – 'Good Job!' என்ற உரையுடன் கூடிய நட்சத்திர வடிவம்",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Praise Badge"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "A polite suggestion for improvement"
+      ],
+      [
+       "2",
+       "Your handwriting is very neat – Praise; You can make letters bigger – Suggestion; Lovely bright colours – Praise; Try to draw a border – Suggestion"
+      ],
+      [
+       "3",
+       "(i) colourful, (ii) capital, (iii) effort"
+      ],
+      [
+       "4",
+       "Creative! / Excellent! / Beautiful! / Well done!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "தனது போர்ட்ஃபோலியோ பற்றிய விளக்கம் அளித்தல் (Task 9.4)",
+   "topic_short": "போர்ட்ஃபோலியோ விளக்கம்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.4; பக். சரிபார்க்க",
+   "lo": [
+    "தான் தெரிவுசெய்த சிறந்த ஆக்கம் பற்றிய தகவல்களை (Title, Why I like it) இனங்காண்பர்.",
+    "மாதிரி வாக்கியக் கட்டமைப்புகளைப் பயன்படுத்தித் தனது ஆக்கம் பற்றி 3-4 எளிய ஆங்கில வாக்கியங்களில் உரை நிகழ்த்துவர்.",
+    "தனது சொந்த ஆக்கத்தை முன்வைப்பதில் பெருமிதமும் தன்னம்பிக்கையும் வெளிப்படுத்துவர்."
+   ],
+   "act": "«Show and Tell Spotlight» – தான் தெரிவுசெய்த ஒரு போர்ட்ஃபோலியோ ஆக்கத்தைக் கையில் ஏந்தி, 'Spotlight' வட்டத்தில் நின்று 1 நிமிடம் ஆங்கிலத்தில் பேசும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செய்துகாட்டல், செயற்பாட்டு முறை, வினாக்கட்டல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> சிந்தி–இணை–பகிர், மூளைச்சலவை.",
+   "res": [
+    "மாணவர்களின் தெரிவுசெய்த போர்ட்ஃபோலியோ ஆக்கங்கள்",
+    "பேச்சு மாதிரி அட்டைகள் (Speaking frame cards)",
+    "கரும்பலகை, உதவிப் பெட்டிச் சொற்கள் (This is my..., I chose this because...)"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்",
+     "res": "போர்ட்ஃபோலியோ மாதிரி ஆக்கம்",
+     "t": [
+      "தனது மாதிரி ஆக்கத்தைக் கையில் உயர்த்திப் பிடித்து ஆசிரியர் பேசுவார்: «Look at this. This is my favourite drawing of an elephant. I like it because elephants are gentle giants.»",
+      "மாணவர்களிடம் «Which work in your portfolio do you love most?» எனக் கேட்பார்."
+     ],
+     "s": [
+      "ஆசிரியரின் உரையைச் செவிமடுப்பர்.",
+      "தமக்கு மிகவும் பிடித்த ஆக்கத்தின் பெயரை ஆங்கிலத்தில் கூறுவர்."
+     ],
+     "a": "ஆர்வமும் உடனடித் துலங்கலும்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-student-presenting",
+      "desc": "மாணவர் ஒருவர் தனது வரைபடத் தாளைக் கையில் ஏந்திப் பேசும் தோற்றம்; A = மாணவர், B = படம்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: Show and Tell"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "உரை மாதிரி வழிகாட்டல் (Speaking Frame)",
+     "min": 8,
+     "meth": "விரிவுரை கலந்த கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "Task 9.4 இற்கேற்ப மாதிரிப் பேசும் சட்டகத்தைக் கரும்பலகையில் எழுதுவார்:\n1. «This is my favourite work.»\n2. «The title of my work is ______ .»\n3. «I made this using ______ (crayons / paper / pen).»\n4. «I like it because it is ______ (colourful / fun / interesting).»",
+      "மாணவர்களை இடைவெளிகளை நிரப்பி மனனம் செய்ய வழிகாட்டுவார்."
+     ],
+     "s": [
+      "சட்டக வாக்கியங்களைத் தமது ஆக்கத்திற்கேற்ப நிரப்பிச் சிந்திப்பர்.",
+      "சோடியுடன் மெல்லிய குரலில் பேசிப் பழகுவர்."
+     ],
+     "a": "வாக்கிய அமைப்பின் சரியான பயன்பாடு."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Show and Tell Spotlight»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்பாட்டு முறை",
+     "res": "போர்ட்ஃபோலியோ ஆக்கங்கள்",
+     "t": [
+      "வகுப்பின் நடுவில் 'Spotlight' வட்டத்தை அமைப்பார்.",
+      "மாணவர்களை வரிசையாக அழைத்து, ஆக்கத்தைக் காட்டி 3-4 வாக்கியங்களில் பேசச் செய்வார்.",
+      "ஒவ்வொரு மாணவருக்கும் கைதட்டி உற்சாகமளிப்பார்."
+     ],
+     "s": [
+      "வட்டத்திற்குள் வந்து நின்று தமது ஆக்கத்தை உயர்த்திப் பிடிப்பர்.",
+      "பயின்ற வாக்கியச் சட்டகத்தைப் பயன்படுத்திச் சரளமாக ஆங்கிலத்தில் பேசி முடிப்பர்."
+     ],
+     "a": "வாய்மொழி முன்வைப்பின் சரளமும் தன்னம்பிக்கையும்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Introduce Item",
+        "State Title",
+        "Explain Materials",
+        "Give Reason"
+       ]
+      },
+      "caption": "உரு 2: உரை நிகழ்த்தும் படிகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "மாணவர்களின் முன்வைப்புத் திறனைப் பாராட்டி, பொதுவான உச்சரிப்புப் பிழைகளைத் திருத்துவார்.",
+      "அடுத்த பாடவேளையில் உத்தியோகபூர்வ மதிப்பீட்டு உரை நிகழவிருப்பதை நினைவூட்டுவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் ஆலோசனைகளைக் குறிப்பெடுப்பர்.",
+      "தமது உரையை மேலும் மெருகூட்டத் தீர்மானிப்பர்."
+     ],
+     "a": "சுய மதிப்பீடு செய்யும் ஆற்றல்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாளில் தமது உரைக்கான வரைவை (Speech Draft) முழுமைப்படுத்துவர்.",
+    "fb": "காரணம் (Reason) கூறுவதில் தடுமாறும் மாணவர்களுக்கு 'because it is beautiful / creative / my own idea' போன்ற சொற்களை நினைவூட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு நிரப்பும் வினாத்தாள்; விரைந்து கற்போருக்கு மேலதிக விபரிப்பு வாக்கியங்களை எழுதும் சவால்."
+   },
+   "crit": [
+    "தமது ஆக்கத்தின் தலைப்பைச் சரியாகக் குறிப்பிடுவார்.",
+    "காரணங்களை விளக்கும் எளிய ஆங்கில வாக்கியங்களைப் பேசுவார்.",
+    "பார்வையாளர்களை நோக்கித் தன்னம்பிக்கையுடன் பேசுவார்."
+   ],
+   "hw": [
+    "இன்று பயின்ற 'Show and Tell' உரையை வீட்டில் உள்ளவர்களுக்குப் பேசிக் காட்டி பயிற்சி பெற்று வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்படிவம் – Show and Tell Peer Practice",
+     "instr": [
+      "குழுவினுள் ஒவ்வொருவரும் தமது சிறந்த ஆக்கத்தைக் கையில் ஏந்துக.",
+      "கீழுள்ள படிவத்தில் உள்ள வாக்கியங்களை முறைப்படி குழுவின் முன் பேசிப் பழகுக."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Speech Preparation Log",
+       [
+        "Presentation Line",
+        "My Words",
+        "Practiced with peer? (Yes/No)"
+       ],
+       4,
+       [
+        [
+         "1. Greeting & Topic",
+         "Good morning! This is my favourite...",
+         ""
+        ],
+        [
+         "2. Title of the work",
+         "The title is...",
+         ""
+        ],
+        [
+         "3. How I made it",
+         "I used...",
+         ""
+        ],
+        [
+         "4. Why I love it",
+         "I like it because...",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 05 – My Portfolio Talk",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Sentence Building",
+       "qs": [
+        {
+         "q": "Rearrange the words to form a correct sentence: [ work / is / favourite / This / my ].",
+         "mk": 2,
+         "kind": "lines",
+         "n": 1
+        },
+        {
+         "q": "Choose the most appropriate word: I like this drawing ______ it has bright colours.",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "because",
+          "but",
+          "although",
+          "until"
+         ]
+        },
+        {
+         "q": "Match the prompt to its correct completion.",
+         "mk": 3,
+         "kind": "match",
+         "left": [
+          "The title of my story is",
+          "I drew this picture using",
+          "This is my favourite"
+         ],
+         "right": [
+          "coloured pastels.",
+          "The Little Bird.",
+          "poem in the folder."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – My Short Presentation",
+       "qs": [
+        {
+         "q": "Complete the short speech about your own portfolio item.",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "Hello friends! Today I want to show you my ______.",
+          "The title of this work is ______.",
+          "I created it in Term ______.",
+          "I like it because ______."
+         ],
+         "fig": {
+          "type": "image",
+          "id": "lan-presentation-mic",
+          "desc": "ஒலிவாங்கி மற்றும் உரைக் குறிப்பு அட்டை",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Speech Card"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "This is my favourite work."
+      ],
+      [
+       "2",
+       "because"
+      ],
+      [
+       "3",
+       "The title of my story is – The Little Bird; I drew this picture using – coloured pastels; This is my favourite – poem in the folder."
+      ],
+      [
+       "4",
+       "(i) drawing / poem / craft, (ii) பொருத்தமான தலைப்பு, (iii) 1 (அல்லது பொருத்தமான எண்), (iv) it is beautiful / I worked hard on it"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Portfolio Exhibition",
+   "topic": "மதிப்பீடும் மீட்டலும்: போர்ட்ஃபோலியோ வாய்மொழி முன்வைப்பு",
+   "topic_short": "வாய்மொழி முன்வைப்பு மதிப்பீடு",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.9",
+   "lvl_t": "Engages in simple conversations related to frequent needs arising from the respective curricular contents; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (Grade 6 English Module) Task 9.4 & Progress Check; பக். சரிபார்க்க",
+   "lo": [
+    "போர்ட்ஃபோலியோ கண்காட்சித் தேர்ச்சியில் கற்ற உரையாடல் மற்றும் முன்வைப்பு உத்திகளை மீள நினைவுகூர்வர்.",
+    "முழுமையான போர்ட்ஃபோலியோ ஆக்கங்கள் குறித்த 1 நிமிட வாய்மொழி உரையை வகுப்பின் முன் சரளமாக முன்வைப்பர்.",
+    "சக மாணவர்களின் வாய்மொழி முன்வைப்பை மதித்துச் செவிமடுத்துச் சக மதிப்பீட்டுப் படிவத்தில் நேர்மையாகப் பதிவுசெய்வர்."
+   ],
+   "act": "«Oral Presentation Championship» – மாணவர்கள் ஒவ்வொருவராக முன்வந்து போர்ட்ஃபோலியோ உரையை முன்வைக்க, மற்ற மாணவர்கள் கைதட்டி 'Star Points' வழங்கும் மதிப்பீட்டு விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செய்துகாட்டல், வினாக்கட்டல், கலந்துரையாடல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> சக மதிப்பீடு (Peer evaluation), வெளியேறும் அட்டை.",
+   "res": [
+    "மாணவர்களின் இறுதி போர்ட்ஃபோலியோ கோப்புகள்",
+    "மதிப்பீட்டு அளவுகோல் படிவம் (Rubrics sheet)",
+    "வெளியேறும் அட்டைகள் (Exit tickets), கரும்பலகை"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "கலந்துரையாடல்; வினாக்கட்டல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "இன்று நாம் கடந்த 5 பாடவேளைகளில் கற்ற திறன்களுக்கான வாய்மொழி மதிப்பீட்டைச் செய்யவுள்ளதை விளக்குவார்.",
+      "மதிப்பீட்டு அளவுகோல்களை (Pronunciation, Confidence, Content, Politeness) அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "அளவுகோல்களைக் கூர்ந்து அவதானிப்பர்.",
+      "தமது போர்ட்ஃபோலியோ ஆக்கங்களைத் தயாராக மேசையில் வைப்பர்."
+     ],
+     "a": "மதிப்பீட்டு விதிகளுக்குத் தயாராதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Greeting & Intro",
+        "Content & Work",
+        "Clarity & Voice",
+        "Polite Conclusion"
+       ]
+      },
+      "caption": "உரு 1: மதிப்பீட்டு அளவுகோல்கள்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "முன்னேற்பாடும் சக மதிப்பீட்டு விளக்கமும்",
+     "min": 7,
+     "meth": "செய்துகாட்டல்",
+     "res": "சக மதிப்பீட்டுப் படிவம்",
+     "t": [
+      "சக மதிப்பீட்டுப் படிவத்தை மாணவர்களுக்கு வழங்கி, புள்ளிகள் (1 முதல் 3 வரை) வழங்கும் முறையைச் செய்து காட்டுவார்.",
+      "நண்பனின் உரையை அமைதியாகக் கேட்டு மதிக்க வேண்டியதன் அவசியத்தை வலியுறுத்துவார்."
+     ],
+     "s": [
+      "படிவத்தைப் பெற்றுக்கொள்வர்.",
+      "மதிப்பிடும் முறையைத் தெளிவாகப் புரிந்து கொள்வர்."
+     ],
+     "a": "சக மதிப்பீட்டு நெறிமுறைகளைப் பின்பற்றுதல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Oral Presentation Championship»",
+     "min": 16,
+     "meth": "செயற்பாட்டு முறை; விளையாட்டு முறை",
+     "res": "போர்ட்ஃபோலியோ கோப்புகள், மதிப்பீட்டுப் படிவம்",
+     "t": [
+      "மாணவர்களை வரிசையாக அழைத்து 1 நிமிட வாய்மொழி உரையை முன்வைக்கச் செய்வார்.",
+      "ஆசிரியர் தனது மதிப்பீட்டுப் பதிவேட்டில் புள்ளிகளைப் பதிவு செய்வார்.",
+      "மற்ற மாணவர்களைச் சக மதிப்பீட்டுப் படிவத்தில் புள்ளியிடச் செய்வார்."
+     ],
+     "s": [
+      "முன்வந்து தமது போர்ட்ஃபோலியோ ஆக்கங்களை உயர்த்திப் பிடித்துச் சரளமாக ஆங்கிலத்தில் பேசுவர்.",
+      "நண்பர்களின் உரைகளைக் கேட்டு நேர்மையாகப் புள்ளியிடுவர்."
+     ],
+     "a": "வாய்மொழித் திறன், உடல் அசைவு, உச்சரிப்பு மற்றும் சக மதிப்பீடு.",
+     "fig": {
+      "type": "chart",
+      "chart": "bar",
+      "title": "Presentation Evaluation Focus",
+      "x_label": "Skill Area",
+      "y_label": "Marks",
+      "data": [
+       [
+        "Content",
+        3
+       ],
+       [
+        "Fluency",
+        3
+       ],
+       [
+        "Confidence",
+        2
+       ],
+       [
+        "Politeness",
+        2
+       ]
+      ],
+      "caption": "உரு 2: மதிப்பெண் பகிர்வு"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 7,
+     "meth": "கலந்துரையாடல்",
+     "res": "வெளியேறும் அட்டை",
+     "t": [
+      "முழு அலகு 09 (Portfolio Exhibition) இன் வெற்றிகரமான நிறைவைத் தொகுத்துக் கூறுவார்.",
+      "அனைத்து மாணவர்களையும் அவர்களின் அர்ப்பணிப்பிற்காகப் பாராட்டுவார்.",
+      "வெளியேறும் அட்டைகளை (Exit tickets) வழங்கிப் பூர்த்தி செய்யச் சொல்வார்."
+     ],
+     "s": [
+      "வெளியேறும் அட்டையில் தாம் கற்ற சிறந்த 1 விடயத்தை எழுதி ஆசிரியரிடம் சமர்ப்பிப்பர்.",
+      "தமது ஆக்கங்களைத் திரும்பக் கோப்பில் பாதுகாப்பாக வைப்பர்."
+     ],
+     "a": "முழுமையான அலகின் கற்றல் வெளிப்பாடு."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் மற்றும் வாய்மொழி முன்வைப்புப் புள்ளிகள் மூலம் ஒட்டுமொத்தத் தேர்ச்சி மட்டம் கணிப்பிடப்படும்.",
+    "fb": "உரையாடல் சரளக் குறைபாடுள்ள மாணவர்களுக்குத் தொடர்ச்சியான வாசிப்புப் பயிற்சிகளைப் பரிந்துரைத்தல்.",
+    "diff": "குறைவான தன்னம்பிக்கை கொண்ட மாணவர்களுக்கு ஆசிரியர் அருகில் நின்று உற்சாகமளித்தல்."
+   },
+   "crit": [
+    "போர்ட்ஃபோலியோ பற்றி 1 நிமிட உரை நிகழ்த்துவார்.",
+    "சக மாணவரின் உரையை மதித்துச் சரியான பின்னூட்டம் வழங்குவார்.",
+    "கற்றல் வெளிப்பாடுகளைச் சுருக்கமாக வெளிப்படுத்துவார்."
+   ],
+   "hw": [
+    "உங்கள் போர்ட்ஃபோலியோ கோப்பை வீட்டில் பெற்றோரிடம் காட்டி, அவர்களது கருத்துகளையும் கையொப்பத்தையும் பெற்று வருக."
+   ],
+   "att": [
+    {
+     "type": "check",
+     "who": "மாணவர்",
+     "crit": [
+      "Greeting and Introduction are clear",
+      "Explained at least one portfolio item with title",
+      "Gave reason why it is special",
+      "Spoke with audible voice and confidence",
+      "Used polite closing (Thank you)"
+     ],
+     "rows": 6
+    },
+    {
+     "type": "ws",
+     "title": "Worksheet 06 – Progress Check & Reflection",
+     "total": 10,
+     "parts": [
+      {
+       "name": "Part A – Exhibition Review",
+       "qs": [
+        {
+         "q": "True or False: Mark (✓) for True and (✗) for False.",
+         "mk": 4,
+         "kind": "tf",
+         "items": [
+          "A portfolio stores our best learning work.",
+          "During an exhibition, we must be rude to visitors.",
+          "Sandwich feedback includes both praise and helpful suggestions.",
+          "We should never practice before speaking in public."
+         ]
+        },
+        {
+         "q": "Which of the following is the best way to conclude your speech?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "Thank you for listening to me!",
+          "I want to sit down now.",
+          "Stop looking at me.",
+          "Give me full marks."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Part B – Self-Reflection",
+       "qs": [
+        {
+         "q": "Match the skills you learned with the tasks.",
+         "mk": 3,
+         "kind": "match",
+         "left": [
+          "Task 9.1",
+          "Task 9.3",
+          "Task 9.4"
+         ],
+         "right": [
+          "Giving Sandwich Feedback",
+          "Talking about my favourite work",
+          "Setting up the exhibition stall"
+         ]
+        },
+        {
+         "q": "Write two English sentences about what you enjoyed most during this Portfolio Exhibition unit.",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "image",
+          "id": "lan-trophy-ribbon",
+          "desc": "வெற்றிக் கிண்ணம் மற்றும் பதக்கம் – நிறைவு வெற்றியைக் குறிக்கும் படம்",
+          "labels": [
+           "A"
+          ],
+          "caption": "உரு 3: Celebration Trophy"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "(i) ✓ (ii) ✗ (iii) ✓ (iv) ✗"
+      ],
+      [
+       "2",
+       "Thank you for listening to me!"
+      ],
+      [
+       "3",
+       "Task 9.1 – Setting up the exhibition stall; Task 9.3 – Giving Sandwich Feedback; Task 9.4 – Talking about my favourite work"
+      ],
+      [
+       "4",
+       "I enjoyed displaying my drawings. / I liked giving feedback to my friends. (ஏற்புடைய ஏதேனும் இரு ஆங்கில வாக்கியங்கள்)"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

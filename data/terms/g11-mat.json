@@ -1,0 +1,276 @@
+{
+ "meta": {
+  "scheme": "g11-mat",
+  "grade": "11",
+  "subject": "கணிதம்",
+  "made": "2027-01-01",
+  "model": "gemini-3.5-flash-lite",
+  "note": "AI (Gemini) – NIE கலைச்சொற்களுடன் சரிபார்க்க"
+ },
+ "terms": {
+  "8.1": [
+   [
+    "மேற்பரப்பளவு",
+    "Surface area"
+   ],
+   [
+    "வளைபரப்பு",
+    "Curved surface area"
+   ],
+   [
+    "உருளை",
+    "Cylinder"
+   ],
+   [
+    "கூம்பு",
+    "Cone"
+   ],
+   [
+    "கோளம்",
+    "Sphere"
+   ]
+  ],
+  "10.1": [
+   [
+    "கனவளவு",
+    "Volume"
+   ],
+   [
+    "செங்குத்து முப்பட்டி",
+    "Right prism"
+   ],
+   [
+    "உருளை",
+    "Cylinder"
+   ],
+   [
+    "கூம்பு",
+    "Cone"
+   ],
+   [
+    "கோளம்",
+    "Sphere"
+   ]
+  ],
+  "14.1": [
+   [
+    "ஈருறுப்புக் கோவை",
+    "Binomial expression"
+   ],
+   [
+    "கனம்",
+    "Cube"
+   ],
+   [
+    "விரிவு",
+    "Expansion"
+   ],
+   [
+    "காரணி",
+    "Factor"
+   ],
+   [
+    "சுருக்குக",
+    "Simplify"
+   ]
+  ],
+  "16.1": [
+   [
+    "அட்சரகணிதப் பின்னம்",
+    "Algebraic fraction"
+   ],
+   [
+    "பொதுமடங்கு",
+    "Common multiple"
+   ],
+   [
+    "தொகுதி",
+    "Numerator"
+   ],
+   [
+    "பகுதி",
+    "Denominator"
+   ],
+   [
+    "சுருக்குக",
+    "Simplify"
+   ]
+  ],
+  "5.3": [
+   [
+    "பங்கு",
+    "Share"
+   ],
+   [
+    "பங்குச்சந்தை",
+    "Stock exchange"
+   ],
+   [
+    "லாபப்பங்கு",
+    "Dividend"
+   ],
+   [
+    "சந்தை விலை",
+    "Market price"
+   ],
+   [
+    "முதலீடு",
+    "Investment"
+   ]
+  ],
+  "23.6": [
+   [
+    "நடுப்புள்ளி",
+    "Midpoint"
+   ],
+   [
+    "நடுப்புள்ளித் தேற்றம்",
+    "Midpoint theorem"
+   ],
+   [
+    "விகிதசமம்",
+    "Proportion"
+   ],
+   [
+    "இணை",
+    "Parallel"
+   ],
+   [
+    "கூற்று",
+    "Statement"
+   ]
+  ],
+  "2.1": [
+   [
+    "எண்தொடரி",
+    "Sequence"
+   ],
+   [
+    "பெருக்கல் விருத்தி",
+    "Geometric progression"
+   ],
+   [
+    "முதலாம் உறுப்பு",
+    "First term"
+   ],
+   [
+    "பொது விகிதம்",
+    "Common ratio"
+   ],
+   [
+    "உறுப்பு",
+    "General term"
+   ]
+  ],
+  "23.5": [
+   [
+    "செங்கோணம்",
+    "Right angle"
+   ],
+   [
+    "செம்பக்கம்",
+    "Hypotenuse"
+   ],
+   [
+    "பைதகரசுத் தேற்றம்",
+    "Pythagoras theorem"
+   ],
+   [
+    "செங்கோண முக்கோணி",
+    "Right-angled triangle"
+   ],
+   [
+    "பக்கம்",
+    "Side"
+   ]
+  ],
+  "20.4": [
+   [
+    "தாயம்",
+    "Matrix"
+   ],
+   [
+    "வரிசை",
+    "Order"
+   ],
+   [
+    "ஒன்றலகுத் தாயம்",
+    "Identity matrix"
+   ],
+   [
+    "நேர்மாறுத் தாயம்",
+    "Inverse matrix"
+   ],
+   [
+    "நிசயம்",
+    "Determinant"
+   ]
+  ],
+  "18.1": [
+   [
+    "சமனிலி",
+    "Inequality"
+   ],
+   [
+    "கணியம்",
+    "Quantity"
+   ],
+   [
+    "தீர்வுக்களம்",
+    "Solution region"
+   ],
+   [
+    "எல்லை",
+    "Boundary"
+   ],
+   [
+    "நிறைவு செய்",
+    "Satisfy"
+   ]
+  ],
+  "30.1": [
+   [
+    "தொடை",
+    "Set"
+   ],
+   [
+    "வென்உரு",
+    "Venn diagram"
+   ],
+   [
+    "வெட்டு",
+    "Intersection"
+   ],
+   [
+    "சேர்ப்பு",
+    "Union"
+   ],
+   [
+    "நிரப்பி",
+    "Complement"
+   ]
+  ],
+  "31.1": [
+   [
+    "நிகழ்தகவு",
+    "Probability"
+   ],
+   [
+    "கூட்டுக் குலம்",
+    "Sample space"
+   ],
+   [
+    "மாதிரி வெளி",
+    "Sample space"
+   ],
+   [
+    "சமவாய்ப்பு",
+    "Random"
+   ],
+   [
+    "நிகழ்ச்சி",
+    "Event"
+   ]
+  ]
+ }
+}

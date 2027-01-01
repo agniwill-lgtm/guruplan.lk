@@ -1,0 +1,1517 @@
+{
+ "meta": {
+  "subject": "ஆங்கிலம்",
+  "grade": "06",
+  "year": "2027",
+  "term": "முதலாம் தவணை",
+  "medium": "தமிழ்",
+  "period_min": 40,
+  "source": "GuruPlan நூலகம் · NIE மொடியூல் / ஆ.வ."
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "உரைக்கான தொடக்க மற்றும் முடிவுச் சொற்றொடர்கள் (Opening and Closing Phrases)",
+   "topic_short": "தொடக்க, முடிவுச் சொற்றொடர்கள்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.A – பக்கம் சரிபார்க்க",
+   "lo": [
+    "உரை ஒன்றைத் தொடங்குவதற்கும் முடிப்பதற்குமான பொருத்தமான மரபுசார் ஆங்கிலச் சொற்றொடர்களைச் சரியாகப் பட்டியலிட்டு எழுதுவர்.",
+    "தரப்பட்ட சொற்றொடர்களை உரையின் தொடக்கம் (Opening) அல்லது முடிவு (Closing) எனப் பிழையின்றி வகைப்படுத்துவர்.",
+    "குழுவில் இணைந்து வாழ்த்து மற்றும் நன்றி தெரிவிக்கும் சொற்றொடர்களைப் பகிர்வதில் ஆர்வம் காட்டுவர்."
+   ],
+   "act": "«Phrase Hunt Relay» – வகுப்பில் மறைத்து வைக்கப்பட்டுள்ள தொடக்க மற்றும் முடிவுச் சொற்றொடர் அட்டைகளை விரைவாகக் கண்டறிந்து, கரும்பலகையில் உள்ள பொருத்தமான நிரலில் ஒட்டும் அஞ்சலோட்ட விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> விளையாட்டு முறை, குழுச் செயற்பாடு, கலந்துரையாடல், செய்துகாட்டல். <b>நுட்பங்கள்:</b> மூளைச்சலவை, சிந்தி–இணை–பகிர்.",
+   "res": [
+    "தொடக்க மற்றும் முடிவுச் சொற்றொடர்கள் எழுதப்பட்ட சொல் அட்டைகள்",
+    "கரும்பலகை, பிரயோகப் பயிற்சித் தாள், குழுச் செயற்பாட்டுத் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்; கலந்துரையாடல்",
+     "res": "சொல் அட்டை",
+     "t": [
+      "வகுப்பறைக்குள் நுழைந்து புன்னகையுடன் «Good morning dear students! Today I am going to talk about...» எனக் கூறி உரையைத் தொடங்குவது போல நடித்துக் காட்டுவார்.",
+      "«நான் உரையைத் தொடங்கும் போது என்ன கூறினேன்?» என வினவுவார்.",
+      "பாடத்தின் தலைப்பை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் பேச்சை உற்றுக் கவனிப்பர்.",
+      "தாம் கேட்ட வாழ்த்துச் சொற்களைக் கூறுவர்.",
+      "தலைப்பைக் குறிப்பேட்டில் பதிவர்."
+     ],
+     "a": "ஆசிரியரின் தொடக்கச் சொற்றொடரைச் சரியாகக் கூறுதல்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-greeting",
+      "desc": "ஒரு மாணவர் மேடையில் ஒலிபெருக்கியின் முன் நின்று கைகூப்பி உரையைத் தொடங்கும் காட்சி; A = பேச்சாளர், B = ஒலிபெருக்கி",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: உரையைத் தொடங்குதல்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "விளையாட்டு – «Phrase Hunt Relay»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; குழுச் செயற்பாடு",
+     "res": "சொற்றொடர் அட்டைகள்",
+     "t": [
+      "வகுப்பை 4 குழுக்களாக்கி, வகுப்பறையில் மறைத்து வைக்கப்பட்டுள்ள அட்டைகளைக் கண்டறியச் சொல்வார்.",
+      "கரும்பலகையில் 'Opening Phrases' மற்றும் 'Closing Phrases' என இரு நிரல்களை வரைந்து, கண்டறிந்த அட்டைகளைச் சரியான இடத்தில் ஒட்டப் பணிப்பார்.",
+      "சரிபார்த்துத் திருத்தங்களை வழங்குவார்."
+     ],
+     "s": [
+      "குழுவாக அட்டைகளைத் தேடிக் கண்டறிவர்.",
+      "அட்டைகளில் உள்ள சொற்றொடர்களை வாசித்துச் சரியான நிரலில் ஒட்டுவர்.",
+      "சக மாணவர்களின் தெரிவுகளைச் சரிபார்ப்பர்."
+     ],
+     "a": "சொற்றொடர்களைச் சரியான பகுதியில் ஒட்டுதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Greeting the Audience",
+        "Introducing Topic",
+        "Main Speech",
+        "Thanking & Closing"
+       ]
+      },
+      "caption": "உரு 2: உரையின் படிநிலைகள்"
+     }
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "உச்சரிப்பும் பயன்பாடும்",
+     "min": 10,
+     "meth": "செய்துகாட்டல்; குழுச் செயற்பாடு",
+     "res": "குழுச் செயற்பாட்டுத் தாள்",
+     "t": [
+      "«Good morning everyone», «Respected teachers and dear friends», «Thank you very much for listening» ஆகிய சொற்றொடர்களைச் சரியான தொனியில் உச்சரித்துக் காட்டுவார்.",
+      "மாணவர்களை மீண்டும் உரக்கக் கூறிப் பழக வழிப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியரைப் பின்பற்றிச் சரியான தொனியுடன் உச்சரித்துப் பழகுவர்.",
+      "இணைந்து வாசித்து மனனமிடுவர்."
+     ],
+     "a": "உச்சரிப்பின் துல்லியம் மற்றும் குரல் தொனி."
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "தொடக்க மற்றும் முடிவுச் சொற்றொடர்களின் முக்கியத்துவத்தைத் தொகுத்துக் கூறுவார்.",
+      "பயிற்சித் தாளை வழங்குவார்."
+     ],
+     "s": [
+      "தொடக்க, முடிவுச் சொற்றொடர்களைச் சுருக்கமாகக் கூறிப் பாடத்தைத் தொகுப்பர்.",
+      "பயிற்சித் தாளைப் பெற்றுக்கொள்வர்."
+     ],
+     "a": "முக்கிய கருத்துக்களைத் தொகுத்துக் கூறுதல்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாளின் பகுதி A வினாக்களைத் தனியாகச் செய்து முடிப்பர்; விடைகள் சரிபார்க்கப்படும்.",
+    "fb": "தொடக்க மற்றும் முடிவுச் சொற்றொடர்களைக் குழப்பிய மாணவர்களுக்கு உதாரணங்களை மீண்டும் சுட்டிக்காட்டித் தெளிவுபடுத்தல்.",
+    "diff": "மெல்லக் கற்போருக்கு 'Good morning', 'Thank you' போன்ற எளிய சொற்கள்; விரைந்து கற்போருக்கு 'Honourable principal', 'I conclude my speech' போன்ற சொற்றொடர்களைப் பயன்படுத்த வழிகாட்டல்."
+   },
+   "crit": [
+    "தொடக்கச் சொற்றொடர்களைச் சரியாக இனங்காண்பர்.",
+    "முடிவுச் சொற்றொடர்களைச் சரியாக இனங்காண்பர்.",
+    "குழு விளையாட்டில் ஆர்வத்துடன் பங்கேற்பர்."
+   ],
+   "hw": [
+    "உரையைத் தொடங்குவதற்குரிய 2 புதிய சொற்றொடர்களையும் முடிப்பதற்குரிய 2 புதிய சொற்றொடர்களையும் ஆங்கிலத்தில் எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்பாடு – Phrase Sorting",
+     "instr": [
+      "தரப்பட்ட அட்டைகளில் உள்ள சொற்றொடர்களை வாசியுங்கள்.",
+      "அவை தொடக்கச் சொற்றொடரா அல்லது முடிவுச் சொற்றொடரா எனத் தீர்மானியுங்கள்.",
+      "அட்டவணையில் பொருத்தமான இடத்தில் எழுதுங்கள்."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Speech Phrases",
+       [
+        "Opening Phrases",
+        "Closing Phrases"
+       ],
+       3,
+       [
+        [
+         "Good morning respected principal...",
+         "Thank you very much for listening."
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Task 7.A: Opening and Closing Phrases",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – அறிவு மற்றும் புரிதல்",
+       "qs": [
+        {
+         "q": "Choose the best opening phrase for a morning assembly speech:",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "Good morning respected teachers and dear friends.",
+          "Thank you for giving me this opportunity.",
+          "That is the end of my speech.",
+          "Good night everyone."
+         ]
+        },
+        {
+         "q": "Match the phrase with its correct category:",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Hello everyone, I am here to speak about...",
+          "Thank you for your kind attention.",
+          "Respected teachers and friends...",
+          "Have a wonderful day. Thank you."
+         ],
+         "right": [
+          "Closing Phrase",
+          "Opening Phrase",
+          "Closing Phrase",
+          "Opening Phrase"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – பிரயோகம்",
+       "qs": [
+        {
+         "q": "State whether the following are True (T) or False (F):",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "We say 'Thank you' at the beginning of a speech.",
+          "We can start a speech with 'Good morning everyone'."
+         ]
+        },
+        {
+         "q": "Write one opening phrase and one closing phrase using the diagram below:",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "Start: Good morning",
+            "End: Thank you"
+           ]
+          },
+          "caption": "உரு 3: உரை அமைப்பு"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Good morning respected teachers and dear friends."
+      ],
+      [
+       "2",
+       "1 - Opening Phrase, 2 - Closing Phrase, 3 - Opening Phrase, 4 - Closing Phrase"
+      ],
+      [
+       "3",
+       "(i) F, (ii) T"
+      ],
+      [
+       "4",
+       "Opening: Good morning everyone / Respected teachers...; Closing: Thank you for listening / Have a nice day."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "தகவல் உரையைச் செவிமடுத்து வினாக்களுக்கு விடையளித்தல் (Listening to an Informational Speech)",
+   "topic_short": "தகவல் உரை செவிமடுத்தல்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.1 – பக்கம் சரிபார்க்க",
+   "lo": [
+    "தகவல் சார்ந்த ஆங்கில மாதிரி உரையைக் கவனமாகச் செவிமடுத்து அதன் முக்கிய விடயங்களை இனங்காண்பர்.",
+    "செவிமடுத்த தகவல்களை அடிப்படையாகக் கொண்டு இடைவெளிகளைச் சரியான சொற்களால் நிரப்புவர்.",
+    "பிறர் உரையாற்றும் போது கவனமாகவும் அமைதியாகவும் செவிமடுக்கும் நற்பண்பை வெளிப்படுத்துவர்."
+   ],
+   "act": "«Echo and Catch» – ஆசிரியர் வாசிக்கும் மாதிரி உரையில் கூறப்படும் முக்கிய சொற்களை (Keywords) ஆசிரியர் குறிப்பிட்டவுடன் கைதட்டி உரக்கக் கூறும் கேட்டல் விழிப்புணர்வு விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> வினாக்கட்டல், செயற்பாட்டு முறை, கலந்துரையாடல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> மூளைச்சலவை, சக மதிப்பீடு.",
+   "res": [
+    "மாதிரி உரை வாசிப்புப் பிரதி (Teacher script: Task 7.1)",
+    "கேட்டல் வழிகாட்டல் தாள், கரும்பலகை, பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செயற்பாட்டு முறை; வினாக்கட்டல்",
+     "res": "மாதிரிப் படம்",
+     "t": [
+      "வகுப்பில் உள்ள ஒரு மாணவரின் நற்குணங்கள் பற்றிய ஒரு சிறிய வாக்கியத்தை வாசித்துக் காட்டுவார்.",
+      "«நான் யாரைப் பற்றிப் பேசினேன்? என்ன சொன்னேன்?» எனக் கேட்டு மாணவர்களின் கேட்டல் திறனைச் சோதிப்பார்.",
+      "இன்றைய பாடப் பகுதியை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியர் வாசிப்பதைக் கூர்ந்து கவனிப்பர்.",
+      "வினாக்களுக்குப் பதிலளிப்பர்.",
+      "குறிப்புகளை நோக்குவர்."
+     ],
+     "a": "கேட்ட தகவல்களை மீளக் கூறுதல்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-listening",
+      "desc": "ஒரு மாணவர் காதில் ஒலிவாங்கியை (headphones) அணிந்து குறிப்பெடுக்கும் தோற்றம்; A = ஒலிவாங்கி, B = குறிப்பேடு",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: செவிமடுத்துக் குறிப்பெடுத்தல்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "மாதிரி உரை வாசிப்பு – முதல் தடவை",
+     "min": 10,
+     "meth": "செய்துகாட்டல்",
+     "res": "வாசிப்புப் பிரதி",
+     "t": [
+      "Task 7.1 இற்குரிய மாதிரி உரையை (Speech about My Best Friend / Favourite Teacher) இயல்பான வேகத்திலும் தெளிவான உச்சரிப்பிலும் முதன்முறை வாசிப்பார்.",
+      "மாணவர்களை அமைதியாகக் கவனித்து ஒட்டுமொத்தப் பொருளை விளங்கிக் கொள்ளுமாறு வழிப்படுத்துவார்."
+     ],
+     "s": [
+      "கூர்ந்து செவிமடுப்பர்.",
+      "உரையின் முக்கிய தலைப்பை ஊகிப்பர்."
+     ],
+     "a": "அமைதியாகக் கவனிக்கும் ஒழுக்கம்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Echo and Catch» & குறிப்பெடுத்தல்",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்பாட்டு முறை",
+     "res": "கேட்டல் வழிகாட்டல் தாள்",
+     "t": [
+      "«Echo and Catch» விளையாட்டை விளக்குவார்: மாதிரி உரையை இரண்டாம் முறை வாசிக்கும் போது பெயர்கள், குணங்கள் வரும்போது கையைத் தட்டி அச்சொற்களை எதிரொலிக்கச் செய்வார்.",
+      "உரையை மீண்டும் வாசித்து, கேட்கப்பட்ட வினாக்களுக்குரிய தகவல்களைக் குறிப்பெடுக்கச் செய்வார்."
+     ],
+     "s": [
+      "விளையாட்டில் உற்சாகமாகப் பங்கேற்று முக்கிய சொற்களைக் கூறும்போது கையைத் தட்டி எதிரொலிப்பர்.",
+      "செவிமடுத்த விபரங்களைச் செயற்பாட்டுத் தாளில் பதியத் தொடங்குவர்."
+     ],
+     "a": "முக்கிய தகவல்களைக் கண்டறிந்து சரியாகப் பதிதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Listen Carefully",
+        "Identify Keywords",
+        "Note Information",
+        "Answer Questions"
+       ]
+      },
+      "caption": "உரு 2: கேட்டல் படிமுறைகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "மாணவர்களின் விடைகளை வகுப்பில் கலந்துரையாடிச் சரிபார்த்துத் தொகுப்பார்.",
+      "உரையைச் செவிமடுக்கும் போது பின்பற்ற வேண்டிய நுட்பங்களை நினைவுபடுத்துவார்."
+     ],
+     "s": [
+      "தமது விடைகளைச் சரிபார்த்துக் கொள்வர்.",
+      "கேட்டல் உத்திகளைக் கூறித் தொகுப்பர்."
+     ],
+     "a": "விடைகளின் துல்லியம்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "செவிமடுத்த உரையிலிருந்து கேட்கப்பட்ட வினாக்களுக்குப் பயிற்சித் தாளில் விடையளிப்பர்.",
+    "fb": "விடைகளைக் கண்டறியத் தவறிய மாணவர்களுக்கு முக்கிய பகுதிகளை மீண்டும் வாசித்துக் காட்டி வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு இரு தெரிவுகள் கொண்ட பல்தேர்வு வினாக்கள்; விரைந்து கற்போருக்கு முழு வாக்கியங்களில் விடையளிக்கும் வினாக்கள்."
+   },
+   "crit": [
+    "தகவல் உரையை அமைதியாகச் செவிமடுப்பர்.",
+    "கேட்ட உரையின் முக்கிய தகவல்களைச் சரியாக எழுதுவர்.",
+    "வகுப்பறைச் செயற்பாடுகளில் ஆர்வத்துடன் பங்கெடுப்பர்."
+   ],
+   "hw": [
+    "ஆங்கில வானொலி அல்லது தொலைக்காட்சியில் ஒரு நிமிடச் செய்தியைக் கேட்டு, அதில் கூறப்பட்ட இரு முக்கிய சொற்களைக் குறித்து வருக."
+   ],
+   "att": [
+    {
+     "type": "note",
+     "secs": [
+      [
+       "Teacher Listening Script (Task 7.1)",
+       "Good morning teachers and friends. Today, I am happy to talk about my favourite teacher, Mr. Perera. He teaches us English. He is very kind and patient. He tells us interesting stories and helps us when we make mistakes. I like him very much because he makes learning fun. Thank you for listening to my speech!"
+      ]
+     ],
+     "sum": [
+      "Speaker: A Grade 6 student",
+      "Topic: Favourite Teacher (Mr. Perera)",
+      "Subject: English",
+      "Qualities: Kind, patient, tells stories"
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Task 7.1: Listening Comprehension",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – கேட்டல் வினாக்கள்",
+       "qs": [
+        {
+         "q": "The speech is about the speaker's <u>favourite</u>:",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "Teacher",
+          "Friend",
+          "Parent",
+          "Doctor"
+         ]
+        },
+        {
+         "q": "What subject does Mr. Perera teach?",
+         "mk": 2,
+         "kind": "lines",
+         "n": 1
+        },
+        {
+         "q": "Tick (✓) True or False based on the speech:",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "Mr. Perera is very strict and never smiles.",
+          "Mr. Perera tells interesting stories."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – தகவல் நிரப்புதல்",
+       "qs": [
+        {
+         "q": "Complete the mind map with the two qualities of Mr. Perera mentioned in the speech:",
+         "mk": 2,
+         "kind": "subl",
+         "items": [
+          "Quality 1 :",
+          "Quality 2 :"
+         ],
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "Mr. Perera",
+            "Kind",
+            "Patient"
+           ]
+          },
+          "caption": "உரு 3: ஆசிரியர் பண்புகள்"
+         }
+        },
+        {
+         "q": "Write the closing sentence used by the speaker in the speech:",
+         "mk": 2,
+         "kind": "lines",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Teacher"
+      ],
+      [
+       "2",
+       "English"
+      ],
+      [
+       "3",
+       "(i) False, (ii) True"
+      ],
+      [
+       "4",
+       "Quality 1: Kind; Quality 2: Patient"
+      ],
+      [
+       "5",
+       "Thank you for listening to my speech!"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "தொடக்க மற்றும் முடிவு வாக்கியங்களை வகைப்படுத்தல் (Categorizing Opening and Closing Sentences)",
+   "topic_short": "வாக்கியங்களை வகைப்படுத்தல்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.2 – பக்கம் சரிபார்க்க",
+   "lo": [
+    "உரையின் கட்டமைப்புக்குரிய தொடக்க மற்றும் முடிவு வாக்கியங்களை வாசித்துச் சரியாக வேறுபடுத்துவர்.",
+    "வழங்கப்பட்ட வாக்கிய அட்டைகளை Opening sentences மற்றும் Closing sentences என அட்டவணையில் வகைப்படுத்துவர்.",
+    "குழுச் செயற்பாட்டில் சக மாணவர்களின் கருத்துக்களை மதித்து ஒத்துழைப்புடன் பங்கெடுப்பர்."
+   ],
+   "act": "«Sentence Basket Toss» – தொடக்க மற்றும் முடிவு வாக்கியங்கள் எழுதப்பட்ட பந்துகளை/அட்டைகளை வாசித்து, பொருத்தமான கூடைகளில் (Opening basket / Closing basket) சரியாகப் போடும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> விளையாட்டு முறை, குழுச் செயற்பாடு, கண்டறிதல் முறை, கலந்துரையாடல். <b>நுட்பங்கள்:</b> இணைந்து கற்றல், சிந்தி–இணை–பகிர்.",
+   "res": [
+    "வாக்கிய அட்டைகள் (Task 7.2)",
+    "இரு கூடைகள் (Opening, Closing எனப் பெயரிடப்பட்டவை)",
+    "கரும்பலகை, பயிற்சித் தாள், குழு வேலைத்தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்; மூளைச்சலவை",
+     "res": "கரும்பலகை",
+     "t": [
+      "கரும்பலகையில் இரு வாக்கியங்களை எழுதுவார்: 1. 'Good morning everyone.', 2. 'Thank you for your time.'",
+      "«இதில் எது உரையின் முதலில் வரும்? எது இறுதியில் வரும்?» எனக் கேட்பார்.",
+      "இன்றைய வகைப்படுத்தல் செயற்பாட்டை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "வாக்கியங்களை வாசிப்பர்.",
+      "தொடக்க, முடிவு வாக்கியங்களைச் சுட்டிக்காட்டுவர்.",
+      "கலந்துரையாடலில் இணைவர்."
+     ],
+     "a": "வாக்கிய நிலைகளைச் சரியாகக் கூறுதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Opening (Greeting)",
+        "Body (Content)",
+        "Closing (Thanks)"
+       ]
+      },
+      "caption": "உரு 1: உரையின் முக்கூறுகள்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "விளையாட்டு – «Sentence Basket Toss»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்பாட்டு முறை",
+     "res": "வாக்கிய அட்டைகள், கூடைகள்",
+     "t": [
+      "வகுப்பை 4 குழுக்களாகப் பிரிப்பார். வாக்கிய அட்டைகளைக் குழுக்களுக்கு வழங்குவார்.",
+      "ஒவ்வொரு மாணவராக வந்து அட்டையை உரக்க வாசித்து, அது Opening ஆயின் கூடை A இலும், Closing ஆயின் கூடை B இலும் போடப் பணிப்பார்.",
+      "சரியாக வகைப்படுத்தியமைக்கு புள்ளிகளை வழங்குவார்."
+     ],
+     "s": [
+      "அட்டையிலுள்ள வாக்கியத்தைச் சத்தமாக வாசிப்பர்.",
+      "சரியான கூடையினுள் அட்டையை இடுவர்.",
+      "குழுவாக உற்சாகத்துடன் பங்குபற்றுவர்."
+     ],
+     "a": "வாக்கியங்களைத் துல்லியமாக வகைப்படுத்துதல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "குழு வேலை – அட்டவணைப்படுத்துதல்",
+     "min": 10,
+     "meth": "குழுச் செயற்பாடு; கண்டறிதல் முறை",
+     "res": "குழு வேலைத்தாள் (Task 7.2)",
+     "t": [
+      "Task 7.2 இல் உள்ள வாக்கியங்களை (எ.கா: 'I would like to talk about...', 'That brings me to the end of my speech.') குழுக்களுக்கு வழங்கி அட்டவணைப்படுத்தச் சொல்வார்.",
+      "சுற்றிவந்து மாணவர்களுக்கு உதவி புரிவார்."
+     ],
+     "s": [
+      "குழுவினுள் வாக்கியங்களை வாசித்துக் கலந்துரையாடுவர்.",
+      "அட்டவணையில் Opening மற்றும் Closing வாக்கியங்களாகப் பிரித்து எழுதுவர்."
+     ],
+     "a": "அட்டவணைப்படுத்தலின் சரியான தன்மை.",
+     "fig": {
+      "type": "image",
+      "id": "lan-card-sort",
+      "desc": "இரு கூடைகள் மேசையில் உள்ளன; A = Opening basket, B = Closing basket; மாணவர் அட்டையைப் போடுகிறார்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 2: வாக்கியங்களை வகைப்படுத்தும் கூடைகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "தொடக்க வாக்கியங்களின் சிறப்பியல்புகளையும் (வணக்கம், அறிமுகம்) முடிவு வாக்கியங்களின் சிறப்பியல்புகளையும் (நன்றி, சுருக்கம்) தொகுத்துக் கூறுவார்."
+     ],
+     "s": [
+      "விளக்கங்களை உள்வாங்கித் தொகுப்பர்.",
+      "தமது குறிப்பேட்டில் முக்கிய வாக்கியங்களைப் பதிவர்."
+     ],
+     "a": "தொகுப்புக் கருத்துக்களைக் கூறுதல்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்களை மாணவர்கள் சுயமாகச் செய்து முடிப்பர்.",
+    "fb": "Closing வாக்கியங்களை Opening ஆக எழுதிய மாணவர்களுக்கு 'Thank you', 'End', 'Conclude' போன்ற முக்கிய சொற்களை அடையாளங்காண வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு அடிக்கோடிட்ட முக்கிய சொற்களுடன் கூடிய வாக்கியங்கள்; விரைந்து கற்போருக்குச் சொந்தமாக வாக்கியங்களை உருவாக்கும் பணி."
+   },
+   "crit": [
+    "Opening வாக்கியங்களைச் சரியாக இனங்காண்பர்.",
+    "Closing வாக்கியங்களைச் சரியாக இனங்காண்பர்.",
+    "குழுவில் இணைந்து சுறுசுறுப்பாகச் செயற்படுவர்."
+   ],
+   "hw": [
+    "பாடநூலில் Task 7.2 இல் உள்ள வினாக்களை மீள்வாசித்து, மேலதிகமாக 2 Opening மற்றும் 2 Closing வாக்கியங்களை எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்பாடு – Task 7.2 Sentence Categorization",
+     "instr": [
+      "தரப்பட்ட வாக்கியங்களை வாசியுங்கள்.",
+      "அவை தொடக்க வாக்கியமா அல்லது முடிவு வாக்கியமா என வகைப்படுத்தி அட்டவணையில் எழுதுங்கள்."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Speech Structure",
+       [
+        "Opening Sentences",
+        "Closing Sentences"
+       ],
+       3,
+       [
+        [
+         "Good morning teachers and friends.",
+         "Thank you very much for your time."
+        ],
+        [
+         "",
+         ""
+        ],
+        [
+         "",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Task 7.2: Opening vs Closing",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – வாக்கியங்களை வகைப்படுத்தல்",
+       "qs": [
+        {
+         "q": "Identify whether each sentence is an <u>Opening</u> or <u>Closing</u> sentence:",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "Today I am going to talk about my pet dog. :",
+          "That brings me to the end of my presentation. :",
+          "Respected principal and my dear friends. :",
+          "Thank you for listening patiently. :"
+         ]
+        },
+        {
+         "q": "Choose the correct sentence to complete the speech opening:",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "I wish you all a very pleasant morning.",
+          "Thank you, have a good day.",
+          "Finally, I would like to say goodbye.",
+          "My speech is now finished."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – பொருத்துக மற்றும் அட்டவணை",
+       "qs": [
+        {
+         "q": "Match the sentence to its purpose:",
+         "mk": 2,
+         "kind": "match",
+         "left": [
+          "I would like to speak about...",
+          "Thank you for your kind attention."
+         ],
+         "right": [
+          "Ending the speech politely",
+          "Introducing the topic"
+         ]
+        },
+        {
+         "q": "Fill in the blank with the suitable word from the box (speech / morning):",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "Good morning (Opening)",
+            "End of speech (Closing)"
+           ]
+          },
+          "caption": "உரு 3: வாக்கியத் தெரிவு"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Opening; Closing; Opening; Closing"
+      ],
+      [
+       "2",
+       "I wish you all a very pleasant morning."
+      ],
+      [
+       "3",
+       "1 - Introducing the topic, 2 - Ending the speech politely"
+      ],
+      [
+       "4",
+       "(i) morning, (ii) speech"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "விருப்பமான நபர் பற்றிய உரை வரைவை உருவாக்குதல் (Drafting a Speech on a Favourite Person)",
+   "topic_short": "உரை வரைவு தயாரித்தல்",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.3 – பக்கம் சரிபார்க்க",
+   "lo": [
+    "விருப்பமான நபர் பற்றிய உரை வரைவுக்குரிய கட்டமைப்புச் சட்டகத்தை (Opening, Body, Closing) வரைந்து விளக்குவர்.",
+    "வழிகாட்டல் குறிப்புகளைப் பயன்படுத்தித் தமக்கு விருப்பமான நபர் பற்றிய 4-5 வாக்கியங்களைக் கொண்ட உரை வரைவைத் தயாரிப்பர்.",
+    "சுய உரை வரைவை உருவாக்குவதில் தன்னம்பிக்கையுடனும் ஆர்வத்துடனும் ஈடுபடுவர்."
+   ],
+   "act": "«Idea Builder Puzzle» – உரை வரைவுக்குரிய பாகங்களை (Greeting, Name, Why I like, Closing) வரிசைப்படுத்தி ஒரு முழுமையான மாதிரி உரை அட்டையை அமைக்கும் குழு விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செயற்பாட்டு முறை, விளையாட்டு முறை, வினாக்கட்டல், கலந்துரையாடல். <b>நுட்பங்கள்:</b> எண்ணக்கரு வரைபடம், சிந்தி–இணை–பகிர்.",
+   "res": [
+    "உரை வரைவு வழிகாட்டல் படிவம் (Task 7.3 Draft Template)",
+    "மாதிரி உரைத் துண்டுகள் (Puzzle pieces)",
+    "கரும்பலகை, பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "மூளைச்சலவை; வினாக்கட்டல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "«Who is your favourite person? Why do you like him/her?» என மாணவர்களிடம் வினவுவார்.",
+      "மாணவர்கள் கூறும் நபர்களையும் (Mother, Father, Teacher, Friend) காரணங்களையும் கரும்பலகையில் குறிப்பார்.",
+      "இன்றைய பாடத்தில் விருப்பமான நபர் பற்றி உரை வரைவு எழுதப் போவதை அறிவிப்பார்."
+     ],
+     "s": [
+      "தமக்கு விருப்பமான நபர் பற்றி உற்சாகமாகக் கூறுவர்.",
+      "காரணங்களை ஆங்கிலத்தில் சிறு சொற்களாக முன்வைப்பர்.",
+      "பாடக் குறிக்கோளை அறிவர்."
+     ],
+     "a": "விருப்பமான நபரைத் தெரிவுசெய்து காரணத்தைக் கூறுதல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Greeting",
+        "Person's Name",
+        "Qualities & Reasons",
+        "Closing & Thanks"
+       ]
+      },
+      "caption": "உரு 1: உரை வரைவுச் சட்டகம்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "விளையாட்டு – «Idea Builder Puzzle»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; குழுச் செயற்பாடு",
+     "res": "மாதிரி உரைத் துண்டு அட்டைகள்",
+     "t": [
+      "குழுக்களுக்கு மாதிரி உரையின் துண்டுகளை (வாக்கியங்களை) வழங்குவார்.",
+      "அவற்றைச் சரியான ஒழுங்கில் (Introduction → Description → Conclusion) வரிசைப்படுத்தி ஒட்டச் செய்வார்.",
+      "ஒழுங்குபடுத்திய உரை வரைவை உரக்க வாசிக்கச் செய்வார்."
+     ],
+     "s": [
+      "குழுவாக இணைந்து வாக்கியங்களை வாசிப்பர்.",
+      "சரியான கட்டமைப்பு ஒழுங்கில் அடுக்கிப் பூர்த்தி செய்வர்.",
+      "குழுப் பிரதிநிதி வாசிப்பார்."
+     ],
+     "a": "கட்டமைப்பு ஒழுங்கின் சரியான தன்மை."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "சுய உரை வரைவு எழுதுதல் (Task 7.3)",
+     "min": 10,
+     "meth": "செயற்பாட்டு முறை; தனிநபர் வேலை",
+     "res": "உரை வரைவுப் படிவம்",
+     "t": [
+      "Task 7.3 வழிகாட்டல் குறிப்புகளைக் கரும்பலகையில் எழுதுவார்: 1. Opening, 2. Name & who, 3. Two qualities, 4. Closing.",
+      "ஒவ்வொரு மாணவரையும் தமக்கு விருப்பமான நபர் பற்றிய குறுகிய உரை வரைவை எழுதப் பணிப்பார்.",
+      "எழுத்துப் பிழைகள், வாக்கிய அமைப்புகளைச் சரிசெய்து வழிகாட்டுவார்."
+     ],
+     "s": [
+      "தனித்தனியாகத் தமக்கு விருப்பமான நபர் பற்றிய உரை வரைவைத் தயாரிப்பர்.",
+      "சந்தேகங்களை ஆசிரியரிடம் கேட்டுத் தெளிவுபெறுவர்."
+     ],
+     "a": "உரை வரைவின் கட்டமைப்பு மற்றும் வாக்கிய அமைப்பு.",
+     "fig": {
+      "type": "image",
+      "id": "lan-writing-draft",
+      "desc": "ஒரு மாணவர் மேசையில் அமர்ந்து உரை வரைவுத் தாளில் பென்சிலால் எழுதும் காட்சி; A = வரைவுத் தாள், B = பென்சில்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 2: உரை வரைவு எழுதுதல்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "ஒரு சிறந்த உரை வரைவின் முக்கிய கூறுகளை மீள நினைவுபடுத்துவார்.",
+      "அடுத்த பாடவேளையில் இதனைப் பேசிப் பழகவுள்ளதை அறிவிப்பார்."
+     ],
+     "s": [
+      "வரைவின் கூறுகளைத் தொகுத்துக் கூறுவர்.",
+      "எழுதிய வரைவை அடுத்த பாடவேளைக்குத் தயார் நிலையில் வைத்திருப்பர்."
+     ],
+     "a": "உரை வரைவின் முழுமை."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "மாணவர்கள் எழுதிய உரை வரைவில் Opening, Body, Closing சரியாக உள்ளதா எனப் பயிற்சித் தாளில் சரிபார்ப்பர்.",
+    "fb": "சொற்கள் குறைவாக உள்ள மாணவர்களுக்குப் பொருத்தமான விசேடணச் சொற்களை (kind, helpful, loving, smart) வழங்கிக் கட்டமைக்க உதவுதல்.",
+    "diff": "மெல்லக் கற்போருக்கு நிரப்பும் படிவம் (Fill-in-the-blanks speech template); விரைந்து கற்போருக்கு முழுமையான சுய பந்தி வரைவு."
+   },
+   "crit": [
+    "உரையின் கட்டமைப்பைச் சரியாகப் பின்பற்றுவர்.",
+    "விருப்பமான நபர் பற்றிய 4-5 வாக்கியங்களை எழுதுவர்.",
+    "சுய வரைவைத் தயாரிப்பதில் ஆர்வம் காட்டுவர்."
+   ],
+   "hw": [
+    "தயாரித்த உரை வரைவை வீட்டில் கண்ணாடி முன் நின்று இருமுறை சத்தமாக வாசித்துப் பழகி வருக."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "குழுச் செயற்பாடு – «Idea Builder» Speech Framework",
+     "instr": [
+      "கீழே தரப்பட்டுள்ள வரைவுச் சட்டகத்தைப் பயன்படுத்தி ஒரு மாதிரி உரையை உருவாக்குங்கள்."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Speech Draft Framework",
+       [
+        "Section",
+        "Guided Sentence"
+       ],
+       4,
+       [
+        [
+         "1. Opening",
+         "Good morning everyone."
+        ],
+        [
+         "2. Introduction",
+         "Today I will talk about my mother."
+        ],
+        [
+         "3. Qualities",
+         "She is very kind and takes care of me."
+        ],
+        [
+         "4. Closing",
+         "Thank you all for listening."
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Task 7.3: Speech Drafting",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – வரைவுக் கட்டமைப்பு",
+       "qs": [
+        {
+         "q": "Put the speech parts in the correct order (1 to 4):",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "Explain why you like the person :",
+          "Greet the audience (Opening) :",
+          "Say 'Thank you' (Closing) :",
+          "Introduce the person's name :"
+         ]
+        },
+        {
+         "q": "Which adjective best describes a helpful friend?",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "Kind and caring",
+          "Angry and rude",
+          "Lazy and sleepy",
+          "Silent and absent"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – உரை வரைவு தயாரித்தல்",
+       "qs": [
+        {
+         "q": "Fill in the blanks to complete your own speech draft about your favourite person:",
+         "mk": 4,
+         "kind": "lines",
+         "n": 4,
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "Good morning...",
+            "My favourite person is...",
+            "He/She is...",
+            "Thank you..."
+           ]
+          },
+          "caption": "உரு 3: உரை வரைவு வழிகாட்டி"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "3; 1; 4; 2"
+      ],
+      [
+       "2",
+       "Kind and caring"
+      ],
+      [
+       "3",
+       "Example answer: Good morning everyone. Today I want to talk about my best friend Nimal. He is very kind and helpful. He always shares his books with me. Thank you very much for listening."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "குறுகிய உரை நிகழ்த்துகைப் பயிற்சி (Speech Delivery Practice - Peer Practice)",
+   "topic_short": "உரை நிகழ்த்துகைப் பயிற்சி",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.3 & பயிற்சி வழிகாட்டல் – பக்கம் சரிபார்க்க",
+   "lo": [
+    "உரை நிகழ்த்துகையின் நான்கு முக்கிய கூறுகளை (Accuracy, Fluency, Delivery, Feelings) இனங்கண்டு விளக்குவர்.",
+    "தயாரித்த உரை வரைவைச் சிறிய குழுக்களில் குரல் தெளிவு மற்றும் கண் தொடர்பு (Eye contact) உடன் நிகழ்த்திக் காட்டுவர்.",
+    "சக மாணவரின் உரையைக் கூர்ந்து கவனித்து ஆக்கபூர்வமான கருத்துக்களைப் பகிர்வர்."
+   ],
+   "act": "«Microphone Relay Practice» – போலி ஒலிபெருக்கியைக் (Toy/Cardboard mic) கையில் ஏந்தி, குழுவில் ஒருவர் பின் ஒருவராக நின்று கம்பீரமாக உரை நிகழ்த்திப் பழகும் பயிற்சி விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> பாத்திரமேற்றல், விளையாட்டு முறை, குழுச் செயற்பாடு, செய்துகாட்டல். <b>நுட்பங்கள்:</b> சக மதிப்பீடு, சிந்தி–இணை–பகிர்.",
+   "res": [
+    "போலி ஒலிபெருக்கி (Cardboard microphone)",
+    "சக மதிப்பீட்டுச் சரிபார்ப்புப் பட்டியல் (Peer feedback checklist)",
+    "உரை வரைவுகள், கரும்பலகை, பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "போலி ஒலிபெருக்கி",
+     "t": [
+      "ஒருமுறை தலையைக் குனிந்து மெல்லிய குரலிலும், மறுமுறை நிமிர்ந்து நின்று புன்னகையுடன் தெளிவான குரலிலும் பேசி இரு விதமான உரை நிகழ்த்துகைகளைச் செய்துகாட்டுவார்.",
+      "«எந்த முறை சிறந்தது? ஏன்?» எனக் கேட்டு விவாதிக்கத் தூண்டுவார்.",
+      "உரை நிகழ்த்துகைப் பயிற்சியை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் இரு நிகழ்த்துகைகளையும் உற்றுநோக்குவர்.",
+      "இரண்டாவது முறையே சிறந்தது என்றும், குரல் தெளிவும் கண் தொடர்பும் முக்கியம் என்றும் கூறுவர்."
+     ],
+     "a": "சிறந்த நிகழ்த்துகைப் பண்புகளைக் கூறுதல்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-posture",
+      "desc": "மேடையில் பேச்சாளர் நிமிர்ந்து நின்று, புன்னகையுடன் பார்வையாளர்களைப் பார்த்துப் பேசும் தோற்றம்; A = கண் தொடர்பு, B = நேரிய உடல் நிலை",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: சிறந்த உரை நிகழ்த்துகை"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "மதிப்பீட்டுக் கூறுகள் அறிமுகம்",
+     "min": 10,
+     "meth": "விரிவுரை கலந்த கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "உரை நிகழ்த்துகையில் கவனிக்க வேண்டிய 4 விடயங்களை விளக்குவார்: 1. துல்லியம் (Accuracy), 2. சரளம் (Fluency & Clarity), 3. விநியோகம் (Delivery & Body language), 4. உணர்வுகள் (Feelings & Emotions).",
+      "சக மதிப்பீட்டுப் படிவத்தைப் பயன்படுத்தும் முறையை விளக்குவார்."
+     ],
+     "s": [
+      "நான்கு கூறுகளையும் குறித்துக்கொள்வர்.",
+      "மதிப்பீட்டு அளவுகோலை விளங்கிக் கொள்வர்."
+     ],
+     "a": "மதிப்பீட்டுக் கூறுகளைப் புரிந்துகொள்ளல்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Accuracy (4m)",
+        "Fluency (4m)",
+        "Delivery (4m)",
+        "Feelings (4m)"
+       ]
+      },
+      "caption": "உரு 2: 16 புள்ளி மதிப்பீட்டு அளவுகோல்"
+     }
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Microphone Relay Practice»",
+     "min": 15,
+     "meth": "பாத்திரமேற்றல்; குழுச் செயற்பாடு; விளையாட்டு முறை",
+     "res": "போலி ஒலிபெருக்கிகள், சரிபார்ப்புப் படிவம்",
+     "t": [
+      "மாணவர்களை 4 பேர் கொண்ட குழுக்களாகப் பிரித்து போலி ஒலிபெருக்கியை வழங்குவார்.",
+      "ஒருவர் ஒலிபெருக்கியைப் பிடித்து உரை நிகழ்த்த, மற்றவர்கள் சரிபார்ப்புப் படிவத்தில் அவதானிப்புகளைக் குறிக்க வழிப்படுத்துவார்.",
+      "சுற்றிவந்து மாணவர்களை ஊக்கப்படுத்துவார்."
+     ],
+     "s": [
+      "குழுவினுள் முறைவைத்து எழுந்து நின்று உரையை நிகழ்த்துவர்.",
+      "சக நண்பர்களுக்குப் புன்னகையுடன் கூடிய பின்னூட்டங்களை வழங்குவர்."
+     ],
+     "a": "குழுவில் சரளமாகப் பேசிப் பழகுதல் மற்றும் சக மதிப்பீடு."
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "பொதுவான முன்னேற்றப் புள்ளிகளை (குரலை உயர்த்துதல், புன்னகைத்தல்) தொகுத்துக் கூறுவார்.",
+      "அடுத்த பாடவேளையில் உத்தியோகபூர்வ மதிப்பீடு இடம்பெறும் என்பதைத் தெரிவிப்பார்."
+     ],
+     "s": [
+      "தொகுப்புக் கருத்துக்களைக் கவனிப்பர்.",
+      "தமது உரையை மேலும் செப்பனிடத் தீர்மானிப்பர்."
+     ],
+     "a": "பின்னூட்டங்களை ஏற்றுக்கொள்வது."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "சக மாணவரின் மதிப்பீட்டுப் படிவத்தைப் பார்வையிட்டுத் தாம் முன்னேற வேண்டிய பகுதியைத் தெரிவுசெய்து பயிற்சித் தாளில் குறிப்பர்.",
+    "fb": "பயப்படும் மாணவர்களுக்குத் தன்னம்பிக்கை வார்த்தைகளைக் கூறித் தனிப்பட்ட ரீதியில் ஊக்கமளித்தல்.",
+    "diff": "குரல் தாழ்ந்த மாணவர்களுக்குச் சத்தமாக வாசிக்கும் பயிற்சி; சரளமான மாணவர்களுக்குப் பார்வைக் குறிப்புகள் இன்றிப் பேசும் பயிற்சி."
+   },
+   "crit": [
+    "குரல் தெளிவுடன் உரை வரைவை வாசிப்பர்.",
+    "உடலசைவு மற்றும் கண் தொடர்பைப் பேணுவர்.",
+    "சக மாணவர்களுக்கு ஆக்கபூர்வமான கருத்துக்களைக் கூறுவர்."
+   ],
+   "hw": [
+    "அடுத்த பாடவேளையின் உத்தியோகபூர்வ மதிப்பீட்டிற்கு (Formative Assessment 3) முழுமையாகத் தயாராகி வருக."
+   ],
+   "att": [
+    {
+     "type": "check",
+     "crit": [
+      "Clear voice and good pronunciation (துல்லியம்/சரளம்)",
+      "Good posture and eye contact (விநியோகம்)",
+      "Friendly facial expression / feelings (உணர்வுகள்)"
+     ],
+     "rows": 4,
+     "who": "குழு"
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Speech Delivery Checklist and Self-Reflection",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – உரை நிகழ்த்துகைக் கூறுகள்",
+       "qs": [
+        {
+         "q": "Which of the following is essential during speech delivery?",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "Looking at the floor without smiling",
+          "Speaking in a very low whisper",
+          "Maintaining eye contact with a clear voice",
+          "Running around the stage"
+         ]
+        },
+        {
+         "q": "Match the speech quality with its description:",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Clarity",
+          "Eye Contact",
+          "Emotion",
+          "Posture"
+         ],
+         "right": [
+          "Looking at the audience",
+          "Standing straight and confident",
+          "Clear and loud voice",
+          "Speaking with interest and smile"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – சுய மதிப்பீடு",
+       "qs": [
+        {
+         "q": "Mark (✓) for good delivery habits and (✗) for poor habits:",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "Reading from the paper continuously without looking up.",
+          "Smiling and greeting the audience at the start."
+         ]
+        },
+        {
+         "q": "Write two things you will do to make your speech better tomorrow:",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "Loud Voice",
+            "Smile",
+            "Good Eye Contact"
+           ]
+          },
+          "caption": "உரு 3: சிறந்த பேச்சாளரின் பண்புகள்"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Maintaining eye contact with a clear voice"
+      ],
+      [
+       "2",
+       "Clarity - Clear and loud voice; Eye Contact - Looking at the audience; Emotion - Speaking with interest and smile; Posture - Standing straight and confident"
+      ],
+      [
+       "3",
+       "(i) ✗, (ii) ✓"
+      ],
+      [
+       "4",
+       "1. Speak loudly and clearly. 2. Look at my friends and smile."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Talkative Me",
+   "topic": "படிவ மதிப்பீடு 3: குறுகிய உரை நிகழ்த்துகை (Formative Assessment 3 - Let's Talk)",
+   "topic_short": "படிவ மதிப்பீடு 3 (உரை)",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.7",
+   "lvl_t": "Listens to a simple informational text related to real life and extracts the information conveyed; Listens to a simple informational text related to real life and uses the information conveyed; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. Task 7.4 & Formative Assessment 3 – பக்கம் சரிபார்க்க",
+   "lo": [
+    "உரை நிகழ்த்துகையின் போது உரிய ஆரம்பம், உடல் பகுதி, முடிவு ஆகிய அமைப்புகளைச் சரியாகப் பின்பற்றிப் பேசுவர்.",
+    "விருப்பமான நபர் பற்றிய குறுகிய உரையை வகுப்பின் முன் 1 நிமிடம் சரளமாகவும் துல்லியமாகவும் தனித்து நிகழ்த்திக் காட்டுவர்.",
+    "மேடையில் பேசும் போது தன்னம்பிக்கையையும், பிறர் பேசும் போது அமைதியாகக் கவனிக்கும் அவையோரின் நற்பண்பையும் வெளிப்படுத்துவர்."
+   ],
+   "act": "«Stage Spotlight Speech» – வகுப்பறை மேடை வெளிச்சத்தில் நின்று ஒவ்வொரு மாணவரும் 1 நிமிடக் குறுகிய உரையை வழங்கி, சக மாணவர்களின் பாராட்டு கைதட்டல்களைப் பெறும் மதிப்பீட்டு விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> பாத்திரமேற்றல், செய்துகாட்டல், கலந்துரையாடல், விளையாட்டு முறை. <b>நுட்பங்கள்:</b> சக மதிப்பீடு, வினாக்கட்டல்.",
+   "res": [
+    "படிவ மதிப்பீடு 3 மதிப்பீட்டுப் படிவம் (16 புள்ளிகள்)",
+    "ஒலிபெருக்கி மேடை ஒழுங்கமைப்பு, நேரக் கடிகாரம் (Timer), மதிப்பீட்டுப் பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; கலந்துரையாடல்",
+     "res": "மேடை ஒழுங்கமைப்பு",
+     "t": [
+      "மேடை சூழலை வகுப்பில் தயார் செய்து, மாணவர்களை உற்சாகப்படுத்துவார்.",
+      "மதிப்பீட்டு விதிகளை (1 நிமிடம், 16 புள்ளிகள்: Accuracy 4, Fluency 4, Delivery 4, Feelings 4) நினைவூட்டுவார்.",
+      "அவையோர் கடைப்பிடிக்க வேண்டிய அமைதியையும் மரியாதையையும் வலியுறுத்துவார்."
+     ],
+     "s": [
+      "ஆர்வத்துடன் தயாராவர்.",
+      "மதிப்பீட்டுக் குறிக்கோள்களை நினைவுகூர்வர்.",
+      "அமைதியாக அமர்ந்து செவிமடுக்க உடன்படுவர்."
+     ],
+     "a": "தயார்நிலை மற்றும் ஆர்வத்தை வெளிப்படுத்துதல்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-speech-stage",
+      "desc": "வகுப்பறையின் முன் மேடையில் மாணவர் நின்று பேசும் தோற்றம்; சக மாணவர்கள் முன் வரிசையில் அமர்ந்து கைதட்டுகின்றனர்; A = பேச்சாளர், B = அவையோர்",
+      "labels": [
+       "A",
+       "B"
+      ],
+      "caption": "உரு 1: உரை நிகழ்த்துகை அரங்கு"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "உரை நிகழ்த்துகை – முதல் பகுதி",
+     "min": 15,
+     "meth": "செய்துகாட்டல்; பாத்திரமேற்றல்",
+     "res": "மதிப்பீட்டுப் படிவம், Timer",
+     "t": [
+      "மாணவர்களை வரிசையாக அழைத்துத் தமது விருப்பமான நபர் பற்றிய உரையை நிகழ்த்த வாய்ப்பளிப்பார்.",
+      "ஒவ்வொரு மாணவருக்கும் 16 புள்ளிகளுக்கான Rubric இன்படி புள்ளிகளைப் பதிவார்.",
+      "நேரத்தைக் கவனித்துக் குறிப்பார்."
+     ],
+     "s": [
+      "தனித்தனியாக முன்வந்து உரை நிகழ்த்துவர்.",
+      "தொடக்க, முடிவுச் சொற்றொடர்களைப் பயன்படுத்தித் தெளிவான குரலில் பேசுவர்."
+     ],
+     "a": "துல்லியம் (Accuracy) மற்றும் சரளம் (Fluency)."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "உரை நிகழ்த்துகை – இரண்டாம் பகுதி",
+     "min": 10,
+     "meth": "செய்துகாட்டல்; விளையாட்டு முறை",
+     "res": "மதிப்பீட்டுப் படிவம்",
+     "t": [
+      "அடுத்த தொகுதி மாணவர்களின் உரைகளை மதிப்பிடுவார்.",
+      "ஒவ்வொரு உரையின் முடிவிலும் அவையோரை உற்சாகமாகக் கைதட்டச் செய்வார்."
+     ],
+     "s": [
+      "தமது உரைகளை நம்பிக்கையுடன் முன்வைப்பர்.",
+      "சக மாணவர்களின் உரையை அமைதியாகக் கேட்டுப் பாராட்டுவர்."
+     ],
+     "a": "விநியோகம் (Delivery) மற்றும் உணர்வுகள் (Feelings).",
+     "fig": {
+      "type": "chart",
+      "chart": "bar",
+      "title": "Formative Assessment 3 Criteria",
+      "x_label": "Criteria",
+      "y_label": "Marks",
+      "data": [
+       [
+        "Accuracy",
+        4
+       ],
+       [
+        "Fluency",
+        4
+       ],
+       [
+        "Delivery",
+        4
+       ],
+       [
+        "Feelings",
+        4
+       ]
+      ],
+      "caption": "உரு 2: மதிப்பீட்டுப் புள்ளி விபரம்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "விரிவுரை கலந்த கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "அனைத்து மாணவர்களினதும் பங்கேற்பைப் பாராட்டிப் பொதுவான பின்னூட்டத்தை வழங்குவார்.",
+      "ஆங்கிலத்தில் சரளமாகப் பேசுவதற்கான தொடர் பயிற்சிகளை அறிவுறுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் பாராட்டுக்களைப் பெற்று மகிழ்வர்.",
+      "தமது உரை அனுபவத்தைப் பகிர்வர்."
+     ],
+     "a": "தன்னம்பிக்கை மற்றும் கற்றல் அனுபவம்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "படிவ மதிப்பீடு 3 இன் கீழ் 16 புள்ளிகளுக்கான உத்தியோகபூர்வ மதிப்பீட்டுப் பதிவை மேற்கொள்ளல்; சுருக்கப் பயிற்சித் தாளைச் செய்தல்.",
+    "fb": "மதிப்பீட்டில் குறைந்த புள்ளிகளைப் பெற்ற மாணவர்களுக்குக் குறிப்பிட்ட பகுதிக்குரிய (உச்சரிப்பு / குரல் தெளிவு) தனியான ஆலோசனைகளை வழங்குதல்.",
+    "diff": "தயக்கம் காட்டிய மாணவர்களுக்கு ஆசிரியர் அருகில் நின்று சிறிய வழிகாட்டல்களை வழங்கிப் பேச வைத்தல்; மிகச் சிறப்பாகப் பேசிய மாணவர்களைக் காலைக் கூட்ட உரைகளுக்குப் பரிந்துரைத்தல்."
+   },
+   "crit": [
+    "உரையைத் தொடக்க, முடிவுச் சொற்றொடர்களுடன் அமைப்பார்.",
+    "குரல் தெளிவு, சரளம், துல்லியத்துடன் நிகழ்த்துவார்.",
+    "பார்வையாளர்களுடன் கண் தொடர்பைப் பேணி உணர்வுடன் பேசுவார்."
+   ],
+   "hw": [
+    "இன்று ஆற்றிய உரையை உங்கள் வீட்டில் பெற்றோர் முன் மீண்டும் ஒருமுறை நிகழ்த்திக் காட்டி அவர்களின் பாராட்டுகளைப் பெறுங்கள்."
+   ],
+   "att": [
+    {
+     "type": "group",
+     "title": "Formative Assessment 3 – Assessment Rubric (16 Marks)",
+     "instr": [
+      "ஒவ்வொரு மாணவரும் தனித்தனியாக 1 நிமிடம் உரையாற்றுவர். 4 அளவுகோல்களின் கீழ் தலா 4 புள்ளிகள் வீதம் 16 புள்ளிகளுக்கு மதிப்பிடப்படும்."
+     ],
+     "cols": 1,
+     "rh": 10,
+     "tables": [
+      [
+       "Formative Assessment 3 Score Sheet",
+       [
+        "Student Name",
+        "Accuracy (4)",
+        "Fluency (4)",
+        "Delivery (4)",
+        "Feelings (4)",
+        "Total (16)"
+       ],
+       4,
+       [
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ],
+        [
+         "",
+         "",
+         "",
+         "",
+         "",
+         ""
+        ]
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "ws",
+     "title": "பயிற்சித் தாள் – Task 7.4: Let's Talk Assessment Record",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – உரை மீள்பார்வை",
+       "qs": [
+        {
+         "q": "What is the total mark allocated for Formative Assessment 3?",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "16 marks",
+          "10 marks",
+          "20 marks",
+          "100 marks"
+         ]
+        },
+        {
+         "q": "Match the rubric criteria with its focus area:",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Accuracy",
+          "Fluency & Clarity",
+          "Delivery",
+          "Feelings & Emotions"
+         ],
+         "right": [
+          "Tone, interest and expression",
+          "Eye contact, posture and gesture",
+          "Correct grammar and vocabulary",
+          "Smooth speech without long pauses"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – உரை அனுபவம்",
+       "qs": [
+        {
+         "q": "Write True (T) or False (F):",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "A good speech always ends with a word of thanks.",
+          "It is good to keep our eyes closed while delivering a speech."
+         ]
+        },
+        {
+         "q": "Write the title of your speech and the person you spoke about today:",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "diagram",
+          "template": "flow",
+          "params": {
+           "items": [
+            "My Speech",
+            "Person: ...",
+            "Mark: .../16"
+           ]
+          },
+          "caption": "உரு 3: உரை விபரம்"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "16 marks"
+      ],
+      [
+       "2",
+       "Accuracy - Correct grammar and vocabulary; Fluency & Clarity - Smooth speech without long pauses; Delivery - Eye contact, posture and gesture; Feelings & Emotions - Tone, interest and expression"
+      ],
+      [
+       "3",
+       "(i) T, (ii) F"
+      ],
+      [
+       "4",
+       "Title: My Favourite Person; Person: My Mother / Teacher / Friend (any relevant answer)"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

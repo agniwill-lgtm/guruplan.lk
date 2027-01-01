@@ -1,0 +1,1424 @@
+{
+ "meta": {
+  "subject": "ஆங்கிலம்",
+  "grade": "06",
+  "year": "2027",
+  "term": "முதலாம் தவணை",
+  "medium": "தமிழ்",
+  "period_min": 40,
+  "source": "GuruPlan நூலகம் · NIE மொடியூல் / ஆ.வ."
+ },
+ "lessons": [
+  {
+   "n": 1,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "சுய அறிமுகமும் பெயர் உற்சாகப்படுத்தலும் (Task 1.1 Name cheer)",
+   "topic_short": "Name Cheer",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–23",
+   "lo": [
+    "தமது ஆங்கிலப் பெயரைத் தாள லயத்துடன் கூடிய உச்சரிப்புடன் சரியாகக் கூறுவர்.",
+    "வகுப்பறை நண்பர்களின் பெயர்களைக் கவனமாகச் செவிமடுத்து இனங்கண்டு மீளக் கூறுவர்.",
+    "வட்டச் செயற்பாட்டில் உற்சாகமாகவும் பிறர் உரையாடலை மதித்தும் பங்கேற்பர்."
+   ],
+   "act": "«Name Cheer Game» – வட்டத்தில் நின்று தாளத்திற்கு ஏற்பக் கைதட்டி, தமது பெயரைக் கூறித் தொடர்ந்து அடுத்த நண்பரின் பெயரை உற்சாகமாக அழைக்கும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> விளையாட்டு முறை, செயற்பாட்டு முறை, வினாக்கட்டல், கலந்துரையாடல். <b>நுட்பங்கள்:</b> மூளைச்சலவை, இணைந்து கற்றல்.",
+   "res": [
+    "பெயர் அட்டைகள் (Name tags)",
+    "கைதட்டல் தாளப் பலகை",
+    "பாடநூல் / மொடியூல் Task 1.1",
+    "பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்; விளையாட்டு முறை",
+     "res": "பெயர் அட்டை",
+     "t": [
+      "மாணவர்களை அன்புடன் வரவேற்று, 'Clap-clap-snap' தாளத்தை அறிமுகப்படுத்துவார்.",
+      "தமது பெயரை 'I am ...' எனத் தாளத்துடன் கூறி முன்மாதிரி காட்டுவார்.",
+      "இன்றைய பாட நோக்கத்தை விளக்குவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் தாள அமைப்பை அவதானிப்பர்.",
+      "ஆசிரியரைப் பின்பற்றித் தாளமிடுவர்.",
+      "ஆர்வத்துடன் விடையளிப்பர்."
+     ],
+     "a": "தாளத்திற்கு ஏற்பத் துலங்கும் திறன்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-clapping-hands",
+      "desc": "கைதட்டி தாளமிடும் இரு கைகள் – கோட்டுப் படம்",
+      "labels": [
+       "Clap"
+      ],
+      "caption": "உரு 1 – தாள லயம்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "Name cheer தாளப் பயிற்சி",
+     "min": 10,
+     "meth": "செய்துகாட்டல்; செயற்பாட்டு முறை",
+     "res": "கரும்பலகை",
+     "t": [
+      "கரும்பலகையில் 'Cheer rhythm' வரிகளை எழுதுவார் (எ.கா: 'Two claps, say your name!').",
+      "பெயரைத் தெளிவாகவும் சத்தமாகவும் உச்சரிக்கும் முறையைச் செய்துகாட்டுவார்.",
+      "மாணவர்களைத் தனித்தனியாகப் பயிற்சி செய்ய வழிப்படுத்துவார்."
+     ],
+     "s": [
+      "தாள வரிகளை வாசிப்பர்.",
+      "தமது பெயரைச் சரியான ஆங்கில உச்சரிப்புடன் கூறிப் பயிற்சி பெறுவர்.",
+      "நண்பர்களின் உச்சரிப்பைக் கவனிப்பர்."
+     ],
+     "a": "பெயர் உச்சரிப்பின் தெளிவு."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Name cheer»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; குழுச் செயற்பாடு",
+     "res": "வட்ட அமர்வு",
+     "t": [
+      "மாணவர்களைப் பெரிய வட்டத்தில் நிற்கச் செய்வார்.",
+      "«Name cheer» விளையாட்டின் விதிகளை விளக்குவார் (ஒருவர் கைதட்டித் தன் பெயரைக் கூறி அடுத்தவரைச் சுட்டிக்காட்ட வேண்டும்).",
+      "விளையாட்டைத் தொடங்கி வைத்து நெறிப்படுத்துவார்."
+     ],
+     "s": [
+      "வட்டத்தில் நின்று தாளத்திற்கு ஏற்பக் கைதட்டுவர்.",
+      "«My name is Kasun! Cheer for Kasun!» எனத் தாளத்துடன் கூறுவர்.",
+      "அடுத்த மாணவரைச் சுட்டிக்காட்டி உற்சாகப்படுத்துவர்."
+     ],
+     "a": "தாள லயத்துடன் பெயரை வெளிப்படுத்தும் திறன்; குழுப் பங்கேற்பு.",
+     "fig": {
+      "type": "diagram",
+      "template": "cycle",
+      "params": {
+       "items": [
+        "Listen",
+        "Clap",
+        "Say Name",
+        "Pass Cheer"
+       ]
+      },
+      "labels": [
+       "Cycle of Name Cheer"
+      ],
+      "caption": "உரு 2 – விளையாட்டின் படிமுறை"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "சுய அறிமுகத்தின் முக்கியத்துவத்தைத் தொகுத்துக் கூறுவார்.",
+      "நண்பர்களின் பெயர்களைக் கவனமாகச் செவிமடுப்பதன் அவசியத்தை வலியுறுத்துவார்."
+     ],
+     "s": [
+      "முக்கிய கருத்துகளைக் கேட்டறிவர்.",
+      "தமது அனுபவத்தைச் சுருக்கமாகப் பகிர்வர்."
+     ],
+     "a": "கருத்துகளை மீளக்கூறும் ஆற்றல்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாளின் பகுதி A ஐ நிறைவு செய்து வகுப்பில் சமர்ப்பிப்பர்.",
+    "fb": "உச்சரிப்பில் தயக்கம் காட்டிய மாணவர்களுக்கு மீண்டும் ஒருமுறை கைதட்டி உற்சாகமூட்டி வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு 'My name is...' என்ற துணை அட்டைகள் வழங்குதல்; விரைந்து கற்போருக்கு நண்பரின் பெயரைச் சேர்த்து முழு வாக்கியமாகக் கூறப் பணித்தல்."
+   },
+   "crit": [
+    "தமது பெயரைத் தெளிவாகக் கூறுவார்.",
+    "தாள லயத்திற்கு ஏற்பக் கைதட்டித் துலங்குவார்.",
+    "வட்டச் செயற்பாட்டில் உற்சாகமாகப் பங்கேற்பார்."
+   ],
+   "hw": [
+    "வீட்டிலுள்ள குடும்ப உறுப்பினர்களின் பெயர்களை ஆங்கிலத்தில் எழுதிப் பயிற்சி செய்து வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.1 – Self Introduction & Name Cheer",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Basic Understanding",
+       "qs": [
+        {
+         "q": "Match the greeting with the correct response.",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Hello!",
+          "What is your name?",
+          "Nice to meet you.",
+          "Good morning!"
+         ],
+         "right": [
+          "My name is Nimal.",
+          "Good morning!",
+          "Hi!",
+          "Nice to meet you too."
+         ]
+        },
+        {
+         "q": "Fill in the blank with the suitable word: 'Hello, ______ name is Sara.'",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "my",
+          "you",
+          "we",
+          "they"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Application & Expression",
+       "qs": [
+        {
+         "q": "Write your full name and complete the chant line below:\n'Clap, clap, shout it loud! My name is _______________________.'",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2
+        },
+        {
+         "q": "State whether the statement is True (✓) or False (✗):\n(i) We should speak clearly when introducing ourselves.\n(ii) Listening to others' names is not important.",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "We should speak clearly when introducing ourselves.",
+          "Listening to others' names is not important."
+         ]
+        },
+        {
+         "q": "Rearrange the jumbled words into a correct sentence: 'is / This / friend / my / Ravi .'",
+         "mk": 1,
+         "kind": "lines",
+         "n": 1,
+         "fig": {
+          "type": "image",
+          "id": "lan-greeting-friends",
+          "desc": "இரு மாணவர்கள் புன்னகையுடன் கைலாகு கொடுத்து வரவேற்கும் தோற்றம்",
+          "labels": [
+           "A",
+           "B"
+          ],
+          "caption": "உரு 3 – வாழ்த்துப் பகிர்தல்"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Hello! - Hi! ; What is your name? - My name is Nimal. ; Nice to meet you. - Nice to meet you too. ; Good morning! - Good morning!"
+      ],
+      [
+       "2",
+       "my"
+      ],
+      [
+       "3",
+       "Student's personal name correctly filled."
+      ],
+      [
+       "4",
+       "(i) ✓  (ii) ✗"
+      ],
+      [
+       "5",
+       "This is my friend Ravi."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "கேட்டல் மூலம் சொற்களை அடையாளம் காணல் (Task 1.2 Listen and find)",
+   "topic_short": "Listen & Find",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–22",
+   "lo": [
+    "ஆசிரியர் வாசிக்கும் எளிய அன்றாட ஆங்கிலச் சொற்களைச் செவிமடுத்துச் சரியாக இனங்காண்பர்.",
+    "வழங்கப்பட்ட சொல் அட்டவணையில் கேட்கப்பட்ட சொற்களை அடையாளங்கண்டு வட்டமிடுவர்.",
+    "செவிமடுத்தல் செயற்பாட்டில் அமைதியாகவும் கவனத்துடனும் ஈடுபடுவர்."
+   ],
+   "act": "«Word Bingo / Word Hunt» – ஆசிரியர் வாசிக்கும் சொற்களைக் கவனமாகக் கேட்டுத் தமது அட்டவணையில் உள்ள சொற்களை விரைவாகக் கண்டுபிடித்து வட்டமிடும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> விளையாட்டு முறை, செயற்பாட்டு முறை, வினாக்கட்டல், செய்துகாட்டல். <b>நுட்பங்கள்:</b> இணைந்து கற்றல், மூளைச்சலவை.",
+   "res": [
+    "சொல் அட்டைப் பலகை (Word grid chart)",
+    "சொற்கள் அடங்கிய பயிற்சித் தாள்",
+    "வண்ணப் பேனாக்கள் / பென்சில்கள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "சொல் அட்டை",
+     "t": [
+      "வகுப்பில் எளிய மூன்று சொற்களை (book, pen, bag) உச்சரித்துக் காட்டுவார்.",
+      "மாணவர்களிடம் 'What word did you hear?' எனக் கேட்டு அவர்களின் கவனத்தை ஈர்ப்பார்.",
+      "இன்றைய கேட்டல் நோக்கத்தை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஒலிகளைக் கூர்ந்து கவனிப்பர்.",
+      "கேட்ட சொற்களைத் திருப்பிச் சொல்வர்.",
+      "துலங்குவர்."
+     ],
+     "a": "செவிமடுத்து உள்வாங்கும் திறன்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-ear-listening",
+      "desc": "ஒலிகளைக் கவனிக்கும் மனிதக் காது – கோட்டுப் படம்",
+      "labels": [
+       "Listen"
+      ],
+      "caption": "உரு 1 – கேட்டல்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "சொற்களைப் பழகுதல்",
+     "min": 10,
+     "meth": "செய்துகாட்டல்; கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "வகுப்பறை தொடர்பான 8 அடிப்படைச் சொற்களை (friend, smile, happy, learn, play, sing, read, draw) கரும்பலகையில் எழுதுவார்.",
+      "ஒவ்வொரு சொல்லையும் சரியான உச்சரிப்புடன் வாசிப்பார்.",
+      "மாணவர்களைச் சேர்ந்து ஒலிக்கச் செய்வார்."
+     ],
+     "s": [
+      "சொற்களின் எழுத்துக்கூட்டலைக் கவனிப்பர்.",
+      "ஆசிரியரைப் பின்பற்றிச் சொற்களை உச்சரிப்பர்.",
+      "பொருளைக் கலந்துரையாடுவர்."
+     ],
+     "a": "சொல் உச்சரிப்பின் துல்லியம்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Word Hunt (Task 1.2)»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்பாட்டு முறை",
+     "res": "Task 1.2 சொல் கட்டம்",
+     "t": [
+      "மாணவர்களுக்கு Task 1.2 அட்டவணையை வழங்குவார்.",
+      "«நான் சொல்லும் சொல்லைக் கேட்டு 5 வினாடிகளுக்குள் வட்டத்தில் இடுக» என விதியை விளக்குவார்.",
+      "ஒவ்வொரு சொல்லையும் இருமுறை நிதானமாக வாசிப்பார்."
+     ],
+     "s": [
+      "ஆசிரியர் வாசிப்பதை உற்றுக் கேட்பர்.",
+      "சொல் அட்டவணையில் சரியான சொல்லைத் தேடி வட்டமிடுவர்.",
+      "ஜோடியாக அமர்ந்து சரிபார்ப்பர்."
+     ],
+     "a": "செவிமடுத்த சொற்களைச் சரியாக அடையாளம் காணும் திறன்.",
+     "fig": {
+      "type": "diagram",
+      "template": "grid",
+      "params": {
+       "cols": 4,
+       "rows": 3
+      },
+      "labels": [
+       "Word Grid"
+      ],
+      "caption": "உரு 2 – சொல் கட்டப் பலகை"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "வாசிக்கப்பட்ட சொற்களை மீளாய்வு செய்து கரும்பலகையில் சரிபார்ப்பார்.",
+      "கவனமாகச் செவிமடுப்பதன் முக்கியத்துவத்தைச் சுருக்கிக் கூறுவார்."
+     ],
+     "s": [
+      "தமது பதில்களைக் கரும்பலகைப் பதில்களுடன் ஒப்பிடுவர்.",
+      "பிழைகளைத் திருத்துவர்."
+     ],
+     "a": "சுய மதிப்பீட்டுத் திறன்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்களுக்கு விடையளித்து உடனுக்குடன் சுய சரிபார்த்தல் செய்தல்.",
+    "fb": "ஒலி வேறுபாடுகளை (எ.கா: play / pray, sing / ring) தவறாகக் கேட்ட மாணவர்களுக்கு ஒலிகளை மீண்டும் வேறுபடுத்திக் காட்டுதல்.",
+    "diff": "மெல்லக் கற்போருக்கு ஆரம்ப எழுத்துக்களை அடிக்கோடிட்டுக் காட்டுதல்; விரைந்து கற்போருக்கு அச்சொற்களைக் கொண்டு வாக்கியம் அமைக்கச் சொல்லுதல்."
+   },
+   "crit": [
+    "கேட்ட சொற்களைச் சரியாக வட்டமிடுவார்.",
+    "ஒலிகளைத் துல்லியமாக இனங்காண்பார்.",
+    "அமைதியாகச் செவிமடுக்கும் நடத்தையை வெளிப்படுத்துவார்."
+   ],
+   "hw": [
+    "இன்று கற்ற 6 புதிய சொற்களைக் குறிப்பேட்டில் இருமுறை எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.2 – Listening and Finding Words",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Word Recognition",
+       "qs": [
+        {
+         "q": "Circle the word that you hear read by the teacher: (Teacher reads: 'happy')",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "heavy",
+          "happy",
+          "hobby",
+          "puppy"
+         ]
+        },
+        {
+         "q": "Circle the odd word out which does not rhyme with the others:",
+         "mk": 2,
+         "kind": "mcq",
+         "opts": [
+          "sing",
+          "ring",
+          "wing",
+          "book"
+         ]
+        },
+        {
+         "q": "Match the heard action words with the correct meaning / action picture:",
+         "mk": 3,
+         "kind": "match",
+         "left": [
+          "Read",
+          "Draw",
+          "Smile"
+         ],
+         "right": [
+          "Making art with pencil",
+          "Looking at words in a book",
+          "Happy facial expression"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Application & Spelling",
+       "qs": [
+        {
+         "q": "Fill in the missing letters of the words you heard today:\n(i) f r _ _ n d\n(ii) l _ a r n",
+         "mk": 2,
+         "kind": "subl",
+         "items": [
+          "(i) f r _ _ n d :",
+          "(ii) l _ a r n :"
+         ]
+        },
+        {
+         "q": "Write two words you heard in the classroom today that bring you joy.",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "image",
+          "id": "lan-open-book",
+          "desc": "திறந்து வைக்கப்பட்டிருக்கும் ஆங்கிலப் பாடநூல் – கோட்டுப் படம்",
+          "labels": [
+           "Words"
+          ],
+          "caption": "உரு 3 – சொற்களஞ்சியம்"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "happy"
+      ],
+      [
+       "2",
+       "book"
+      ],
+      [
+       "3",
+       "Read - Looking at words in a book ; Draw - Making art with pencil ; Smile - Happy facial expression"
+      ],
+      [
+       "4",
+       "(i) friend  (ii) learn"
+      ],
+      [
+       "5",
+       "Any two valid words (e.g., smile, friend, play, sing)."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "தகவல்களைக் கேட்டு இடைவெளிகளை நிரப்புதல் (Task 1.3 Listening Script)",
+   "topic_short": "Listen & Fill",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–23",
+   "lo": [
+    "Listening Script 1.3 உரையைக் கேட்டு குறிப்பிட்ட தனிநபர் விபரங்களை இனங்காண்பர்.",
+    "கேட்ட தகவல்களைப் பயன்படுத்தி விடுபட்ட இடைவெளிகளைப் பிழையின்றி நிரப்புவர்.",
+    "ஒலிப்பதிவைக் கூர்ந்து கவனித்து அட்டவணையைப் பூர்த்தி செய்வதில் ஊக்கம் காட்டுவர்."
+   ],
+   "act": "«Information Detective» – ஆசிரியர் வாசிக்கும் ஒலிப்பிரதியைக் கேட்டு, துப்பறிவாளரைப் போல விடுபட்ட இரகசியத் தகவல்களைக் கண்டுபிடித்துப் படிவத்தில் எழுதும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செய்துகாட்டல், வினாக்கட்டல், தனிநபர் செயற்பாடு, கலந்துரையாடல். <b>நுட்பங்கள்:</b> சிந்தி–இணை–பகிர், மூளைச்சலவை.",
+   "res": [
+    "Listening Script 1.3 உரை",
+    "தகவல் நிரப்பும் படிவம் (Task 1.3)",
+    "கரும்பலகை",
+    "பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "ஒரு சிறுவனின் கற்பனைப் படத்தை வரைந்து 'Meet Ken!' என அறிமுகப்படுத்துவார்.",
+      "அவரது வயது, ஊர் என்னவாக இருக்கும் என ஊகிக்க வினாக்கள் தொடுப்பார்.",
+      "கேட்டல் மூலம் உண்மையான தகவலைக் கண்டறிய உள்ளதை விளக்குவார்."
+     ],
+     "s": [
+      "படத்தை அவதானிப்பர்.",
+      "ஊகங்களை ஆங்கிலத்தில் கூறுவர்.",
+      "கேட்டலுக்குத் தயாராவர்."
+     ],
+     "a": "ஆர்வமும் கற்பனைத் திறனும்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-boy-profile",
+      "desc": "பாடசாலைச் சீருடை அணிந்த மாணவனின் உருவக் கோட்டுப் படம்",
+      "labels": [
+       "Ken"
+      ],
+      "caption": "உரு 1 – Ken"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "கேட்டல் வழிகாட்டல் (Pre-listening)",
+     "min": 8,
+     "meth": "விளக்கக் கலந்துரையாடல்",
+     "res": "Task 1.3 படிவம்",
+     "t": [
+      "Task 1.3 இல் உள்ள வினாக்களை வாசிக்கச் செய்வார் (Name, Age, Grade, Favourite colour, Pet).",
+      "எவ்வகையான விடை வரும் (எண், பெயர், நிறம்) என முன்கூட்டியே இனங்காண வழிப்படுத்துவார்.",
+      "ஒலிப்பிரதியை மூன்று முறை வாசிக்கவுள்ளதாகக் கூறுவார்."
+     ],
+     "s": [
+      "படிவத்திலுள்ள தலைப்புகளை வாசிப்பர்.",
+      "தேவையான தகவல்களை முன்கூட்டியே அனுமானிப்பர்."
+     ],
+     "a": "வினாக்களைப் புரிந்து கொள்ளும் ஆற்றல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Information Detective»",
+     "min": 17,
+     "meth": "விளையாட்டு முறை; தனிநபர் செயற்பாடு",
+     "res": "Listening Script 1.3",
+     "t": [
+      "Listening Script 1.3 ஐ நிதானமாகவும் தெளிவாகவும் வாசிப்பார்:\n('Hello! I'm Ken. I am 11 years old. I am in Grade 6. My favourite colour is blue. I have a pet cat named Kitty. I like playing football.').",
+      "முதல் வாசிப்பில் கேட்கவும், இரண்டாம் வாசிப்பில் எழுதவும், மூன்றாம் வாசிப்பில் சரிபார்க்கவும் பணிப்பார்.",
+      "மாணவர்களின் ஈடுபாட்டை அவதானிப்பார்."
+     ],
+     "s": [
+      "முழு கவனத்துடன் செவிமடுப்பர்.",
+      "விடுபட்ட விபரங்களைத் துப்பறிந்து தமது படிவத்தில் எழுதுவர்.",
+      "அயலவருடன் விடைப் பொருத்தத்தை ஒப்பிடுவர் (சிந்தி–இணை–பகிர்)."
+     ],
+     "a": "குறிப்பிட்ட விபரங்களைச் சரியாகப் பிரித்தெடுத்து எழுதும் திறன்.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Listen to Script",
+        "Identify Key Info",
+        "Fill the Gaps",
+        "Verify"
+       ]
+      },
+      "labels": [
+       "Listening Process"
+      ],
+      "caption": "உரு 2 – கேட்டல் படிமுறை ஓட்டம்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "சரியான விடைகளைக் கரும்பலகையில் மாணவர்களின் பங்களிப்புடன் பதிவு செய்வார்.",
+      "முக்கிய தனிநபர் விபரச் சொற்களைத் தொகுப்பார்."
+     ],
+     "s": [
+      "விடைகளைச் சரிபார்த்துக் குறிப்பேட்டில் பதிவர்.",
+      "சுய திருத்தம் செய்வர்."
+     ],
+     "a": "துல்லியமாகத் திருத்தும் திறன்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் வினாக்கள் மூலம் பெறப்பட்ட தகவல்களைச் சோதித்தல்.",
+    "fb": "எழுத்துப் பிழைகளை இனங்கண்டு திருத்துவதோடு, முக்கிய சொற்களை மீண்டும் உச்சரித்துக் காட்டல்.",
+    "diff": "மெல்லக் கற்போருக்கு விடைக் குறிப்புகள் (word bank) வழங்குதல்; விரைந்து கற்போருக்கு Ken பற்றிய சுருக்கத்தை ஒரு வாக்கியத்தில் எழுத வைத்தல்."
+   },
+   "crit": [
+    "ஒலிப்பிரதியிலிருந்து சரியான தகவலைப் பிரித்தெடுப்பார்.",
+    "இடைவெளிகளைப் பொருத்தமான சொற்களால் நிரப்புவார்.",
+    "கவனமாகச் செவிமடுக்கும் பழக்கத்தைக் காட்டுவார்."
+   ],
+   "hw": [
+    "Ken பற்றி நிரப்பிய விபரங்களைப் போல உங்கள் நண்பனைப் பற்றிய 4 விபரங்களைக் கேட்டு எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.3 – Extracting Information",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Information Extraction",
+       "qs": [
+        {
+         "q": "Based on the listened script about Ken, fill in the blanks:",
+         "mk": 4,
+         "kind": "subl",
+         "items": [
+          "Ken's age is ______ years old.",
+          "He is studying in Grade ______ .",
+          "His favourite colour is ______ .",
+          "His pet animal is a ______ ."
+         ]
+        },
+        {
+         "q": "What is the name of Ken's pet?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "Tommy",
+          "Kitty",
+          "Puppy",
+          "Brownie"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Comprehension & Application",
+       "qs": [
+        {
+         "q": "What sport does Ken like to play?",
+         "mk": 1,
+         "kind": "lines",
+         "n": 1
+        },
+        {
+         "q": "True or False:\n(i) Ken is 12 years old.\n(ii) Ken's favourite colour is green.",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "Ken is 12 years old.",
+          "Ken's favourite colour is green."
+         ]
+        },
+        {
+         "q": "Complete the profile card for Ken using the gathered data:",
+         "mk": 2,
+         "kind": "table",
+         "head": [
+          "Detail",
+          "Ken's Info"
+         ],
+         "rows": [
+          [
+           "Name",
+           "Ken"
+          ],
+          [
+           "Grade",
+           "Grade 6"
+          ],
+          [
+           "Favourite Colour",
+           "Blue"
+          ]
+         ],
+         "fig": {
+          "type": "image",
+          "id": "lan-id-card",
+          "desc": "மாணவர் அடையாள அட்டை – கோட்டுப் படம்",
+          "labels": [
+           "ID"
+          ],
+          "caption": "உரு 3 – விபர அட்டை"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "11 ; 6 ; blue ; cat"
+      ],
+      [
+       "2",
+       "Kitty"
+      ],
+      [
+       "3",
+       "Football"
+      ],
+      [
+       "4",
+       "(i) False  (ii) False"
+      ],
+      [
+       "5",
+       "Correctly verified profile details."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "தன்னைப் பற்றிய விபரங்களை வாக்கியங்களாகப் பேசுதல் (Task 1.4 Let’s speak)",
+   "topic_short": "Let’s Speak",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–23",
+   "lo": [
+    "'I’m...', 'I like...', 'I can...' ஆகிய மொழி அமைப்புகளைப் பயன்படுத்தித் தமது விருப்பங்களையும் திறன்களையும் விபரிப்பர்.",
+    "வகுப்பறையில் நண்பர்களுக்கு முன்பாகத் தயக்கமின்றி 3 தொடர்ச்சியான எளிய ஆங்கில வாக்கியங்களைப் பேசுவர்.",
+    "நண்பர்கள் பேசும் போது கனிவுடன் செவிமடுத்துப் பாராட்டும் மனப்பான்மையைக் காட்டுவர்."
+   ],
+   "act": "«Pass the Microphone» – போலி ஒலிவாங்கியை (paper mic) ஒருவருக்கொருவர் மாற்றி, கையில் ஒலிவாங்கி வரும் போது தன்னைப் பற்றி 3 வாக்கியங்கள் ('I am...', 'I like...', 'I can...') கூறும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> விளையாட்டு முறை, செயற்பாட்டு முறை, நடிப்பு / பாத்திரமேற்றல், கலந்துரையாடல். <b>நுட்பங்கள்:</b> மூளைச்சலவை, சக மதிப்பீடு.",
+   "res": [
+    "காகித ஒலிவாங்கி (Paper mic)",
+    "வாக்கிய மாதிரி அட்டைகள் (Sentence frame flashcards)",
+    "கரும்பலகை",
+    "பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "செய்துகாட்டல்; வினாக்கட்டல்",
+     "res": "காகித ஒலிவாங்கி",
+     "t": [
+      "காகித ஒலிவாங்கியைப் பிடித்துக் கொண்டு, 'Hello! I am Mr. Perera. I like reading books. I can play cricket!' எனப் பேசி உற்சாகப்படுத்துவார்.",
+      "மாணவர்களிடம் 'Who wants to speak like this?' எனக் கேட்பார்.",
+      "பேசுவதற்கான மூன்று முக்கிய வாக்கிய அமைப்புகளை அறிமுகப்படுத்துவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் பேச்சைக் கவனிப்பர்.",
+      "பேசும் ஆர்வத்தை வெளிப்படுத்துவர்."
+     ],
+     "a": "பேசுவதற்கான ஆர்வம்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-microphone",
+      "desc": "ஒலிவாங்கி – எளிய கோட்டுப் படம்",
+      "labels": [
+       "Mic"
+      ],
+      "caption": "உரு 1 – பேசுவோம்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "வாக்கியக் கட்டமைப்புகளை உருவாக்குதல்",
+     "min": 10,
+     "meth": "கலந்துரையாடல்; மூளைச்சலவை",
+     "res": "வாக்கிய அட்டைகள்",
+     "t": [
+      "கரும்பலகையில் மூன்று வாக்கியச் சட்டங்களை எழுதுவார்:\n1. I'm ______ (Name).\n2. I like ______ (eating fruits / drawing / music).\n3. I can ______ (swim / run fast / sing / ride a bicycle).",
+      "மாணவர்களிடமிருந்து பல்வேறு பதில்களைப் பெற்றுப் பலகையில் நிரப்புவார்.",
+      "சரியான உச்சரிப்பு மற்றும் உடல்மொழியுடன் (body language) பேச வழிகாட்டுவார்."
+     ],
+     "s": [
+      "தமக்கு விருப்பமான விடயங்களை யோசிப்பர்.",
+      "வாக்கியங்களை அமைத்துப் பழகுவர்.",
+      "ஜோடியாகப் பேசிப் பயிற்சி எடுப்பர்."
+     ],
+     "a": "வாக்கியங்களைச் சரியாக அமைக்கும் திறன்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Pass the Microphone»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; பாத்திரமேற்றல்",
+     "res": "காகித ஒலிவாங்கி",
+     "t": [
+      "«Pass the Microphone» விளையாட்டைத் தொடங்குவார் (இசை ஒலிக்கும் போது மைக்கை மாற்றுவர்; இசை நின்றதும் மைக்கை வைத்திருப்பவர் பேச வேண்டும்).",
+      "மாணவர் பேசும் போது புன்னகையுடன் ஊக்கப்படுத்துவார்.",
+      "சக மாணவர்களைக் கைதட்டிப் பாராட்டச் செய்வார்."
+     ],
+     "s": [
+      "மகிழ்ச்சியுடன் விளையாட்டில் பங்கேற்பர்.",
+      "ஒலிவாங்கி கைக்கு வந்ததும் எழுந்து நின்று கம்பீரமாகத் தன்னைப் பற்றி 3 வாக்கியங்களைப் பேசுவர்.",
+      "நண்பர்களின் பேச்சைக் கேட்டுப் பாராட்டுவர்."
+     ],
+     "a": "தன்னம்பிக்கையுடன் பேசும் திறன்; குரல் தெளிவு.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "I am...",
+        "I like...",
+        "I can..."
+       ]
+      },
+      "labels": [
+       "Speech Structure"
+      ],
+      "caption": "உரு 2 – பேச்சு வாக்கிய ஒழுங்கு"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "மாணவர்களின் சிறப்பான பேச்சைப் பாராட்டித் தொகுத்துக் கூறுவார்.",
+      "பேசும் போது கண் பார்வை (eye contact), குரல் தெளிவு ஆகியவற்றின் முக்கியத்துவத்தை நினைவூட்டுவார்."
+     ],
+     "s": [
+      "ஆசிரியரின் ஆலோசனைகளைக் கவனிப்பர்.",
+      "தமது திறனை உணர்வர்."
+     ],
+     "a": "சுய மதிப்பீடு."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "பயிற்சித் தாள் மூலம் சுய விபர வாக்கியங்களை எழுத்து வடிவில் சோதித்தல்.",
+    "fb": "வாக்கிய அமைப்பில் பிழைவிட்ட மாணவர்களுக்கு 'like' இற்குப் பின் பெயர்ச்சொல் / தொழிற்பெயர் வருவதை விளக்குதல்.",
+    "diff": "மெல்லக் கற்போருக்குப் படக் குறிப்புகளை வழங்குதல்; விரைந்து கற்போருக்கு 'I don't like...' என்ற எதிர்மறை வாக்கியத்தையும் இணைத்துப் பேச வாய்ப்பளித்தல்."
+   },
+   "crit": [
+    "'I'm', 'I like', 'I can' கொண்டு வாக்கியம் அமைப்பார்.",
+    "தெளிவான குரலில் பேசுவார்.",
+    "நண்பர்களை மதித்துப் பாராட்டுவார்."
+   ],
+   "hw": [
+    "உங்களை விபரிக்கும் 3 வாக்கியங்களை அழகிய கையெழுத்தில் ஆங்கிலக் குறிப்பேட்டில் எழுதி வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.4 – Speaking About Myself",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Sentence Structure",
+       "qs": [
+        {
+         "q": "Choose the correct verb to complete the sentence: 'I can ______ very fast.'",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "run",
+          "running",
+          "ran",
+          "runs"
+         ]
+        },
+        {
+         "q": "Match the sentence beginnings with suitable endings:",
+         "mk": 3,
+         "kind": "match",
+         "left": [
+          "I am",
+          "I like",
+          "I can"
+         ],
+         "right": [
+          "mangoes and ice cream.",
+          "sing Sinhala and Tamil songs.",
+          "a student of Grade 6."
+         ]
+        },
+        {
+         "q": "Underline the correct option: 'I like (reading / read) story books.'",
+         "mk": 1,
+         "kind": "lines",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Production & Expression",
+       "qs": [
+        {
+         "q": "Write 3 true sentences about yourself using the given prompts:",
+         "mk": 3,
+         "kind": "subl",
+         "items": [
+          "I am :",
+          "I like :",
+          "I can :"
+         ]
+        },
+        {
+         "q": "Draw an action you can do (e.g. swim, dance, draw) in the box and label it: 'I can _________.'",
+         "mk": 2,
+         "kind": "box",
+         "h": 25,
+         "fig": {
+          "type": "image",
+          "id": "lan-child-running",
+          "desc": "மகிழ்ச்சியுடன் ஓடும் ஒரு குழந்தையின் கோட்டுப் படம்",
+          "labels": [
+           "Action"
+          ],
+          "caption": "உரு 3 – செயல் ஆற்றல்"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "run"
+      ],
+      [
+       "2",
+       "I am - a student of Grade 6. ; I like - mangoes and ice cream. ; I can - sing Sinhala and Tamil songs."
+      ],
+      [
+       "3",
+       "reading"
+      ],
+      [
+       "4",
+       "Personal answers (e.g. I am Kamal. I like cricket. I can swim.)"
+      ],
+      [
+       "5",
+       "Drawing representing an action + correct action verb filled in the blank."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "எதிர்கால உருவப் படத்தை வரைதலும் விபரித்தலும் (Future Me Picture)",
+   "topic_short": "Future Me",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–23",
+   "lo": [
+    "'I want to be a / an...' என்ற கட்டமைப்பைப் பயன்படுத்தி எதிர்கால இலட்சியத் தொழில்களைக் குறிப்பிடுவர்.",
+    "தமது எதிர்கால உருவத்தை வரைந்து, வண்ணந்தீட்டி அதனைப் பற்றி 2 எளிய வாக்கியங்களில் வகுப்பில் விபரிப்பர்.",
+    "பிறரது எதிர்காலக் கனவுகளையும் இலட்சியங்களையும் பாராட்டி மகிழ்வர்."
+   ],
+   "act": "«Dream Job Miming & Showcase» – தாம் எதிர்காலத்தில் விரும்பும் தொழிலை சைகை மூலம் (mime) நடித்துக் காட்ட, நண்பர்கள் கண்டுபிடித்ததும், வரைந்த படத்தை வகுப்பில் பெருமையுடன் காட்சிப்படுத்திப் பேசுதல்.",
+   "meth": "<b>முறைகள்:</b> நடிப்பு / பாத்திரமேற்றல், செயற்பாட்டு முறை, விளையாட்டு முறை, கலந்துரையாடல். <b>நுட்பங்கள்:</b> மூளைச்சலவை, சக மதிப்பீடு.",
+   "res": [
+    "வெள்ளை வரைதல் தாள்கள் (A4 / Half sheets)",
+    "வண்ணப் பென்சில்கள் / crayons",
+    "தொழில்களைக் காட்டும் பட அட்டைகள் (Doctor, Teacher, Pilot, Artist...)",
+    "பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்; மூளைச்சலவை",
+     "res": "தொழில் பட அட்டைகள்",
+     "t": [
+      "மருத்துவர், ஆசிரியர், விமானி, பொறியியலாளர் ஆகியோரின் படங்களைக் காண்பிப்பார்.",
+      "'Who is this? What do they do?' எனக் கேட்பார்.",
+      "'When you grow up, what do you want to be?' என்ற வினாவோடு பாடத்தைத் தொடங்குவார்."
+     ],
+     "s": [
+      "படங்களைப் பார்த்துத் தொழில்களை ஆங்கிலத்தில் பெயரிடுவர்.",
+      "தமது கனவுத் தொழில்களைக் கூறுவர்."
+     ],
+     "a": "தொழில் பெயர்களை இனங்காணும் அறிவு.",
+     "fig": {
+      "type": "image",
+      "id": "lan-professions",
+      "desc": "ஆசிரியர், மருத்துவர் மற்றும் பொறியியலாளர் உருவங்கள் – கோட்டுப் படம்",
+      "labels": [
+       "Teacher",
+       "Doctor",
+       "Engineer"
+      ],
+      "caption": "உரு 1 – பல்வேறு தொழில்கள்"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "மொழி அமைப்பு – 'I want to be a...'",
+     "min": 10,
+     "meth": "செய்துகாட்டல்; கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "கரும்பலகையில் 'I want to be a teacher because I like teaching.' என்ற முன்மாதிரி வாக்கியத்தை எழுதுவார்.",
+      "'a' மற்றும் 'an' பயன்பாட்டைச் சுருக்கமாக நினைவூட்டுவார் (a pilot / an engineer / an artist).",
+      "மாணவர்களை வாக்கியங்களை வாய்மொழியாகக் கூறச் செய்வார்."
+     ],
+     "s": [
+      "வாக்கிய அமைப்பைக் கவனிப்பர்.",
+      "'I want to be a...' வாக்கியத்தைத் தமது இலட்சியத்தோடு இணைத்துப் பேசுவர்."
+     ],
+     "a": "சரியான இலக்கணக் கட்டமைப்புடன் பேசுதல்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Dream Job Miming & Showcase»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்பாட்டு முறை",
+     "res": "வரைதல் தாள்கள்; வண்ணப் பென்சில்கள்",
+     "t": [
+      "மாணவர்களுக்கு வரைதல் தாளை வழங்கி, 'Future Me' (எதிர்கால நான்) உருவத்தை வரையப் பணிப்பார் (5 நிமிடம்).",
+      "வரைந்த பின், மேடைக்கு வந்து தாம் விரும்பும் தொழிலைச் சைகை மூலம் (mime) நடித்துக் காட்டச் சொல்வார்.",
+      "மற்றவர்கள் கண்டுபிடித்ததும், படத்தை உயர்த்திப் பிடித்து 'I want to be a...' எனக் கூறச் செய்வார்."
+     ],
+     "s": [
+      "தமது எதிர்கால உருவத்தை வரைந்து வண்ணந்தீட்டுவர்.",
+      "சைகை விளையாட்டில் ஆர்வத்துடன் நடித்துக் காட்டுவர்.",
+      "நண்பர்களின் தொழிலைக் கண்டுபிடிப்பர்; படத்தை விபரிப்பர்."
+     ],
+     "a": "ஆக்கத்திறன்; பேச்சாற்றல்; உடல்மொழி வெளிப்பாடு.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Draw Future Me",
+        "Mime the Job",
+        "Class Guesses",
+        "Describe Picture"
+       ]
+      },
+      "labels": [
+       "Activity Flow"
+      ],
+      "caption": "உரு 2 – செயற்பாட்டு ஓட்டம்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "அனைத்துத் தொழில்களும் மதிக்கப்பட வேண்டியவை என்பதை வலியுறுத்துவார்.",
+      "இலட்சியங்களை அடையக் கடினமாக உழைக்க வேண்டும் என்பதைத் தொகுத்துக் கூறுவார்."
+     ],
+     "s": [
+      "கருத்துகளை உள்வாங்குவர்.",
+      "தமது வரைபடங்களைப் பாதுகாப்பாக வைப்பர்."
+     ],
+     "a": "நேர்மறையான விழுமியங்கள்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "வரைந்த படம் மற்றும் வாக்கியக் குறிப்பைக் கொண்டு தனிநபர் மதிப்பீடு செய்தல்.",
+    "fb": "'a / an' பயன்பாட்டில் தவறுகளை அன்பாகத் திருத்தி வழிகாட்டல்.",
+    "diff": "மெல்லக் கற்போருக்குத் தொழில் பெயர்கள் எழுதப்பட்ட ஸ்டிக்கர்கள் வழங்குதல்; விரைந்து கற்போருக்கு 'Why do you want to be...?' என்ற வினாவுக்குக் காரணம் கூறச் செய்தல்."
+   },
+   "crit": [
+    "'I want to be a/an...' கட்டமைப்பைச் சரியாகப் பயன்படுத்துவார்.",
+    "எதிர்கால உருவப் படத்தை வரைந்து விபரிப்பார்.",
+    "நண்பர்களின் இலட்சியங்களை மதித்துப் பாராட்டுவார்."
+   ],
+   "hw": [
+    "உங்கள் எதிர்கால இலட்சியம் பற்றி மேலும் ஒரு வாக்கியம் எழுதி, வரைபடத்திற்கு மேலதிக வண்ணந்தீட்டி வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.5 – Future Me Picture & Professions",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Vocabulary & Grammar",
+       "qs": [
+        {
+         "q": "Fill in the blank with 'a' or 'an':\n(i) I want to be ______ astronaut.\n(ii) She wants to be ______ doctor.",
+         "mk": 2,
+         "kind": "subl",
+         "items": [
+          "(i) I want to be ______ astronaut :",
+          "(ii) She wants to be ______ doctor :"
+         ]
+        },
+        {
+         "q": "Match the profession with what they do:",
+         "mk": 3,
+         "kind": "match",
+         "left": [
+          "Pilot",
+          "Chef",
+          "Artist"
+         ],
+         "right": [
+          "Cooks delicious food",
+          "Paints beautiful pictures",
+          "Flies aeroplanes"
+         ]
+        },
+        {
+         "q": "Which sentence is grammatically correct?",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "I want to be a teacher.",
+          "I wants to be a teacher.",
+          "I want being a teacher.",
+          "I wanting to be teacher."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Creative Expression",
+       "qs": [
+        {
+         "q": "Draw your dream badge or tool in the box (e.g. stethoscope, paintbrush, plane):",
+         "mk": 2,
+         "kind": "box",
+         "h": 25,
+         "fig": {
+          "type": "image",
+          "id": "lan-painter-palette",
+          "desc": "வர்ணக் கலவைத் தட்டு மற்றும் தூரிகை – கோட்டுப் படம்",
+          "labels": [
+           "Tool"
+          ],
+          "caption": "உரு 3 – தொழில் கருவி"
+         }
+        },
+        {
+         "q": "Write two sentences about your future dream:\n1. In the future, I want to be a/an _______________________.\n2. Because I like ______________________.",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "(i) an  (ii) a"
+      ],
+      [
+       "2",
+       "Pilot - Flies aeroplanes ; Chef - Cooks delicious food ; Artist - Paints beautiful pictures"
+      ],
+      [
+       "3",
+       "I want to be a teacher."
+      ],
+      [
+       "4",
+       "Drawing of an appropriate tool."
+      ],
+      [
+       "5",
+       "Valid sentences completed with profession and a suitable reason."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "date_s": "",
+   "day": "",
+   "unit_name": "Lifting Me Up",
+   "topic": "கற்றல் தொகுப்பும் போர்ட்ஃபோலியோ தயாரிப்பும் (Vocabulary Journal & Progress Check)",
+   "topic_short": "Portfolio & Check",
+   "comp": "1.0",
+   "comp_t": "Step Up (வளர்ந்து முன்னேறுதல் - கேட்டல், பேசுதல் மற்றும் மகிழ்விற்கான இலக்கியம்)",
+   "lvl": "1.1",
+   "lvl_t": "Listens to a simple functional text related to real life and extracts the information conveyed; Listens to a simple functional text related to real life and uses its information creatively; Talks about areas of interest and frequently used topics related to real life and the respective curricular contents.",
+   "src": "ஆ.வ. (2024/2027 சீர்திருத்தம்) அலகு 1, பக். 20–23",
+   "lo": [
+    "அலகில் கற்ற முக்கிய ஆங்கிலச் சொற்களஞ்சியங்களை மீளாய்வு செய்து சொற்களஞ்சியக் குறிப்பேட்டில் (Vocabulary journal) சரியாகப் பதிவர்.",
+    "தமது முந்தைய செயற்பாட்டுத் தாள்களையும் வரைபடத்தையும் ஒழுங்கமைத்துப் போர்ட்ஃபோலியோவில் (Portfolio) நேர்த்தியாக இணைப்பர்.",
+    "Progress Check சுய மதிப்பீட்டின் மூலம் தமது கற்றல் முன்னேற்றத்தை நேர்மையாகவும் நம்பிக்கையுடனும் மதிப்பிடுவர்."
+   ],
+   "act": "«Portfolio Gallery Walk & Star Rating» – மாணவர்கள் தமது போர்ட்ஃபோலியோ கோப்புகளை மேசையில் பரப்பி வைத்து வகுப்பறையில் உலாவிப் பார்த்து, நண்பர்களின் வேலைகளுக்கு நட்சத்திரக் குறியிட்டுப் பாராட்டும் விளையாட்டு.",
+   "meth": "<b>முறைகள்:</b> செயற்றிட்ட முறை, செயற்பாட்டு முறை, விளையாட்டு முறை, கலந்துரையாடல். <b>நுட்பங்கள்:</b> நிலையச் சுழற்சி, சக மதிப்பீடு, வெளியேறும் அட்டை.",
+   "res": [
+    "மாணவர் போர்ட்ஃபோலியோ கோப்புகள் (Student Portfolio files)",
+    "Vocabulary Journal படிவம்",
+    "Progress Check சுய மதிப்பீட்டுத் தாள் (நட்சத்திரங்கள் மற்றும் முக பாவங்கள்)",
+    "பயிற்சித் தாள்"
+   ],
+   "steps": [
+    {
+     "label": "பாடப் பிரவேசம்",
+     "min": 5,
+     "meth": "வினாக்கட்டல்; கலந்துரையாடல்",
+     "res": "போர்ட்ஃபோலியோ மாதிரி",
+     "t": [
+      "ஆசிரியர் அழகாக ஒழுங்கமைக்கப்பட்ட ஒரு மாதிரி போர்ட்ஃபோலியோ கோப்பைக் காண்பிப்பார்.",
+      "«நாம் இதுவரை செய்த வேலைகளைப் பொக்கிஷம் போலப் பாதுகாப்பது ஏன் முக்கியம்?» எனக் கேட்பார்.",
+      "இன்றைய தொகுப்பு மற்றும் மதிப்பீட்டு நோக்கத்தை விளக்குவார்."
+     ],
+     "s": [
+      "மாதிரிக் கோப்பை அவதானிப்பர்.",
+      "தமது கருத்துகளைக் கூறுவர்."
+     ],
+     "a": "கற்றல் பதிவுகளின் முக்கியத்துவத்தை உணர்தல்.",
+     "fig": {
+      "type": "image",
+      "id": "lan-portfolio-folder",
+      "desc": "மாணவர் போர்ட்ஃபோலியோ ஆவணக் கோப்பு – கோட்டுப் படம்",
+      "labels": [
+       "Portfolio"
+      ],
+      "caption": "உரு 1 – போர்ட்ஃபோலியோ"
+     }
+    },
+    {
+     "label": "படிமுறை 1",
+     "sub": "Vocabulary Journal ஐப் பூர்த்தி செய்தல்",
+     "min": 10,
+     "meth": "தனிநபர் செயற்பாடு; வழிகாட்டல்",
+     "res": "கரும்பலகை; குறிப்பேடு",
+     "t": [
+      "அலகு 1 இல் கற்ற முக்கிய 6 சொற்களை (Cheer, Friend, Listen, Speak, Future, Dream) கரும்பலகையில் பட்டியலிடுவார்.",
+      "மாணவர்களை தமது Vocabulary Journal இல் அச்சொற்களையும், அவற்றின் பொருள் / சிறிய படத்தையும் வரைய வழிகாட்டுவார்.",
+      "எழுத்துப் பிழைகளைச் சரிபார்ப்பார்."
+     ],
+     "s": [
+      "சொற்களை Vocabulary Journal இல் பதிவு செய்வர்.",
+      "ஒவ்வொரு சொல்லுக்கும் பொருத்தமான குறியீடு அல்லது வரைபடத்தை வரைவர்."
+     ],
+     "a": "சொற்களஞ்சியத்தை ஒழுங்குபடுத்தும் திறன்."
+    },
+    {
+     "label": "படிமுறை 2",
+     "sub": "விளையாட்டு – «Gallery Walk & Progress Check»",
+     "min": 15,
+     "meth": "விளையாட்டு முறை; செயற்றிட்ட முறை",
+     "res": "போர்ட்ஃபோலியோ தாள்கள்; Progress Check தாள்",
+     "t": [
+      "மாணவர்களை முந்தைய பாடங்களின் தாள்களை (Task 1.1 முதல் Future Me படம் வரை) கோப்பில் இணைக்கச் செய்வார்.",
+      "மேசைகளில் கோப்புகளை வைத்து «Gallery Walk» முறையில் வகுப்பைச் சுற்றிப் பார்த்து நண்பர்களுக்கு ஸ்டார் (Star sticker / drawing) இடச் செய்வார்.",
+      "Progress Check முக பாவக் குறியீடுகளை (Happy / Neutral / Need Help) நேர்மையாகத் தெரிவு செய்ய வழிகாட்டுவார்."
+     ],
+     "s": [
+      "கோப்புகளை ஒழுங்குபடுத்தி மேசையில் வைப்பர்.",
+      "வகுப்பில் உலாவி நண்பர்களின் ஆக்கங்களைப் பார்த்துப் பாராட்டுவர்.",
+      "Progress Check பகுதியில் தமது கற்றல் உணர்வுக்கு ஏற்ப முகத்தை வட்டமிட்டு நட்சத்திரத்திற்கு வண்ணந்தீட்டுவர்."
+     ],
+     "a": "சுய மதிப்பீட்டு நேர்மை; பிறரை மதிக்கும் பண்பு.",
+     "fig": {
+      "type": "diagram",
+      "template": "flow",
+      "params": {
+       "items": [
+        "Organize Sheets",
+        "Vocabulary Journal",
+        "Gallery Walk",
+        "Progress Check"
+       ]
+      },
+      "labels": [
+       "Review Steps"
+      ],
+      "caption": "உரு 2 – மீளாய்வுப் படிமுறைகள்"
+     }
+    },
+    {
+     "label": "பொழிப்பு",
+     "min": 5,
+     "meth": "கலந்துரையாடல்",
+     "res": "கரும்பலகை",
+     "t": [
+      "அலகு 1 இன் முழுமையான கற்றல் அடைவுகளைப் பாராட்டுவார்.",
+      "«Lifting Me Up» ஊடாக நாம் கற்ற தன்னம்பிக்கை மற்றும் செவிமடுத்தல் திறன்களைத் தொகுப்பார்."
+     ],
+     "s": [
+      "தமது கற்றல் பயணத்தை நினைவுகூர்வர்.",
+      "வெளியேறும் அட்டையை (Exit ticket) ஆசிரியரிடம் ஒப்படைப்பர்."
+     ],
+     "a": "தொகுத்தறியும் ஆற்றல்."
+    }
+   ],
+   "eval": {
+    "min": 5,
+    "what": "போர்ட்ஃபோலியோ கோப்பின் முழுமையையும் Progress Check சுயமதிப்பீட்டையும் பார்வையிடல்.",
+    "fb": "சுயமதிப்பீட்டில் 'Need help' எனக் குறிப்பிட்ட மாணவர்களுக்கு அடுத்த அலகில் தனிக் கவனம் செலுத்துவதாக ஊக்கமளித்தல்.",
+    "diff": "மெல்லக் கற்போருக்குக் கோப்புகளை அடுக்க நண்பர்களின் உதவி (Peer buddy); விரைந்து கற்போருக்கு போர்ட்ஃபோலியோவின் அட்டையை அலங்கரிக்க மேலதிக வாய்ப்பளித்தல்."
+   },
+   "crit": [
+    "சொற்களஞ்சியக் குறிப்பேட்டைப் பூர்த்தி செய்வார்.",
+    "போர்ட்ஃபோலியோவை நேர்த்தியாகத் தொகுப்பார்.",
+    "Progress Check ஐ நேர்மையாக நிறைவு செய்வார்."
+   ],
+   "hw": [
+    "போர்ட்ஃபோலியோ கோப்பைப் பெற்றோருக்குக் காண்பித்து, அவர்களின் கையொப்பத்தைப் பெற்று வருக."
+   ],
+   "att": [
+    {
+     "type": "ws",
+     "title": "Worksheet 1.6 – Unit Review & Progress Check",
+     "total": 10,
+     "parts": [
+      {
+       "name": "பகுதி A – Vocabulary Check",
+       "qs": [
+        {
+         "q": "Match the word with its correct Tamil meaning:",
+         "mk": 4,
+         "kind": "match",
+         "left": [
+          "Listen",
+          "Speak",
+          "Future",
+          "Friend"
+         ],
+         "right": [
+          "நண்பன்",
+          "எதிர்காலம்",
+          "செவிமடு",
+          "பேசு"
+         ]
+        },
+        {
+         "q": "Fill in the blank with the correct word from the box: [ cheer / journal / dream ]\n'We record new words in our vocabulary ____________.'",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "cheer",
+          "journal",
+          "dream",
+          "game"
+         ]
+        }
+       ]
+      },
+      {
+       "name": "பகுதி B – Self-Reflection & Portfolio Assessment",
+       "qs": [
+        {
+         "q": "Rate your confidence in speaking English in Unit 1 (Tick one option):\n[  ] Very Confident (3 Stars)   [  ] Good (2 Stars)   [  ] Need Practice (1 Star)",
+         "mk": 1,
+         "kind": "mcq",
+         "opts": [
+          "Very Confident (3 Stars)",
+          "Good (2 Stars)",
+          "Need Practice (1 Star)",
+          "Not Sure"
+         ]
+        },
+        {
+         "q": "State whether True (✓) or False (✗):\n(i) Keeping our worksheets neat in a portfolio shows good learning habits.\n(ii) In Progress Check, we should only mark answers to please the teacher, not honestly.",
+         "mk": 2,
+         "kind": "tf",
+         "items": [
+          "Keeping our worksheets neat in a portfolio shows good learning habits.",
+          "In Progress Check, we should only mark answers to please the teacher, not honestly."
+         ]
+        },
+        {
+         "q": "Write your favourite activity from this unit ('Lifting Me Up') and one thing you learned from it.",
+         "mk": 2,
+         "kind": "lines",
+         "n": 2,
+         "fig": {
+          "type": "image",
+          "id": "lan-star-rating",
+          "desc": "ஐந்து முனை நட்சத்திரம் மற்றும் புன்னகை முகம் – கோட்டுப் படம்",
+          "labels": [
+           "Star"
+          ],
+          "caption": "உரு 3 – சுய மதிப்பீடு"
+         }
+        }
+       ]
+      }
+     ],
+     "key": [
+      [
+       "1",
+       "Listen - செவிமடு ; Speak - பேசு ; Future - எதிர்காலம் ; Friend - நண்பன்"
+      ],
+      [
+       "2",
+       "journal"
+      ],
+      [
+       "3",
+       "Any self-selected option is accepted."
+      ],
+      [
+       "4",
+       "(i) ✓  (ii) ✗"
+      ],
+      [
+       "5",
+       "Personal response naming a task (e.g. Name cheer, Future me picture) and a valid learning point."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
