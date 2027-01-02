@@ -2446,5 +2446,325 @@
  "lan-tongue-retroflex-n": {
   "src": "data/images/lan-tongue-retroflex-n.svg",
   "ai": "gemini-3.8-flash"
+ },
+ "lan-torn-book": {
+  "src": "data/images/lan-torn-book.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-tortoise-crawling": {
+  "src": "data/images/lan-tortoise-crawling.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-traditional-food": {
+  "src": "data/images/lan-traditional-food.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-trophy-winner": {
+  "src": "data/images/lan-trophy-winner.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-two-puppets": {
+  "src": "data/images/lan-two-puppets.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-white-rabbit": {
+  "src": "data/images/lan-white-rabbit.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-zoo-elephant": {
+  "src": "data/images/lan-zoo-elephant.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-zoo-entrance": {
+  "src": "data/images/lan-zoo-entrance.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-zoo-gate": {
+  "src": "data/images/lan-zoo-gate.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "mat-biscuit-plate": {
+  "src": "data/images/mat-biscuit-plate.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "mat-checklist": {
+  "src": "data/images/mat-checklist.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "mat-hand-five": {
+  "src": "data/images/mat-hand-five.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "mat-shoes-pair": {
+  "src": "data/images/mat-shoes-pair.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "mat-sticks-bundle": {
+  "src": "data/images/mat-sticks-bundle.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-blackboard": {
+  "src": "data/images/pts-blackboard.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-broken-chair": {
+  "src": "data/images/pts-broken-chair.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-cleaning-cloth": {
+  "src": "data/images/pts-cleaning-cloth.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-coconut-scraper": {
+  "src": "data/images/pts-coconut-scraper.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-kitchen-pot": {
+  "src": "data/images/pts-kitchen-pot.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-lunch-box": {
+  "src": "data/images/pts-lunch-box.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-scissors": {
+  "src": "data/images/pts-scissors.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-sofa": {
+  "src": "data/images/pts-sofa.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-washed-plate": {
+  "src": "data/images/pts-washed-plate.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "pts-wool-purse": {
+  "src": "data/images/pts-wool-purse.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "rel-child-praying": {
+  "src": "data/images/rel-child-praying.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "rel-ganesha-intro": {
+  "src": "data/images/rel-ganesha-intro.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "rel-ganesha-parts": {
+  "src": "data/images/rel-ganesha-parts.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "rel-ganesha-ws": {
+  "src": "data/images/rel-ganesha-ws.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-angry-lion": {
+  "src": "data/images/lan-angry-lion.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-ant-deer": {
+  "src": "data/images/lan-ant-deer.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-ant-drawing": {
+  "src": "data/images/lan-ant-drawing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-arrow-kanai": {
+  "src": "data/images/lan-arrow-kanai.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-bird": {
+  "src": "data/images/lan-bird.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-bird-sky": {
+  "src": "data/images/lan-bird-sky.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-book": {
+  "src": "data/images/lan-book.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-card-match": {
+  "src": "data/images/lan-card-match.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-cards": {
+  "src": "data/images/lan-cards.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-cat": {
+  "src": "data/images/lan-cat.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-child-speaking": {
+  "src": "data/images/lan-child-speaking.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-child-writing": {
+  "src": "data/images/lan-child-writing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-drawing": {
+  "src": "data/images/lan-children-drawing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-laughing-group": {
+  "src": "data/images/lan-children-laughing-group.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-reading": {
+  "src": "data/images/lan-children-reading.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-children-singing": {
+  "src": "data/images/lan-children-singing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-comic-strip-intro": {
+  "src": "data/images/lan-comic-strip-intro.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-correction-pencil": {
+  "src": "data/images/lan-correction-pencil.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-crow-pot": {
+  "src": "data/images/lan-crow-pot.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-deer-ant": {
+  "src": "data/images/lan-deer-ant.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-deer-mask": {
+  "src": "data/images/lan-deer-mask.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-drama-stage": {
+  "src": "data/images/lan-drama-stage.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-single": {
+  "src": "data/images/lan-elephant-single.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-tree": {
+  "src": "data/images/lan-elephant-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-elephant-view": {
+  "src": "data/images/lan-elephant-view.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-emotions-face": {
+  "src": "data/images/lan-emotions-face.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-eye-kan": {
+  "src": "data/images/lan-eye-kan.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-flower": {
+  "src": "data/images/lan-flower.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-fruit-kani": {
+  "src": "data/images/lan-fruit-kani.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-fruit-kani-pair": {
+  "src": "data/images/lan-fruit-kani-pair.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-happy-ending": {
+  "src": "data/images/lan-happy-ending.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-laughing-child": {
+  "src": "data/images/lan-laughing-child.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-letter-na-dna": {
+  "src": "data/images/lan-letter-na-dna.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-lion-mask": {
+  "src": "data/images/lan-lion-mask.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-listening-circle": {
+  "src": "data/images/lan-listening-circle.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-mask-making": {
+  "src": "data/images/lan-mask-making.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-mic-sharing": {
+  "src": "data/images/lan-mic-sharing.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-money-panam": {
+  "src": "data/images/lan-money-panam.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-news-snippet": {
+  "src": "data/images/lan-news-snippet.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-newspaper-cut": {
+  "src": "data/images/lan-newspaper-cut.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-open-book": {
+  "src": "data/images/lan-open-book.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-park-scene": {
+  "src": "data/images/lan-park-scene.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-parrot": {
+  "src": "data/images/lan-parrot.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-parrots-tree": {
+  "src": "data/images/lan-parrots-tree.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-peacock": {
+  "src": "data/images/lan-peacock.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-pencil": {
+  "src": "data/images/lan-pencil.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-pencil-single": {
+  "src": "data/images/lan-pencil-single.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-pencils-books": {
+  "src": "data/images/lan-pencils-books.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-picture-story-1": {
+  "src": "data/images/lan-picture-story-1.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-playing-football": {
+  "src": "data/images/lan-playing-football.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-punctuation-marks": {
+  "src": "data/images/lan-punctuation-marks.svg",
+  "ai": "gemini-3.8-flash"
+ },
+ "lan-question-exclamation": {
+  "src": "data/images/lan-question-exclamation.svg",
+  "ai": "gemini-3.8-flash"
  }
 }
